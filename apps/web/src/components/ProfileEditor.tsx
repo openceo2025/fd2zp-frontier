@@ -1,10 +1,12 @@
-import { avatarSrc, ownedAvatars } from '../avatars';
-import { DEFAULT_PROFILES, NAME_MAX, type Profile, type Seat } from '../profile';
+import type { Account } from '@three-rules/protocol';
+import { NAME_MAX } from '@three-rules/protocol';
+import { avatarSrc } from '../avatars';
+import { DEFAULT_PROFILES, type Seat } from '../profile';
 
 interface Props {
   seat: Seat;
-  profile: Profile;
-  onChange: (p: Profile) => void;
+  profile: Account;
+  onChange: (p: Account) => void;
 }
 
 /** 名前とアバター。変えるとすぐ保存される */
@@ -24,7 +26,7 @@ export function ProfileEditor({ seat, profile, onChange }: Props) {
       </label>
       <h2 className="rule-line">持っているアバター</h2>
       <div className="face-grid" role="radiogroup" aria-label="アバター">
-        {ownedAvatars().map((id, i) => (
+        {profile.avatars.map((id, i) => (
           <button
             type="button"
             key={id}

@@ -11,7 +11,7 @@
 
 技術スタック（2026-12-03 決定）: **TypeScript の Web 基盤**。同じコードを Web でそのまま公開し、Steam 版は Electron で包む（Steam機能は steamworks.js を想定）、Android 版は Capacitor でアプリ化する。ルールエンジンは描画・通信から独立させ、オンライン対戦のサーバー（Node）でも同じものを使う。
 
-進め方（2026-12-03 決定）: まずアーティファクトで画面を作り込み、完成してから対局サーバーを VPS（Mind Atlas と同じ契約）に入れ、`play.mind-atlas.org` で公開する。
+公開先: https://play.mind-atlas.org （Mind Atlas と同じ VPS）
 
 今後の方針（アバターの商業コラボ、大会など）は [AGENTS.md](AGENTS.md) の「今後の開発方針」にまとめてある。
 
@@ -25,6 +25,7 @@ packages/protocol オンライン対戦の通信形式
 apps/server       対局サーバー（Node + WebSocket）。盤面・時計・合法手はここが正
 apps/web          画面（Vite + React）。Steam/Androidの土台にもなる
 ai/               フロンティアのAIと、ルール改善システム（調査用。ゲームには入れない）
+deploy/           VPSへの公開
 docs/             ルールブック、UI仕様、設計経緯、実装メモ、実装上の仮定
 images/           ChatGPTで生成したデザイン参考画像17枚
 ```
@@ -35,30 +36,36 @@ images/           ChatGPTで生成したデザイン参考画像17枚
 
 ```powershell
 npm install
-npm run dev        # http://localhost:5180 で起動（この端末で2人対戦）
-npm run dev:server # 対局サーバー（オンライン対戦を試すとき）
-npm test           # ルールエンジンと対局サーバーのテスト
+npm run dev        # http://localhost:5180 で起動
+npm run dev:server # 対局サーバー（オンライン対戦を試すとき、いっしょに動かす）
+npm test           # ルールエンジン、対局サーバー、CPUのテスト
 npm run typecheck
 npm run build      # apps/web/dist に出力
 npm run build:artifact -w @three-rules/web  # 1枚のHTMLにまとめる（Claudeのアーティファクト用）
 python apps/web/scripts/art.py  # 盤・駒・背景の絵を作り直す（numpy, opencv, Pillow）
 ```
 
-## 現在できること（v0.5）
+## 公開
 
-- トップページから「対戦」「成績」「設定」へ。「大会」は準備中
+Git Bash で `bash deploy/deploy.sh` を実行する。テスト、ビルド、送信、切り替えまで行い、動かなければ前の版に戻る。対局中の人は、つなぎ直して続きから指せる。
+
+- 通信の形式かルールを変えたら、`packages/protocol/src/index.ts` の `PROTOCOL_VERSION` を上げる。古い画面を開いたままの人に、読み込み直しを案内するため。
+- 同時に接続できるのは300人まで（`deploy/frontier.service`）。対局サーバーは1,000人でも1コアの4分の1しか使わない（2026-12-04、VPSで測定）が、nginx の `worker_connections` が768で、ほかのサイトの分を残している。増やすときは、先に nginx の上限を上げる。
+- アカウントと対局は、VPS の `/var/lib/frontier/frontier.db` にある。毎日 `/var/backups/frontier/` に控えを取り、1週間分を残す。
+- 記録は `journalctl -u frontier` と `/var/log/nginx/frontier.access.log` で見る。
+
+## 現在できること（v0.7）
+
+- 登録なしのオンライン対戦。相手を探すか、合言葉や招待リンクで友だちと対局する。切断しても戻れる
 - 持ち時間3種類（10分＋秒読み30秒、5分＋1手5秒追加、3分切れ負け）
-- この端末での2人対戦（ホットシート）。3種類どれからでも開始できる
-- 合言葉でのオンライン対戦（切断後の復帰あり）。サーバーの公開はまだ
+- CPUとの対局。遊んでいる端末の中だけで考えるので、サーバーを使わない（`apps/web/src/game/cpu.ts`）
+- 1台での2人対戦
+- レーティングと段級位、成績（勝率、ルールごとの勝敗、棋譜の再生）
+- 名前とアバターの設定
 - ルールチェンジ（1人1回、20手目から。着手前に予約 → 着手と同時に変更。盤のマスが裏返って切り替わる）
-- 囲碁・リバーシでの駒種選択、リバーシの自動パス
-- 成績（勝率、ルールごとの勝敗、棋譜の再生）。この端末に保存
-- 名前とアバターの設定（この端末に保存）。段級位とレーティングは表示だけ
-- 移行チェスの禁止事項、昇格選択
-- 囲碁への移行時の同時除去、反転・除去・配置のアニメーション
-- 終局判定と結果表示、棋譜、投了、ルール説明ページ
+- 囲碁・リバーシでの駒種選択、リバーシの自動パス、移行チェスの禁止事項、昇格選択
 
-まだないもの: 対局サーバーの公開、対戦相手になるAI、段級位とレーティングの変動、大会、Steam/Android のパッケージング。
+まだないもの: CPUの強さ選び、大会、機種変更の引き継ぎ、広告、Steam/Android のパッケージング。
 
 ## 資料
 

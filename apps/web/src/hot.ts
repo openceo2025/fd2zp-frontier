@@ -1,10 +1,12 @@
 import type { Color, GameState } from '@three-rules/engine';
 import type { TimeControl } from '@three-rules/protocol';
 
-/** 1台で2人対戦している途中の対局 */
+/** この端末だけで指している途中の対局 */
 export interface LocalSession {
   game: GameState;
   tc: TimeControl;
+  /** CPUが持つ色。なければ1台で2人対戦 */
+  cpu?: Color;
   clocks: Record<Color, number>;
 }
 

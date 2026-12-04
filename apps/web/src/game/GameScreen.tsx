@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeOption, Color, GameState, Kind, Mode, Move, PromotionKind, Square } from '@three-rules/engine';
 import {
   CHANGE_FROM,
@@ -17,15 +17,14 @@ import {
   placementTargets,
   previewMove,
 } from '@three-rules/engine';
-import type { TimeControl } from '@three-rules/protocol';
+import type { Profile, TimeControl } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
 import { ModeIcon } from '../components/ModeIcon';
 import { COLOR_LABEL, KIND_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
-import type { Profile } from '../profile';
-import { useSaveRecord } from '../records';
-import { playFor, setSound, soundOn, unlockSound } from '../sound';
+import { playFor, playStart, setSound, soundOn } from '../sound';
+import { useWakeLock } from '../wakeLock';
 import { Board, type BoardMarks } from './Board';
 import { ModeTrail, PieceTray, RuleChange } from './Controls';
 import { Clock, PlayerBar } from './PlayerBar';
@@ -47,13 +46,15 @@ interface Props {
   /** 一手と、その直後のルールチェンジ（任意） */
   onTurn: (move: Move, change?: Mode) => void;
   onResign: (color: Color) => void;
-  onExit: () => void;
-  onRestart?: () => void;
+  /** トップに戻る。対局の途中で抜けられないときは渡さない */
+  onExit?: () => void;
   onRules: () => void;
+  /** 結果に添えるもの */
+  children: ReactNode;
 }
 
 export function GameScreen(props: Props) {
-  const { state, me, players, clocks, tc, notice, onTurn, onResign, onExit, onRestart, onRules } = props;
+  const { state, me, players, clocks, tc, notice, onTurn, onResign, onExit, onRules, children } = props;
   const [selected, setSelected] = useState<Square | null>(null);
   const [kindPref, setKindPref] = useState<Kind>('P');
   const [promoting, setPromoting] = useState<{ from: Square; to: Square } | null>(null);
@@ -94,7 +95,7 @@ export function GameScreen(props: Props) {
   const near: Color = me ?? state.first;
   const far = opposite(near);
   const isChess = state.mode === 'chess';
-  useSaveRecord(state, near, players, tc);
+  useWakeLock(!state.result);
 
   const kinds = useMemo(() => (myTurn ? allowedKinds(state) : []), [state, myTurn]);
   const kind = kinds.includes(kindPref) ? kindPref : kinds.includes('P') ? 'P' : (kinds[0] ?? null);
@@ -122,6 +123,9 @@ export function GameScreen(props: Props) {
   }, [passed]);
 
   const heard = useRef(state);
+  useEffect(() => {
+    if (me !== null && !state.log.length) playStart();
+  }, []);
   useEffect(() => {
     if (heard.current === state) return;
     heard.current = state;
@@ -244,7 +248,7 @@ export function GameScreen(props: Props) {
   const winner = state.result?.winner;
 
   return (
-    <div className="game" onPointerDown={unlockSound}>
+    <div className="game">
       <div className="area-far">{bar(far)}</div>
 
       {/* 押す機会が少なく重い決定なので、指が届きにくい盤の上に置く */}
@@ -287,6 +291,12 @@ export function GameScreen(props: Props) {
 
       <div className="area-board">
         <Board board={state.board} mode={state.mode} marks={marks} flip={near === 'B'} onTap={onTap} />
+        {me !== null && !state.log.length && !state.result && (
+          <div className="reveal intro" role="status">
+            <small>{me === state.first ? 'あなたが先手' : 'あなたは後手'}</small>
+            <strong>{MODE_LABEL[state.mode]}</strong>
+          </div>
+        )}
         {passed && (
           <div key={passed.ply} className={`pass-flash pass-${passed.color}`} role="status">
             パス
@@ -386,11 +396,7 @@ export function GameScreen(props: Props) {
                 <Disc color="W" kind="P" />
               </div>
             )}
-            {onRestart && (
-              <button className="btn gold" onClick={onRestart}>
-                もう一度
-              </button>
-            )}
+            {children}
             <div className="btn-row">
               <button className="btn" onClick={() => setResultOpen(false)}>
                 盤面を見る
@@ -431,7 +437,7 @@ export function GameScreen(props: Props) {
                     投了する
                   </button>
                 )}
-                {(me === null || state.result) && (
+                {onExit && (
                   <button className="item" onClick={onExit}>
                     トップに戻る
                   </button>

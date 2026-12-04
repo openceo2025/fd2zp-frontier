@@ -316,9 +316,7 @@ function playChess(ns: GameState, move: Move, entry: LogEntry): void {
     throw new RuleError('illegalMove', 'チェスでは駒を動かしてください（パスはありません）');
   }
   const mover = ns.turn;
-  const candidates = legalChessMoves(ns.board, mover, ns.chess!).filter(
-    (m) => m.from === move.from && m.to === move.to,
-  );
+  const candidates = legalChessMoves(ns.board, mover, ns.chess!, move);
   if (candidates.length === 0) throw new RuleError('illegalMove', 'その手は指せません');
   let m: ChessMove | undefined = candidates[0];
   if (candidates.some((c) => c.promotion)) {

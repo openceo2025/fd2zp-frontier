@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { countOnBoard, hasChange, opposite } from '@three-rules/engine';
+import type { GameRecord } from '@three-rules/protocol';
 import { Board } from '../game/Board';
 import { ModeTrail } from '../game/Controls';
 import { PlayerBar } from '../game/PlayerBar';
-import { MODE_LABEL, REASON_LABEL } from '../labels';
-import { type GameRecord, replay } from '../records';
+import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
+import { replay } from '../records';
 
 const NONE: ReadonlySet<number> = new Set();
 
@@ -39,7 +40,7 @@ export function ReplayScreen({ record, onBack }: { record: GameRecord; onBack: (
             {move?.change
               ? `${MODE_LABEL[move.change.to]}に変更`
               : n === last
-                ? `${result.winner ? `${players[result.winner].name}の勝ち` : '引き分け'}（${REASON_LABEL[result.reason]}）`
+                ? `${result.winner ? `${COLOR_LABEL[result.winner]}の勝ち` : '引き分け'}・${REASON_LABEL[result.reason]}`
                 : MODE_LABEL[state.mode]}
           </small>
         </p>

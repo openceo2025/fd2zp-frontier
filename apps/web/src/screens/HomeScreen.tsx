@@ -1,8 +1,8 @@
-import { avatarSrc } from '../avatars';
+import type { Profile } from '@three-rules/protocol';
 import { BOARD_ART } from '../art';
+import { avatarSrc } from '../avatars';
 import { HeroBoard } from '../components/HeroBoard';
 import { Logo } from '../components/Logo';
-import type { Profile } from '../profile';
 
 interface Props {
   profile: Profile;

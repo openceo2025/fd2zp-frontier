@@ -1,48 +1,48 @@
-import { useState } from 'react';
-import { ownedAvatars } from './avatars';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Account, Profile } from '@three-rules/protocol';
+import { STARTER_AVATARS } from '@three-rules/protocol';
 
-export interface Profile {
-  name: string;
-  face: string;
-  /** 段級位とレーティング。オンライン対戦の公開までは全員この初期値 */
-  rank: string;
-  rating: number;
-}
+/** me は自分、guest は1台で2人対戦するときの後手 */
 export type Seat = 'me' | 'guest';
+export type Profiles = Record<Seat, Account>;
 
 const KEY = 'three-rules.profiles';
-const START = { rank: '10級', rating: 1500 };
-export const DEFAULT_PROFILES: Record<Seat, Profile> = {
+const START = { rank: '10級', rating: 1500, avatars: [...STARTER_AVATARS] };
+export const DEFAULT_PROFILES: Profiles = {
   me: { name: 'プレイヤー1', face: 'kaelhar', ...START },
   guest: { name: 'プレイヤー2', face: 'auralis', ...START },
 };
-export const ONLINE_OPPONENT: Profile = { name: '対戦相手', face: 'astra', ...START };
-export const NAME_MAX = 10;
 
-function load(): Record<Seat, Profile> {
+/** 対戦相手になるCPU。自分と違う顔にする */
+export const cpuProfile = (me: Profile): Profile => ({
+  name: 'コンピューター',
+  face: me.face === 'astra' ? 'noir' : 'astra',
+  rank: 'CPU',
+  rating: 0,
+});
+
+function load(): Profiles {
+  let saved: Partial<Profiles> = {};
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Record<Seat, Partial<Profile>>>;
-    const pick = (seat: Seat): Profile => {
-      const base = DEFAULT_PROFILES[seat];
-      const { name, face } = { ...base, ...saved[seat] };
-      return { ...base, name: String(name).slice(0, NAME_MAX), face: ownedAvatars().includes(face) ? face : base.face };
-    };
-    return { me: pick('me'), guest: pick('guest') };
+    saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Profiles>;
   } catch {
-    return DEFAULT_PROFILES;
+    // 読めなければ初期値を使う
   }
+  return { me: { ...DEFAULT_PROFILES.me, ...saved.me }, guest: { ...DEFAULT_PROFILES.guest, ...saved.guest } };
 }
 
+/** 名前とアバター。段級位とレーティングは、サーバーから受け取ったものの控え */
 export function useProfiles() {
   const [profiles, setProfiles] = useState(load);
-  const update = (seat: Seat, p: Profile) => {
-    const next = { ...profiles, [seat]: p };
-    setProfiles(next);
+  const loaded = useRef(profiles);
+  useEffect(() => {
+    if (profiles === loaded.current) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify(next));
+      localStorage.setItem(KEY, JSON.stringify(profiles));
     } catch {
       // 保存できなくても、開いている間は有効
     }
-  };
+  }, [profiles]);
+  const update = useCallback((seat: Seat, p: Account) => setProfiles((old) => ({ ...old, [seat]: p })), []);
   return [profiles, update] as const;
 }

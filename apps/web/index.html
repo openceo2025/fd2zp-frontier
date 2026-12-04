@@ -3,9 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#0a0f1c" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" />
     <title>FD2ZPフロンティア</title>
+    <meta name="description" content="チェス・囲碁・リバーシを、1枚の盤で切り替えて戦う対戦ボードゲーム。登録なしで、すぐに遊べます。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FD2ZPフロンティア" />
+    <meta property="og:description" content="チェス・囲碁・リバーシを、1枚の盤で切り替えて戦う対戦ボードゲーム。" />
+    <meta property="og:url" content="https://play.mind-atlas.org/" />
+    <meta property="og:image" content="https://play.mind-atlas.org/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#070d1c" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- 画面に出る文字だけを先に読む（文字は vite.config.ts が集めて入れる） -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap&text=SCREEN_TEXT" />
+    <script>
+      // プレイヤー名などに出てくるほかの字は、ほぼ同じ形のB1から、要る分だけ読む。
+      // 上の書体が届いたあと、いちばん後ろに足す。そうしないと、画面の字までB1で読み直してしまう
+      addEventListener('load', async () => {
+        await Promise.allSettled([500, 700].map((weight) => document.fonts.load(`${weight} 1em "Shippori Mincho"`)));
+        const href = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&display=swap';
+        document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,8 +1,8 @@
 import type { Color } from '@three-rules/engine';
+import type { Profile } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { COLOR_LABEL, formatClock } from '../labels';
-import type { Profile } from '../profile';
 
 interface Props {
   color: Color;

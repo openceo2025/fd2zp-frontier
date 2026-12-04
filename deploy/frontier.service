@@ -1,0 +1,19 @@
+[Unit]
+Description=FD2ZPフロンティアの対局サーバー
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/frontier/current/apps/server/dist/server.mjs
+Environment=DB=/var/lib/frontier/frontier.db
+# nginx は1人につき2本の接続を使い、1つのワーカーで768本までしか持てない。ほかのサイトの分を残す
+Environment=MAX_CONNECTIONS=300
+DynamicUser=yes
+StateDirectory=frontier
+Restart=always
+RestartSec=1
+# 混んでいても着手を先に処理する。メモリは、ほかのサイトの分に手を出す前に止める
+CPUWeight=500
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target

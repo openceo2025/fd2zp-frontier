@@ -23,7 +23,7 @@ export function setSound(on: boolean): void {
   }
 }
 
-/** ブラウザは最初の操作があるまで音を出せないので、タップのたびに準備する */
+/** ブラウザは操作があるまで音を出せないので、タップのたびに準備する */
 export function unlockSound(): void {
   try {
     if (!ctx) {
@@ -73,6 +73,11 @@ function knock(at: number, pitch: number, gain: number) {
   src.start(t);
   tone(420 * pitch, at, 0.09, gain, 'sine', 300 * pitch);
   tone(1150 * pitch, at, 0.04, gain * 0.4);
+}
+
+/** 相手が見つかって対局が始まる音 */
+export function playStart(): void {
+  if (enabled) [392, 587.3, 784].forEach((f, i) => tone(f, i * 0.13, 0.7, 0.16, 'triangle'));
 }
 
 /** 盤面が進んだときの音。直前の手の内容から決める */

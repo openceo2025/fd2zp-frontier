@@ -250,8 +250,16 @@ function isLegal(board: Board, color: Color, m: ChessMove): boolean {
   return k < 0 || !isAttacked(nb, k, opp);
 }
 
-export function legalChessMoves(board: Board, color: Color, cs: ChessState): ChessMove[] {
-  return pseudoMoves(board, color, cs).filter((m) => isLegal(board, color, m));
+/** 合法手。only を渡すと、その移動元と移動先の手だけ */
+export function legalChessMoves(
+  board: Board,
+  color: Color,
+  cs: ChessState,
+  only?: Pick<ChessMove, 'from' | 'to'>,
+): ChessMove[] {
+  return pseudoMoves(board, color, cs).filter(
+    (m) => (!only || (m.from === only.from && m.to === only.to)) && isLegal(board, color, m),
+  );
 }
 
 export function hasChessMove(board: Board, color: Color, cs: ChessState): boolean {

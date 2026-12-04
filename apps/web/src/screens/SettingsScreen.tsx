@@ -1,12 +1,12 @@
 import { useState } from 'react';
+import type { Account } from '@three-rules/protocol';
 import { PageHead } from '../components/PageHead';
 import { ProfileEditor } from '../components/ProfileEditor';
-import type { Profile } from '../profile';
 import { setSound, soundOn } from '../sound';
 
 interface Props {
-  profile: Profile;
-  onProfile: (p: Profile) => void;
+  profile: Account;
+  onProfile: (p: Account) => void;
   onBack: () => void;
 }
 

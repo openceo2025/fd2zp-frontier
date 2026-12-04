@@ -1,25 +1,35 @@
 import { useEffect, useState } from 'react';
-import type { Color, GameState, Mode } from '@three-rules/engine';
+import type { Color, GameState, Mode, Move } from '@three-rules/engine';
 import { loseOnTime, newGame, opposite, playTurn, resign } from '@three-rules/engine';
-import type { TimeControl } from '@three-rules/protocol';
+import type { Profile, TimeControl } from '@three-rules/protocol';
 import { clockAfterTurn, outOfTime } from '@three-rules/protocol';
 import { type LocalSession, hot } from '../hot';
-import type { Profile, Seat } from '../profile';
+import { type Profiles, cpuProfile } from '../profile';
+import { useSaveRecord } from '../records';
 import { GameScreen } from './GameScreen';
+import { FLIP_MS } from './TileFlip';
+import { think } from './cpu';
+
+/** CPUが指すまでの間。自分の指した手を見る時間をとる */
+const CPU_MS = 800;
+/** 対局の始まりに、先手か後手かの知らせが消えるまで */
+const INTRO_MS = 2400;
 
 interface Props {
   start: Mode;
   tc: TimeControl;
+  /** CPUが持つ色。なければ1台で2人対戦 */
+  cpu?: Color;
   /** 続きから始める対局 */
   resume: LocalSession | null;
-  profiles: Record<Seat, Profile>;
+  profiles: Profiles;
   onExit: () => void;
   onRestart: () => void;
   onRules: () => void;
 }
 
-/** 1台で2人対戦 */
-export function LocalGame({ start, tc, resume, profiles, ...rest }: Props) {
+/** この端末だけで指す対局。相手はCPUか、いっしょに遊ぶ人 */
+export function LocalGame({ start, tc, cpu, resume, profiles, onRestart, ...rest }: Props) {
   const [state, setState] = useState<GameState>(() => resume?.game ?? newGame(start));
   const [clocks, setClocks] = useState<Record<Color, number>>(resume?.clocks ?? { W: tc.base, B: tc.base });
   const over = state.stage === 'over';
@@ -44,27 +54,47 @@ export function LocalGame({ start, tc, resume, profiles, ...rest }: Props) {
   }, [flagged]);
 
   useEffect(() => {
-    hot.session = { game: state, tc, clocks };
+    hot.session = { game: state, tc, cpu, clocks };
     return () => {
       hot.session = null;
     };
-  }, [state, tc, clocks]);
+  }, [state, tc, cpu, clocks]);
 
-  // 先手が手前に座る
-  const players = { [state.first]: profiles.me, [opposite(state.first)]: profiles.guest } as Record<Color, Profile>;
+  function play(move: Move, change?: Mode) {
+    setState(playTurn(state, move, change));
+    setClocks((c) => ({ ...c, [state.turn]: clockAfterTurn(tc, c[state.turn]) }));
+  }
+  useEffect(() => {
+    if (over || state.turn !== cpu) return;
+    const last = state.log.at(-1);
+    const id = setTimeout(
+      () => {
+        const t = think(state);
+        play(t.move, t.change);
+      },
+      !last ? INTRO_MS : last.change ? FLIP_MS + CPU_MS : CPU_MS,
+    );
+    return () => clearTimeout(id);
+  }, [state]);
+
+  // 1台で2人のときは、先手が手前に座る
+  const near = cpu ? opposite(cpu) : state.first;
+  const players = { [near]: profiles.me, [opposite(near)]: cpu ? cpuProfile(profiles.me) : profiles.guest } as Record<Color, Profile>;
+  useSaveRecord(state, players, near);
   return (
     <GameScreen
       state={state}
-      me={null}
+      me={cpu ? near : null}
       players={players}
       clocks={clocks}
       tc={tc}
-      onTurn={(move, change) => {
-        setState(playTurn(state, move, change));
-        setClocks({ ...clocks, [state.turn]: clockAfterTurn(tc, clocks[state.turn]) });
-      }}
+      onTurn={play}
       onResign={(color) => setState((s) => resign(s, color))}
       {...rest}
-    />
+    >
+      <button className="btn gold" onClick={onRestart}>
+        もう一度
+      </button>
+    </GameScreen>
   );
 }

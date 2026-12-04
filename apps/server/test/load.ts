@@ -3,7 +3,8 @@
 //          （接続先、同時接続数の段階、各段階の秒数、1対局あたりの着手間隔ミリ秒）
 
 import { type Mode, MODES, changeOptions, legalMoves, newGame, playTurn, applyMove } from '@three-rules/engine';
-import type { ServerMessage, Turn } from '@three-rules/protocol';
+import type { ClientMessage, ServerMessage, Turn } from '@three-rules/protocol';
+import { PROTOCOL_VERSION } from '@three-rules/protocol';
 import { WebSocket } from 'ws';
 
 const [url = 'ws://127.0.0.1:8790/ws', steps = '200', seconds = '10', pace = '1000'] = process.argv.slice(2);
@@ -29,40 +30,47 @@ let latencies: number[] = [];
 let errors = 0;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function game(): Promise<void> {
-  const open = () =>
-    new Promise<WebSocket>((ok, ng) => {
-      const ws = new WebSocket(url, { perMessageDeflate: false });
-      ws.once('open', () => ok(ws));
-      ws.once('error', ng);
+let people = 0;
+/** 1人分の接続。名乗って、迎えられるまで待つ */
+function enter(on: (ws: WebSocket, m: ServerMessage) => void): Promise<WebSocket> {
+  const id = String(++people);
+  // 接続元ごとの上限にかからないよう、別々の人に見せる
+  const ws = new WebSocket(url, { perMessageDeflate: false, headers: { 'x-real-ip': id } });
+  return new Promise((ok, ng) => {
+    ws.once('open', () => ws.send(JSON.stringify({ t: 'hello', v: PROTOCOL_VERSION, key: id.padStart(32, '0') })));
+    ws.once('error', ng);
+    ws.on('close', () => errors++);
+    ws.on('message', (data) => {
+      const m = JSON.parse(String(data)) as ServerMessage;
+      if (m.t === 'welcome') ok(ws);
+      else on(ws, m);
     });
-  const [a, b] = await Promise.all([open(), open()]);
+  });
+}
+
+/** 2人で対局を続ける */
+async function game(): Promise<void> {
   let g = pick(scripts);
   let sentAt = 0;
-  const on = (me: WebSocket, other: WebSocket) => (data: unknown) => {
-    const m = JSON.parse(String(data)) as ServerMessage;
-    if (m.t === 'joined' && me === a) b.send(JSON.stringify({ t: 'join', code: m.snap.code }));
-    else if (m.t === 'begin') play(0);
-    else if (m.t === 'reject' || m.t === 'error') errors++;
-    else if (m.t === 'turn' && m.n % 2 === (me === a ? 1 : 0)) {
+  const say = (ws: WebSocket, m: ClientMessage) => ws.send(JSON.stringify(m));
+  const create = () => say(a, { t: 'create', start: (g = pick(scripts)).start, time: 0 });
+  const play = (n: number) => {
+    const turn = g.turns[n];
+    if (!turn) return say(a, { t: 'resign' });
+    sentAt = performance.now();
+    say(n % 2 ? b : a, { t: 'turn', n, ...turn });
+  };
+  const on = (me: WebSocket, m: ServerMessage) => {
+    if (m.t === 'reject' || m.t === 'error') errors++;
+    else if (m.t === 'match' && me === a) m.snap.running ? play(0) : say(b, { t: 'join', code: m.snap.code });
+    else if (m.t === 'end' && me === a) create();
+    else if (m.t === 'turn' && me === (m.n % 2 ? a : b)) {
       latencies.push(performance.now() - sentAt); // 相手側に届いた時点
       setTimeout(() => play(m.n + 1), Number(pace) * (0.5 + Math.random()));
     }
-    void other;
   };
-  const play = (n: number) => {
-    const turn = g.turns[n];
-    if (!turn) {
-      g = pick(scripts);
-      return a.send(JSON.stringify({ t: 'create', start: g.start, tc: { base: 600_000, inc: 5_000, byo: 0 } }));
-    }
-    sentAt = performance.now();
-    (n % 2 === 0 ? a : b).send(JSON.stringify({ t: 'turn', n, ...turn }));
-  };
-  a.on('message', on(a, b));
-  b.on('message', on(b, a));
-  a.on('close', () => errors++);
-  a.send(JSON.stringify({ t: 'create', start: g.start, tc: { base: 600_000, inc: 5_000, byo: 0 } }));
+  const [a, b] = await Promise.all([enter(on), enter(on)]);
+  create();
 }
 
 interface Health {

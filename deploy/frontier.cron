@@ -1,0 +1,4 @@
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+# DNS がこのサーバーを指したら、証明書を取って https にする。取れたあとは何もしない
+*/5 * * * * root test -e /etc/letsencrypt/live/play.mind-atlas.org || { dig +short play.mind-atlas.org @dns01.muumuu-domain.com | grep -qx 160.251.141.158 && certbot --nginx -d play.mind-atlas.org --redirect -n; }
+40 4 * * * root node --disable-warning=ExperimentalWarning /opt/frontier/current/deploy/backup.mjs

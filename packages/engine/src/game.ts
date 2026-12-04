@@ -1,0 +1,502 @@
+// 対局全体の進行: 開始、着手、終局判定、ルールチェンジ（RULEBOOK 第3・7・8・9・10章）
+// 関数はすべて純粋関数で、入力の状態を書き換えず新しい状態を返す。
+
+import type {
+  Board,
+  ChessState,
+  Color,
+  GameResult,
+  GameState,
+  Kind,
+  LogEntry,
+  Mode,
+  Move,
+  Piece,
+  Reserve,
+  Square,
+} from './types';
+import { KINDS, MODES } from './types';
+import { colorKey, countOnBoard, emptyBoard, opposite, parseSquare, sq, squareName } from './board';
+import {
+  type ChessMove,
+  applyChessMove,
+  chessPositionKey,
+  hasChessMove,
+  initialCastling,
+  insufficientMaterial,
+  isInCheck,
+  legalChessMoves,
+  nextChessState,
+} from './chess';
+import { goArea, goLegalPoints, goPlace, zeroLibertyStones } from './go';
+import { reversiFlips, reversiLegalPoints } from './reversi';
+
+export const INITIAL_RESERVE: Readonly<Reserve> = Object.freeze({ K: 1, Q: 1, R: 2, B: 2, N: 2, P: 56 });
+export const KOMI = 7.5;
+/** 開始モードごとの先手の色（第3章） */
+export const FIRST_COLOR: Readonly<Record<Mode, Color>> = Object.freeze({ chess: 'W', go: 'B', reversi: 'B' });
+/** 最初のルールを変えられるようになる手数。2人の手（パスも）を合わせて数える（第8.1節） */
+export const CHANGE_FROM = 20;
+/** リバーシに変えるとき、変えたあとに両者が置けなければならない場所の数（第8.4節） */
+export const REVERSI_ENTRY = 3;
+
+export type RuleErrorCode =
+  | 'gameOver'
+  | 'wrongStage'
+  | 'illegalMove'
+  | 'promotionRequired'
+  | 'noReserve'
+  | 'kingRequired'
+  | 'passNotAllowed'
+  | 'repetition'
+  | 'changeNotAllowed';
+
+export class RuleError extends Error {
+  readonly code: RuleErrorCode;
+  constructor(code: RuleErrorCode, message: string) {
+    super(message);
+    this.name = 'RuleError';
+    this.code = code;
+  }
+}
+
+const emptyReserve = (): Reserve => ({ K: 0, Q: 0, R: 0, B: 0, N: 0, P: 0 });
+
+// ---------------------------------------------------------------- 開始
+
+export function newGame(start: Mode): GameState {
+  const board = emptyBoard();
+  let nextId = 1;
+  const put = (s: Square, color: Color, kind: Kind) => {
+    board[s] = { id: nextId++, color, kind };
+  };
+  const reserves: Record<Color, Reserve> = { W: { ...INITIAL_RESERVE }, B: { ...INITIAL_RESERVE } };
+  const kingPlaced: Record<Color, boolean> = { W: false, B: false };
+
+  if (start === 'chess') {
+    const back: Kind[] = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'];
+    for (let f = 0; f < 8; f++) {
+      put(sq(f, 0), 'W', back[f]!);
+      put(sq(f, 1), 'W', 'P');
+      put(sq(f, 6), 'B', 'P');
+      put(sq(f, 7), 'B', back[f]!);
+    }
+    reserves.W = { ...emptyReserve(), P: 48 };
+    reserves.B = { ...emptyReserve(), P: 48 };
+    kingPlaced.W = kingPlaced.B = true;
+  } else if (start === 'reversi') {
+    // 標準の中央4石。すべてポーン。
+    put(parseSquare('d4'), 'W', 'P');
+    put(parseSquare('e5'), 'W', 'P');
+    put(parseSquare('d5'), 'B', 'P');
+    put(parseSquare('e4'), 'B', 'P');
+    reserves.W.P -= 2;
+    reserves.B.P -= 2;
+  }
+
+  const state: GameState = {
+    board,
+    nextId,
+    first: FIRST_COLOR[start],
+    turn: FIRST_COLOR[start],
+    stage: 'move',
+    mode: start,
+    modes: [start],
+    reserves,
+    kingPlaced,
+    removed: [],
+    chess: null,
+    go: null,
+    log: [],
+    result: null,
+  };
+  initModeState(state, start === 'chess');
+  return state;
+}
+
+const chessStart = (board: Board, native: boolean): ChessState => ({
+  native,
+  castling: initialCastling(board, native),
+  epSquare: null,
+  halfmoveClock: 0,
+  repetition: {},
+});
+
+/** state.mode に合わせてモード固有状態を初期化する（state を直接書き換える内部関数） */
+export function initModeState(state: GameState, nativeChess: boolean): void {
+  state.chess = null;
+  state.go = null;
+  if (state.mode === 'chess') {
+    const cs = chessStart(state.board, nativeChess);
+    cs.repetition[chessPositionKey(state.board, state.turn, cs)] = 1;
+    state.chess = cs;
+  } else if (state.mode === 'go') {
+    state.go = { passes: 0, seen: [colorKey(state.board)] };
+  }
+}
+
+function cloneState(s: GameState): GameState {
+  return {
+    ...s,
+    board: s.board.slice(),
+    modes: [...s.modes],
+    reserves: { W: { ...s.reserves.W }, B: { ...s.reserves.B } },
+    kingPlaced: { ...s.kingPlaced },
+    removed: [...s.removed],
+    chess: s.chess && { ...s.chess, castling: { ...s.chess.castling }, repetition: { ...s.chess.repetition } },
+    go: s.go && { ...s.go, seen: [...s.go.seen] },
+  };
+}
+
+// ---------------------------------------------------------------- 照会
+
+/** いまのルールから変えられるルール。使ったルールには戻れず、リバーシから囲碁へは変えられない（第8.3節） */
+export function nextModes(s: Pick<GameState, 'mode' | 'modes'>): Mode[] {
+  return MODES.filter((m) => !s.modes.includes(m) && !(s.mode === 'reversi' && m === 'go'));
+}
+
+/** color がルールチェンジをまだ使えるか。1人1回で、変えられるルールが残っていること（第8.1節） */
+export function hasChange(s: GameState, color: Color): boolean {
+  return !s.result && nextModes(s).length > 0 && !s.log.some((e) => e.change && e.color === color);
+}
+
+/** color が次に指す手といっしょに、ルールを変えられるか（盤の条件は changeOptions で見る） */
+export function canChange(s: GameState, color: Color = s.turn): boolean {
+  if (!hasChange(s, color)) return false;
+  const ply = s.log.length + (s.stage === 'change' ? 0 : color === s.turn ? 1 : 2);
+  return s.modes.length > 1 || ply >= CHANGE_FROM;
+}
+
+/** チェス移行条件: 盤上に白キングちょうど1個・黒キングちょうど1個（元の所有者は問わない） */
+export function chessEntryReady(board: Board): boolean {
+  return countOnBoard(board, 'W', 'K') === 1 && countOnBoard(board, 'B', 'K') === 1;
+}
+
+export interface ChangeOption {
+  mode: Mode;
+  available: boolean;
+  reason?: string;
+}
+
+/** by がこの盤のままルールを変えるとしたら、どれに変えられるか（盤の条件のみ。権利と手数は canChange で見る） */
+export function changeOptions(s: GameState, by: Color = s.turn): ChangeOption[] {
+  return nextModes(s).map((mode) => {
+    const reason = blockedChange(s, mode, by);
+    return reason === null ? { mode, available: true } : { mode, available: false, reason };
+  });
+}
+
+/** 変えられない理由。変えたとたんに終わる変更はできない（第7.3・8.4節） */
+function blockedChange(s: GameState, mode: Mode, by: Color): string | null {
+  const next = opposite(by);
+  if (mode === 'reversi') {
+    const spots = (c: Color) => (KINDS.some((k) => s.reserves[c][k] > 0) ? reversiLegalPoints(s.board, c).length : 0);
+    if (spots(next) < REVERSI_ENTRY || spots(by) < REVERSI_ENTRY) {
+      return `2人とも${REVERSI_ENTRY}か所以上置ける形でないと、リバーシに変えられません`;
+    }
+  }
+  if (mode === 'chess') {
+    if (!chessEntryReady(s.board)) return '白と黒のキングが盤に1個ずつないと、チェスに変えられません';
+    if (isInCheck(s.board, by)) return 'チェスに変えると、すぐにキングを取られます';
+    if (evaluateChess(s.board, next, chessStart(s.board, false))) return 'チェスに変えると、その場で終わってしまいます';
+  }
+  return null;
+}
+
+/** キング配置義務（第7.1節）: キング未配置かつ盤上の自色ポーンが8個以上 */
+export function mustPlaceKing(s: GameState, color: Color = s.turn): boolean {
+  return s.mode !== 'chess' && !s.kingPlaced[color] && countOnBoard(s.board, color, 'P') >= 8;
+}
+
+function placeableKinds(s: GameState, color: Color): Kind[] {
+  const r = s.reserves[color];
+  if (mustPlaceKing(s, color)) return r.K > 0 ? ['K'] : [];
+  return KINDS.filter((k) => r[k] > 0);
+}
+
+/** 囲碁・リバーシで今置ける駒種 */
+export function allowedKinds(s: GameState): Kind[] {
+  if (s.stage !== 'move' || s.mode === 'chess') return [];
+  return placeableKinds(s, s.turn);
+}
+
+/** 囲碁・リバーシで合法に置ける点（駒種によらない） */
+export function placementTargets(s: GameState): Square[] {
+  if (s.stage !== 'move' || s.mode === 'chess' || allowedKinds(s).length === 0) return [];
+  return s.mode === 'go' ? goLegalPoints(s.board, s.turn, s.go!.seen) : reversiLegalPoints(s.board, s.turn);
+}
+
+/** 囲碁はいつでもパスできる。リバーシは置けないときだけ */
+export function canPass(s: GameState): boolean {
+  if (s.stage !== 'move' || s.mode === 'chess') return false;
+  return s.mode === 'go' || placementTargets(s).length === 0;
+}
+
+export function chessMoves(s: GameState): ChessMove[] {
+  if (s.stage !== 'move' || s.mode !== 'chess') return [];
+  return legalChessMoves(s.board, s.turn, s.chess!);
+}
+
+export function inCheck(s: GameState, color: Color = s.turn): boolean {
+  return s.mode === 'chess' && isInCheck(s.board, color);
+}
+
+/** 現在の手番の全合法手（テスト・AI用） */
+export function legalMoves(s: GameState): Move[] {
+  if (s.stage !== 'move') return [];
+  if (s.mode === 'chess') {
+    return chessMoves(s).map((m) =>
+      m.promotion ? { type: 'move', from: m.from, to: m.to, promotion: m.promotion } : { type: 'move', from: m.from, to: m.to },
+    );
+  }
+  const out: Move[] = [];
+  const kinds = allowedKinds(s);
+  for (const at of placementTargets(s)) for (const kind of kinds) out.push({ type: 'place', at, kind });
+  if (canPass(s)) out.push({ type: 'pass' });
+  return out;
+}
+
+// ---------------------------------------------------------------- 着手
+
+/**
+ * 現在モードで一手（パス含む）を指す（第8.2節 手順1〜3）。
+ * 終局したら stage='over'。未終局で着手者がルールを変えられるなら stage='change'（手番は着手者のまま）。
+ * それ以外は手番が相手に移る。
+ */
+export function applyMove(s: GameState, move: Move): GameState {
+  if (s.stage === 'over') throw new RuleError('gameOver', '対局は終了しています');
+  if (s.stage !== 'move') throw new RuleError('wrongStage', 'ルールチェンジの判断待ちです');
+  const ns = cloneState(s);
+  const mover = s.turn;
+  const entry: LogEntry = {
+    ply: s.log.length + 1,
+    color: mover,
+    mode: s.mode,
+    move,
+    text: '',
+    squares: [],
+    captured: [],
+    flipped: [],
+  };
+  if (s.mode === 'chess') playChess(ns, move, entry);
+  else if (s.mode === 'go') playGo(ns, move, entry);
+  else playReversi(ns, move, entry);
+  ns.log = [...s.log, entry];
+
+  if (ns.result) {
+    ns.stage = 'over';
+    return ns;
+  }
+  ns.stage = 'change';
+  if (!canChange(ns) || !changeOptions(ns).some((o) => o.available)) {
+    ns.turn = opposite(mover);
+    ns.stage = 'move';
+  }
+  return ns;
+}
+
+/** 着手を試し、非合法なら null を返す（UIのプレビュー用） */
+export function previewMove(s: GameState, move: Move): GameState | null {
+  try {
+    return applyMove(s, move);
+  } catch (e) {
+    if (e instanceof RuleError) return null;
+    throw e;
+  }
+}
+
+function chessNotation(piece: Piece, m: ChessMove, capture: boolean): string {
+  if (m.castle) return m.castle === 'K' ? 'O-O' : 'O-O-O';
+  const letter = piece.kind === 'P' ? '' : piece.kind;
+  return `${letter}${squareName(m.from)}${capture ? 'x' : '-'}${squareName(m.to)}${m.promotion ? '=' + m.promotion : ''}`;
+}
+
+function playChess(ns: GameState, move: Move, entry: LogEntry): void {
+  if (move.type !== 'move') {
+    throw new RuleError('illegalMove', 'チェスでは駒を動かしてください（パスはありません）');
+  }
+  const mover = ns.turn;
+  const candidates = legalChessMoves(ns.board, mover, ns.chess!).filter(
+    (m) => m.from === move.from && m.to === move.to,
+  );
+  if (candidates.length === 0) throw new RuleError('illegalMove', 'その手は指せません');
+  let m: ChessMove | undefined = candidates[0];
+  if (candidates.some((c) => c.promotion)) {
+    if (!move.promotion) throw new RuleError('promotionRequired', '昇格する駒を選んでください');
+    m = candidates.find((c) => c.promotion === move.promotion);
+    if (!m) throw new RuleError('illegalMove', 'その昇格はできません');
+  }
+  const piece = ns.board[m!.from]!;
+  const applied = applyChessMove(ns.board, m!);
+  ns.board = applied.board;
+  if (applied.captured) {
+    ns.removed.push(applied.captured.piece.id);
+    entry.captured.push(applied.captured.square);
+  }
+  const cs = nextChessState(ns.chess!, m!, piece, !!applied.captured);
+  const toMove = opposite(mover);
+  const key = chessPositionKey(ns.board, toMove, cs);
+  cs.repetition[key] = (cs.repetition[key] ?? 0) + 1;
+  ns.chess = cs;
+  entry.squares = [m!.from, m!.to];
+  entry.text = chessNotation(piece, m!, !!applied.captured);
+
+  if (applied.captured?.piece.kind === 'K') {
+    ns.result = { winner: mover, reason: 'kingCapture', mode: 'chess' };
+    return;
+  }
+  ns.result = evaluateChess(ns.board, toMove, cs, key);
+}
+
+/** チェスの終局判定（toMove が次に指す側）。終局優先・ルールチェンジによる救済なし。 */
+function evaluateChess(board: Board, toMove: Color, cs: ChessState, key = ''): GameResult | null {
+  if (!hasChessMove(board, toMove, cs)) {
+    return isInCheck(board, toMove)
+      ? { winner: opposite(toMove), reason: 'checkmate', mode: 'chess' }
+      : { winner: null, reason: 'stalemate', mode: 'chess' };
+  }
+  if ((cs.repetition[key] ?? 0) >= 3) return { winner: null, reason: 'threefold', mode: 'chess' };
+  if (cs.halfmoveClock >= 100) return { winner: null, reason: 'fiftyMove', mode: 'chess' };
+  if (insufficientMaterial(board)) return { winner: null, reason: 'insufficientMaterial', mode: 'chess' };
+  return null;
+}
+
+function takeFromReserve(ns: GameState, kind: Kind): Piece {
+  const color = ns.turn;
+  if (ns.reserves[color][kind] <= 0) throw new RuleError('noReserve', 'その駒は手元に残っていません');
+  if (mustPlaceKing(ns) && kind !== 'K') {
+    throw new RuleError('kingRequired', '自分のポーンが盤上に8個以上あるので、キングを置いてください');
+  }
+  return { id: ns.nextId, color, kind };
+}
+
+function commitPlacement(ns: GameState, piece: Piece): void {
+  ns.nextId++;
+  ns.reserves[piece.color][piece.kind]--;
+  if (piece.kind === 'K') ns.kingPlaced[piece.color] = true;
+}
+
+function playGo(ns: GameState, move: Move, entry: LogEntry): void {
+  const go = ns.go!;
+  if (move.type === 'pass') {
+    go.passes++;
+    entry.text = 'パス';
+    if (go.passes >= 2) {
+      const area = goArea(ns.board);
+      const score = { B: area.B, W: area.W + KOMI };
+      ns.result = { winner: score.B > score.W ? 'B' : 'W', reason: 'goScore', mode: 'go', score };
+    }
+    return;
+  }
+  if (move.type !== 'place') throw new RuleError('illegalMove', '囲碁では石を置くかパスしてください');
+  const piece = takeFromReserve(ns, move.kind);
+  const placed = goPlace(ns.board, move.at, piece);
+  if (!placed) throw new RuleError('illegalMove', 'そこには置けません（空点でない、または自殺手）');
+  const key = colorKey(placed.board);
+  if (go.seen.includes(key)) throw new RuleError('repetition', '同じ局面の繰り返し（コウ）になるため置けません');
+  commitPlacement(ns, piece);
+  ns.board = placed.board;
+  for (const c of placed.captured) {
+    ns.removed.push(c.piece.id);
+    entry.captured.push(c.square);
+  }
+  go.passes = 0;
+  go.seen.push(key);
+  entry.squares = [move.at];
+  entry.text = `${move.kind}@${squareName(move.at)}`;
+}
+
+function playReversi(ns: GameState, move: Move, entry: LogEntry): void {
+  if (move.type === 'pass') {
+    if (!canPass(ns)) throw new RuleError('passNotAllowed', '置ける場所があるのでパスできません');
+    entry.text = 'パス';
+    ns.result = evaluateReversi(ns);
+    return;
+  }
+  if (move.type !== 'place') throw new RuleError('illegalMove', 'リバーシでは駒を置くかパスしてください');
+  const piece = takeFromReserve(ns, move.kind);
+  const flips = reversiFlips(ns.board, move.at, piece.color);
+  if (flips.length === 0) throw new RuleError('illegalMove', 'そこには置けません（相手の駒を挟めません）');
+  commitPlacement(ns, piece);
+  ns.board[move.at] = piece;
+  for (const f of flips) ns.board[f] = { ...ns.board[f]!, color: piece.color };
+  entry.squares = [move.at];
+  entry.flipped = flips;
+  entry.text = `${move.kind}@${squareName(move.at)}`;
+  ns.result = evaluateReversi(ns);
+}
+
+/** どちらも置けなくなった時点で終局（第5章）。ルールチェンジより先に判定する */
+function evaluateReversi(s: GameState): GameResult | null {
+  const canPlace = (c: Color) => placeableKinds(s, c).length > 0 && reversiLegalPoints(s.board, c).length > 0;
+  if (canPlace('W') || canPlace('B')) return null;
+  const score = { W: countOnBoard(s.board, 'W'), B: countOnBoard(s.board, 'B') };
+  const winner = score.W === score.B ? null : score.W > score.B ? 'W' : 'B';
+  return { winner, reason: 'reversiCount', mode: 'reversi', score };
+}
+
+// ---------------------------------------------------------------- ルールチェンジ
+
+/** 変更を宣言する（第8.2節 手順4〜6）。宣言者の相手が新モードの最初の手番を持つ。 */
+export function declareChange(s: GameState, mode: Mode): GameState {
+  if (s.stage === 'over') throw new RuleError('gameOver', '終局後はルールチェンジできません');
+  if (s.stage !== 'change') {
+    throw new RuleError('wrongStage', 'ルールチェンジは、使えるときに自分の合法手（パス含む）の直後にだけ宣言できます');
+  }
+  const option = changeOptions(s).find((o) => o.mode === mode);
+  if (!option) throw new RuleError('changeNotAllowed', '使ったルールと、リバーシからの囲碁には変えられません');
+  if (!option.available) throw new RuleError('changeNotAllowed', option.reason!);
+  return switchMode(s, mode);
+}
+
+/** 直前の着手者がルールを変えたことにする。変えてよいかは調べない（前の版のルールで指した棋譜の再生にも使う） */
+export function switchMode(s: GameState, mode: Mode): GameState {
+  const last = s.log.at(-1)!;
+  const ns = cloneState(s);
+  ns.mode = mode;
+  ns.modes.push(mode);
+
+  let removed: Square[] = [];
+  if (mode === 'go') {
+    // 同一の元盤面から呼吸点0の全集団を抽出し、同時に除去（第9.1節）
+    removed = zeroLibertyStones(ns.board);
+    for (const r of removed) {
+      ns.removed.push(ns.board[r]!.id);
+      ns.board[r] = null;
+    }
+  }
+  ns.turn = opposite(last.color);
+  ns.stage = 'move';
+  initModeState(ns, false);
+  ns.log = [...s.log.slice(0, -1), { ...last, change: { to: mode, removed } }];
+
+  if (mode === 'chess') {
+    ns.result = evaluateChess(ns.board, ns.turn, ns.chess!);
+    if (ns.result) ns.stage = 'over';
+  }
+  return ns;
+}
+
+/** ルールを変えずに、相手に手番を渡す */
+export function declineChange(s: GameState): GameState {
+  if (s.stage !== 'change') throw new RuleError('wrongStage', 'ルールチェンジの判断待ちではありません');
+  return { ...s, turn: opposite(s.turn), stage: 'move' };
+}
+
+/** 一手 + 任意のルールチェンジをまとめて処理する。 */
+export function playTurn(s: GameState, move: Move, change?: Mode): GameState {
+  const ns = applyMove(s, move);
+  if (change !== undefined) return declareChange(ns, change);
+  return ns.stage === 'change' ? declineChange(ns) : ns;
+}
+
+export function resign(s: GameState, color: Color): GameState {
+  if (s.stage === 'over') throw new RuleError('gameOver', '対局は終了しています');
+  return { ...s, stage: 'over', result: { winner: opposite(color), reason: 'resign', mode: s.mode } };
+}
+
+/** 時間切れ負け。時計そのものは扱わない（対局サーバーが判定して呼ぶ） */
+export function loseOnTime(s: GameState, color: Color): GameState {
+  if (s.stage === 'over') throw new RuleError('gameOver', '対局は終了しています');
+  return { ...s, stage: 'over', result: { winner: opposite(color), reason: 'timeout', mode: s.mode } };
+}

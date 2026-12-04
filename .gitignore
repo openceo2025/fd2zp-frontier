@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-ssr/
+dist-artifact/
+*.local
+.vite/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+# ゲームバランス用AI（大きいファイルと作業用ファイル）
+ai/.venv/
+ai/teachers/
+ai/data/
+ai/models/
+ai/engine/*.dll
+ai/engine/*.obj
+ai/engine/*.lib
+ai/engine/*.exp
+__pycache__/

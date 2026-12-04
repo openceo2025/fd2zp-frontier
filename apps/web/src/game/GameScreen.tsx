@@ -1,0 +1,485 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { ChangeOption, Color, GameState, Kind, Mode, Move, PromotionKind, Square } from '@three-rules/engine';
+import {
+  CHANGE_FROM,
+  PROMOTION_KINDS,
+  allowedKinds,
+  canChange,
+  canPass,
+  changeOptions,
+  chessMoves,
+  countOnBoard,
+  findKing,
+  hasChange,
+  inCheck,
+  nextModes,
+  opposite,
+  placementTargets,
+  previewMove,
+} from '@three-rules/engine';
+import type { TimeControl } from '@three-rules/protocol';
+import { avatarSrc } from '../avatars';
+import { ChangeIcon } from '../components/ChangeIcon';
+import { Disc } from '../components/Disc';
+import { ModeIcon } from '../components/ModeIcon';
+import { COLOR_LABEL, KIND_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
+import type { Profile } from '../profile';
+import { useSaveRecord } from '../records';
+import { playFor, setSound, soundOn, unlockSound } from '../sound';
+import { Board, type BoardMarks } from './Board';
+import { ModeTrail, PieceTray, RuleChange } from './Controls';
+import { Clock, PlayerBar } from './PlayerBar';
+import { FLIP_MS } from './TileFlip';
+
+const PASS: Move = { type: 'pass' };
+/** 置けないとき、相手の手を見せてから自動でパスするまでの間 */
+const AUTO_PASS_MS = 1000;
+
+interface Props {
+  state: GameState;
+  /** この端末で操作する色。null なら両方（1台で2人対戦） */
+  me: Color | null;
+  players: Record<Color, Profile>;
+  clocks: Record<Color, number>;
+  tc: TimeControl;
+  /** 接続状態などの知らせ */
+  notice?: string | null;
+  /** 一手と、その直後のルールチェンジ（任意） */
+  onTurn: (move: Move, change?: Mode) => void;
+  onResign: (color: Color) => void;
+  onExit: () => void;
+  onRestart?: () => void;
+  onRules: () => void;
+}
+
+export function GameScreen(props: Props) {
+  const { state, me, players, clocks, tc, notice, onTurn, onResign, onExit, onRestart, onRules } = props;
+  const [selected, setSelected] = useState<Square | null>(null);
+  const [kindPref, setKindPref] = useState<Kind>('P');
+  const [promoting, setPromoting] = useState<{ from: Square; to: Square } | null>(null);
+  const [reservation, setReservation] = useState<Mode | null>(null);
+  const [ask, setAsk] = useState<'change' | 'end' | null>(null);
+  const [passed, setPassed] = useState<{ color: Color; ply: number } | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<'menu' | 'log' | 'resign' | null>(null);
+  const [resultOpen, setResultOpen] = useState(true);
+  const [sound, setSoundState] = useState(soundOn);
+  /** 最後にルールが変わった手数。盤が裏返っている間は自動パスを待つ */
+  const [turnedAt, setTurnedAt] = useState(0);
+
+  // 盤面が進んだら（自分の手でも相手の手でも）、描画する前に選択を消す。古い選択を新しい盤に当てると壊れる
+  const [shown, setShown] = useState(state);
+  if (shown !== state) {
+    const last = state.log.at(-1);
+    setShown(state);
+    setSelected(null);
+    setPromoting(null);
+    setAsk(null);
+    setKindPref('P');
+    // 相手の手番のあいだに押した予約は、自分の手番まで残す
+    if (state.mode !== shown.mode || state.result || me === null || last?.color === me) setReservation(null);
+    if (state.mode !== shown.mode) setTurnedAt(state.log.length);
+    if (last?.move.type === 'pass' && !last.change && state.log.length > shown.log.length) {
+      setPassed({ color: last.color, ply: last.ply });
+    }
+    if (state.result) {
+      setSheet(null);
+      setResultOpen(true);
+    }
+  }
+
+  const mover = state.turn;
+  const myTurn = state.stage === 'move' && (me === null || me === mover);
+  /** 画面の手前に座る色 */
+  const near: Color = me ?? state.first;
+  const far = opposite(near);
+  const isChess = state.mode === 'chess';
+  useSaveRecord(state, near, players, tc);
+
+  const kinds = useMemo(() => (myTurn ? allowedKinds(state) : []), [state, myTurn]);
+  const kind = kinds.includes(kindPref) ? kindPref : kinds.includes('P') ? 'P' : (kinds[0] ?? null);
+  const cMoves = useMemo(() => (myTurn ? chessMoves(state) : []), [state, myTurn]);
+  const points = useMemo(() => (myTurn ? placementTargets(state) : []), [state, myTurn]);
+  const forcedPass = useMemo(() => myTurn && state.mode === 'reversi' && canPass(state), [state, myTurn]);
+  /** いま指せる手。囲碁とリバーシでは、選んでいる駒を置く手 */
+  const moves: Move[] = useMemo(
+    () =>
+      isChess
+        ? cMoves.map((m) => ({ type: 'move', from: m.from, to: m.to, promotion: m.promotion }))
+        : points.map((at) => ({ type: 'place', at, kind: kind! })),
+    [isChess, cMoves, points, kind],
+  );
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2400);
+    return () => clearTimeout(t);
+  }, [toast]);
+  useEffect(() => {
+    if (!passed) return;
+    const t = setTimeout(() => setPassed(null), 1500);
+    return () => clearTimeout(t);
+  }, [passed]);
+
+  const heard = useRef(state);
+  useEffect(() => {
+    if (heard.current === state) return;
+    heard.current = state;
+    playFor(state);
+  }, [state]);
+
+  // ------------------------------------------------ ルールチェンジ
+  /** ボタンを使う色。1台で2人のときは手番の人、オンラインでは相手の手番中でも自分（先に予約できる） */
+  const viewer = me ?? mover;
+  const canReserve = canChange(state, viewer);
+
+  /** この手のあとで to に変えられるか。この手で終局するなら null */
+  function changeAfter(move: Move, to: Mode): ChangeOption | null {
+    const after = previewMove(state, move);
+    return after && !after.result ? changeOptions(after, mover).find((o) => o.mode === to)! : null;
+  }
+  /** to に変えられる手があるか。囲碁とリバーシでは、置く駒を k として調べる */
+  function works(to: Mode, k?: Kind): boolean {
+    const list = forcedPass ? [PASS] : moves.map((m) => (m.type === 'place' && k ? { ...m, kind: k } : m));
+    return list.some((m) => changeAfter(m, to)?.available);
+  }
+  const options: ChangeOption[] = useMemo(() => {
+    if (!canReserve) return [];
+    return changeOptions(state, viewer).map((o) => {
+      // 相手の手番のあいだは、相手が指すまで分からない
+      if (!myTurn || works(o.mode, kinds.at(-1)) || (kinds.includes('K') && works(o.mode, 'K'))) {
+        return { mode: o.mode, available: true };
+      }
+      return { mode: o.mode, available: false, reason: o.reason ?? '次の一手では、どう指しても変えられません' };
+    });
+  }, [state, myTurn, canReserve]);
+  /** 予約したルールチェンジといっしょに指せる手 */
+  const fit = useMemo(
+    () => moves.filter((m) => !reservation || changeAfter(m, reservation)?.available !== false),
+    [moves, reservation],
+  );
+
+  function reserve(o: ChangeOption) {
+    if (!o.available) return setToast(o.reason!);
+    // 自分のキングを置けばチェスに変えられるときは、キングを選んでおく
+    if (kinds.includes('K') && !works(o.mode)) setKindPref('K');
+    setReservation(o.mode);
+  }
+  // 相手の番のあいだにした予約は、自分の番になったときに確かめる
+  useLayoutEffect(() => {
+    const o = myTurn && options.find((o) => o.mode === reservation);
+    if (!o) return;
+    if (!o.available) setReservation(null);
+    reserve(o);
+  }, [state]);
+
+  // ------------------------------------------------ 着手
+  function play(move: Move) {
+    const option = reservation && changeAfter(move, reservation);
+    if (!option) return onTurn(move);
+    // 予約したルールに変えられない手は、指さずに理由を見せる
+    if (!option.available) return setToast(option.reason!);
+    onTurn(move, option.mode);
+  }
+
+  function pass() {
+    const after = previewMove(state, PASS);
+    if (!after) return;
+    if (state.mode === 'go') return after.result ? setAsk('end') : play(PASS);
+    const wish = reservation && changeAfter(PASS, reservation);
+    // リバーシのパスの直後だけは、ルールを変えるかどうかを聞く
+    if (after.stage === 'change' && !wish?.available) return setAsk('change');
+    onTurn(PASS, wish?.available ? wish.mode : undefined);
+  }
+
+  const autoPass = useRef(pass);
+  autoPass.current = pass;
+  useEffect(() => {
+    if (!forcedPass) return;
+    const wait = AUTO_PASS_MS + (turnedAt > 0 && turnedAt === state.log.length ? FLIP_MS : 0);
+    const t = setTimeout(() => autoPass.current(), wait);
+    return () => clearTimeout(t);
+  }, [forcedPass, state, turnedAt]);
+
+  const marks: BoardMarks = useMemo(() => {
+    const king = isChess && !state.result && inCheck(state) ? findKing(state.board, mover) : -1;
+    // 予約したルールに変えられない手もあるときは、チェスなら動かす駒に、囲碁でも置けるマスに印を付ける
+    const limited = fit.length < moves.length;
+    const targets = fit.flatMap((m) => {
+      if (m.type !== 'move') return m.type === 'place' ? m.at : [];
+      return m.from === selected ? m.to : selected === null && limited ? m.from : [];
+    });
+    return {
+      selected,
+      targets: new Set(targets),
+      showTargets: state.mode !== 'go' || limited,
+      last: state.log.at(-1)?.squares ?? [],
+      check: king >= 0 ? king : null,
+    };
+  }, [state, selected, moves, fit]);
+
+  function onTap(s: Square) {
+    if (!myTurn) return;
+    const move = moves.find((m) => (m.type === 'place' ? m.at === s : m.type === 'move' && m.from === selected && m.to === s));
+    if (!move) return setSelected(isChess && state.board[s]?.color === mover && s !== selected ? s : null);
+    if (move.type === 'move' && move.promotion) return setPromoting({ from: move.from, to: s });
+    play(move);
+  }
+
+  function promote(promotion: PromotionKind) {
+    if (promoting) play({ type: 'move', ...promoting, promotion });
+    setPromoting(null);
+  }
+
+  const bar = (color: Color) => (
+    <PlayerBar
+      color={color}
+      profile={players[color]}
+      clock={{ left: clocks[color], byo: tc.byo }}
+      active={state.stage !== 'over' && mover === color}
+      change={hasChange(state, color)}
+      stones={state.mode === 'reversi' ? countOnBoard(state.board, color) : null}
+    />
+  );
+  const winner = state.result?.winner;
+
+  return (
+    <div className="game" onPointerDown={unlockSound}>
+      <div className="area-far">{bar(far)}</div>
+
+      {/* 押す機会が少なく重い決定なので、指が届きにくい盤の上に置く */}
+      <div className="area-actions">
+        <ModeTrail state={state} />
+        {state.result ? (
+          <button className="rc-off open" onClick={() => setResultOpen(true)}>
+            結果を見る
+          </button>
+        ) : canReserve ? (
+          <RuleChange
+            options={options}
+            reserved={reservation}
+            onToggle={(o) => (reservation === o.mode ? setReservation(null) : reserve(o))}
+          />
+        ) : (
+          <div className="rc-off">
+            <span className="rc-head">
+              {nextModes(state).length > 0 && <ChangeIcon />}
+              {nextModes(state).length ? 'ルールチェンジ' : '最後のルール'}
+            </span>
+            <small>
+              {!nextModes(state).length
+                ? `${MODE_LABEL[state.mode]}で決着`
+                : hasChange(state, viewer)
+                  ? `${CHANGE_FROM}手目から（いま${state.log.length + 1}手目）`
+                  : `${players[opposite(viewer)].name}が使えます`}
+            </small>
+          </div>
+        )}
+        {!state.result && state.mode === 'go' && (
+          <button className="pass" disabled={!myTurn} onClick={pass}>
+            パス
+          </button>
+        )}
+        <button className="menu-btn" onClick={() => setSheet('menu')} aria-label="メニュー">
+          <i />
+        </button>
+      </div>
+
+      <div className="area-board">
+        <Board board={state.board} mode={state.mode} marks={marks} flip={near === 'B'} onTap={onTap} />
+        {passed && (
+          <div key={passed.ply} className={`pass-flash pass-${passed.color}`} role="status">
+            パス
+          </div>
+        )}
+        {promoting && (
+          <div className="veil" onClick={() => setPromoting(null)}>
+            <div className="panel picker">
+              {PROMOTION_KINDS.map((k) => (
+                <button key={k} onClick={() => promote(k)} aria-label={KIND_LABEL[k]}>
+                  <Disc color={mover} kind={k} />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {toast && <div className="toast">{toast}</div>}
+        {notice && <div className="toast notice">{notice}</div>}
+      </div>
+
+      <div className="area-tray">
+        {!isChess && !state.result ? (
+          <PieceTray
+            state={state}
+            color={me ?? mover}
+            allowed={kinds}
+            selected={kind}
+            onSelect={setKindPref}
+          />
+        ) : (
+          <button className="recent" onClick={() => setSheet('log')} aria-label="棋譜を開く">
+            {state.log.length === 0 && <span className="muted">{COLOR_LABEL[mover]}から始めます</span>}
+            {state.log.slice(-4).map((e) => (
+              <span key={e.ply}>
+                <i className={`dot dot-${e.color}`} />
+                {e.text}
+              </span>
+            ))}
+          </button>
+        )}
+      </div>
+
+      {ask && (
+        <div className="dock">
+          <div className="panel" role="dialog" aria-label="パス">
+            {/* 相手側の名前の段に重なるので、手番の時計はここに出す */}
+            <p className="active">
+              {ask === 'change' ? 'パスです。ルールを変えますか？' : '続けてパスすると終局します'}
+              <Clock left={clocks[state.turn]} byo={tc.byo} />
+            </p>
+            <div className="btn-row">
+              {ask === 'change' ? (
+                <>
+                  {changeOptions(state)
+                    .filter((o) => o.available)
+                    .map((o) => (
+                      <button key={o.mode} className="gem" onClick={() => onTurn(PASS, o.mode)}>
+                        <ModeIcon mode={o.mode} />
+                        {MODE_LABEL[o.mode]}
+                      </button>
+                    ))}
+                  <button className="btn" onClick={() => onTurn(PASS)}>
+                    変えない
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button className="btn" onClick={() => setAsk(null)}>
+                    戻る
+                  </button>
+                  <button className="btn gold" onClick={() => onTurn(PASS)}>
+                    終局する
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="area-near">{bar(near)}</div>
+
+      {state.result && resultOpen && (
+        <div className="backdrop late">
+          <div className="panel sheet result">
+            {winner && <img className="face" src={avatarSrc(players[winner].face)} alt="" />}
+            <h2>{!winner ? '引き分け' : me === null ? `${players[winner].name}の勝ち` : winner === me ? '勝ち' : '負け'}</h2>
+            <p>
+              {MODE_LABEL[state.result.mode]}・{REASON_LABEL[state.result.reason]}
+            </p>
+            {state.result.score && (
+              <div className="score">
+                <Disc color="B" kind="P" />
+                <b>{state.result.score.B}</b>
+                <i>−</i>
+                <b>{state.result.score.W}</b>
+                <Disc color="W" kind="P" />
+              </div>
+            )}
+            {onRestart && (
+              <button className="btn gold" onClick={onRestart}>
+                もう一度
+              </button>
+            )}
+            <div className="btn-row">
+              <button className="btn" onClick={() => setResultOpen(false)}>
+                盤面を見る
+              </button>
+              <button className="btn" onClick={onExit}>
+                トップへ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {sheet && (
+        <div className="backdrop" onClick={() => setSheet(null)}>
+          <div className="panel sheet" onClick={(e) => e.stopPropagation()}>
+            {sheet === 'menu' && (
+              <>
+                <h2>メニュー</h2>
+                <button className="item" onClick={onRules}>
+                  遊び方
+                </button>
+                <button className="item" onClick={() => setSheet('log')}>
+                  棋譜
+                </button>
+                <button
+                  className="item"
+                  role="switch"
+                  aria-checked={sound}
+                  onClick={() => {
+                    setSound(!sound);
+                    setSoundState(!sound);
+                  }}
+                >
+                  効果音<b>{sound ? 'オン' : 'オフ'}</b>
+                </button>
+                {!state.result && (
+                  <button className="item danger" onClick={() => setSheet('resign')}>
+                    投了する
+                  </button>
+                )}
+                {(me === null || state.result) && (
+                  <button className="item" onClick={onExit}>
+                    トップに戻る
+                  </button>
+                )}
+              </>
+            )}
+            {sheet === 'resign' && (
+              <>
+                <h2>{me === null ? `${players[mover].name}が投了しますか？` : '投了しますか？'}</h2>
+                <div className="btn-row">
+                  <button className="btn" onClick={() => setSheet(null)}>
+                    続ける
+                  </button>
+                  <button className="btn red" onClick={() => onResign(me ?? mover)}>
+                    投了する
+                  </button>
+                </div>
+              </>
+            )}
+            {sheet === 'log' && (
+              <>
+                <h2>棋譜</h2>
+                <ol className="log">
+                  {state.log.length === 0 && <li className="muted">まだ手がありません</li>}
+                  {state.log.map((e) => (
+                    <li key={e.ply}>
+                      <span className="ply">{e.ply}</span>
+                      <i className={`dot dot-${e.color}`} />
+                      <span>{e.text}</span>
+                      {e.flipped.length > 0 && <small>反転{e.flipped.length}</small>}
+                      {e.captured.length > 0 && <small>取{e.captured.length}</small>}
+                      {e.change && (
+                        <em>
+                          {MODE_LABEL[e.change.to]}へ
+                          {e.change.removed.length > 0 ? `（${e.change.removed.length}個除去）` : ''}
+                        </em>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+                <button className="btn" onClick={() => setSheet(null)}>
+                  閉じる
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

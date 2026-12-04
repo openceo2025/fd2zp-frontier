@@ -1,0 +1,41 @@
+"""公式エンジン（packages/engine）にでたらめな対局をさせ、C++ 版で再現して、合法手・盤面・結果が同じか確かめる。
+
+  python tests/compare.py 1500      1500局ぶん
+"""
+import json, pathlib, subprocess, sys
+
+AI = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(AI))
+from frontier.core import *
+from frontier.space import NOW
+
+(AI / "data").mkdir(exist_ok=True)
+for c in ("npx rolldown packages/engine/src/index.ts --format esm -o ai/data/engine.mjs", f"node ai/tests/compare.mjs {sys.argv[1] if len(sys.argv) > 1 else 1500} ai/data/compare.json"):
+    subprocess.run(c, shell=True, check=True, cwd=AI.parent, stdout=subprocess.DEVNULL)
+games = json.load(open(AI / "data" / "compare.json"))
+n = ends = 0
+by = {}
+for gi, g in enumerate(games):
+    s = State(g["start"], rules(**NOW))
+    for si, st in enumerate(g["steps"]):
+        i = s.info()
+        assert s.board() == st[0], (gi, si, "盤面", s.board(), st[0])
+        assert i["stage"] == st[1], (gi, si, "段階", i, st[1])
+        mine, want = set(s.moves().tolist()), set(st[2])
+        if not st[1]:
+            assert (i["turn"], i["mode"]) == (st[4], st[5]), (gi, si, "手番", i)
+        pts = lambda ms: {m & ~0x1C0 if (m & 0xC000) == 0x8000 else m for m in ms}
+        if mine != want:  # チェスが残っていないときは駒種をまとめている
+            assert pts(mine) == pts(want) and len(mine) == len(pts(want)), (gi, si, "合法手", i, sorted(mine ^ want)[:20], st[0])
+        s.apply(st[3])
+        n += 1
+    assert s.board() == g["board"], (gi, "最後の盤面")
+    i = s.info()
+    if g["end"]:
+        w, why, sc = g["end"]
+        assert (i["winner"], REASONS[i["reason"]]) == (w, why), (gi, "結果", i, g["end"])
+        if sc:
+            assert abs(s.score() - (sc["W"] - sc["B"])) < 1e-3, (gi, "点数", s.score(), sc)
+        by[why] = by.get(why, 0) + 1
+        ends += 1
+print(f"{len(games)}局 {n}局面 すべて一致。終局{ends}局 {by}")

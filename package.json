@@ -1,0 +1,21 @@
+{
+  "name": "three-rules",
+  "private": true,
+  "description": "チェス・囲碁・リバーシを一枚の8×8盤で切り替える対戦ボードゲーム「FD2ZPフロンティア」",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @three-rules/web",
+    "build": "npm run build -w @three-rules/web",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:server": "npm run start -w @three-rules/server"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

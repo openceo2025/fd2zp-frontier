@@ -1,0 +1,138 @@
+[
+  {
+    "path": "images/01_early_concepts/01_galaxy_layers.png",
+    "original_filename": "三層銀河戦略ボードゲームの情景.png",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "56d6365014f59fc4ccbb042dbdc6176d3e7194c95519258a8dac842563a40fdf",
+    "bytes": 2606330
+  },
+  {
+    "path": "images/01_early_concepts/02_cosmic_temple.png",
+    "original_filename": "宇宙神殿の戦略盤ゲーム.png",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "1cb60d5de467c572e77ceaa9854418e743fdd9a438d8298a56453154174acee7",
+    "bytes": 2911131
+  },
+  {
+    "path": "images/01_early_concepts/03_board_game_comparison.png",
+    "original_filename": "ボードゲーム5種の比較インフォグラフィック.png",
+    "width": 1122,
+    "height": 1402,
+    "sha256": "4d6365d9fc6ad38d807f15f35a0e67833d2bb2139277e6026b7a02aa7af74ef2",
+    "bytes": 1904470
+  },
+  {
+    "path": "images/01_early_concepts/04_brass_celestial.png",
+    "original_filename": "真鍮の天球要塞ボードゲーム.png",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "c3050bde0000e07a841510009006c4df8a4daaf8aa0111e75b53d6e0f86e4083",
+    "bytes": 2444302
+  },
+  {
+    "path": "images/01_early_concepts/05_modular_hex.png",
+    "original_filename": "モジュラー六角戦場の戦略ボードゲーム.png",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "0237eb1ce6ac22a6410e96297baee9051e4afd814a18b53ba966763a2c4207c0",
+    "bytes": 2720411
+  },
+  {
+    "path": "images/02_desktop/01_warm_lounge.png",
+    "original_filename": "豪華ボードゲームui_go_モード.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "f5d54c7b6b59f5c67a12e181fcbb831c1cf074da3bdd4d56df9419488edef722",
+    "bytes": 2414681
+  },
+  {
+    "path": "images/02_desktop/02_sky_arena.png",
+    "original_filename": "ネオン輝く天空チェスアリーナ.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "ad43895eb1e93ad79dc480567cc4f48101b63e162a7a981b968d50f3b0bd17f4",
+    "bytes": 2628368
+  },
+  {
+    "path": "images/02_desktop/03_piece_design_reference.png",
+    "original_filename": "神殿に輝くトリニティ_リアルムズ盤面.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "f55012824a9e5dd9e7cbebdcb6ff1c403fee918cb0afbfaf3ad0e2136139e57d",
+    "bytes": 2894725
+  },
+  {
+    "path": "images/02_desktop/04_living_room.png",
+    "original_filename": "暖かなリビングのトライアッドゲーム盤.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "d457e885ca8b5edf02e1e3f70dd658de49266102332099f3d079db80a025e289",
+    "bytes": 2265150
+  },
+  {
+    "path": "images/03_mobile/01_lounge.png",
+    "original_filename": "豪華ラウンジ風リバーシ対局画面.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "bdf07bbf6337a8033af3ccd914d55ebb7e0ccc48278e01f855ff30e9ab58c6b1",
+    "bytes": 2791773
+  },
+  {
+    "path": "images/03_mobile/02_sky_city.png",
+    "original_filename": "天空都市の幻想ボードゲームui.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "0f70b391b69490701087e9e4c551633b0d4b9c01e9167846a443458fc0e965ab",
+    "bytes": 3064307
+  },
+  {
+    "path": "images/03_mobile/03_temple.png",
+    "original_filename": "幻想神殿のリバーシ対局盤.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "a50d417758f3fe87c143c2b5a6f90fcd8bb2a332ca3438d8dde71a236c90d3b3",
+    "bytes": 3117219
+  },
+  {
+    "path": "images/03_mobile/04_modern.png",
+    "original_filename": "豪華な三種盤上ゲームui.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "42e0db955750fbb11f5874c5977c14503431172bc025567841426b692513032f",
+    "bytes": 2817607
+  },
+  {
+    "path": "images/04_latest/01_chess.png",
+    "original_filename": "チェスフェーズの豪華対戦画面.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "bbd872cd9ae30a359889a36a72561127ee7d4b150e6e01294150811b9790351a",
+    "bytes": 2533930
+  },
+  {
+    "path": "images/04_latest/02_go.png",
+    "original_filename": "幻想金装の囲碁チェス対局画面.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "bf0ff4657a22c3e06e3b1861ef789efeb345ed5a36de74e773b8fcaeac88a2ff",
+    "bytes": 2540986
+  },
+  {
+    "path": "images/04_latest/03_reversi.png",
+    "original_filename": "豪華幻想リバーシ対局画面.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "a139a9e0150b49c513781a6ba64f92cfbb1048bf392ccb539a6384feea198b4a",
+    "bytes": 2545882
+  },
+  {
+    "path": "images/04_latest/04_rules.png",
+    "original_filename": "ルールの要点_三つの読みをつなぐ盤面.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "6a5976ad5a8d80b9340261e49ede849402209cd714ee382abb61a88a48555083",
+    "bytes": 2352971
+  }
+]

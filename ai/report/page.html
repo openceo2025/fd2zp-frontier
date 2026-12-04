@@ -1,0 +1,159 @@
+<title>ルール改善レポート</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&display=swap">
+<style>
+/* VOICE work: ゲームの作者が、次のルールを決めるための資料
+   IDEA 先手と後手のつり合いを見る「はかり」。真ん中の線が五分
+   PICTURE 開始ルールごとに、今のルールの針がどれだけ傾き、直すとどこに戻るか
+   COLOUR ゲームと同じ 夜の紺 / 象牙 / 真鍮。青緑は直したあとだけに使う
+   TYPE 見出し Shippori Mincho、本文は端末の標準書体
+   LAYOUT 幅広: 左に結論、右にはかり。スマホ: 結論、はかり、説明の順 */
+:root{color-scheme:dark;--bg:#0a1224;--panel:#101b35;--line:#2a3a5e;--ink:#f1e8d3;--sub:#b9b5a3;--gold:#dcbb7c;--teal:#7fe9dc;--w:#f4ecda;--b:#14161c;--jp:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,'Hiragino Sans','Yu Gothic UI',sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:auto}
+.alt{background:var(--panel)}
+h1,h2,h3{font-family:var(--jp);font-weight:700;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(27px,4.4vw,44px);line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+p,li{word-break:auto-phrase}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0 0 14px;max-width:40em}
+.sub{color:var(--sub);font-size:14px}
+.top{display:grid;gap:26px}
+.top p{margin-top:16px;font-size:17px}
+/* はかり */
+.scale{display:grid;gap:6px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);padding-left:calc(14px*5.2 + 14px)}
+.lane{display:grid;grid-template-columns:5.2em 1fr;gap:14px;align-items:center;font-size:14px}
+.lane>div:first-child{display:grid;justify-items:center;line-height:1.3}
+.lane svg{width:30px;height:30px}
+.track{position:relative;height:66px;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.track::before{content:'';position:absolute;inset:0 45%;background:color-mix(in srgb,var(--teal) 14%,transparent)}
+.track::after{content:'';position:absolute;inset:0 calc(50% - 1px);background:var(--teal);opacity:.7}
+.go{position:absolute;top:calc(50% - 2px);height:4px;background:linear-gradient(90deg,var(--gold),var(--teal));opacity:.55}
+.go.r{background:linear-gradient(270deg,var(--gold),var(--teal))}
+.dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;z-index:1;border:3px solid var(--gold);background:var(--bg)}
+.dot.new{background:var(--teal);border-color:var(--teal)}
+.dot b{position:absolute;left:50%;translate:-50%;bottom:15px;background:var(--bg);padding:0 4px;border-radius:3px;font-size:14px;line-height:1.2;white-space:nowrap;color:var(--gold)}
+.dot.new b{bottom:auto;top:15px;color:var(--teal)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-top:4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--gold);margin-right:7px;vertical-align:-1px}
+.key i.new{background:var(--teal);border-color:var(--teal)}
+/* 盤 */
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:2px solid #8a7044;border-radius:4px;overflow:hidden;background:#16305a}
+.board i{display:grid;place-items:center;aspect-ratio:1;overflow:hidden}
+.m0 i:nth-child(16n+1),.m0 i:nth-child(16n+3),.m0 i:nth-child(16n+5),.m0 i:nth-child(16n+7),.m0 i:nth-child(16n+10),.m0 i:nth-child(16n+12),.m0 i:nth-child(16n+14),.m0 i:nth-child(16n){background:#d9cba9}
+.m0 i{background:#5a6f93}
+.m1{background:#caa468}
+.m1 i{background:linear-gradient(#4a3516,#4a3516) center/1px 100% no-repeat,linear-gradient(#4a3516,#4a3516) center/100% 1px no-repeat}
+.m2{background:#1c6b52}
+.m2 i{box-shadow:inset 0 0 0 .5px #0c3c2d}
+.board i.last{outline:2px solid #ffc42e;outline-offset:-2px}
+.d{width:84%;aspect-ratio:1;border-radius:50%;display:block}
+.dW{background:var(--w);fill:#22242c;color:var(--w);box-shadow:0 1px 2px #0007}
+.dB{background:var(--b);fill:#e8d9b4;color:var(--b);box-shadow:0 0 0 1px #8a704499,0 1px 2px #0007}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.steps figure{margin:0}
+.steps figcaption{font-size:14px;line-height:1.5;margin-top:8px}
+/* 案 */
+.plans{display:grid;gap:16px}
+.plan{border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--bg)}
+.plan.best{border-color:var(--teal)}
+.plan p{margin-bottom:8px}
+.plan h3{margin-bottom:10px}
+.plan h4{font-size:14px;font-weight:400;color:var(--sub);margin:18px 0 4px}
+.same{margin:0 0 22px;padding-left:1.2em;max-width:44em}
+.same li{margin:4px 0}
+.mini{gap:0}
+.mini .lane>div:first-child{grid-auto-flow:column;gap:6px;justify-content:start;align-items:center;white-space:nowrap}
+.mini .lane{grid-template-columns:6.6em 1fr}
+.mini .lane svg{width:20px;height:20px}
+.mini .track{height:44px}
+.plan ul{margin:0;padding-left:1.2em}
+.plan li{margin:2px 0}
+/* 棋譜 */
+.view{display:grid;gap:18px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14161c;font-weight:600}
+.ctl{display:grid;grid-template-columns:52px 52px 1fr;gap:8px;align-items:center}
+.ctl button{font-size:20px;padding:0}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+.now{min-height:3.4em}
+.now b{font-size:18px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-weight:400;line-height:1.4}
+th:first-child{text-align:left}
+thead th{color:var(--sub);font-size:13px;vertical-align:bottom;white-space:nowrap}
+thead .g{text-align:center;border-bottom:0;padding-bottom:0}
+thead tr:first-child th{border-bottom:0}
+tr.best>*{color:var(--teal)}
+.scroll{overflow-x:auto}
+@media(min-width:860px){.top{grid-template-columns:1fr 1.15fr;align-items:center;gap:52px}.view{grid-template-columns:minmax(0,460px) 1fr;gap:36px}.plans{grid-template-columns:repeat(3,1fr)}.gap{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;align-items:center}}
+@media(max-width:600px){th,td{padding:8px 4px;font-size:14px}thead th{font-size:12px}.plan{padding:16px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>__GLYPHS__
+<symbol id="i0" viewBox="0 0 100 100"><use href="#gN" fill="#f1e8d3"/></symbol>
+<symbol id="i1" viewBox="0 0 100 100"><g stroke-width="3"><circle cx="36" cy="60" r="27" fill="#14161c" stroke="#c49c5a"/><circle cx="64" cy="40" r="27" fill="#f6f0e2" stroke="#8a7446"/></g></symbol>
+<symbol id="i2" viewBox="0 0 100 100"><g stroke-width="3" transform="rotate(28 50 50)"><circle cx="50" cy="50" r="38" fill="#f6f0e2"/><path d="M50 12a38 38 0 0 0 0 76z" fill="#14161c"/><circle cx="50" cy="50" r="38" fill="none" stroke="#c49c5a"/></g></symbol>
+</defs></svg>
+__BODY__
+<script>
+{
+const D = __DATA__;
+const $ = (s) => document.querySelector(s);
+const MODES = ['チェス', '囲碁', 'リバーシ'];
+const pct = (p) => Math.round(p * 100) + '%';
+const board = (b, m, last = -1) => {
+  let h = '';
+  for (let r = 7; r >= 0; r--) for (let f = 0; f < 8; f++) {
+    const s = r * 8 + f, c = b[s], k = c.toUpperCase();
+    h += `<i${s === last ? ' class="last"' : ''}>${c === '.' ? '' : `<svg class="d d${c === k ? 'W' : 'B'}" viewBox="0 0 100 100"><use href="#g${k}"/></svg>`}</i>`;
+  }
+  return `<div class="board m${m}" role="img" aria-label="${MODES[m]}の盤面">${h}</div>`;
+};
+const old = D.items[1], best = D.items[D.best];
+const lane = (i, body) => `<div class="lane"><div><svg aria-hidden="true"><use href="#i${i}"/></svg>${MODES[i]}</div><div class="track">${body}</div></div>`;
+const dot = (p, c = '') => `<span class="dot${c}" style="left:${p * 100}%"><b>${pct(p)}</b></span>`;
+// はかり: 案Cと、おすすめの案
+$('#scale').innerHTML = MODES.map((m, i) => {
+  const a = old.first[i] * 100, b = best.first[i] * 100;
+  return lane(i, `<span class="go${b < a ? ' r' : ''}" style="left:${Math.min(a, b)}%;width:${Math.abs(a - b)}%"></span>${dot(old.first[i])}${dot(best.first[i], ' new')}`);
+}).join('');
+// 案の一覧
+$('#plans').innerHTML = D.items.map((e, i) => e.card ? `<article class="plan${i === D.best ? ' best' : ''}">
+  <h3>${e.name}</h3>${e.why ? `<p>${e.why}</p>` : ''}<ul>${e.lines.map((t) => `<li>${t}</li>`).join('')}</ul>
+  <h4>先手の勝率（何で始めたか別）</h4><div class="scale mini">${MODES.map((m, k) => lane(k, dot(e.first[k], ' new'))).join('')}</div></article>` : '').join('');
+// 比べる表
+$('#table').innerHTML = `<thead><tr><th></th><th colspan="3" class="g">先手の勝率</th><th></th><th></th><th></th></tr><tr><th></th>${['チェス<br>開始', '囲碁<br>開始', 'リバーシ<br>開始', '平均<br>手数', '3つとも<br>使う', 'すぐ<br>終局'].map((t) => `<th>${t}</th>`).join('')}</tr></thead><tbody>${D.items.map((e, i) =>
+  `<tr${i === D.best ? ' class="best"' : ''}><th>${e.name}</th>${e.first.map((p) => `<td>${pct(p)}</td>`).join('')}<td>${Math.round(e.plies)}</td><td>${pct(e.all3)}</td><td>${pct(e.abrupt)}</td></tr>`).join('')}</tbody>`;
+// 棋譜
+{
+  const G = D.games;
+  $('#hole').innerHTML = D.hole.map(([b, m, l, t]) => `<figure>${board(b, m, l)}<figcaption>${t}</figcaption></figure>`).join('');
+  let it = D.best, st = 0, n = 0;
+  const why = { kingCapture: '王を取った', checkmate: 'チェックメイト', stalemate: 'ステイルメイト', threefold: '同じ局面が3回', fiftyMove: '50手ルール', insufficientMaterial: '駒不足', goScore: '囲碁の点数', reversiCount: 'リバーシの枚数', limit: '打ち切り' };
+  const draw = () => {
+    const g = G[it][st], s = g.steps[n], end = n === g.steps.length - 1;
+    $('#b').innerHTML = board(s[0], s[1], s[3]);
+    $('#n').max = g.steps.length - 1;
+    $('#n').value = n;
+    const t = s[2].replace('【', '').replace('】', '');
+    $('#now').innerHTML = `<b>${end ? (g.result ? (g.result > 0 ? '先手の勝ち' : '後手の勝ち') : '引き分け') + `（${why[g.reason]}）` : t}</b><br><span class="sub">${MODES[s[1]]}　${n} / ${g.steps.length - 1}</span>`;
+    $('#who').innerHTML = D.items.map((e, i) => `<button data-i="${i}" aria-pressed="${i === it}">${e.name}</button>`).join('');
+    $('#from').innerHTML = MODES.map((m, i) => `<button data-s="${i}" aria-pressed="${i === st}">${m}開始</button>`).join('');
+  };
+  const go = (k) => { n = Math.max(0, Math.min(k, G[it][st].steps.length - 1)); draw(); };
+  $('#who').onclick = (e) => { const i = e.target.dataset.i; if (i) { it = +i; go(0); } };
+  $('#from').onclick = (e) => { const i = e.target.dataset.s; if (i) { st = +i; go(0); } };
+  $('#prev').onclick = () => go(n - 1);
+  $('#next').onclick = () => go(n + 1);
+  $('#n').oninput = (e) => go(+e.target.value);
+  go(Math.min(24, G[it][st].steps.length - 2));
+}
+}
+</script>

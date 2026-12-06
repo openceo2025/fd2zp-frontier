@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { getLang, t } from '../i18n';
 
 interface Gis {
   accounts: {
@@ -38,12 +39,23 @@ export function GoogleButton({ clientId, onCredential }: { clientId: string; onC
       .then((google) => {
         if (!live || !box.current) return;
         google.accounts.id.initialize({ client_id: clientId, callback: (r) => callback.current(r.credential), ux_mode: 'popup' });
-        google.accounts.id.renderButton(box.current, { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', locale: 'ja', width: 260 });
+        google.accounts.id.renderButton(box.current, {
+          theme: 'filled_black',
+          size: 'large',
+          shape: 'pill',
+          text: 'signin_with',
+          locale: getLang(),
+          width: 260,
+        });
       })
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
     };
   }, [clientId]);
-  return failed ? <p className="hint">Googleのログインを読み込めませんでした。通信を確かめて、開き直してください。</p> : <div ref={box} className="google-btn" />;
+  return failed ? (
+    <p className="hint">{t('Googleのログインを読み込めませんでした。通信を確かめて、開き直してください。')}</p>
+  ) : (
+    <div ref={box} className="google-btn" />
+  );
 }

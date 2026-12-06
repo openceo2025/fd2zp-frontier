@@ -48,3 +48,27 @@ export function tierOf(rating: number): Tier {
   }
   return { ...info, division, label: division ? `${info.name} ${division}` : info.name };
 }
+
+// ------------------------------------------------ シーズン
+// 3か月ごとの区切り。レーティングは引き継ぎ、シーズンごとの最高クラスを残す（docs/ASSUMPTIONS.md A19）。
+
+/** シーズン1が始まった月（2026年12月、日本時間） */
+const FIRST_SEASON = { year: 2026, month: 12 };
+const SEASON_MONTHS = 3;
+const JST = 9 * 3_600_000;
+
+/** その時刻のシーズン番号（1から） */
+export function seasonOf(time: number): number {
+  const d = new Date(time + JST);
+  const months = (d.getUTCFullYear() - FIRST_SEASON.year) * 12 + d.getUTCMonth() + 1 - FIRST_SEASON.month;
+  return Math.max(1, Math.floor(months / SEASON_MONTHS) + 1);
+}
+
+/** シーズンの始まりと終わり（日本時間の年月。終わりの月を含む） */
+export function seasonSpan(season: number): { from: { year: number; month: number }; to: { year: number; month: number } } {
+  const at = (offset: number) => {
+    const m = FIRST_SEASON.month - 1 + (season - 1) * SEASON_MONTHS + offset;
+    return { year: FIRST_SEASON.year + Math.floor(m / 12), month: (m % 12) + 1 };
+  };
+  return { from: at(0), to: at(SEASON_MONTHS - 1) };
+}

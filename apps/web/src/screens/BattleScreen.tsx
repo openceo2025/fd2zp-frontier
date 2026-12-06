@@ -6,6 +6,8 @@ import { PageHead } from '../components/PageHead';
 import { ProfileEditor } from '../components/ProfileEditor';
 import { ONLINE, type Wish } from '../online/useServer';
 import type { Profiles, Seat } from '../profile';
+import { nameOf, t } from '../i18n';
+import { CPU_LEVELS, type CpuLevel, loadCpuLevel, saveCpuLevel } from '../game/cpu';
 
 interface Props {
   profiles: Profiles;
@@ -15,23 +17,28 @@ interface Props {
   /** この端末だけで指す。相手はCPUか、いっしょに遊ぶ人 */
   onLocal: (tc: TimeControl, cpu: boolean) => void;
   onOnline: (w: Wish) => void;
+  /** いま行われている対局を観戦する */
+  onLive: () => void;
   onBack: () => void;
 }
 
 const ALL_TABS = [
-  ['seek', 'オンライン'],
-  ['create', '友だち'],
+  ['seek', t('オンライン')],
+  ['create', t('友だち')],
   ['cpu', 'CPU'],
-  ['local', '1台で2人'],
+  ['local', t('1台で2人')],
 ] as const;
 const TABS = ONLINE ? ALL_TABS : ALL_TABS.slice(2);
 const SEATS: [Seat, string][] = [
-  ['guest', '奥'],
-  ['me', '手前'],
+  ['guest', t('奥')],
+  ['me', t('手前')],
 ];
 
-export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onBack }: Props) {
+const LEVEL_LABEL: Record<CpuLevel, string> = { easy: t('やさしい'), normal: t('ふつう'), hard: t('つよい') };
+
+export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onBack }: Props) {
   const [tab, setTab] = useState(TABS[0]![0]);
+  const [level, setLevel] = useState(loadCpuLevel);
   /** 1台で2人のときだけ、持ち時間のあとに名前を確かめる */
   const [time, setTime] = useState<number | null>(null);
   const [code, setCode] = useState('');
@@ -46,31 +53,61 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
   if (time === null) {
     return (
       <div className="page battle">
-        <PageHead title="対戦" onBack={onBack} />
+        <PageHead title={t('対戦')} onBack={onBack} />
         <div className="btn-row tabs" role="tablist">
           {TABS.map(([id, label]) => (
-            <button key={id} role="tab" aria-selected={tab === id} className={`btn${tab === id ? ' on' : ''}`} onClick={() => setTab(id)}>
+            <button
+              key={id}
+              role="tab"
+              aria-selected={tab === id}
+              className={`btn${tab === id ? ' on' : ''}`}
+              onClick={() => setTab(id)}
+            >
               {label}
             </button>
           ))}
         </div>
+        {tab === 'cpu' && (
+          <div className="btn-row levels" role="radiogroup" aria-label={t('CPUの強さ')}>
+            {CPU_LEVELS.map((l) => (
+              <button
+                key={l}
+                role="radio"
+                aria-checked={level === l}
+                className={`btn${level === l ? ' on' : ''}`}
+                onClick={() => {
+                  setLevel(l);
+                  saveCpuLevel(l);
+                }}
+              >
+                {LEVEL_LABEL[l]}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="times">
-          {TIME_CONTROLS.map((t, i) => (
-            <button key={t.main} className="time" onClick={() => pick(i)}>
-              <strong>{t.main}</strong>
+          {TIME_CONTROLS.map((c, i) => (
+            <button key={c.main} className="time" onClick={() => pick(i)}>
+              <strong>{t(c.main)}</strong>
               <span>
-                {t.sub}
-                {tab === 'seek' && waiting[i]! > 0 && <em>{waiting[i]}人が待っています</em>}
+                {t(c.sub)}
+                {tab === 'seek' && waiting[i]! > 0 && <em>{t('{n}人が待っています', { n: waiting[i]! })}</em>}
               </span>
             </button>
           ))}
           {tab === 'seek' && profiles.me.kind !== 'member' && (
-            <p className="hint">ゲストの対局では、レーティングは動きません。設定からGoogleでログインできます。</p>
+            <p className="hint">{t('ゲストの対局では、レーティングは動きません。設定からGoogleでログインできます。')}</p>
+          )}
+          {tab === 'seek' && (
+            <button className="time live" onClick={onLive}>
+              <strong>{t('観戦')}</strong>
+              <span>{t('いま行われている対局を見る')}</span>
+            </button>
           )}
           {tab !== 'create' && (
             <button className="time cup" disabled>
-              <strong>大会</strong>
-              <span>準備中</span>
+              <strong>{t('大会')}</strong>
+              <span>{t('準備中')}</span>
             </button>
           )}
         </div>
@@ -82,18 +119,25 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
               onOnline({ t: 'join', code });
             }}
           >
-            <h2 className="rule-line">合言葉をもらったとき</h2>
+            <h2 className="rule-line">{t('合言葉をもらったとき')}</h2>
             <div className="btn-row">
               <input
                 value={code}
-                onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5))}
-                placeholder="5文字"
-                aria-label="合言葉"
+                onChange={(e) =>
+                  setCode(
+                    e.target.value
+                      .toUpperCase()
+                      .replace(/[^A-Z0-9]/g, '')
+                      .slice(0, 5),
+                  )
+                }
+                placeholder={t('5文字')}
+                aria-label={t('合言葉')}
                 autoCapitalize="characters"
                 autoComplete="off"
               />
               <button className="btn gold" disabled={code.length !== 5}>
-                参加する
+                {t('参加する')}
               </button>
             </div>
           </form>
@@ -105,19 +149,23 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
   const { main, sub, tc } = TIME_CONTROLS[time]!;
   return (
     <div className="page battle">
-      <PageHead title={`${main} ${sub}`} onBack={() => setTime(null)} />
+      <PageHead title={`${t(main)} ${t(sub)}`} onBack={() => setTime(null)} />
       <div className="versus">
         {SEATS.map(([seat, place]) => (
-          <button key={seat} onClick={() => setEditing(seat)} aria-label={`${profiles[seat].name}の名前とアバターを変える`}>
+          <button
+            key={seat}
+            onClick={() => setEditing(seat)}
+            aria-label={t('{name}の名前とアバターを変える', { name: nameOf(profiles[seat].name) })}
+          >
             <img className="face" src={avatarSrc(profiles[seat].face)} alt="" />
-            <strong>{profiles[seat].name}</strong>
+            <strong>{nameOf(profiles[seat].name)}</strong>
             <span className="rank">{place}</span>
           </button>
         ))}
       </div>
-      <p className="hint">端末をはさんで向かい合って座ります。先手はコイントスで決めます。</p>
+      <p className="hint">{t('端末をはさんで向かい合って座ります。先手はコイントスで決めます。')}</p>
       <button className="btn gold" onClick={() => onLocal(tc, false)}>
-        始める
+        {t('始める')}
       </button>
 
       {editing && (
@@ -125,7 +173,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
           <div className="panel sheet" onClick={(e) => e.stopPropagation()}>
             <ProfileEditor seat={editing} profile={profiles[editing]} onChange={(p) => onProfile(editing, p)} />
             <button className="btn gold" onClick={() => setEditing(null)}>
-              決定
+              {t('決定')}
             </button>
           </div>
         </div>

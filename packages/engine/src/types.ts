@@ -62,7 +62,9 @@ export type EndReason =
   | 'goScore'
   | 'reversiCount'
   | 'resign'
-  | 'timeout';
+  | 'timeout'
+  /** 合意の引き分け */
+  | 'agreement';
 
 export interface GameResult {
   /** null は引き分け */

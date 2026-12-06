@@ -2,3 +2,5 @@ PATH=/usr/sbin:/usr/bin:/sbin:/bin
 # DNS がこのサーバーを指したら、証明書を取って https にする。取れたあとは何もしない
 */5 * * * * root test -e /etc/letsencrypt/live/play.mind-atlas.org || { dig +short play.mind-atlas.org @dns01.muumuu-domain.com | grep -qx 160.251.141.158 && certbot --nginx -d play.mind-atlas.org --redirect -n; }
 40 4 * * * root node --disable-warning=ExperimentalWarning /opt/frontier/current/deploy/backup.mjs
+# 対局サーバーが応答しなくなったら、30秒おいて確かめ直し、それでもだめなら起動し直す（落ちたときは systemd が起こす。これは固まったとき）
+*/2 * * * * root curl -fsS --max-time 10 -o /dev/null http://127.0.0.1:8790/health || { sleep 30; curl -fsS --max-time 10 -o /dev/null http://127.0.0.1:8790/health || { logger -t frontier-watch "health に応答がないので起動し直します"; systemctl restart frontier; }; }

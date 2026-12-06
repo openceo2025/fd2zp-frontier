@@ -3,6 +3,7 @@ import { KINDS, KING_AFTER, countOnBoard, nextModes } from '@three-rules/engine'
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
 import { ModeIcon } from '../components/ModeIcon';
+import { t } from '../i18n';
 import { KIND_LABEL, MODE_LABEL } from '../labels';
 
 /** これまでのルールと、この先に変えられるルール。次が決まっていないところは「?」 */
@@ -17,7 +18,11 @@ export function ModeTrail({ state }: { state: GameState }) {
   const slots = next.length ? [...modes, null, null] : modes;
   const now = state.modes.length - 1;
   return (
-    <div className="trail" role="img" aria-label={slots.map((m) => (m ? MODE_LABEL[m] : '未定')).join('、') + `。いま${now + 1}つ目`}>
+    <div
+      className="trail"
+      role="img"
+      aria-label={t('{list}。いま{n}つ目', { list: slots.map((m) => (m ? MODE_LABEL[m] : t('未定'))).join(t('、')), n: now + 1 })}
+    >
       {slots.map((m, i) => (
         <span key={i} className={i < now ? 'done' : i === now ? 'now' : 'next'}>
           {m ? <ModeIcon mode={m} /> : '?'}
@@ -40,7 +45,11 @@ export function PieceTray({ state, color, allowed, selected, onSelect }: TrayPro
   /** ポーンは無限。キングを出すまでは、続けて置ける数も見せる */
   const pawns = state.kingPlaced[color] ? null : Math.max(0, KING_AFTER - countOnBoard(state.board, color, 'P'));
   const label = (k: Kind) =>
-    k !== 'P' ? `残り${state.reserves[color][k]}` : pawns === null ? '残り無限' : `あと${pawns}個でキング。そのあとは無限`;
+    k !== 'P'
+      ? t('残り{n}', { n: state.reserves[color][k] })
+      : pawns === null
+        ? t('残り無限')
+        : t('あと{n}個でキング。そのあとは無限', { n: pawns });
   return (
     <div className="tray">
       {KINDS.map((k) => (
@@ -54,7 +63,7 @@ export function PieceTray({ state, color, allowed, selected, onSelect }: TrayPro
         >
           <Disc color={color} kind={k} />
           <small>
-            {k !== 'P' ? state.reserves[color][k] : pawns ?? <b>∞</b>}
+            {k !== 'P' ? state.reserves[color][k] : (pawns ?? <b>∞</b>)}
             {k === 'P' && pawns !== null && <sup>+∞</sup>}
           </small>
         </button>
@@ -77,7 +86,7 @@ export function RuleChange({ options, reserved, fresh, onToggle }: ChangeProps) 
     <div className={`rc${reserved ? ' armed' : ''}${fresh ? ' fresh' : ''}`}>
       <span className="rc-head">
         <ChangeIcon />
-        {reserved ? '次の一手で変化' : 'ルールチェンジ'}
+        {reserved ? t('次の一手で変化') : t('ルールチェンジ')}
       </span>
       <div className="rc-row">
         {options.map((o) => (
@@ -88,7 +97,7 @@ export function RuleChange({ options, reserved, fresh, onToggle }: ChangeProps) 
             aria-pressed={reserved === o.mode}
           >
             <ModeIcon mode={o.mode} />
-            {reserved === o.mode ? '予約中' : MODE_LABEL[o.mode]}
+            {reserved === o.mode ? t('予約中') : MODE_LABEL[o.mode]}
           </button>
         ))}
       </div>

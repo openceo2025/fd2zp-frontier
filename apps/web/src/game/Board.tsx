@@ -3,6 +3,7 @@ import type { Board as BoardCells, Mode, Piece, Square } from '@three-rules/engi
 import { FILES, fileOf, opposite, rankOf, sq } from '@three-rules/engine';
 import { BOARD_ART } from '../art';
 import { Disc } from '../components/Disc';
+import { t } from '../i18n';
 import { MODE_LABEL } from '../labels';
 import { FLIP_MS, TileFlip, flipDelay } from './TileFlip';
 
@@ -60,8 +61,7 @@ function useBoardAnimations(board: BoardCells): Anim {
   return anim;
 }
 
-const distance = (a: Square, b: Square) =>
-  Math.max(Math.abs(fileOf(a) - fileOf(b)), Math.abs(rankOf(a) - rankOf(b)));
+const distance = (a: Square, b: Square) => Math.max(Math.abs(fileOf(a) - fileOf(b)), Math.abs(rankOf(a) - rankOf(b)));
 
 export function Board({ board, mode, marks, flip, onTap }: Props) {
   const anim = useBoardAnimations(board);
@@ -152,7 +152,7 @@ export function Board({ board, mode, marks, flip, onTap }: Props) {
         </div>
         {turning && (
           <div className="reveal" style={{ animationDuration: `${FLIP_MS}ms` }}>
-            <small>ルールチェンジ</small>
+            <small>{t('ルールチェンジ')}</small>
             <strong>{MODE_LABEL[turning.to]}</strong>
           </div>
         )}

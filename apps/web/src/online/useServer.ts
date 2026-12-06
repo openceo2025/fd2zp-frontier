@@ -3,8 +3,21 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Color, GameState, Mode, Move } from '@three-rules/engine';
-import { loseOnTime, newGame, playTurn, resign } from '@three-rules/engine';
-import type { Account, ClientMessage, Clocks, Peer, ServerMessage, Snapshot } from '@three-rules/protocol';
+import { agreeDraw, loseOnTime, newGame, playTurn, resign } from '@three-rules/engine';
+import type {
+  Account,
+  AdminData,
+  AdminOp,
+  ClientMessage,
+  Clocks,
+  ContactKind,
+  LiveGame,
+  Peer,
+  RankRow,
+  ReportReason,
+  ServerMessage,
+  Snapshot,
+} from '@three-rules/protocol';
 import { PROTOCOL_VERSION, clockAfterTurn } from '@three-rules/protocol';
 import { DEFAULT_PROFILES } from '../profile';
 
@@ -30,6 +43,13 @@ export interface Match extends Pick<Snapshot, 'code' | 'tc' | 'players' | 'rated
 }
 
 type Games = Omit<Extract<ServerMessage, { t: 'games' }>, 't'>;
+type Ranking = { list: RankRow[]; me: number | null; season: number };
+/** 送られてきた決まった言葉。at で出し分ける */
+export interface Said {
+  color: Color;
+  phrase: number;
+  at: number;
+}
 type ServerError = Omit<Extract<ServerMessage, { t: 'error' }>, 't'>;
 
 const KEY = 'three-rules.key';
@@ -53,6 +73,18 @@ async function loadKey(): Promise<string> {
   return key;
 }
 
+/** この端末を新しいゲストにして開き直す（ログアウト、アカウントを消したとき） */
+async function newKey(): Promise<void> {
+  const r = await fetch('key', { method: 'POST', body: 'new' });
+  if (!r.ok) return;
+  try {
+    localStorage.setItem(KEY, await r.text());
+  } catch {
+    // Cookieの控えだけで足りる
+  }
+  location.reload();
+}
+
 /** 招待リンクの最後に付いた合言葉 */
 function invitation(): Wish | null {
   const code = /^#([A-Z0-9]{5})$/i.exec(location.hash)?.[1];
@@ -60,13 +92,34 @@ function invitation(): Wish | null {
 }
 
 const ending = (s: GameState, e: Snapshot['ended']): GameState =>
-  !e || s.result ? s : e.reason === 'timeout' ? loseOnTime(s, e.loser) : resign(s, e.loser);
+  !e || s.result
+    ? s
+    : e.reason === 'agreement'
+      ? agreeDraw(s)
+      : e.reason === 'timeout'
+        ? loseOnTime(s, e.loser)
+        : resign(s, e.loser);
 
 function fromSnapshot(me: Color, s: Snapshot, after: Account | null = null): Match {
   const at = performance.now();
   const { code, tc, players, rated, running, choose, clocks, peer, turns } = s;
   const state = turns.reduce((x, t) => playTurn(x, t.move, t.change), newGame(s.start));
-  return { code, tc, players, rated, running, choose, me, state: ending(state, s.ended), turns: turns.length, clocks, at, peer, peerAt: at, after };
+  return {
+    code,
+    tc,
+    players,
+    rated,
+    running,
+    choose,
+    me,
+    state: ending(state, s.ended),
+    turns: turns.length,
+    clocks,
+    at,
+    peer,
+    peerAt: at,
+    after,
+  };
 }
 
 export function useServer(me: Account, onAccount: (me: Account) => void) {
@@ -80,10 +133,27 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
   const [googleId, setGoogleId] = useState<string | null>(null);
   /** アカウント名の申し込みへの、最後の返事 */
   const [named, setNamed] = useState<{ error: string | null } | null>(null);
+  /** 観戦している対局 */
+  const [watching, setWatching] = useState<Match | null>(null);
+  const [said, setSaid] = useState<Said | null>(null);
+  /** 途中で抜けた対局が続いたため、相手を探せない残り（受け取った時刻とともに） */
+  const [penalty, setPenalty] = useState<{ left: number; at: number } | null>(null);
+  /** お問い合わせ・通報への、最後の返事 */
+  const [contacted, setContacted] = useState<{ error: string | null } | null>(null);
+  const [ranking, setRanking] = useState<Ranking | null>(null);
+  const [live, setLive] = useState<LiveGame[] | null>(null);
+  const [admin, setAdmin] = useState<AdminData | null>(null);
 
   // 接続の処理から、いつも最新の値を見る
-  const latest = useRef({ me, onAccount, wish, busy: false });
-  latest.current = { me, onAccount, wish, busy: !!wish || !!match?.running || (match?.choose ?? null) !== null };
+  const latest = useRef({ me, onAccount, wish, busy: false, watching: false, deleted: false });
+  latest.current = {
+    me,
+    onAccount,
+    wish,
+    busy: !!wish || !!match?.running || (match?.choose ?? null) !== null || !!watching?.running,
+    watching: !!watching,
+    deleted: latest.current.deleted,
+  };
   const sock = useRef<WebSocket | null>(null);
   const send = (m: ClientMessage) => {
     if (sock.current?.readyState === WebSocket.OPEN) sock.current.send(JSON.stringify(m));
@@ -102,7 +172,7 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
           return setMatch(fromSnapshot(m.game.color, m.game.snap, m.me));
         }
         // 終わった対局は、見ているあいだ残しておく
-        setMatch((x) => (x?.state.result ? { ...x, peer: { away: 0, again: false } } : null));
+        setMatch((x) => (x?.state.result ? { ...x, peer: { away: 0, again: false, draw: false, offered: false } } : null));
         if (latest.current.wish) send(latest.current.wish);
         return;
       case 'match':
@@ -110,18 +180,47 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
         return setMatch(fromSnapshot(m.color, m.snap));
       case 'reject':
         return setMatch((x) => x && fromSnapshot(x.me, m.snap));
+      case 'watch':
+        return setWatching(fromSnapshot('W', m.snap));
+      case 'said':
+        return setSaid({ color: m.color, phrase: m.phrase, at });
+      case 'penalty':
+        setWish(null);
+        return setPenalty({ left: m.left, at });
+      case 'contacted':
+        return setContacted({ error: m.error });
+      case 'deleted':
+        // サーバーが接続を閉じる。この端末は新しいゲストになる
+        latest.current.deleted = true;
+        return;
+      case 'ranking':
+        return setRanking({ list: m.list, me: m.me, season: m.season });
+      case 'live':
+        return setLive(m.list);
+      case 'admin': {
+        const { t: _, ...data } = m;
+        return setAdmin(data);
+      }
       case 'peer':
-        return setMatch((x) => x && { ...x, peer: { away: m.away, again: m.again }, peerAt: at });
-      case 'turn':
-        return setMatch((x) => {
+        return setMatch(
+          (x) => x && { ...x, peer: { away: m.away, again: m.again, draw: m.draw, offered: m.offered }, peerAt: at },
+        );
+      case 'turn': {
+        const advance = (x: Match | null) => {
           if (!x) return x;
           if (m.n < x.turns) return { ...x, clocks: m.clocks, at }; // 自分が先に反映した手
           const state = playTurn(x.state, m.move, m.change);
           return { ...x, state, turns: m.n + 1, clocks: m.clocks, at, running: !state.result };
-        });
-      case 'end':
+        };
+        if (latest.current.watching) return setWatching(advance);
+        return setMatch(advance);
+      }
+      case 'end': {
+        if (!m.me)
+          return setWatching((x) => x && { ...x, state: ending(x.state, m.ended), clocks: m.clocks, at, running: false });
         latest.current.onAccount(m.me);
         return setMatch((x) => x && { ...x, state: ending(x.state, m.ended), clocks: m.clocks, at, running: false, after: m.me });
+      }
       case 'games':
         // 新しい順。続きを読んだときは後ろにつなぎ、読み直したときは入れ替える
         return setGames((g) => ({ ...m, list: [...(g?.list ?? []).filter((r) => r.at > (m.list[0]?.at ?? 0)), ...m.list] }));
@@ -137,6 +236,7 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
       case 'error':
         if (m.code === 'bad') return console.warn(m.message);
         setWish(null);
+        if (latest.current.watching && m.code === 'room') setWatching(null);
         return setError(m);
     }
   }
@@ -169,10 +269,15 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
           clearTimeout(timer);
           delay = 300;
           heard = true;
-          if (m.t === 'error' && (m.code === 'old' || m.code === 'replaced')) stopped = true;
+          if (m.t === 'error' && (m.code === 'old' || m.code === 'replaced' || m.code === 'banned')) stopped = true;
           receive(m);
         };
-        ws.onclose = () => ws === sock.current && retry();
+        ws.onclose = () => {
+          if (ws !== sock.current) return;
+          // アカウントを消したら、新しいゲストの鍵をもらって開き直す
+          if (latest.current.deleted) return void newKey();
+          retry();
+        };
       } catch {
         if (attempt === timer) retry();
       }
@@ -237,16 +342,9 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
     signIn: (credential: string) => send({ t: 'google', credential }),
     setName: (name: string) => send({ t: 'name', name }),
     /** ログアウトする。この端末は新しいゲストになる */
-    signOut: async () => {
-      const r = await fetch('key', { method: 'POST', body: 'new' });
-      if (!r.ok) return;
-      try {
-        localStorage.setItem(KEY, await r.text());
-      } catch {
-        // Cookieの控えだけで足りる
-      }
-      location.reload();
-    },
+    signOut: newKey,
+    /** アカウントを消す。消し終わると、新しいゲストとして開き直す */
+    deleteAccount: () => send({ t: 'delete' }),
     enter: (w: Wish) => {
       setMatch(null);
       setWish(w);
@@ -272,6 +370,34 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
     resign: () => send({ t: 'resign' }),
     again: () => send({ t: 'again' }),
     loadGames: (before?: number) => send({ t: 'games', ...(before && { before }) }),
+    /** 引き分けを申し込む。相手が申し込んでいれば受ける */
+    draw: () => send({ t: 'draw' }),
+    noDraw: () => send({ t: 'nodraw' }),
+    said,
+    say: (phrase: number) => send({ t: 'say', phrase }),
+    penalty,
+    closePenalty: () => setPenalty(null),
+    contacted,
+    contact: (kind: ContactKind, body: string, reply: string) => {
+      setContacted(null);
+      send({ t: 'contact', kind, body, reply });
+    },
+    report: (reason: ReportReason) => {
+      setContacted(null);
+      send({ t: 'report', reason });
+    },
+    ranking,
+    loadRanking: () => send({ t: 'ranking' }),
+    live,
+    loadLive: () => send({ t: 'live' }),
+    watching,
+    watch: (code: string) => send({ t: 'watch', code }),
+    stopWatching: () => {
+      setWatching(null);
+      send({ t: 'leave' });
+    },
+    admin,
+    adminDo: (op: AdminOp) => send({ t: 'admin', ...op }),
   };
 }
 export type GameServer = ReturnType<typeof useServer>;

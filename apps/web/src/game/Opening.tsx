@@ -7,6 +7,7 @@ import { avatarSrc } from '../avatars';
 import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import { playToss } from '../sound';
 import { useWakeLock } from '../wakeLock';
+import { nameOf, t } from '../i18n';
 
 /** コインが落ちて、先手と後手が決まるまで */
 export const TOSS_MS = 2000;
@@ -41,24 +42,27 @@ export function Opening({ near, far, nearFirst, shared, left, notice, onChoose }
       <section className={`side${first ? ' first' : ''}${shared && seat === 'far' ? ' turned' : ''}`}>
         <div className="side-who">
           <img className="face" src={avatarSrc(profile.face)} alt="" />
-          <strong>{profile.name}</strong>
-          <b className="order">{first ? '先手' : '後手'}</b>
+          <strong>{nameOf(profile.name)}</strong>
+          <b className="order">{first ? t('先手') : t('後手')}</b>
         </div>
         {first && (seat === 'near' || shared) && (
           <div className="pick">
-            <h2>最初のルールを選ぶ{left !== undefined && `（あと${Math.ceil(left / 1000)}秒）`}</h2>
+            <h2>
+              {t('最初のルールを選ぶ')}
+              {left !== undefined && t('（あと{n}秒）', { n: Math.ceil(left / 1000) })}
+            </h2>
             <div>
               {MODES.map((m) => (
                 <button key={m} onClick={() => onChoose(m)}>
                   <i style={{ backgroundImage: `url("${BOARD_ART[m]}")` }} />
                   <strong>{MODE_LABEL[m]}</strong>
-                  <small>{COLOR_LABEL[FIRST_COLOR[m]]}を持つ</small>
+                  <small>{t('{color}を持つ', { color: COLOR_LABEL[FIRST_COLOR[m]] })}</small>
                 </button>
               ))}
             </div>
           </div>
         )}
-        {first && seat === 'far' && !shared && <p className="pick">最初のルールを選んでいます</p>}
+        {first && seat === 'far' && !shared && <p className="pick">{t('最初のルールを選んでいます')}</p>}
       </section>
     );
   };
@@ -67,8 +71,8 @@ export function Opening({ near, far, nearFirst, shared, left, notice, onChoose }
       {side('far')}
       <div className={`coin${nearFirst ? '' : ' up'}${!nearFirst && shared ? ' turned' : ''}`} aria-hidden>
         <div className="coin-body">
-          <b>先</b>
-          <b className="back">後</b>
+          <b>{t('先')}</b>
+          <b className="back">{t('後')}</b>
         </div>
       </div>
       {side('near')}

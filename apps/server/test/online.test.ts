@@ -32,9 +32,9 @@ afterEach(() => server.close());
 const address = () => `127.0.0.1:${(server.http.address() as AddressInfo).port}`;
 const keyOf = (name: string) => name.padEnd(32, '0');
 
-/** つないで名乗る。member なら Google で登録して「名前さん」というアカウント名にする */
-async function client(name: string, member = true, key = keyOf(name)) {
-  const ws = new WebSocket(`ws://${address()}/ws`);
+/** つないで名乗る。member なら Google で登録して「名前さん」というアカウント名にする。ip はつないできた所 */
+async function client(name: string, member = true, key = keyOf(name), ip = `ip-${name}`) {
+  const ws = new WebSocket(`ws://${address()}/ws`, { headers: { 'x-real-ip': ip } });
   const queue: ServerMessage[] = [];
   const waiting: (() => void)[] = [];
   ws.on('message', (d) => {
@@ -99,7 +99,11 @@ test('同じ持ち時間を選んだ人どうしが組まれ、先手の選ん�
   const { color, snap } = await choose(a, b, 'reversi');
   // リバーシは黒が先手
   expect(color).toBe('B');
-  expect(snap).toMatchObject({ rated: true, tc: { base: 300_000 }, players: { W: { name: 'bさん', face: 'luna', kind: 'member', rating: 1500, games: 0 } } });
+  expect(snap).toMatchObject({
+    rated: true,
+    tc: { base: 300_000 },
+    players: { W: { name: 'bさん', face: 'luna', kind: 'member', rating: 1500, games: 0 } },
+  });
 });
 
 test('ルールを選べるのは先手だけで、選ばなければ自動で決まる', async () => {
@@ -243,7 +247,9 @@ test('自動で組まれた対局はレーティングが動き、成績に残�
   l.send({ t: 'games' });
   const { list, more, tally } = await l.next('games');
   expect(more).toBe(false);
-  expect(list).toMatchObject([{ me: 'B', modes: ['chess'], turns: [step('e2e4'), step('e7e5')], result: { winner: 'W', reason: 'resign' } }]);
+  expect(list).toMatchObject([
+    { me: 'B', modes: ['chess'], turns: [step('e2e4'), step('e7e5')], result: { winner: 'W', reason: 'resign' } },
+  ]);
   expect(tally.chess).toEqual({ win: 0, loss: 1, draw: 0 });
 });
 
@@ -252,7 +258,7 @@ test('合言葉の対局はレーティングが動かない。もう一度指�
   await friends(a, b);
   await play(a, b, 'e2e4 e7e5');
   a.send({ t: 'resign' });
-  expect((await b.next('end')).me.rating).toBe(1500);
+  expect((await b.next('end')).me!.rating).toBe(1500);
   b.send({ t: 'again' });
   expect((await a.next('peer')).again).toBe(true);
   a.send({ t: 'again' });
@@ -275,7 +281,13 @@ test('アバターは持っているものだけ。アカウント名は登録�
 
 test('Googleのトークンが正しくなければ、ログインできない', async () => {
   const a = await client('a', false);
-  for (const credential of [token('x', { aud: 'other' }), token('x', { exp: 1 }), token('x', { iss: 'evil' }), `${token('x')}A`, 'abc']) {
+  for (const credential of [
+    token('x', { aud: 'other' }),
+    token('x', { exp: 1 }),
+    token('x', { iss: 'evil' }),
+    `${token('x')}A`,
+    'abc',
+  ]) {
     a.send({ t: 'google', credential });
     expect((await a.next('error')).code).toBe('auth');
   }
@@ -292,6 +304,8 @@ test('別の端末で同じGoogleアカウントに入ると、つなぎ直し�
 });
 
 test('ゲストがいる対局は、相手を自動で探してもレーティングが動かない', async () => {
+  server.close();
+  await start({ crossMs: 0 });
   const [a, b] = [await client('a'), await client('b', false)];
   a.send({ t: 'seek', time: 0 });
   a.send({ t: 'ping' });
@@ -323,4 +337,171 @@ test('鍵は、保存領域とCookieの残っているほうを返す', async ()
   // ログアウト
   expect(await ask('new', `key=${fresh}`)).not.toBe(fresh);
   expect(await ask('', `x=1; key=${fresh}`)).toBe(fresh);
+});
+
+// ------------------------------------------------ 公開に向けて足したもの
+
+/** 相手を自動で探して組む。a が先に待つ。a が先手になる */
+async function seek(a: Client, b: Client, mode: Mode = 'chess', time = 0) {
+  a.send({ t: 'seek', time });
+  a.send({ t: 'ping' });
+  await a.next('pong');
+  b.send({ t: 'seek', time });
+  return choose(a, b, mode);
+}
+const OPENING = 'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6';
+
+test('同じ所からつないだ2人の対局は、レーティングが動かない', async () => {
+  const [a, b] = [await client('a', true, keyOf('a'), 'same'), await client('b', true, keyOf('b'), 'same')];
+  expect((await seek(a, b)).snap.rated).toBe(false);
+});
+
+test('同じ2人のあいだでレーティングが動くのは、24時間に3局まで', async () => {
+  server.close();
+  await start({ wideMs: 0 });
+  const [a, b] = [await client('a'), await client('b')];
+  for (let i = 0; i < 4; i++) {
+    const { snap } = await seek(a, b);
+    expect(snap.rated).toBe(i < 3);
+    await play(a, b, OPENING);
+    a.send({ t: 'resign' });
+    await Promise.all([a.next('end'), b.next('end')]);
+  }
+});
+
+test('登録した人とゲストは、しばらく待ってから組む', async () => {
+  server.close();
+  await start({ crossMs: 300 });
+  const [a, b] = [await client('a'), await client('b', false)];
+  a.send({ t: 'seek', time: 0 });
+  b.send({ t: 'seek', time: 0 });
+  const at = Date.now();
+  await a.next('match');
+  // 組むのは、3秒ごとの見直しのとき
+  expect(Date.now() - at).toBeGreaterThan(250);
+});
+
+test('相手探しで組むレーティングの差は、待つほど広がる', async () => {
+  const { windowOf } = await import('../src/server');
+  expect(windowOf(0)).toBe(100);
+  expect(windowOf(20_000)).toBe(600);
+  expect(windowOf(60_000)).toBe(Infinity);
+});
+
+test('すぐに投了するのを繰り返すと、しばらく相手を探せない', async () => {
+  server.close();
+  await start({ wideMs: 0 });
+  const [a, b] = [await client('a'), await client('b')];
+  for (let i = 0; i < 3; i++) {
+    await seek(a, b);
+    await play(a, b, 'e2e4 e7e5');
+    a.send({ t: 'resign' });
+    await Promise.all([a.next('end'), b.next('end')]);
+  }
+  a.send({ t: 'seek', time: 0 });
+  expect((await a.next('penalty')).left).toBeGreaterThan(4 * 60_000);
+  // 相手は探せる
+  b.send({ t: 'seek', time: 0 });
+  b.send({ t: 'leave' });
+});
+
+test('引き分けを申し込み、相手が受けると引き分けで終わる。断ることもできる', async () => {
+  const [a, b] = [await client('a'), await client('b')];
+  await friends(a, b);
+  await play(a, b, 'e2e4 e7e5');
+  a.send({ t: 'draw' });
+  expect(await b.next('peer')).toMatchObject({ draw: true, offered: false });
+  expect(await a.next('peer')).toMatchObject({ draw: false, offered: true });
+  b.send({ t: 'nodraw' });
+  expect(await a.next('peer')).toMatchObject({ offered: false });
+  // 断られたら、10手たつまで申し込めない
+  a.send({ t: 'draw' });
+  b.send({ t: 'draw' });
+  expect(await a.next('peer')).toMatchObject({ draw: true });
+  a.send({ t: 'draw' });
+  const end = await b.next('end');
+  expect(end.ended).toEqual({ reason: 'agreement', loser: null });
+  b.send({ t: 'games' });
+  expect((await b.next('games')).list[0]!.result).toMatchObject({ winner: null, reason: 'agreement' });
+});
+
+test('決まった言葉は、相手と観戦している人に届く', async () => {
+  const [a, b, c] = [await client('a'), await client('b'), await client('c')];
+  const { snap } = await seek(a, b);
+  c.send({ t: 'live' });
+  expect((await c.next('live')).list).toMatchObject([{ code: snap.code, turns: 0 }]);
+  c.send({ t: 'watch', code: snap.code });
+  expect((await c.next('watch')).snap.running).toBe(true);
+  a.send({ t: 'say', phrase: 0 });
+  for (const x of [a, b, c]) expect(await x.next('said')).toMatchObject({ phrase: 0 });
+  await play(a, b, 'e2e4');
+  expect(await c.next('turn')).toMatchObject({ n: 0 });
+  b.send({ t: 'resign' });
+  expect((await c.next('end')).me).toBeNull();
+});
+
+test('通報とお問い合わせは運営の画面に出て、運営は名前を戻し、アカウントを止められる', async () => {
+  server.close();
+  await start({ admins: ['g-boss'] });
+  const [a, b] = [await client('a'), await client('b')];
+  // 登録したあとに、運営の印が付く
+  expect((await client('boss')).welcome.me.admin).toBe(false);
+  const boss = await client('boss');
+  expect(boss.welcome.me.admin).toBe(true);
+  await friends(a, b);
+  b.send({ t: 'report', reason: 'name' });
+  expect((await b.next('contacted')).error).toBeNull();
+  b.send({ t: 'contact', kind: 'bug', body: '盤が出ません', reply: '' });
+  expect((await b.next('contacted')).error).toBeNull();
+  await fetch(`http://${address()}/api/error`, {
+    method: 'POST',
+    body: JSON.stringify({ message: 'TypeError: x', where: 'app.js:1' }),
+  });
+
+  // 運営でない人には何も返さない
+  a.send({ t: 'admin', op: 'overview' });
+  boss.send({ t: 'admin', op: 'overview' });
+  const data = await boss.next('admin');
+  expect(data.reports).toMatchObject([{ by: 'bさん', reason: 'name', target: { name: 'aさん' } }]);
+  expect(data.inquiries).toMatchObject([{ from: 'bさん', kind: 'bug', body: '盤が出ません' }]);
+  expect(data.errors).toMatchObject([{ message: 'TypeError: x', where: 'app.js:1' }]);
+  expect(data.stats).toMatchObject({ members: 3, online: 3, playing: 1 });
+
+  const target = data.reports[0]!.target.id;
+  boss.send({ t: 'admin', op: 'rename', id: target });
+  expect((await a.next('account')).me).toMatchObject({ named: false, name: expect.stringMatching(/^プレイヤー\d{4}$/) });
+  expect((await boss.next('admin')).reports).toEqual([]);
+
+  boss.send({ t: 'admin', op: 'find', q: 'b' });
+  const found = (await boss.next('admin')).found;
+  expect(found.map((p) => p.name)).toContain('bさん');
+  boss.send({ t: 'admin', op: 'ban', id: found.find((p) => p.name === 'bさん')!.id, on: true });
+  await boss.next('admin');
+  const ws = new WebSocket(`ws://${address()}/ws`);
+  await new Promise((r) => ws.on('open', r));
+  ws.send(JSON.stringify({ t: 'hello', v: PROTOCOL_VERSION, key: keyOf('b') }));
+  const [reply] = await Promise.all([
+    new Promise((r) => ws.on('message', (d) => r(JSON.parse(d.toString())))),
+    new Promise((r) => ws.on('close', r)),
+  ]);
+  expect(reply).toMatchObject({ t: 'error', code: 'banned' });
+});
+
+test('アカウントを消すと、相手の棋譜には「退会したプレイヤー」と残る', async () => {
+  const [a, b] = [await client('a'), await client('b')];
+  await friends(a, b);
+  await play(a, b, 'e2e4 e7e5');
+  // 対局中は消せない
+  b.send({ t: 'delete' });
+  expect((await b.next('error')).code).toBe('room');
+  b.send({ t: 'resign' });
+  await Promise.all([a.next('end'), b.next('end')]);
+  b.send({ t: 'delete' });
+  await b.next('deleted');
+  await new Promise((r) => b.ws.on('close', r));
+  a.send({ t: 'games' });
+  expect((await a.next('games')).list[0]!.players.B).toMatchObject({ name: '退会したプレイヤー' });
+  // 同じ鍵でつなぐと、新しいゲストになる
+  const fresh = await client('b', false);
+  expect(fresh.welcome.me).toMatchObject({ kind: 'guest', games: 0 });
 });

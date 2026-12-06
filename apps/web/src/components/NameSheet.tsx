@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NAME_MAX, checkName } from '@three-rules/protocol';
 import type { GameServer } from '../online/useServer';
+import { t } from '../i18n';
 
 interface Props {
   server: GameServer;
@@ -35,29 +36,29 @@ export function NameSheet({ server, current, onClose }: Props) {
           server.setName(name.trim());
         }}
       >
-        <h2>アカウント名を決める</h2>
-        <p>対戦相手に表示される名前です。ほかの人と同じ名前は使えません。</p>
+        <h2>{t('アカウント名を決める')}</h2>
+        <p>{t('対戦相手に表示される名前です。ほかの人と同じ名前は使えません。')}</p>
         <input
           value={name}
           maxLength={NAME_MAX + 4}
           autoComplete="off"
           autoFocus
-          placeholder={`2〜${NAME_MAX}文字`}
-          aria-label="アカウント名"
+          placeholder={t('2〜{n}文字', { n: NAME_MAX })}
+          aria-label={t('アカウント名')}
           aria-invalid={!!error}
           onChange={(e) => setName(e.target.value)}
         />
         <p className="name-note" role="alert">
-          {error ?? '文字と数字、「_ - ・ ー .」が使えます'}
+          {error ?? t('文字と数字、「_ - ・ ー .」が使えます')}
         </p>
         <div className="btn-row">
           {onClose && (
             <button type="button" className="btn" onClick={onClose}>
-              やめる
+              {t('やめる')}
             </button>
           )}
           <button className="btn gold" disabled={!name.trim() || !!local || sent || !server.ready}>
-            {sent ? '確かめています' : '決定'}
+            {sent ? t('確かめています') : t('決定')}
           </button>
         </div>
       </form>

@@ -22,6 +22,7 @@ import { avatarSrc } from '../avatars';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
 import { ModeIcon } from '../components/ModeIcon';
+import { nameOf, t } from '../i18n';
 import { COLOR_LABEL, KIND_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
 import { playFor, playStart, playUnlock, setSound, soundOn } from '../sound';
 import { useWakeLock } from '../wakeLock';
@@ -53,10 +54,19 @@ interface Props {
   onRules: () => void;
   /** 結果に添えるもの */
   children: ReactNode;
+  /** 観戦。盤に触れず、投了もできない */
+  watch?: boolean;
+  /** メニューに足す項目 */
+  menu?: ReactNode;
+  /** 盤の下に出す知らせ（相手からの引き分けの申し込みなど） */
+  dock?: ReactNode;
+  /** 色ごとの、送られてきた決まった言葉 */
+  said?: Partial<Record<Color, string>>;
 }
 
 export function GameScreen(props: Props) {
-  const { state, me, near, players, clocks, tc, notice, onTurn, onResign, onExit, onRules, children } = props;
+  const { state, me, near, players, clocks, tc, notice, onTurn, onResign, onExit, onRules, children, watch, menu, dock, said } =
+    props;
   const [selected, setSelected] = useState<Square | null>(null);
   const [kindPref, setKindPref] = useState<Kind>('P');
   const [promoting, setPromoting] = useState<{ from: Square; to: Square } | null>(null);
@@ -92,7 +102,7 @@ export function GameScreen(props: Props) {
   }
 
   const mover = state.turn;
-  const myTurn = state.stage === 'move' && (me === null || me === mover);
+  const myTurn = !watch && state.stage === 'move' && (me === null || me === mover);
   const far = opposite(near);
   const isChess = state.mode === 'chess';
   useWakeLock(!state.result);
@@ -138,7 +148,7 @@ export function GameScreen(props: Props) {
   // ------------------------------------------------ ルールチェンジ
   /** ボタンを使う色。1台で2人のときは手番の人、オンラインでは相手の手番中でも自分（先に予約できる） */
   const viewer = me ?? mover;
-  const canReserve = canChange(state, viewer);
+  const canReserve = !watch && canChange(state, viewer);
 
   /** この手のあとで to に変えられるか。この手で終局するなら null */
   function changeAfter(move: Move, to: Mode): ChangeOption | null {
@@ -167,7 +177,7 @@ export function GameScreen(props: Props) {
   );
 
   function reserve(o: ChangeOption) {
-    if (!o.available) return setToast(o.reason!);
+    if (!o.available) return setToast(t(o.reason!));
     // 自分のキングを置けばチェスに変えられるときは、キングを選んでおく
     if (kinds.includes('K') && !works(o.mode)) setKindPref('K');
     setReservation(o.mode);
@@ -185,7 +195,7 @@ export function GameScreen(props: Props) {
     const option = reservation && changeAfter(move, reservation);
     if (!option) return onTurn(move);
     // 予約したルールに変えられない手は、指さずに理由を見せる
-    if (!option.available) return setToast(option.reason!);
+    if (!option.available) return setToast(t(option.reason!));
     onTurn(move, option.mode);
   }
 
@@ -246,6 +256,7 @@ export function GameScreen(props: Props) {
       active={state.stage !== 'over' && mover === color}
       change={changeState(state, color)}
       stones={state.mode === 'reversi' ? countOnBoard(state.board, color) : null}
+      said={said?.[color] ?? null}
     />
   );
   const winner = state.result?.winner;
@@ -260,25 +271,25 @@ export function GameScreen(props: Props) {
           <ModeTrail state={state} />
           <strong className="ply-now">
             {state.log.length + (state.result ? 0 : 1)}
-            <small>手目</small>
+            <small>{t('手目')}</small>
           </strong>
-          {!state.result && state.mode === 'go' && (
+          {!watch && !state.result && state.mode === 'go' && (
             <button className="pass" disabled={!myTurn} onClick={pass}>
-              パス
+              {t('パス')}
             </button>
           )}
-          {!state.result && (
+          {!watch && !state.result && (
             <button className="pass" onClick={() => setSheet('resign')}>
-              投了
+              {t('投了')}
             </button>
           )}
-          <button className="menu-btn" onClick={() => setSheet('menu')} aria-label="メニュー">
+          <button className="menu-btn" onClick={() => setSheet('menu')} aria-label={t('メニュー')}>
             <i />
           </button>
         </div>
         {state.result ? (
           <button className="rc-off open" onClick={() => setResultOpen(true)}>
-            結果を見る
+            {t('結果を見る')}
           </button>
         ) : canReserve ? (
           <RuleChange
@@ -291,14 +302,16 @@ export function GameScreen(props: Props) {
           <div className="rc-off">
             <span className="rc-head">
               {nextModes(state).length > 0 && <ChangeIcon />}
-              {nextModes(state).length ? 'ルールチェンジ' : '最後のルール'}
+              {nextModes(state).length ? t('ルールチェンジ') : t('最後のルール')}
             </span>
             <small>
               {!nextModes(state).length
-                ? `${MODE_LABEL[state.mode]}で決着`
-                : hasChange(state, viewer)
-                  ? `${CHANGE_FROM}手目から（あと${CHANGE_FROM - 1 - state.log.length}手）`
-                  : `${players[opposite(viewer)].name}が使えます`}
+                ? t('{mode}で決着', { mode: MODE_LABEL[state.mode] })
+                : watch
+                  ? t('{n}手目から', { n: CHANGE_FROM })
+                  : hasChange(state, viewer)
+                    ? t('{from}手目から（あと{n}手）', { from: CHANGE_FROM, n: CHANGE_FROM - 1 - state.log.length })
+                    : t('{name}が使えます', { name: nameOf(players[opposite(viewer)].name) })}
             </small>
           </div>
         )}
@@ -308,19 +321,19 @@ export function GameScreen(props: Props) {
         <Board board={state.board} mode={state.mode} marks={marks} flip={near === 'B'} onTap={onTap} />
         {me !== null && !state.log.length && !state.result && (
           <div className="reveal intro" role="status">
-            <small>{me === state.first ? 'あなたが先手' : 'あなたは後手'}</small>
+            <small>{me === state.first ? t('あなたが先手') : t('あなたは後手')}</small>
             <strong>{MODE_LABEL[state.mode]}</strong>
           </div>
         )}
         {unlocked && (
           <div className="reveal unlock" role="status">
-            <small>{CHANGE_FROM}手目</small>
-            <strong>ルールチェンジ解禁</strong>
+            <small>{t('{n}手目', { n: CHANGE_FROM })}</small>
+            <strong>{t('ルールチェンジ解禁')}</strong>
           </div>
         )}
         {passed && (
           <div key={passed.ply} className={`pass-flash pass-${passed.color}`} role="status">
-            パス
+            {t('パス')}
           </div>
         )}
         {promoting && (
@@ -339,21 +352,15 @@ export function GameScreen(props: Props) {
       </div>
 
       <div className="area-tray">
-        {!isChess && !state.result ? (
-          <PieceTray
-            state={state}
-            color={me ?? mover}
-            allowed={kinds}
-            selected={kind}
-            onSelect={setKindPref}
-          />
+        {!isChess && !state.result && !watch ? (
+          <PieceTray state={state} color={me ?? mover} allowed={kinds} selected={kind} onSelect={setKindPref} />
         ) : (
-          <button className="recent" onClick={() => setSheet('log')} aria-label="棋譜を開く">
-            {state.log.length === 0 && <span className="muted">{COLOR_LABEL[mover]}から始めます</span>}
+          <button className="recent" onClick={() => setSheet('log')} aria-label={t('棋譜を開く')}>
+            {state.log.length === 0 && <span className="muted">{t('{color}から始めます', { color: COLOR_LABEL[mover] })}</span>}
             {state.log.slice(-4).map((e) => (
               <span key={e.ply}>
                 <i className={`dot dot-${e.color}`} />
-                {e.text}
+                {t(e.text)}
               </span>
             ))}
           </button>
@@ -362,10 +369,10 @@ export function GameScreen(props: Props) {
 
       {ask && (
         <div className="dock">
-          <div className="panel" role="dialog" aria-label="パス">
+          <div className="panel" role="dialog" aria-label={t('パス')}>
             {/* 相手側の名前の段に重なるので、手番の時計はここに出す */}
             <p className="active">
-              {ask === 'change' ? 'パスです。ルールを変えますか？' : '続けてパスすると終局します'}
+              {ask === 'change' ? t('パスです。ルールを変えますか？') : t('続けてパスすると終局します')}
               <Clock left={clocks[state.turn]} byo={tc.byo} />
             </p>
             <div className="btn-row">
@@ -380,16 +387,16 @@ export function GameScreen(props: Props) {
                       </button>
                     ))}
                   <button className="btn" onClick={() => onTurn(PASS)}>
-                    変えない
+                    {t('変えない')}
                   </button>
                 </>
               ) : (
                 <>
                   <button className="btn" onClick={() => setAsk(null)}>
-                    戻る
+                    {t('戻る')}
                   </button>
                   <button className="btn gold" onClick={() => onTurn(PASS)}>
-                    終局する
+                    {t('終局する')}
                   </button>
                 </>
               )}
@@ -398,13 +405,23 @@ export function GameScreen(props: Props) {
         </div>
       )}
 
+      {dock && !ask && <div className="dock">{dock}</div>}
+
       <div className="area-near">{bar(near)}</div>
 
       {state.result && resultOpen && (
         <div className="backdrop late">
           <div className="panel sheet result">
             {winner && <img className="face" src={avatarSrc(players[winner].face)} alt="" />}
-            <h2>{!winner ? '引き分け' : me === null ? `${players[winner].name}の勝ち` : winner === me ? '勝ち' : '負け'}</h2>
+            <h2>
+              {!winner
+                ? t('引き分け')
+                : me === null
+                  ? t('{name}の勝ち', { name: nameOf(players[winner].name) })
+                  : winner === me
+                    ? t('勝ち')
+                    : t('負け')}
+            </h2>
             <p>
               {MODE_LABEL[state.result.mode]}・{REASON_LABEL[state.result.reason]}
             </p>
@@ -420,10 +437,10 @@ export function GameScreen(props: Props) {
             {children}
             <div className="btn-row">
               <button className="btn" onClick={() => setResultOpen(false)}>
-                盤面を見る
+                {t('盤面を見る')}
               </button>
               <button className="btn" onClick={onExit}>
-                トップへ
+                {t('トップへ')}
               </button>
             </div>
           </div>
@@ -435,12 +452,13 @@ export function GameScreen(props: Props) {
           <div className="panel sheet" onClick={(e) => e.stopPropagation()}>
             {sheet === 'menu' && (
               <>
-                <h2>メニュー</h2>
+                <h2>{t('メニュー')}</h2>
+                {menu}
                 <button className="item" onClick={onRules}>
-                  遊び方
+                  {t('遊び方')}
                 </button>
                 <button className="item" onClick={() => setSheet('log')}>
-                  棋譜
+                  {t('棋譜')}
                 </button>
                 <button
                   className="item"
@@ -451,51 +469,52 @@ export function GameScreen(props: Props) {
                     setSoundState(!sound);
                   }}
                 >
-                  効果音<b>{sound ? 'オン' : 'オフ'}</b>
+                  {t('効果音')}
+                  <b>{sound ? t('オン') : t('オフ')}</b>
                 </button>
                 {onExit && (
                   <button className="item" onClick={onExit}>
-                    トップに戻る
+                    {watch ? t('観戦をやめる') : t('トップに戻る')}
                   </button>
                 )}
               </>
             )}
             {sheet === 'resign' && (
               <>
-                <h2>{me === null ? `${players[mover].name}が投了しますか？` : '投了しますか？'}</h2>
+                <h2>{me === null ? t('{name}が投了しますか？', { name: nameOf(players[mover].name) }) : t('投了しますか？')}</h2>
                 <div className="btn-row">
                   <button className="btn" onClick={() => setSheet(null)}>
-                    続ける
+                    {t('続ける')}
                   </button>
                   <button className="btn red" onClick={() => onResign(me ?? mover)}>
-                    投了する
+                    {t('投了する')}
                   </button>
                 </div>
               </>
             )}
             {sheet === 'log' && (
               <>
-                <h2>棋譜</h2>
+                <h2>{t('棋譜')}</h2>
                 <ol className="log">
-                  {state.log.length === 0 && <li className="muted">まだ手がありません</li>}
+                  {state.log.length === 0 && <li className="muted">{t('まだ手がありません')}</li>}
                   {state.log.map((e) => (
                     <li key={e.ply}>
                       <span className="ply">{e.ply}</span>
                       <i className={`dot dot-${e.color}`} />
-                      <span>{e.text}</span>
-                      {e.flipped.length > 0 && <small>反転{e.flipped.length}</small>}
-                      {e.captured.length > 0 && <small>取{e.captured.length}</small>}
+                      <span>{t(e.text)}</span>
+                      {e.flipped.length > 0 && <small>{t('反転{n}', { n: e.flipped.length })}</small>}
+                      {e.captured.length > 0 && <small>{t('取{n}', { n: e.captured.length })}</small>}
                       {e.change && (
                         <em>
-                          {MODE_LABEL[e.change.to]}へ
-                          {e.change.removed.length > 0 ? `（${e.change.removed.length}個除去）` : ''}
+                          {t('{mode}へ', { mode: MODE_LABEL[e.change.to] })}
+                          {e.change.removed.length > 0 ? t('（{n}個除去）', { n: e.change.removed.length }) : ''}
                         </em>
                       )}
                     </li>
                   ))}
                 </ol>
                 <button className="btn" onClick={() => setSheet(null)}>
-                  閉じる
+                  {t('閉じる')}
                 </button>
               </>
             )}

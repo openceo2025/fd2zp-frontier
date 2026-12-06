@@ -5,6 +5,7 @@ import { HeroBoard } from '../components/HeroBoard';
 import { ModeIcon } from '../components/ModeIcon';
 import { useWakeLock } from '../wakeLock';
 import type { GameServer, Match, Wish } from './useServer';
+import { nameOf, t } from '../i18n';
 
 type Seek = Extract<Wish, { t: 'seek' }>;
 
@@ -16,20 +17,20 @@ export function WaitingScreen({ server, onCpu }: { server: GameServer; onCpu: (w
     <div className="page lobby">
       <HeroBoard />
       <section className="panel">
-        {match ? <Room match={match} /> : wish && ready ? <Seeking wish={wish} /> : <h1>サーバーにつないでいます</h1>}
+        {match ? <Room match={match} /> : wish && ready ? <Seeking wish={wish} /> : <h1>{t('サーバーにつないでいます')}</h1>}
       </section>
       {wish?.t === 'seek' && (
         <>
           <button className="btn" onClick={() => onCpu(wish)}>
-            待たずにCPUと対局する
+            {t('待たずにCPUと対局する')}
           </button>
           <button className="btn" onClick={() => server.enter({ ...wish, t: 'create' })}>
-            待たずに友だちを招待する
+            {t('待たずに友だちを招待する')}
           </button>
         </>
       )}
       <button className="btn" onClick={server.leave}>
-        やめる
+        {t('やめる')}
       </button>
     </div>
   );
@@ -38,7 +39,7 @@ export function WaitingScreen({ server, onCpu }: { server: GameServer; onCpu: (w
 function Seeking({ wish }: { wish: Wish }) {
   return (
     <>
-      <h1>{wish.t === 'seek' ? '相手を探しています' : '対局に入っています'}</h1>
+      <h1>{wish.t === 'seek' ? t('相手を探しています') : t('対局に入っています')}</h1>
       <div className="seeking">
         {MODES.map((m) => (
           <ModeIcon key={m} mode={m} />
@@ -63,13 +64,13 @@ function Room({ match: { code, me, players } }: { match: Match }) {
   const rival = players[opposite(me)];
   return (
     <>
-      <h1>{rival ? `${rival.name}がもどるのを待っています` : '友だちを待っています'}</h1>
-      <p>合言葉</p>
+      <h1>{rival ? t('{name}がもどるのを待っています', { name: nameOf(rival.name) }) : t('友だちを待っています')}</h1>
+      <p>{t('合言葉')}</p>
       <div className="code">{code}</div>
       <button className="btn gold" onClick={invite}>
-        {copied ? 'リンクをコピーしました' : '招待リンクを送る'}
+        {copied ? t('リンクをコピーしました') : t('招待リンクを送る')}
       </button>
-      <p>そろったら、コイントスで先手を決めます</p>
+      <p>{t('そろったら、コイントスで先手を決めます')}</p>
     </>
   );
 }

@@ -1,29 +1,33 @@
 import type { Color, EndReason, Kind, Mode } from '@three-rules/engine';
+import { t } from './i18n';
 
-export const MODE_LABEL: Record<Mode, string> = { chess: 'チェス', go: '囲碁', reversi: 'リバーシ' };
+// 言葉は読み込んだときに決まる（言葉を変えると読み込み直す）
+
+export const MODE_LABEL: Record<Mode, string> = { chess: t('チェス'), go: t('囲碁'), reversi: t('リバーシ') };
 
 export const KIND_LABEL: Record<Kind, string> = {
-  K: 'キング',
-  Q: 'クイーン',
-  R: 'ルーク',
-  B: 'ビショップ',
-  N: 'ナイト',
-  P: 'ポーン',
+  K: t('キング'),
+  Q: t('クイーン'),
+  R: t('ルーク'),
+  B: t('ビショップ'),
+  N: t('ナイト'),
+  P: t('ポーン'),
 };
 
-export const COLOR_LABEL: Record<Color, string> = { W: '白', B: '黒' };
+export const COLOR_LABEL: Record<Color, string> = { W: t('白'), B: t('黒') };
 
 export const REASON_LABEL: Record<EndReason, string> = {
-  kingCapture: 'キング捕獲',
-  checkmate: 'チェックメイト',
-  stalemate: 'ステイルメイト',
-  threefold: '同一局面3回',
-  fiftyMove: '50手ルール',
-  insufficientMaterial: '駒不足',
-  goScore: '中国式・面積計算',
-  reversiCount: '石数',
-  resign: '投了',
-  timeout: '時間切れ',
+  kingCapture: t('キング捕獲'),
+  checkmate: t('チェックメイト'),
+  stalemate: t('ステイルメイト'),
+  threefold: t('同一局面3回'),
+  fiftyMove: t('50手ルール'),
+  insufficientMaterial: t('駒不足'),
+  goScore: t('中国式・面積計算'),
+  reversiCount: t('石数'),
+  resign: t('投了|理由'),
+  timeout: t('時間切れ'),
+  agreement: t('合意'),
 };
 
 export function formatClock(ms: number): string {

@@ -8,7 +8,7 @@ export * from './name';
 export * from './tier';
 
 /** 通信形式かルールを変えたら増やす。古い画面を開いている人には、読み込み直してもらう */
-export const PROTOCOL_VERSION = 5;
+export const PROTOCOL_VERSION = 6;
 
 /** 持ち時間（ミリ秒） */
 export interface TimeControl {
@@ -52,6 +52,10 @@ export interface Account extends Profile {
   avatars: string[];
   /** 登録した人が、アカウント名を決めたか */
   named: boolean;
+  /** 運営の画面を開けるか */
+  admin: boolean;
+  /** 今シーズンの最高レーティング。今シーズンにレーティングの付く対局をしていなければ null */
+  peak: number | null;
 }
 /** 全員が持っているアバター */
 export const STARTER_AVATARS: readonly string[] = ['kaelhar', 'auralis', 'astra', 'noir', 'luna', 'kai'];
@@ -92,17 +96,93 @@ export interface Snapshot {
   running: boolean;
   /** 先手（いまは白の席）が最初のルールを選び終えるまでの残りミリ秒。選ぶ段階でなければ null */
   choose: number | null;
-  /** 盤上以外の理由での終局 */
-  ended: { reason: 'resign' | 'timeout'; loser: Color } | null;
+  /** 盤上以外の理由での終局。agreement（合意の引き分け）には負けた人がいない */
+  ended: Ended | null;
   peer: Peer;
 }
+
+export type Ended = { reason: 'resign' | 'timeout'; loser: Color } | { reason: 'agreement'; loser: null };
 
 export interface Peer {
   /** 相手の接続が切れているとき、相手の負けになるまでのミリ秒。つながっていれば null */
   away: number | null;
   /** 終局後、相手がもう一度指したがっているか */
   again: boolean;
+  /** 相手が引き分けを申し込んでいるか */
+  draw: boolean;
+  /** 自分の引き分けの申し込みが、相手の返事を待っているか */
+  offered: boolean;
 }
+
+/** 引き分けを申し込んだあと、次に申し込めるまでの手数 */
+export const DRAW_EVERY = 10;
+
+/** お問い合わせの種類 */
+export const CONTACT_KINDS = ['bug', 'name', 'delete', 'idea', 'other'] as const;
+export type ContactKind = (typeof CONTACT_KINDS)[number];
+export const CONTACT_MAX = 1000;
+/** 通報の理由 */
+export const REPORT_REASONS = ['name', 'stall', 'other'] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+/** 対局中に送れる決まった言葉。自由に書ける会話は、見張りきれないので置かない */
+export const PHRASES = [
+  'よろしくお願いします',
+  'ありがとうございました',
+  'いい手ですね',
+  '考え中です',
+  'またお願いします',
+] as const;
+
+/** ランキングの1行 */
+export interface RankRow {
+  rank: number;
+  name: string;
+  face: string;
+  rating: number;
+  games: number;
+}
+
+/** 観戦できる対局 */
+export interface LiveGame {
+  code: string;
+  players: Record<Color, Profile>;
+  rated: boolean;
+  tc: TimeControl;
+  turns: number;
+  mode: Mode;
+}
+
+/** 運営の画面で見るアカウント */
+export interface AdminPlayer {
+  id: number;
+  name: string;
+  kind: PlayerKind;
+  rating: number | null;
+  games: number;
+  named: boolean;
+  banned: boolean;
+  /** 途中で抜けた回数（24時間で消える） */
+  strikes: number;
+  /** 最後に来た時刻 */
+  seen: number;
+}
+export interface AdminData {
+  stats: { players: number; members: number; games: number; today: number; online: number; playing: number };
+  reports: { id: number; at: number; by: string; target: AdminPlayer; reason: ReportReason }[];
+  inquiries: { id: number; at: number; from: string; kind: ContactKind; body: string; reply: string }[];
+  errors: { at: number; message: string; where: string }[];
+  /** 名前で探したアカウント */
+  found: AdminPlayer[];
+  /** 選んだアカウントの対局 */
+  games: GameRecord[] | null;
+}
+export type AdminOp =
+  | { op: 'overview' }
+  | { op: 'find'; q: string }
+  | { op: 'games'; id: number }
+  | { op: 'rename'; id: number }
+  | { op: 'ban'; id: number; on: boolean }
+  | { op: 'done'; kind: 'report' | 'inquiry'; id: number };
 
 export type ClientMessage =
   /** つないだら最初に送る。アバターは、この端末で選んであるときだけ付ける */
@@ -127,6 +207,23 @@ export type ClientMessage =
   | { t: 'again' }
   /** 終わった対局の一覧。before より前のもの */
   | { t: 'games'; before?: number }
+  /** 引き分けを申し込む。相手が申し込んでいれば受ける */
+  | { t: 'draw' }
+  /** 相手の引き分けの申し込みを断る */
+  | { t: 'nodraw' }
+  /** 決まった言葉を送る。PHRASES の番号 */
+  | { t: 'say'; phrase: number }
+  /** いまの（終わった）対局の相手を通報する */
+  | { t: 'report'; reason: ReportReason }
+  | { t: 'contact'; kind: ContactKind; body: string; reply: string }
+  /** 自分のアカウントを消す */
+  | { t: 'delete' }
+  | { t: 'ranking' }
+  /** 観戦できる対局の一覧 */
+  | { t: 'live' }
+  /** 対局を観戦する。やめるときは leave */
+  | { t: 'watch'; code: string }
+  | ({ t: 'admin' } & AdminOp)
   | { t: 'ping' };
 
 export type ServerMessage =
@@ -143,15 +240,29 @@ export type ServerMessage =
   | { t: 'match'; color: Color; snap: Snapshot }
   /** n は何手目か（0始まり）。clocks は加算後の残り時間 */
   | ({ t: 'turn'; n: number; clocks: Clocks } & Turn)
-  /** 対局が終わった。me は更新後の自分 */
-  | { t: 'end'; ended: Snapshot['ended']; clocks: Clocks; me: Account }
+  /** 対局が終わった。me は更新後の自分（観戦では null） */
+  | { t: 'end'; ended: Snapshot['ended']; clocks: Clocks; me: Account | null }
+  /** 相手が決まった言葉を送った */
+  | { t: 'said'; color: Color; phrase: number }
+  /** 途中で抜けた対局が続いたので、left ミリ秒のあいだ相手を探せない */
+  | { t: 'penalty'; left: number }
+  /** お問い合わせ・通報の受け付け。だめなら理由 */
+  | { t: 'contacted'; error: string | null }
+  /** アカウントを消した。サーバーが接続を閉じる */
+  | { t: 'deleted' }
+  /** me は自分の順位（ランキングに入っていなければ null） */
+  | { t: 'ranking'; list: RankRow[]; me: number | null; season: number }
+  | { t: 'live'; list: LiveGame[] }
+  /** 観戦を始めた。この後、その対局の turn・peer・end が届く */
+  | { t: 'watch'; snap: Snapshot }
+  | ({ t: 'admin' } & AdminData)
   | ({ t: 'peer' } & Peer)
   /** 手が受け付けられなかった。snap で盤面を合わせ直す */
   | { t: 'reject'; message: string; snap: Snapshot }
   | { t: 'games'; list: GameRecord[]; more: boolean; tally: Tally }
   /** old: 画面が古い。replaced: 別の画面で開いた */
-  /** auth: ログインできなかった */
-  | { t: 'error'; code: 'old' | 'replaced' | 'room' | 'bad' | 'auth'; message: string }
+  /** auth: ログインできなかった。banned: 運営が止めたアカウント */
+  | { t: 'error'; code: 'old' | 'replaced' | 'room' | 'bad' | 'auth' | 'banned'; message: string }
   | { t: 'pong' };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -212,11 +323,51 @@ export function parseClientMessage(text: string): ClientMessage | null {
     }
     case 'games':
       return typeof v.before === 'number' ? { t: 'games', before: v.before } : { t: 'games' };
+    case 'say':
+      return isCount(v.phrase, PHRASES.length) ? { t: 'say', phrase: v.phrase } : null;
+    case 'report': {
+      const reason = REPORT_REASONS.find((r) => r === v.reason);
+      return reason ? { t: 'report', reason } : null;
+    }
+    case 'contact': {
+      const kind = CONTACT_KINDS.find((k) => k === v.kind);
+      return kind && isText(v.body, CONTACT_MAX) && isText(v.reply, 200)
+        ? { t: 'contact', kind, body: v.body, reply: v.reply }
+        : null;
+    }
+    case 'watch':
+      return isText(v.code, 12) ? { t: 'watch', code: v.code.toUpperCase() } : null;
+    case 'admin':
+      return parseAdmin(v);
     case 'leave':
     case 'resign':
     case 'again':
+    case 'draw':
+    case 'nodraw':
+    case 'delete':
+    case 'ranking':
+    case 'live':
     case 'ping':
       return { t: v.t };
+    default:
+      return null;
+  }
+}
+
+function parseAdmin(v: Record<string, unknown>): ClientMessage | null {
+  const id = Number.isInteger(v.id) && (v.id as number) > 0 ? (v.id as number) : null;
+  switch (v.op) {
+    case 'overview':
+      return { t: 'admin', op: 'overview' };
+    case 'find':
+      return isText(v.q, 40) ? { t: 'admin', op: 'find', q: v.q } : null;
+    case 'games':
+    case 'rename':
+      return id ? { t: 'admin', op: v.op, id } : null;
+    case 'ban':
+      return id && typeof v.on === 'boolean' ? { t: 'admin', op: 'ban', id, on: v.on } : null;
+    case 'done':
+      return id && (v.kind === 'report' || v.kind === 'inquiry') ? { t: 'admin', op: 'done', kind: v.kind, id } : null;
     default:
       return null;
   }

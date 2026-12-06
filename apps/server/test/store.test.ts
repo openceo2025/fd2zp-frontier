@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { FRESH, rate } from '../src/glicko';
+import { FRESH, REST_PERIOD, rate, rest } from '../src/glicko';
+import { seasonOf, seasonSpan } from '@three-rules/protocol';
 import { Store } from '../src/store';
 
 test('レーティング（Glicko-2）: 初めは大きく動き、強い相手に勝つほど上がる', () => {
@@ -78,4 +79,72 @@ test('レーティングは登録した人どうしの対局で動き、対局�
   const rest = s.games(a, first.list.at(-1)!.at);
   expect([first.list.length, rest.list.length, rest.more]).toEqual([20, 5, false]);
   expect(rest.list.at(-1)!.at).toBeLessThan(rest.list[0]!.at);
+});
+
+/** 時刻を進められる Store と、登録した2人 */
+function pair() {
+  let time = Date.UTC(2026, 11, 10);
+  const s = new Store(':memory:', { now: () => time });
+  const [a, b] = ['a', 'b'].map((x) => {
+    const id = s.login(x.repeat(32));
+    s.linkGoogle(id, x.repeat(32), `g${x}`);
+    s.setName(id, `${x}さん`);
+    return id;
+  }) as [number, number];
+  const finish = (winner: 'W' | 'B') => {
+    const players = { W: s.profile(a), B: s.profile(b) };
+    s.finish({ W: a, B: b }, { modes: ['go'], turns: [], players, result: { winner, reason: 'goScore', mode: 'go' } }, true);
+    time += 60_000;
+  };
+  return { s, a, b, finish, later: (ms: number) => (time += ms) };
+}
+
+test('対局しない期間が長いほど、レーティングの確からしさが広がる', () => {
+  const me = { r: 1700, rd: 60, vol: 0.06, rated_at: 1 };
+  expect(rest(me, 1 + REST_PERIOD - 1).rd).toBeCloseTo(60, 9);
+  const year = rest(me, 1 + 52 * REST_PERIOD).rd;
+  expect(year).toBeGreaterThan(60);
+  expect(year).toBeLessThan(350);
+  expect(rest({ ...me, rated_at: 0 }, 1e12).rd).toBeCloseTo(60, 9);
+});
+
+test('シーズンは2026年12月から3か月ごとで、シーズンの最高は認定戦のあとから残る', () => {
+  expect(seasonOf(Date.UTC(2026, 11, 1))).toBe(1);
+  expect(seasonOf(Date.UTC(2027, 1, 27))).toBe(1);
+  expect(seasonOf(Date.UTC(2027, 2, 1))).toBe(2);
+  expect(seasonSpan(2)).toEqual({ from: { year: 2027, month: 3 }, to: { year: 2027, month: 5 } });
+  const { s, a, finish } = pair();
+  finish('W');
+  expect(s.account(a).peak).toBeNull();
+  for (let i = 0; i < 4; i++) finish('W');
+  expect(s.account(a).peak).toBe(s.profile(a).rating);
+  const top = s.account(a).peak!;
+  finish('B');
+  expect(s.account(a).peak).toBe(top);
+});
+
+test('ランキングは認定戦を終えた人を、レーティングの高い順に並べる', () => {
+  const { s, a, b, finish } = pair();
+  for (let i = 0; i < 3; i++) finish('W');
+  expect(s.ranking(a)).toMatchObject({ list: [], me: null, season: 1 });
+  for (let i = 0; i < 4; i++) finish('W');
+  const { list, me } = s.ranking(b);
+  expect(list.map((r) => [r.rank, r.name])).toEqual([
+    [1, 'aさん'],
+    [2, 'bさん'],
+  ]);
+  expect(me).toBe(2);
+  s.setBanned(a, true);
+  expect(s.ranking(b).list.map((r) => r.name)).toEqual(['bさん']);
+});
+
+test('途中で抜けた回数が3回に届くと待たせ、24時間たつと数え直す', () => {
+  const { s, a, later } = pair();
+  expect([s.strike(a), s.strike(a)]).toEqual([0, 0]);
+  expect(s.strike(a)).toBe(5 * 60_000);
+  expect(s.strike(a)).toBe(10 * 60_000);
+  expect(s.waitLeft(a)).toBe(10 * 60_000);
+  later(25 * 3_600_000);
+  expect(s.waitLeft(a)).toBe(0);
+  expect(s.strike(a)).toBe(0);
 });

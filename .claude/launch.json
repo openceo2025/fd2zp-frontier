@@ -4,23 +4,21 @@
     {
       "name": "web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
+      "runtimeArgs": ["run", "dev"],
       "port": 5180
     },
     {
       "name": "report",
       "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "5181",
-        "--directory",
-        "ai/reports"
-      ],
+      "runtimeArgs": ["-m", "http.server", "5181", "--directory", "ai/reports"],
       "port": 5181
+    },
+    {
+      "name": "server",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:server"],
+      "port": 8790,
+      "url": "http://localhost:8790"
     }
   ]
 }

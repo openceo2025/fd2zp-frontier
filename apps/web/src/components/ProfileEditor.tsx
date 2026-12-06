@@ -1,6 +1,7 @@
 import type { Account } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
 import { DEFAULT_PROFILES, type Seat } from '../profile';
+import { t } from '../i18n';
 
 interface Props {
   seat: Seat;
@@ -17,7 +18,7 @@ export function ProfileEditor({ seat, profile, onChange, nameEditable = true }: 
       <img className="face" src={avatarSrc(profile.face)} alt="" />
       {nameEditable && (
         <label>
-          名前
+          {t('名前')}
           <input
             value={profile.name}
             maxLength={12}
@@ -27,15 +28,15 @@ export function ProfileEditor({ seat, profile, onChange, nameEditable = true }: 
           />
         </label>
       )}
-      <h2 className="rule-line">持っているアバター</h2>
-      <div className="face-grid" role="radiogroup" aria-label="アバター">
+      <h2 className="rule-line">{t('持っているアバター')}</h2>
+      <div className="face-grid" role="radiogroup" aria-label={t('アバター')}>
         {profile.avatars.map((id, i) => (
           <button
             type="button"
             key={id}
             role="radio"
             aria-checked={profile.face === id}
-            aria-label={`アバター${i + 1}`}
+            aria-label={t('アバター{n}', { n: i + 1 })}
             onClick={() => onChange({ ...profile, face: id })}
           >
             <img className={`face${profile.face === id ? ' on' : ''}`} src={avatarSrc(id)} alt="" />

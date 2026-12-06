@@ -9,7 +9,8 @@ import { useSaveRecord } from '../records';
 import { GameScreen } from './GameScreen';
 import { Opening, TOSS_MS } from './Opening';
 import { FLIP_MS } from './TileFlip';
-import { think } from './cpu';
+import { loadCpuLevel, think } from './cpu';
+import { t } from '../i18n';
 
 /** CPUが指すまでの間。自分の指した手を見る時間をとる */
 const CPU_MS = 800;
@@ -50,8 +51,19 @@ export function LocalGame(props: Props) {
   return <Play {...props} start={start} near={resume?.near ?? (nearFirst ? first : opposite(first))} far={far} />;
 }
 
-function Play({ start, near, far, tc, cpu, resume, profiles, onRestart, ...rest }: Props & { start: Mode; near: Color; far: Profile }) {
+function Play({
+  start,
+  near,
+  far,
+  tc,
+  cpu,
+  resume,
+  profiles,
+  onRestart,
+  ...rest
+}: Props & { start: Mode; near: Color; far: Profile }) {
   const [state, setState] = useState<GameState>(() => resume?.game ?? newGame(start));
+  const [level] = useState(loadCpuLevel);
   const [clocks, setClocks] = useState<Record<Color, number>>(resume?.clocks ?? { W: tc.base, B: tc.base });
   const over = state.stage === 'over';
 
@@ -94,8 +106,8 @@ function Play({ start, near, far, tc, cpu, resume, profiles, onRestart, ...rest 
     const last = state.log.at(-1);
     const id = setTimeout(
       () => {
-        const t = think(state);
-        play(t.move, t.change);
+        const turn = think(state, level);
+        play(turn.move, turn.change);
       },
       !last ? INTRO_MS : CPU_MS + (last.change ? FLIP_MS : 0) + (state.log.length === CHANGE_FROM - 1 ? UNLOCK_MS : 0),
     );
@@ -117,7 +129,7 @@ function Play({ start, near, far, tc, cpu, resume, profiles, onRestart, ...rest 
       {...rest}
     >
       <button className="btn gold" onClick={onRestart}>
-        もう一度
+        {t('もう一度')}
       </button>
     </GameScreen>
   );

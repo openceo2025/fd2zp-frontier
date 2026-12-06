@@ -1,0 +1,56 @@
+/* 利用規約とプライバシーポリシーのページ。ゲームと同じ紺と金で、読みやすさを優先する */
+:root {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: #070d1c;
+  color: #f1e8d3;
+  font:
+    16px/1.85 'Hiragino Mincho ProN',
+    'Yu Mincho',
+    'Noto Serif JP',
+    serif;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  color: #dcbb7c;
+}
+h2 {
+  margin: 32px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #a27c4266;
+  font-size: 19px;
+  color: #dcbb7c;
+}
+p,
+li {
+  margin: 6px 0;
+}
+ul,
+ol {
+  padding-left: 1.4em;
+}
+a {
+  color: #dcbb7c;
+}
+.date,
+.lang {
+  font-size: 14px;
+  color: #a9a58f;
+}
+.lang {
+  margin-bottom: 20px;
+}
+hr {
+  margin: 56px 0 32px;
+  border: 0;
+  border-top: 1px solid #a27c4288;
+}

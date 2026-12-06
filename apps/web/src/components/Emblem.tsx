@@ -1,5 +1,6 @@
-import type { Profile, TierId } from '@three-rules/protocol';
+import type { Profile, Tier, TierId, TierInfo } from '@three-rules/protocol';
 import { PLACEMENT_GAMES, tierOf } from '@three-rules/protocol';
+import { getLang, t } from '../i18n';
 
 /** クラスの色: 地、明るい面、線 */
 const COLORS: Record<TierId, [string, string, string]> = {
@@ -64,13 +65,25 @@ export function Emblem({ tier, className = 'emblem' }: { tier: TierId; className
 /** 名前の横に出す印。クラス、認定戦、ゲスト、CPU */
 export function Badge({ profile }: { profile: Profile }) {
   if (profile.kind === 'cpu') return <span className="rank">CPU</span>;
-  if (profile.kind !== 'member' || profile.rating === null) return <span className="rank">ゲスト</span>;
-  if (profile.games < PLACEMENT_GAMES) return <span className="rank">認定戦 {profile.games}/{PLACEMENT_GAMES}</span>;
+  if (profile.kind !== 'member' || profile.rating === null) return <span className="rank">{t('ゲスト')}</span>;
+  if (profile.games < PLACEMENT_GAMES) {
+    return (
+      <span className="rank">
+        {t('認定戦')} {profile.games}/{PLACEMENT_GAMES}
+      </span>
+    );
+  }
   const tier = tierOf(profile.rating);
   return (
     <span className="tier">
       <Emblem tier={tier.id} />
-      {tier.label}
+      {tierLabel(tier)}
     </span>
   );
 }
+
+/** 「ゴールド II」。英語の画面では「Gold II」 */
+export const tierLabel = (tier: Tier): string =>
+  getLang() === 'en' ? [tier.en, tier.division].filter(Boolean).join(' ') : tier.label;
+/** クラスの名前だけ（段なし） */
+export const tierName = (tier: TierInfo): string => (getLang() === 'en' ? tier.en : tier.name);

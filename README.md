@@ -52,8 +52,15 @@ Git Bash で `bash deploy/deploy.sh` を実行する。テスト、ビルド、�
 - アカウントと対局は、VPS の `/var/lib/frontier/frontier.db` にある。毎日 `/var/backups/frontier/` に控えを取り、1週間分を残す。
 - 記録は `journalctl -u frontier` と `/var/log/nginx/frontier.access.log` で見る。
 - Googleでのログインには、VPS の `/etc/frontier/env` に `GOOGLE_CLIENT_ID=…` を書く（秘密の値ではない）。Google Cloud の OAuth クライアント（ウェブ アプリケーション）で、承認済みの JavaScript 生成元に `https://play.mind-atlas.org` を入れたもの。書き換えたら `systemctl restart frontier`。
+- 運営の画面（通報・問い合わせ・アカウントを探す・名前を戻す・止める・画面のエラー）を開ける人は、同じ `/etc/frontier/env` の `ADMIN_GOOGLE=…` に Google のアカウント番号（sub）をカンマ区切りで書く。番号は、その人がログインしたあと VPS で `node --disable-warning=ExperimentalWarning /opt/frontier/current/deploy/members.mjs` を実行すると、アカウント名と並んで出る。
+- mind-atlas.org の DNS（ムームードメインのムームーDNS、カスタム設定の設定2）にある `google-site-verification=…` の TXT は消さない。Google Search Console での持ち主確認と、Googleのログイン画面にアプリ名を出すブランディング確認に使っている（2026-12-06 に足した）。アプリ名・ホームページ・利用規約・プライバシーポリシーの URL を Google Auth Platform で変えると、確認をやり直すことになる。
+- ソースの控えは、GitHub の非公開リポジトリ `openceo2025/fd2zp-frontier` にも置く。コミットしたら `git push` する。
+- 安全のための応答ヘッダー（HSTS、Content-Security-Policy など）は `deploy/headers.conf`。外から読み込むものを増やすときは、ここも直す。
+- 利用規約とプライバシーポリシーは `apps/web/public/terms.html` と `privacy.html`（日本語と英語）。集める情報や外部のサービスを変えたら書き直す。
+- VPS の cron（`deploy/frontier.cron`）が2分ごとに対局サーバーを確かめ、固まっていたら起動し直す。
+- VPS の外からの見張りと控えのコピーは、手元の Windows で動かす `ops/watch.ps1`。1時間ごとに https://play.mind-atlas.org/health を確かめて止まっていれば Windows の通知を出し、その日の控えを `%USERPROFILE%\FD2ZP-backups` にコピーして30日分を残す。タスク スケジューラへの登録は `powershell -ExecutionPolicy Bypass -File ops\install-watch.ps1`（解除は `-Remove`）。PC が動いているあいだしか見張れない。
 
-## 現在できること（v0.7）
+## 現在できること（v0.8）
 
 - 登録なしのオンライン対戦（ゲスト）と、Googleでの登録（アカウント名、クラスとレーティング）。相手を探すか、合言葉や招待リンクで友だちと対局する。切断しても戻れる
 - 持ち時間3種類（10分＋秒読み30秒、5分＋1手5秒追加、3分切れ負け）
@@ -63,8 +70,13 @@ Git Bash で `bash deploy/deploy.sh` を実行する。テスト、ビルド、�
 - アバターの設定
 - ルールチェンジ（1人1回、20手目から。着手前に予約 → 着手と同時に変更。盤のマスが裏返って切り替わる）
 - 囲碁・リバーシでの駒種選択、リバーシの自動パス、移行チェスの禁止事項、昇格選択
+- 相手探しはレーティングの近い人から。同じ回線どうしや同じ2人の続けての対局はレーティングを動かさない。途中で抜けるのが続く人は相手探しを待たせる
+- シーズンとランキング、引き分けの申し込み、決まったひとこと、観戦
+- 通報、お問い合わせ、アカウントの削除、運営の画面
+- CPUの強さ選び（3段階）、チュートリアル、英語の画面
+- 利用規約とプライバシーポリシー
 
-まだないもの: CPUの強さ選び、大会、広告、Steam/Android のパッケージング。
+まだないもの: 大会、広告、友だち登録、Steam/Android のパッケージング。
 
 ## 資料
 

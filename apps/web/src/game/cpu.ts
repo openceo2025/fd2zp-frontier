@@ -20,11 +20,41 @@ import {
 } from '@three-rules/engine';
 import type { Turn } from '@three-rules/protocol';
 
-/** 読む手数。チェスは、駒の取り合いをさらに EXCHANGE 手まで読む */
-const DEPTH: Record<Mode, number> = { chess: 2, go: 2, reversi: 3 };
+/** CPUの強さ。やさしいは浅く読んで、ときどき良くない手も指す。つよいは深く、長く読む */
+export const CPU_LEVELS = ['easy', 'normal', 'hard'] as const;
+export type CpuLevel = (typeof CPU_LEVELS)[number];
+const LEVEL_KEY = 'three-rules.cpu';
+export function loadCpuLevel(): CpuLevel {
+  try {
+    const v = localStorage.getItem(LEVEL_KEY);
+    return CPU_LEVELS.find((l) => l === v) ?? 'normal';
+  } catch {
+    return 'normal';
+  }
+}
+export function saveCpuLevel(level: CpuLevel): void {
+  try {
+    localStorage.setItem(LEVEL_KEY, level);
+  } catch {
+    // 開いているあいだだけ
+  }
+}
+
+interface Strength {
+  /** 読む手数 */
+  depth: Record<Mode, number>;
+  /** 考える時間の上限（ミリ秒）。遅い端末では、有望な手だけを読む */
+  limit: number;
+  /** 手の良し悪しに混ぜる揺らぎ。大きいほど、良くない手も選ぶ */
+  noise: number;
+}
+const STRENGTH: Record<CpuLevel, Strength> = {
+  easy: { depth: { chess: 1, go: 1, reversi: 1 }, limit: 150, noise: 0.6 },
+  normal: { depth: { chess: 2, go: 2, reversi: 3 }, limit: 300, noise: 0.03 },
+  hard: { depth: { chess: 3, go: 2, reversi: 4 }, limit: 900, noise: 0.01 },
+};
+/** チェスは、駒の取り合いをさらに EXCHANGE 手まで読む */
 const EXCHANGE = 5;
-/** 考える時間の上限（ミリ秒）。遅い端末では、有望な手だけを読む */
-const LIMIT = 300;
 /** ルールチェンジは1回しか使えないので、形勢がこれだけ良くなるときに使う。時期を読まれないように、手ごとに変える */
 const worth = () => 0.2 + Math.random() * 0.8;
 
@@ -33,7 +63,7 @@ const NEAR = squares.map(neighbors4);
 /** 盤の端からの近さ。端が0、中央が3 */
 const CENTER = squares.map((s) => 3.5 - Math.max(Math.abs(fileOf(s) - 3.5), Math.abs(rankOf(s) - 3.5)));
 
-const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!;
+const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!;
 
 // ------------------------------------------------ 形勢（白から見た点）
 
@@ -91,9 +121,7 @@ function reversiScore({ board }: GameState): number {
 }
 
 /** 石の影響は、1マス離れるごとに弱まる */
-const PULL = squares.map((a) =>
-  squares.map((b) => 0.4 ** (Math.abs(fileOf(a) - fileOf(b)) + Math.abs(rankOf(a) - rankOf(b)))),
-);
+const PULL = squares.map((a) => squares.map((b) => 0.4 ** (Math.abs(fileOf(a) - fileOf(b)) + Math.abs(rankOf(a) - rankOf(b)))));
 
 function goScore({ board, turn }: GameState): number {
   const stones: Square[] = [];
@@ -193,8 +221,9 @@ const reply = (next: GameState, s: GameState, depth: number, alpha: number, beta
   next.turn === s.turn ? judge(next) : -search(next, depth, -beta, -alpha);
 
 /** 次の一手を決める */
-export function think(s: GameState): Turn {
-  until = performance.now() + LIMIT;
+export function think(s: GameState, level: CpuLevel = 'normal'): Turn {
+  const { depth, limit, noise } = STRENGTH[level];
+  until = performance.now() + limit;
   // 囲碁で、パスすれば勝ちのとき
   if (canPass(s) && applyMove(s, { type: 'pass' }).result?.winner === s.turn) return { move: { type: 'pass' } };
   // あとでチェスになるかもしれないうちは、いろいろな駒を置く
@@ -203,7 +232,7 @@ export function think(s: GameState): Turn {
   const list = moves(s, kind)
     .map((move) => {
       const next = applyMove(settle(s), move);
-      return { move, next, rough: reply(next, s, 0, -2, 2) + Math.random() * 0.03 };
+      return { move, next, rough: reply(next, s, 0, -2, 2) + Math.random() * noise };
     })
     .sort((a, b) => b.rough - a.rough);
 
@@ -216,7 +245,7 @@ export function think(s: GameState): Turn {
   };
   for (const { move, next } of list) {
     // 囲碁では、打っても良くならなければパスする
-    consider({ move }, reply(next, s, DEPTH[s.mode] - 1, best, 2) + (move.type === 'pass' ? 0.01 : 0));
+    consider({ move }, reply(next, s, depth[s.mode] - 1, best, 2) + (move.type === 'pass' ? 0.01 : 0) + Math.random() * noise);
   }
   if (!canChange(s)) return turn;
   const now = applyMove(s, turn.move);
@@ -226,7 +255,11 @@ export function think(s: GameState): Turn {
     const after = applyMove(s, move);
     if (after.result) continue;
     for (const { mode, available } of changeOptions(after, s.turn)) {
-      if (available) consider({ move, change: mode }, reply(settle(switchMode(after, mode)), s, DEPTH[mode] - 1, best, 2));
+      if (available)
+        consider(
+          { move, change: mode },
+          reply(settle(switchMode(after, mode)), s, depth[mode] - 1, best, 2) + Math.random() * noise,
+        );
     }
   }
   return turn;

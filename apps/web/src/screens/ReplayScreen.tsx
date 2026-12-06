@@ -6,6 +6,7 @@ import { ModeTrail } from '../game/Controls';
 import { PlayerBar, changeState } from '../game/PlayerBar';
 import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
 import { replay } from '../records';
+import { t } from '../i18n';
 
 const NONE: ReadonlySet<number> = new Set();
 
@@ -35,17 +36,17 @@ export function ReplayScreen({ record, onBack }: { record: GameRecord; onBack: (
       <div className="area-actions">
         <ModeTrail state={state} />
         <p className="replay-move" aria-live="polite">
-          {move ? `${n}手目 ${move.text}` : '開始'}
+          {move ? `${t('{n}手目', { n })} ${t(move.text)}` : t('開始')}
           <small>
             {move?.change
-              ? `${MODE_LABEL[move.change.to]}に変更`
+              ? t('{mode}に変更', { mode: MODE_LABEL[move.change.to] })
               : n === last
-                ? `${result.winner ? `${COLOR_LABEL[result.winner]}の勝ち` : '引き分け'}・${REASON_LABEL[result.reason]}`
+                ? `${result.winner ? t('{color}の勝ち', { color: COLOR_LABEL[result.winner] }) : t('引き分け')}・${REASON_LABEL[result.reason]}`
                 : MODE_LABEL[state.mode]}
           </small>
         </p>
         <button className="pass" onClick={onBack}>
-          閉じる
+          {t('閉じる')}
         </button>
       </div>
       <div className="area-board">
@@ -58,17 +59,17 @@ export function ReplayScreen({ record, onBack }: { record: GameRecord; onBack: (
         />
       </div>
       <div className="area-tray replay-keys">
-        <button className="btn" disabled={n === 0} onClick={() => go(0)} aria-label="最初へ">
+        <button className="btn" disabled={n === 0} onClick={() => go(0)} aria-label={t('最初へ')}>
           ≪
         </button>
-        <button className="btn" disabled={n === 0} onClick={() => go(n - 1)} aria-label="1手戻る">
+        <button className="btn" disabled={n === 0} onClick={() => go(n - 1)} aria-label={t('1手戻る')}>
           ＜
         </button>
-        <input type="range" min={0} max={last} value={n} onChange={(e) => go(Number(e.target.value))} aria-label="手数" />
-        <button className="btn" disabled={n === last} onClick={() => go(n + 1)} aria-label="1手進む">
+        <input type="range" min={0} max={last} value={n} onChange={(e) => go(Number(e.target.value))} aria-label={t('手数')} />
+        <button className="btn" disabled={n === last} onClick={() => go(n + 1)} aria-label={t('1手進む')}>
           ＞
         </button>
-        <button className="btn" disabled={n === last} onClick={() => go(last)} aria-label="最後へ">
+        <button className="btn" disabled={n === last} onClick={() => go(last)} aria-label={t('最後へ')}>
           ≫
         </button>
       </div>

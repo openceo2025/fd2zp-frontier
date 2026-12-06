@@ -499,3 +499,9 @@ export function loseOnTime(s: GameState, color: Color): GameState {
   if (s.stage === 'over') throw new RuleError('gameOver', '対局は終了しています');
   return { ...s, stage: 'over', result: { winner: opposite(color), reason: 'timeout', mode: s.mode } };
 }
+
+/** 両者の合意で引き分けにする（オンライン対局の申し込み） */
+export function agreeDraw(s: GameState): GameState {
+  if (s.stage === 'over') throw new RuleError('gameOver', '対局は終了しています');
+  return { ...s, stage: 'over', result: { winner: null, reason: 'agreement', mode: s.mode } };
+}

@@ -1,7 +1,7 @@
 // 1対局分の盤面と時計。通信も実時間も持たず、現在時刻は引数で受け取る（テストできるように）。
 
 import type { Color, GameState, Mode } from '@three-rules/engine';
-import { RuleError, loseOnTime, newGame, playTurn, resign } from '@three-rules/engine';
+import { RuleError, agreeDraw, loseOnTime, newGame, playTurn, resign } from '@three-rules/engine';
 import type { Clocks, Snapshot, TimeControl, Turn } from '@three-rules/protocol';
 import { clockAfterTurn, outOfTime } from '@three-rules/protocol';
 
@@ -87,6 +87,16 @@ export class Room {
     this.clocks[this.state.turn] = this.remaining(now);
     this.state = resign(this.state, color);
     this.ended = { reason: 'resign', loser: color };
+    this.since = null;
+    return true;
+  }
+
+  /** 合意の引き分けにする */
+  draw(now: number): boolean {
+    if (this.since === null) return false;
+    this.clocks[this.state.turn] = this.remaining(now);
+    this.state = agreeDraw(this.state);
+    this.ended = { reason: 'agreement', loser: null };
     this.since = null;
     return true;
   }

@@ -58,3 +58,17 @@ export function rate(me: Glicko, rival: Glicko, score: number): Glicko {
   const muNew = mu + phiNew ** 2 * g * (score - e);
   return { r: muNew * SCALE + 1500, rd: Math.max(MIN_RD, Math.min(350, phiNew * SCALE)), vol };
 }
+
+/** 休んだ期間の区切り。1週間対局しないごとに、確からしさを1期間分広げる */
+export const REST_PERIOD = 7 * 86_400_000;
+
+/**
+ * Glicko-2 で、対局しなかった期間の分だけ確からしさを広げる（φ' = √(φ² + σ²) を期間の数だけ）。
+ * 長く休んだ人は、戻ってからの数局で大きく動く
+ */
+export function rest<T extends Glicko & { rated_at: number }>(me: T, now: number): Glicko {
+  const periods = me.rated_at > 0 ? Math.floor((now - me.rated_at) / REST_PERIOD) : 0;
+  const phi = me.rd / SCALE;
+  const rd = Math.min(350, Math.sqrt(phi ** 2 + periods * me.vol ** 2) * SCALE);
+  return { r: me.r, rd, vol: me.vol };
+}

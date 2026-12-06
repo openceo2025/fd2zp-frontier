@@ -1,21 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Account, Profile } from '@three-rules/protocol';
 import { STARTER_AVATARS } from '@three-rules/protocol';
+import { t } from './i18n';
 
 /** me は自分、guest は1台で2人対戦するときの、画面の奥に座る人 */
 export type Seat = 'me' | 'guest';
 export type Profiles = Record<Seat, Account>;
 
 const KEY = 'three-rules.profiles';
-const START = { kind: 'guest' as const, rating: null, games: 0, named: false, avatars: [...STARTER_AVATARS] };
+const START = {
+  kind: 'guest' as const,
+  rating: null,
+  games: 0,
+  named: false,
+  admin: false,
+  peak: null,
+  avatars: [...STARTER_AVATARS],
+};
 export const DEFAULT_PROFILES: Profiles = {
-  me: { name: 'プレイヤー1', face: 'kaelhar', ...START },
-  guest: { name: 'プレイヤー2', face: 'auralis', ...START },
+  me: { name: t('プレイヤー1'), face: 'kaelhar', ...START },
+  guest: { name: t('プレイヤー2'), face: 'auralis', ...START },
 };
 
 /** 対戦相手になるCPU。自分と違う顔にする */
 export const cpuProfile = (me: Profile): Profile => ({
-  name: 'コンピューター',
+  name: t('コンピューター'),
   face: me.face === 'astra' ? 'noir' : 'astra',
   kind: 'cpu',
   rating: null,

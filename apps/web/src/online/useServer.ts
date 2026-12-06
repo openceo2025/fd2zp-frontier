@@ -8,13 +8,13 @@ import type { Account, ClientMessage, Clocks, Peer, ServerMessage, Snapshot } fr
 import { PROTOCOL_VERSION, clockAfterTurn } from '@three-rules/protocol';
 import { DEFAULT_PROFILES } from '../profile';
 
-/** 対局サーバーにつなげる環境か（アーティファクト版では外部通信ができない） */
+/** 対局サーバーにつなげる環境か（VITE_ONLINE=off で作ると、端末の中だけで遊ぶ版になる） */
 export const ONLINE = import.meta.env.VITE_ONLINE !== 'off';
 
 /** 対局に入りたいという希望。つながりしだい送り、つなぎ直したら送り直す */
 export type Wish = Extract<ClientMessage, { t: 'seek' | 'create' | 'join' }>;
 
-export interface Match extends Pick<Snapshot, 'code' | 'tc' | 'players' | 'rated' | 'running'> {
+export interface Match extends Pick<Snapshot, 'code' | 'tc' | 'players' | 'rated' | 'running' | 'choose'> {
   me: Color;
   state: GameState;
   /** サーバーが確定した手数 + 自分が先に反映した手数 */
@@ -64,9 +64,9 @@ const ending = (s: GameState, e: Snapshot['ended']): GameState =>
 
 function fromSnapshot(me: Color, s: Snapshot, after: Account | null = null): Match {
   const at = performance.now();
-  const { code, tc, players, rated, running, clocks, peer, turns } = s;
+  const { code, tc, players, rated, running, choose, clocks, peer, turns } = s;
   const state = turns.reduce((x, t) => playTurn(x, t.move, t.change), newGame(s.start));
-  return { code, tc, players, rated, running, me, state: ending(state, s.ended), turns: turns.length, clocks, at, peer, peerAt: at, after };
+  return { code, tc, players, rated, running, choose, me, state: ending(state, s.ended), turns: turns.length, clocks, at, peer, peerAt: at, after };
 }
 
 export function useServer(me: Account, onAccount: (me: Account) => void) {
@@ -76,10 +76,14 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
   const [games, setGames] = useState<Games | null>(null);
   const [waiting, setWaiting] = useState<number[]>([]);
   const [error, setError] = useState<ServerError | null>(null);
+  /** ログインに使う Google のクライアントID。用意されていなければ null */
+  const [googleId, setGoogleId] = useState<string | null>(null);
+  /** アカウント名の申し込みへの、最後の返事 */
+  const [named, setNamed] = useState<{ error: string | null } | null>(null);
 
   // 接続の処理から、いつも最新の値を見る
   const latest = useRef({ me, onAccount, wish, busy: false });
-  latest.current = { me, onAccount, wish, busy: !!wish || !!match?.running };
+  latest.current = { me, onAccount, wish, busy: !!wish || !!match?.running || (match?.choose ?? null) !== null };
   const sock = useRef<WebSocket | null>(null);
   const send = (m: ClientMessage) => {
     if (sock.current?.readyState === WebSocket.OPEN) sock.current.send(JSON.stringify(m));
@@ -91,6 +95,7 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
       case 'welcome':
         setReady(true);
         setWaiting(m.waiting);
+        setGoogleId(m.google);
         latest.current.onAccount(m.me);
         if (m.game) {
           setWish(null);
@@ -120,6 +125,13 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
       case 'games':
         // 新しい順。続きを読んだときは後ろにつなぎ、読み直したときは入れ替える
         return setGames((g) => ({ ...m, list: [...(g?.list ?? []).filter((r) => r.at > (m.list[0]?.at ?? 0)), ...m.list] }));
+      case 'account':
+        return latest.current.onAccount(m.me);
+      case 'named':
+        return setNamed({ error: m.error });
+      case 'switched':
+        // サーバーが接続を閉じる。つなぎ直すと、前に登録したアカウントで入る
+        return;
       case 'waiting':
         return setWaiting(m.waiting);
       case 'error':
@@ -149,9 +161,8 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
         const ws = new WebSocket(new URL('ws', location.href.replace(/^http/, 'ws')));
         sock.current = ws;
         ws.onopen = () => {
-          const { name, face } = latest.current.me;
-          const named = name !== DEFAULT_PROFILES.me.name || face !== DEFAULT_PROFILES.me.face;
-          send({ t: 'hello', v: PROTOCOL_VERSION, key, ...(named && { name, face }) });
+          const { face } = latest.current.me;
+          send({ t: 'hello', v: PROTOCOL_VERSION, key, ...(face !== DEFAULT_PROFILES.me.face && { face }) });
         };
         ws.onmessage = (e) => {
           const m = JSON.parse(String(e.data)) as ServerMessage;
@@ -205,13 +216,10 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
     };
   }, []);
 
-  // 名前を打ち終わってから送る
-  const { name, face } = me;
+  const { face } = me;
   useEffect(() => {
-    if (!ready) return;
-    const t = setTimeout(() => send({ t: 'profile', name, face }), 600);
-    return () => clearTimeout(t);
-  }, [ready, name, face]);
+    if (ready) send({ t: 'profile', face });
+  }, [ready, face]);
 
   return {
     /** サーバーとつながっているか */
@@ -223,6 +231,22 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
     waiting,
     error,
     closeError: () => setError(null),
+    googleId,
+    named,
+    /** Googleから受け取ったトークンでログインする */
+    signIn: (credential: string) => send({ t: 'google', credential }),
+    setName: (name: string) => send({ t: 'name', name }),
+    /** ログアウトする。この端末は新しいゲストになる */
+    signOut: async () => {
+      const r = await fetch('key', { method: 'POST', body: 'new' });
+      if (!r.ok) return;
+      try {
+        localStorage.setItem(KEY, await r.text());
+      } catch {
+        // Cookieの控えだけで足りる
+      }
+      location.reload();
+    },
     enter: (w: Wish) => {
       setMatch(null);
       setWish(w);
@@ -234,6 +258,8 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
       setWish(null);
       send({ t: 'leave' });
     },
+    /** 先手が最初のルールを選ぶ */
+    choose: (start: Mode) => send({ t: 'choose', start }),
     turn: (move: Move, change?: Mode) => {
       if (!ready || !match?.running) return;
       const at = performance.now();

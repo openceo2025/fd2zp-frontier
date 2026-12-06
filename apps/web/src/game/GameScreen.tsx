@@ -23,11 +23,11 @@ import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
 import { ModeIcon } from '../components/ModeIcon';
 import { COLOR_LABEL, KIND_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
-import { playFor, playStart, setSound, soundOn } from '../sound';
+import { playFor, playStart, playUnlock, setSound, soundOn } from '../sound';
 import { useWakeLock } from '../wakeLock';
 import { Board, type BoardMarks } from './Board';
 import { ModeTrail, PieceTray, RuleChange } from './Controls';
-import { Clock, PlayerBar } from './PlayerBar';
+import { Clock, PlayerBar, changeState } from './PlayerBar';
 import { FLIP_MS } from './TileFlip';
 
 const PASS: Move = { type: 'pass' };
@@ -38,6 +38,8 @@ interface Props {
   state: GameState;
   /** この端末で操作する色。null なら両方（1台で2人対戦） */
   me: Color | null;
+  /** 画面の手前に座る色 */
+  near: Color;
   players: Record<Color, Profile>;
   clocks: Record<Color, number>;
   tc: TimeControl;
@@ -54,7 +56,7 @@ interface Props {
 }
 
 export function GameScreen(props: Props) {
-  const { state, me, players, clocks, tc, notice, onTurn, onResign, onExit, onRules, children } = props;
+  const { state, me, near, players, clocks, tc, notice, onTurn, onResign, onExit, onRules, children } = props;
   const [selected, setSelected] = useState<Square | null>(null);
   const [kindPref, setKindPref] = useState<Kind>('P');
   const [promoting, setPromoting] = useState<{ from: Square; to: Square } | null>(null);
@@ -91,11 +93,11 @@ export function GameScreen(props: Props) {
 
   const mover = state.turn;
   const myTurn = state.stage === 'move' && (me === null || me === mover);
-  /** 画面の手前に座る色 */
-  const near: Color = me ?? state.first;
   const far = opposite(near);
   const isChess = state.mode === 'chess';
   useWakeLock(!state.result);
+  /** 次の手から、ルールチェンジが使える */
+  const unlocked = !state.result && state.log.length === CHANGE_FROM - 1;
 
   const kinds = useMemo(() => (myTurn ? allowedKinds(state) : []), [state, myTurn]);
   const kind = kinds.includes(kindPref) ? kindPref : kinds.includes('P') ? 'P' : (kinds[0] ?? null);
@@ -130,6 +132,7 @@ export function GameScreen(props: Props) {
     if (heard.current === state) return;
     heard.current = state;
     playFor(state);
+    if (unlocked) playUnlock();
   }, [state]);
 
   // ------------------------------------------------ ルールチェンジ
@@ -241,7 +244,7 @@ export function GameScreen(props: Props) {
       profile={players[color]}
       clock={{ left: clocks[color], byo: tc.byo }}
       active={state.stage !== 'over' && mover === color}
-      change={hasChange(state, color)}
+      change={changeState(state, color)}
       stones={state.mode === 'reversi' ? countOnBoard(state.board, color) : null}
     />
   );
@@ -252,8 +255,27 @@ export function GameScreen(props: Props) {
       <div className="area-far">{bar(far)}</div>
 
       {/* 押す機会が少なく重い決定なので、指が届きにくい盤の上に置く */}
-      <div className="area-actions">
-        <ModeTrail state={state} />
+      <div className="area-actions lines">
+        <div>
+          <ModeTrail state={state} />
+          <strong className="ply-now">
+            {state.log.length + (state.result ? 0 : 1)}
+            <small>手目</small>
+          </strong>
+          {!state.result && state.mode === 'go' && (
+            <button className="pass" disabled={!myTurn} onClick={pass}>
+              パス
+            </button>
+          )}
+          {!state.result && (
+            <button className="pass" onClick={() => setSheet('resign')}>
+              投了
+            </button>
+          )}
+          <button className="menu-btn" onClick={() => setSheet('menu')} aria-label="メニュー">
+            <i />
+          </button>
+        </div>
         {state.result ? (
           <button className="rc-off open" onClick={() => setResultOpen(true)}>
             結果を見る
@@ -262,6 +284,7 @@ export function GameScreen(props: Props) {
           <RuleChange
             options={options}
             reserved={reservation}
+            fresh={unlocked}
             onToggle={(o) => (reservation === o.mode ? setReservation(null) : reserve(o))}
           />
         ) : (
@@ -274,19 +297,11 @@ export function GameScreen(props: Props) {
               {!nextModes(state).length
                 ? `${MODE_LABEL[state.mode]}で決着`
                 : hasChange(state, viewer)
-                  ? `${CHANGE_FROM}手目から（いま${state.log.length + 1}手目）`
+                  ? `${CHANGE_FROM}手目から（あと${CHANGE_FROM - 1 - state.log.length}手）`
                   : `${players[opposite(viewer)].name}が使えます`}
             </small>
           </div>
         )}
-        {!state.result && state.mode === 'go' && (
-          <button className="pass" disabled={!myTurn} onClick={pass}>
-            パス
-          </button>
-        )}
-        <button className="menu-btn" onClick={() => setSheet('menu')} aria-label="メニュー">
-          <i />
-        </button>
       </div>
 
       <div className="area-board">
@@ -295,6 +310,12 @@ export function GameScreen(props: Props) {
           <div className="reveal intro" role="status">
             <small>{me === state.first ? 'あなたが先手' : 'あなたは後手'}</small>
             <strong>{MODE_LABEL[state.mode]}</strong>
+          </div>
+        )}
+        {unlocked && (
+          <div className="reveal unlock" role="status">
+            <small>{CHANGE_FROM}手目</small>
+            <strong>ルールチェンジ解禁</strong>
           </div>
         )}
         {passed && (
@@ -432,11 +453,6 @@ export function GameScreen(props: Props) {
                 >
                   効果音<b>{sound ? 'オン' : 'オフ'}</b>
                 </button>
-                {!state.result && (
-                  <button className="item danger" onClick={() => setSheet('resign')}>
-                    投了する
-                  </button>
-                )}
                 {onExit && (
                   <button className="item" onClick={onExit}>
                     トップに戻る

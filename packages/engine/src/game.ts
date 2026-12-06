@@ -31,7 +31,9 @@ import {
 import { goArea, goLegalPoints, goPlace, zeroLibertyStones } from './go';
 import { reversiFlips, reversiLegalPoints } from './reversi';
 
-export const INITIAL_RESERVE: Readonly<Reserve> = Object.freeze({ K: 1, Q: 1, R: 2, B: 2, N: 2, P: 56 });
+export const INITIAL_RESERVE: Readonly<Reserve> = Object.freeze({ K: 1, Q: 1, R: 2, B: 2, N: 2 });
+/** 盤上の自分のポーンがこの数になったら、次はキングを置く（第7.1節） */
+export const KING_AFTER = 8;
 export const KOMI = 7.5;
 /** 開始モードごとの先手の色（第3章） */
 export const FIRST_COLOR: Readonly<Record<Mode, Color>> = Object.freeze({ chess: 'W', go: 'B', reversi: 'B' });
@@ -60,7 +62,7 @@ export class RuleError extends Error {
   }
 }
 
-const emptyReserve = (): Reserve => ({ K: 0, Q: 0, R: 0, B: 0, N: 0, P: 0 });
+const emptyReserve = (): Reserve => ({ K: 0, Q: 0, R: 0, B: 0, N: 0 });
 
 // ---------------------------------------------------------------- 開始
 
@@ -81,8 +83,8 @@ export function newGame(start: Mode): GameState {
       put(sq(f, 6), 'B', 'P');
       put(sq(f, 7), 'B', back[f]!);
     }
-    reserves.W = { ...emptyReserve(), P: 48 };
-    reserves.B = { ...emptyReserve(), P: 48 };
+    reserves.W = emptyReserve();
+    reserves.B = emptyReserve();
     kingPlaced.W = kingPlaced.B = true;
   } else if (start === 'reversi') {
     // 標準の中央4石。すべてポーン。
@@ -90,8 +92,6 @@ export function newGame(start: Mode): GameState {
     put(parseSquare('e5'), 'W', 'P');
     put(parseSquare('d5'), 'B', 'P');
     put(parseSquare('e4'), 'B', 'P');
-    reserves.W.P -= 2;
-    reserves.B.P -= 2;
   }
 
   const state: GameState = {
@@ -190,7 +190,7 @@ export function changeOptions(s: GameState, by: Color = s.turn): ChangeOption[] 
 function blockedChange(s: GameState, mode: Mode, by: Color): string | null {
   const next = opposite(by);
   if (mode === 'reversi') {
-    const spots = (c: Color) => (KINDS.some((k) => s.reserves[c][k] > 0) ? reversiLegalPoints(s.board, c).length : 0);
+    const spots = (c: Color) => reversiLegalPoints(s.board, c).length;
     if (spots(next) < REVERSI_ENTRY || spots(by) < REVERSI_ENTRY) {
       return `2人とも${REVERSI_ENTRY}か所以上置ける形でないと、リバーシに変えられません`;
     }
@@ -205,13 +205,14 @@ function blockedChange(s: GameState, mode: Mode, by: Color): string | null {
 
 /** キング配置義務（第7.1節）: キング未配置かつ盤上の自色ポーンが8個以上 */
 export function mustPlaceKing(s: GameState, color: Color = s.turn): boolean {
-  return s.mode !== 'chess' && !s.kingPlaced[color] && countOnBoard(s.board, color, 'P') >= 8;
+  return s.mode !== 'chess' && !s.kingPlaced[color] && countOnBoard(s.board, color, 'P') >= KING_AFTER;
 }
 
+/** 手元に残っている数。ポーンは無限 */
+export const remaining = (s: GameState, color: Color, kind: Kind): number => (kind === 'P' ? Infinity : s.reserves[color][kind]);
+
 function placeableKinds(s: GameState, color: Color): Kind[] {
-  const r = s.reserves[color];
-  if (mustPlaceKing(s, color)) return r.K > 0 ? ['K'] : [];
-  return KINDS.filter((k) => r[k] > 0);
+  return mustPlaceKing(s, color) ? ['K'] : KINDS.filter((k) => remaining(s, color, k) > 0);
 }
 
 /** 囲碁・リバーシで今置ける駒種 */
@@ -361,16 +362,16 @@ function evaluateChess(board: Board, toMove: Color, cs: ChessState, key = ''): G
 
 function takeFromReserve(ns: GameState, kind: Kind): Piece {
   const color = ns.turn;
-  if (ns.reserves[color][kind] <= 0) throw new RuleError('noReserve', 'その駒は手元に残っていません');
+  if (remaining(ns, color, kind) <= 0) throw new RuleError('noReserve', 'その駒は手元に残っていません');
   if (mustPlaceKing(ns) && kind !== 'K') {
-    throw new RuleError('kingRequired', '自分のポーンが盤上に8個以上あるので、キングを置いてください');
+    throw new RuleError('kingRequired', `自分のポーンが盤上に${KING_AFTER}個以上あるので、キングを置いてください`);
   }
   return { id: ns.nextId, color, kind };
 }
 
 function commitPlacement(ns: GameState, piece: Piece): void {
   ns.nextId++;
-  ns.reserves[piece.color][piece.kind]--;
+  if (piece.kind !== 'P') ns.reserves[piece.color][piece.kind]--;
   if (piece.kind === 'K') ns.kingPlaced[piece.color] = true;
 }
 
@@ -426,7 +427,7 @@ function playReversi(ns: GameState, move: Move, entry: LogEntry): void {
 
 /** どちらも置けなくなった時点で終局（第5章）。ルールチェンジより先に判定する */
 function evaluateReversi(s: GameState): GameResult | null {
-  const canPlace = (c: Color) => placeableKinds(s, c).length > 0 && reversiLegalPoints(s.board, c).length > 0;
+  const canPlace = (c: Color) => reversiLegalPoints(s.board, c).length > 0;
   if (canPlace('W') || canPlace('B')) return null;
   const score = { W: countOnBoard(s.board, 'W'), B: countOnBoard(s.board, 'B') };
   const winner = score.W === score.B ? null : score.W > score.B ? 'W' : 'B';

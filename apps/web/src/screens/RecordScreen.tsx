@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { MODES, opposite } from '@three-rules/engine';
 import type { Account, GameRecord, Outcome, Tally } from '@three-rules/protocol';
+import { PLACEMENT_GAMES, TIERS, tierOf } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
+import { Badge, Emblem } from '../components/Emblem';
 import { ModeIcon } from '../components/ModeIcon';
 import { PageHead } from '../components/PageHead';
 import { MODE_LABEL, REASON_LABEL } from '../labels';
@@ -58,6 +60,7 @@ export function RecordScreen({ profile, server, onBack }: Props) {
             もっと見る
           </button>
         )}
+        {tab === 'online' && <Tiers profile={profile} />}
       </div>
       {shown && (
         <div className="cover">
@@ -77,12 +80,12 @@ function Summary({ profile, tally }: { profile: Account; tally?: Tally }) {
         <img className="face" src={avatarSrc(profile.face)} alt="" />
         <div>
           <strong>{profile.name}</strong>
-          <span className="rank">{profile.rank}</span>
+          <Badge profile={profile} />
         </div>
         <dl>
           <div>
             <dt>レーティング</dt>
-            <dd>{profile.rating}</dd>
+            <dd>{profile.rating !== null && profile.games >= PLACEMENT_GAMES ? profile.rating : '−'}</dd>
           </div>
           <div>
             <dt>勝率</dt>
@@ -114,6 +117,29 @@ function Summary({ profile, tally }: { profile: Account; tally?: Tally }) {
         </table>
       </section>
     </>
+  );
+}
+
+/** クラスの一覧。自分のクラスに印を付ける */
+function Tiers({ profile }: { profile: Account }) {
+  const mine = profile.rating !== null && profile.games >= PLACEMENT_GAMES ? tierOf(profile.rating).id : null;
+  return (
+    <section className="panel tiers">
+      <h2 className="rule-line">クラス</h2>
+      <p className="hint">
+        登録した人どうしで、相手を自動で探した対局だけで決まります。初めの{PLACEMENT_GAMES}局は認定戦です。
+      </p>
+      <ol>
+        {[...TIERS].reverse().map((t) => (
+          <li key={t.id} className={t.id === mine ? 'on' : ''}>
+            <Emblem tier={t.id} />
+            <strong>{t.name}</strong>
+            <small>{t.en}</small>
+            <span>{Number.isFinite(t.from) ? `${t.from}〜` : ''}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 

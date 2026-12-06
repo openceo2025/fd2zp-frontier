@@ -7,6 +7,8 @@ ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/frontier/curr
 Environment=DB=/var/lib/frontier/frontier.db
 # nginx は1人につき2本の接続を使い、1つのワーカーで768本までしか持てない。ほかのサイトの分を残す
 Environment=MAX_CONNECTIONS=300
+# GOOGLE_CLIENT_ID（Googleでのログイン）を置く。秘密の値ではない
+EnvironmentFile=-/etc/frontier/env
 DynamicUser=yes
 StateDirectory=frontier
 Restart=always

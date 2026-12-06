@@ -1,5 +1,5 @@
 import type { ChangeOption, Color, GameState, Kind, Mode } from '@three-rules/engine';
-import { KINDS, nextModes } from '@three-rules/engine';
+import { KINDS, KING_AFTER, countOnBoard, nextModes } from '@three-rules/engine';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
 import { ModeIcon } from '../components/ModeIcon';
@@ -37,6 +37,10 @@ interface TrayProps {
 
 /** 囲碁・リバーシで置く駒の種類 */
 export function PieceTray({ state, color, allowed, selected, onSelect }: TrayProps) {
+  /** ポーンは無限。キングを出すまでは、続けて置ける数も見せる */
+  const pawns = state.kingPlaced[color] ? null : Math.max(0, KING_AFTER - countOnBoard(state.board, color, 'P'));
+  const label = (k: Kind) =>
+    k !== 'P' ? `残り${state.reserves[color][k]}` : pawns === null ? '残り無限' : `あと${pawns}個でキング。そのあとは無限`;
   return (
     <div className="tray">
       {KINDS.map((k) => (
@@ -45,11 +49,14 @@ export function PieceTray({ state, color, allowed, selected, onSelect }: TrayPro
           className={`kind${selected === k ? ' on' : ''}`}
           disabled={!allowed.includes(k)}
           onClick={() => onSelect(k)}
-          aria-label={`${KIND_LABEL[k]} 残り${state.reserves[color][k]}`}
+          aria-label={`${KIND_LABEL[k]} ${label(k)}`}
           aria-pressed={selected === k}
         >
           <Disc color={color} kind={k} />
-          <small>{state.reserves[color][k]}</small>
+          <small>
+            {k !== 'P' ? state.reserves[color][k] : pawns ?? <b>∞</b>}
+            {k === 'P' && pawns !== null && <sup>+∞</sup>}
+          </small>
         </button>
       ))}
     </div>
@@ -59,16 +66,18 @@ export function PieceTray({ state, color, allowed, selected, onSelect }: TrayPro
 interface ChangeProps {
   options: readonly ChangeOption[];
   reserved: Mode | null;
+  /** いま使えるようになったところ */
+  fresh: boolean;
   onToggle: (o: ChangeOption) => void;
 }
 
 /** ルールチェンジの予約。押しておくと、次の着手と同時にルールが変わる */
-export function RuleChange({ options, reserved, onToggle }: ChangeProps) {
+export function RuleChange({ options, reserved, fresh, onToggle }: ChangeProps) {
   return (
-    <div className={`rc${reserved ? ' armed' : ''}`}>
+    <div className={`rc${reserved ? ' armed' : ''}${fresh ? ' fresh' : ''}`}>
       <span className="rc-head">
         <ChangeIcon />
-        {reserved ? '次の一手で変わります' : 'ルールチェンジ'}
+        {reserved ? '次の一手で変化' : 'ルールチェンジ'}
       </span>
       <div className="rc-row">
         {options.map((o) => (

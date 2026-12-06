@@ -1,13 +1,13 @@
 // アカウントと終わった対局の保存。Nodeに入っているSQLiteを、1つのファイルで使う。
 
-import { createHash, randomInt } from 'node:crypto';
+import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import type { Color, Mode } from '@three-rules/engine';
 import { MODES, opposite } from '@three-rules/engine';
 import type { Account, GameRecord, Outcome, Profile, Tally } from '@three-rules/protocol';
-import { NAME_MAX, STARTER_AVATARS } from '@three-rules/protocol';
+import { STARTER_AVATARS, checkName, nameKey } from '@three-rules/protocol';
+import { FRESH, type Glicko, rate } from './glicko';
 
-const START_RATING = 1500;
 /** 一度に返す対局の数 */
 const PAGE = 20;
 /** 一度も対局していないアカウントを消すまでの長さ */
@@ -21,8 +21,8 @@ const SCHEMA = `
     key TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
     face TEXT NOT NULL,
-    rating INTEGER NOT NULL DEFAULT ${START_RATING},
-    best INTEGER NOT NULL DEFAULT ${START_RATING},
+    rating INTEGER NOT NULL DEFAULT 1500,
+    best INTEGER NOT NULL DEFAULT 1500,
     rated INTEGER NOT NULL DEFAULT 0,
     seen INTEGER NOT NULL
   ) STRICT;
@@ -45,30 +45,35 @@ const SCHEMA = `
   CREATE TABLE IF NOT EXISTS tables (data TEXT NOT NULL) STRICT;
 `;
 
-/** 段級位。1500が10級で、級は20点ごと、段は50点ごとに上がる */
-export function rankOf(rating: number): string {
-  const up = rating - START_RATING;
-  if (up < 200) return `${10 - Math.max(0, Math.floor(up / 20))}級`;
-  const dan = Math.min(9, 1 + Math.floor((up - 200) / 50));
-  return dan === 1 ? '初段' : `${'二三四五六七八九'[dan - 2]}段`;
-}
+/** 版ごとの作り替え。PRAGMA user_version に、済んだ数を残す */
+const MIGRATIONS = [
+  // 2026-12-05: Googleでの登録とアカウント名、Glicko-2。rating と best は使わなくなった。
+  // それまでのレーティングは、ゲストどうしのお試しの対局だったので数え直す
+  `ALTER TABLE players ADD COLUMN google TEXT;
+   ALTER TABLE players ADD COLUMN named INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE players ADD COLUMN name_key TEXT;
+   ALTER TABLE players ADD COLUMN r REAL NOT NULL DEFAULT ${FRESH.r};
+   ALTER TABLE players ADD COLUMN rd REAL NOT NULL DEFAULT ${FRESH.rd};
+   ALTER TABLE players ADD COLUMN vol REAL NOT NULL DEFAULT ${FRESH.vol};
+   UPDATE players SET rated = 0;
+   CREATE UNIQUE INDEX players_google ON players (google) WHERE google IS NOT NULL;
+   CREATE UNIQUE INDEX players_name ON players (name_key) WHERE named = 1;
+   -- Googleで前に登録したアカウントに、ほかの端末から入ったときの鍵
+   CREATE TABLE devices (hash TEXT PRIMARY KEY, player INTEGER NOT NULL) STRICT, WITHOUT ROWID;`,
+];
 
-/** 対局後のレーティング（Elo）。初めの20局は大きく動く。score は勝ち1、引き分け0.5、負け0 */
-export function newRating(mine: number, rival: number, score: number, played: number): number {
-  const expected = 1 / (1 + 10 ** ((rival - mine) / 400));
-  return Math.round(mine + (played < 20 ? 40 : 20) * (score - expected));
-}
+export const hashKey = (key: string) => createHash('sha256').update(key).digest('base64url');
 
-/** 名前から、見えない文字や表示を崩す文字を除く */
-const cleanName = (name: string) => [...name.replace(/\p{C}/gu, '').trim()].slice(0, NAME_MAX).join('');
-
-interface Row {
+interface Row extends Glicko {
   name: string;
   face: string;
-  rating: number;
-  best: number;
   rated: number;
+  google: string | null;
+  named: number;
 }
+
+/** Googleでログインしたときに起きたこと */
+export type Linked = 'same' | 'linked' | 'switched';
 
 export class Store {
   private readonly db: DatabaseSync;
@@ -78,8 +83,16 @@ export class Store {
   constructor(file = ':memory:') {
     this.db = new DatabaseSync(file);
     this.db.exec(SCHEMA);
+    const done = Number(this.one('PRAGMA user_version').user_version);
+    for (const [i, sql] of MIGRATIONS.entries()) {
+      if (i < done) continue;
+      this.db.exec('BEGIN');
+      this.db.exec(sql);
+      this.db.exec(`PRAGMA user_version = ${i + 1}`);
+      this.db.exec('COMMIT');
+    }
     this.last = Number(this.one('SELECT max(at) AS at FROM games').at);
-    this.run('DELETE FROM players WHERE seen < ? AND id NOT IN (SELECT player FROM results)', Date.now() - UNUSED_MS);
+    this.run('DELETE FROM players WHERE seen < ? AND google IS NULL AND id NOT IN (SELECT player FROM results)', Date.now() - UNUSED_MS);
   }
 
   private run(sql: string, ...args: (string | number)[]) {
@@ -92,35 +105,75 @@ export class Store {
     return this.one('SELECT * FROM players WHERE id = ?', id) as unknown as Row;
   }
 
-  /** 鍵の持ち主の番号。初めての鍵なら、新しいアカウントを作る */
+  /** 鍵の持ち主の番号。初めての鍵なら、ゲストのアカウントを作る */
   login(key: string): number {
-    const hash = createHash('sha256').update(key).digest('base64url');
-    const name = `プレイヤー${randomInt(1_000, 10_000)}`;
+    const hash = hashKey(key);
+    const device = this.db.prepare('SELECT player FROM devices WHERE hash = ?').get(hash);
+    if (device) {
+      this.run('UPDATE players SET seen = ? WHERE id = ?', Date.now(), device.player as number);
+      return device.player as number;
+    }
+    const name = `ゲスト${randomInt(1_000, 10_000)}`;
     const face = STARTER_AVATARS[randomInt(STARTER_AVATARS.length)]!;
     const sql = `INSERT INTO players (key, name, face, seen) VALUES (?, ?, ?, ?)
       ON CONFLICT (key) DO UPDATE SET seen = excluded.seen RETURNING id`;
     return this.one(sql, hash, name, face, Date.now()).id as number;
   }
 
-  /** 使えない名前や、持っていないアバターなら、前のままにする */
-  rename(id: number, name: string, face: string): void {
-    const old = this.account(id);
-    this.run(
-      'UPDATE players SET name = ?, face = ? WHERE id = ?',
-      cleanName(name) || old.name,
-      old.avatars.includes(face) ? face : old.face,
-      id,
-    );
+  /**
+   * Googleでログインした。そのGoogleアカウントで前に登録していれば、この端末の鍵をそちらにつなぎ替える。
+   * まだなら、いまのゲストのアカウントを登録したアカウントにする（それまでの成績は引き継ぐ）
+   */
+  linkGoogle(id: number, key: string, sub: string): Linked {
+    const owner = this.db.prepare('SELECT id FROM players WHERE google = ?').get(sub)?.id as number | undefined;
+    if (owner === id) return 'same';
+    let to = owner;
+    if (to === undefined && this.row(id).google === null) {
+      this.run('UPDATE players SET google = ?, r = ?, rd = ?, vol = ?, rated = 0 WHERE id = ?', sub, FRESH.r, FRESH.rd, FRESH.vol, id);
+      return 'linked';
+    }
+    // 別のGoogleアカウントで登録してある端末から、初めてのGoogleアカウントで入った
+    to ??= this.one(
+      'INSERT INTO players (key, name, face, seen, google) VALUES (?, ?, ?, ?, ?) RETURNING id',
+      hashKey(randomUUID()), `ゲスト${randomInt(1_000, 10_000)}`, STARTER_AVATARS[0]!, Date.now(), sub,
+    ).id as number;
+    this.run('INSERT OR REPLACE INTO devices VALUES (?, ?)', hashKey(key), to);
+    return 'switched';
+  }
+
+  /** 登録した人のアカウント名を決める。使えなければ理由を返す */
+  setName(id: number, name: string): string | null {
+    if (this.row(id).google === null) return 'ログインすると、アカウント名を決められます';
+    const error = checkName(name);
+    if (error) return error;
+    const key = nameKey(name);
+    const taken = this.db.prepare('SELECT id FROM players WHERE named = 1 AND name_key = ? AND id != ?').get(key, id);
+    if (taken) return 'その名前は、もう使われています';
+    this.run('UPDATE players SET name = ?, name_key = ?, named = 1 WHERE id = ?', name.normalize('NFKC').trim(), key, id);
+    return null;
+  }
+
+  /** 持っていないアバターなら、前のままにする */
+  setFace(id: number, face: string): void {
+    if (this.account(id).avatars.includes(face)) this.run('UPDATE players SET face = ? WHERE id = ?', face, id);
+  }
+
+  /** 登録した人どうしか。レーティングが動くのは、このときだけ */
+  members(...ids: number[]): boolean {
+    return ids.every((id) => this.row(id).google !== null);
   }
 
   profile(id: number): Profile {
-    const { name, face, rating, best } = this.row(id);
-    return { name, face, rating, rank: rankOf(best) };
+    const { name, face, r, rated, google } = this.row(id);
+    return google === null
+      ? { name, face, kind: 'guest', rating: null, games: rated }
+      : { name, face, kind: 'member', rating: Math.round(r), games: rated };
   }
 
   account(id: number): Account {
     const extra = this.db.prepare('SELECT avatar FROM avatars WHERE player = ?').all(id);
-    return { ...this.profile(id), avatars: [...STARTER_AVATARS, ...extra.map((r) => r.avatar as string)] };
+    const named = this.row(id).named === 1;
+    return { ...this.profile(id), named, avatars: [...STARTER_AVATARS, ...extra.map((r) => r.avatar as string)] };
   }
 
   /** 終わった対局を残す。rated ならレーティングも動かす */
@@ -136,10 +189,8 @@ export class Store {
         this.run('INSERT INTO results VALUES (?, ?, ?, ?, ?)', players[color], this.last, color, mode, outcome);
         if (!rated) continue;
         const score = { win: 1, draw: 0.5, loss: 0 }[outcome];
-        const me = before[color];
-        const rating = newRating(me.rating, before[opposite(color)].rating, score, me.rated);
-        const sql = 'UPDATE players SET rating = ?, best = ?, rated = rated + 1 WHERE id = ?';
-        this.run(sql, rating, Math.max(me.best, rating), players[color]);
+        const { r, rd, vol } = rate(before[color], before[opposite(color)], score);
+        this.run('UPDATE players SET r = ?, rd = ?, vol = ?, rated = rated + 1 WHERE id = ?', r, rd, vol, players[color]);
       }
       this.db.exec('COMMIT');
     } catch (e) {

@@ -21,8 +21,8 @@ export interface Piece {
 export type Cell = Piece | null;
 /** 長さ64。index = rank * 8 + file */
 export type Board = Cell[];
-/** 未配置在庫（盤上の数とは別）。 */
-export type Reserve = Record<Kind, number>;
+/** 未配置在庫（盤上の数とは別）。ポーンには限りがないので数えない */
+export type Reserve = Record<Exclude<Kind, 'P'>, number>;
 
 export type Move =
   | { type: 'move'; from: Square; to: Square; promotion?: PromotionKind }

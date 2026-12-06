@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { countOnBoard, hasChange, opposite } from '@three-rules/engine';
+import { countOnBoard, opposite } from '@three-rules/engine';
 import type { GameRecord } from '@three-rules/protocol';
 import { Board } from '../game/Board';
 import { ModeTrail } from '../game/Controls';
-import { PlayerBar } from '../game/PlayerBar';
+import { PlayerBar, changeState } from '../game/PlayerBar';
 import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
 import { replay } from '../records';
 
@@ -25,7 +25,7 @@ export function ReplayScreen({ record, onBack }: { record: GameRecord; onBack: (
       profile={players[color]}
       clock={null}
       active={false}
-      change={hasChange(state, color)}
+      change={changeState(state, color)}
       stones={state.mode === 'reversi' ? countOnBoard(state.board, color) : null}
     />
   );

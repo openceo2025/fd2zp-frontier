@@ -1,14 +1,9 @@
 import { useState } from 'react';
-import type { Mode } from '@three-rules/engine';
-import { FIRST_COLOR, MODES } from '@three-rules/engine';
 import type { Account, TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
-import { BOARD_ART } from '../art';
 import { avatarSrc } from '../avatars';
-import { Disc } from '../components/Disc';
 import { PageHead } from '../components/PageHead';
 import { ProfileEditor } from '../components/ProfileEditor';
-import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import { ONLINE, type Wish } from '../online/useServer';
 import type { Profiles, Seat } from '../profile';
 
@@ -18,7 +13,7 @@ interface Props {
   /** 持ち時間ごとの、相手を待っている人の数 */
   waiting: number[];
   /** この端末だけで指す。相手はCPUか、いっしょに遊ぶ人 */
-  onLocal: (start: Mode, tc: TimeControl, vsCpu: boolean) => void;
+  onLocal: (tc: TimeControl, cpu: boolean) => void;
   onOnline: (w: Wish) => void;
   onBack: () => void;
 }
@@ -31,15 +26,22 @@ const ALL_TABS = [
 ] as const;
 const TABS = ONLINE ? ALL_TABS : ALL_TABS.slice(2);
 const SEATS: [Seat, string][] = [
-  ['me', '先手'],
-  ['guest', '後手'],
+  ['guest', '奥'],
+  ['me', '手前'],
 ];
 
 export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onBack }: Props) {
   const [tab, setTab] = useState(TABS[0]![0]);
+  /** 1台で2人のときだけ、持ち時間のあとに名前を確かめる */
   const [time, setTime] = useState<number | null>(null);
   const [code, setCode] = useState('');
   const [editing, setEditing] = useState<Seat | null>(null);
+
+  const pick = (i: number) => {
+    if (tab === 'local') setTime(i);
+    else if (tab === 'cpu') onLocal(TIME_CONTROLS[i]!.tc, true);
+    else onOnline({ t: tab, time: i });
+  };
 
   if (time === null) {
     return (
@@ -54,7 +56,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
         </div>
         <div className="times">
           {TIME_CONTROLS.map((t, i) => (
-            <button key={t.main} className="time" onClick={() => setTime(i)}>
+            <button key={t.main} className="time" onClick={() => pick(i)}>
               <strong>{t.main}</strong>
               <span>
                 {t.sub}
@@ -62,6 +64,9 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
               </span>
             </button>
           ))}
+          {tab === 'seek' && profiles.me.kind !== 'member' && (
+            <p className="hint">ゲストの対局では、レーティングは動きません。設定からGoogleでログインできます。</p>
+          )}
           {tab !== 'create' && (
             <button className="time cup" disabled>
               <strong>大会</strong>
@@ -101,34 +106,19 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
   return (
     <div className="page battle">
       <PageHead title={`${main} ${sub}`} onBack={() => setTime(null)} />
-      {tab === 'local' && (
-        <div className="versus">
-          {SEATS.map(([seat, role]) => (
-            <button key={seat} onClick={() => setEditing(seat)} aria-label={`${profiles[seat].name}の名前とアバターを変える`}>
-              <img className="face" src={avatarSrc(profiles[seat].face)} alt="" />
-              <strong>{profiles[seat].name}</strong>
-              <span className="rank">{role}</span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      <h2 className="rule-line">最初のルールを選ぶ</h2>
-      {tab === 'seek' && <p className="hint">先手は抽選です。あなたが先手なら、選んだルールで始まります。</p>}
-      {tab === 'create' && <p className="hint">あなたが先手です。</p>}
-      {tab === 'cpu' && <p className="hint">先手と後手は抽選です。</p>}
-      <div className="starts">
-        {MODES.map((m) => (
-          <button key={m} className="start" onClick={() => (tab === 'cpu' || tab === 'local' ? onLocal(m, tc, tab === 'cpu') : onOnline({ t: tab, start: m, time }))}>
-            <span className="start-art" style={{ backgroundImage: `url("${BOARD_ART[m]}")` }}>
-              <Disc color="W" kind={m === 'chess' ? 'N' : 'P'} />
-              <Disc color="B" kind={m === 'chess' ? 'K' : 'P'} />
-            </span>
-            <strong>{MODE_LABEL[m]}</strong>
-            <small>{COLOR_LABEL[FIRST_COLOR[m]]}が先手</small>
+      <div className="versus">
+        {SEATS.map(([seat, place]) => (
+          <button key={seat} onClick={() => setEditing(seat)} aria-label={`${profiles[seat].name}の名前とアバターを変える`}>
+            <img className="face" src={avatarSrc(profiles[seat].face)} alt="" />
+            <strong>{profiles[seat].name}</strong>
+            <span className="rank">{place}</span>
           </button>
         ))}
       </div>
+      <p className="hint">端末をはさんで向かい合って座ります。先手はコイントスで決めます。</p>
+      <button className="btn gold" onClick={() => onLocal(tc, false)}>
+        始める
+      </button>
 
       {editing && (
         <div className="backdrop" onClick={() => setEditing(null)}>

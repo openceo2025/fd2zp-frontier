@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import type { Color, Mode } from '@three-rules/engine';
 import type { TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
+import { NameSheet } from './components/NameSheet';
 import { LocalGame } from './game/LocalGame';
 import type { LocalSession } from './hot';
-import { OnlineGame } from './online/OnlineGame';
+import { OnlineGame, OnlineOpening } from './online/OnlineGame';
 import { type Wish, useServer } from './online/useServer';
 import { WaitingScreen } from './online/WaitingScreen';
 import { useProfiles } from './profile';
@@ -15,11 +15,11 @@ import { RulesScreen } from './screens/RulesScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 
 type Page = 'home' | 'battle' | 'record' | 'settings';
-type Screen = { name: Page } | { name: 'game'; start: Mode; tc: TimeControl; cpu?: Color; seq: number; resume: LocalSession | null };
+type Screen = { name: Page } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null };
 
 export function App({ resume }: { resume: LocalSession | null }) {
   const [screen, setScreen] = useState<Screen>(
-    resume ? { name: 'game', start: resume.game.modes[0]!, tc: resume.tc, cpu: resume.cpu, seq: 0, resume } : { name: 'home' },
+    resume ? { name: 'game', tc: resume.tc, cpu: resume.cpu, seq: 0, resume } : { name: 'home' },
   );
   const [profiles, setProfile] = useProfiles();
   const server = useServer(profiles.me, (me) => setProfile('me', me));
@@ -29,10 +29,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
 
   const open = (name: Page) => () => setScreen({ name });
   const openRules = () => setRulesOpen(true);
-  const startGame = (start: Mode, tc: TimeControl, vsCpu: boolean) => {
-    const cpu = vsCpu ? (Math.random() < 0.5 ? 'W' : 'B') : undefined;
-    setScreen({ name: 'game', start, tc, cpu, seq: Date.now(), resume: null });
-  };
+  const startGame = (tc: TimeControl, cpu: boolean) => setScreen({ name: 'game', tc, cpu, seq: Date.now(), resume: null });
   const enter = (w: Wish) => {
     if (w.t === 'seek') setSought(w);
     server.enter(w);
@@ -55,13 +52,15 @@ export function App({ resume }: { resume: LocalSession | null }) {
         onRules={openRules}
       />
     );
+  } else if (match && match.choose !== null) {
+    page = <OnlineOpening key={match.code} server={server} match={match} />;
   } else if (match || wish) {
     page = (
       <WaitingScreen
         server={server}
         onCpu={(w) => {
           server.leave();
-          startGame(w.start, TIME_CONTROLS[w.time]!.tc, true);
+          startGame(TIME_CONTROLS[w.time]!.tc, true);
         }}
       />
     );
@@ -69,13 +68,12 @@ export function App({ resume }: { resume: LocalSession | null }) {
     page = (
       <LocalGame
         key={screen.seq}
-        start={screen.start}
         tc={screen.tc}
         cpu={screen.cpu}
         resume={screen.resume}
         profiles={profiles}
         onExit={open('home')}
-        onRestart={() => startGame(screen.start, screen.tc, !!screen.cpu)}
+        onRestart={() => startGame(screen.tc, screen.cpu)}
         onRules={openRules}
       />
     );
@@ -92,7 +90,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
     );
   } else if (screen.name === 'record') page = <RecordScreen profile={profiles.me} server={server} onBack={open('home')} />;
   else if (screen.name === 'settings') {
-    page = <SettingsScreen profile={profiles.me} onProfile={(p) => setProfile('me', p)} onBack={open('home')} />;
+    page = <SettingsScreen profile={profiles.me} server={server} onProfile={(p) => setProfile('me', p)} onBack={open('home')} />;
   } else {
     page = (
       <HomeScreen
@@ -109,11 +107,13 @@ export function App({ resume }: { resume: LocalSession | null }) {
     <>
       {page}
       {rulesOpen && <RulesScreen onClose={() => setRulesOpen(false)} />}
+      {/* Googleで登録したら、まずアカウント名を決めてもらう */}
+      {server.ready && profiles.me.kind === 'member' && !profiles.me.named && <NameSheet server={server} current={profiles.me.name} />}
       {error && (
         <div className="backdrop top">
           <div className="panel sheet" role="alertdialog" aria-label="お知らせ">
             <p>{error.message}</p>
-            {error.code === 'room' ? (
+            {error.code === 'room' || error.code === 'auth' ? (
               <button className="btn gold" onClick={server.closeError}>
                 閉じる
               </button>

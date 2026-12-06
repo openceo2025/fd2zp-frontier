@@ -28,7 +28,7 @@ const CHESS_START = ['rnbqkbnr', 'pppppppp', E, E, E, E, 'PPPPPPPP', 'RNBQKBNR']
 const GO_MIDDLE = ['.......k', E, E, E, E, 'pppp....', 'PPPP....', '.......K'];
 
 describe('開始（T01〜T03）', () => {
-  it('T01 チェス開始: 白先手、標準配置、各色P48のみ未配置', () => {
+  it('T01 チェス開始: 白先手、標準配置、ポーン以外の未配置なし', () => {
     const s = newGame('chess');
     expect(s.first).toBe('W');
     expect(s.turn).toBe('W');
@@ -36,21 +36,21 @@ describe('開始（T01〜T03）', () => {
     expect(countOnBoard(s.board, 'B')).toBe(16);
     expect(s.board[S('e1')]).toMatchObject({ color: 'W', kind: 'K' });
     expect(s.board[S('d8')]).toMatchObject({ color: 'B', kind: 'Q' });
-    expect(s.reserves.W).toEqual({ K: 0, Q: 0, R: 0, B: 0, N: 0, P: 48 });
-    expect(s.reserves.B).toEqual({ K: 0, Q: 0, R: 0, B: 0, N: 0, P: 48 });
+    expect(s.reserves.W).toEqual({ K: 0, Q: 0, R: 0, B: 0, N: 0 });
+    expect(s.reserves.B).toEqual({ K: 0, Q: 0, R: 0, B: 0, N: 0 });
   });
 
-  it('T02 囲碁開始: 黒先手、空盤、各色64個未配置', () => {
+  it('T02 囲碁開始: 黒先手、空盤、全部未配置', () => {
     const s = newGame('go');
     expect(s.first).toBe('B');
     expect(s.turn).toBe('B');
     expect(s.board.every((c) => c === null)).toBe(true);
     for (const c of ['W', 'B'] as const) {
-      expect(s.reserves[c]).toEqual({ K: 1, Q: 1, R: 2, B: 2, N: 2, P: 56 });
+      expect(s.reserves[c]).toEqual({ K: 1, Q: 1, R: 2, B: 2, N: 2 });
     }
   });
 
-  it('T03 リバーシ開始: 黒先手、中央4個全P、各色P54未配置', () => {
+  it('T03 リバーシ開始: 黒先手、中央4個全P', () => {
     const s = newGame('reversi');
     expect(s.first).toBe('B');
     expect(s.turn).toBe('B');
@@ -58,8 +58,7 @@ describe('開始（T01〜T03）', () => {
     expect(s.board[S('e5')]).toMatchObject({ color: 'W', kind: 'P' });
     expect(s.board[S('d5')]).toMatchObject({ color: 'B', kind: 'P' });
     expect(s.board[S('e4')]).toMatchObject({ color: 'B', kind: 'P' });
-    expect(s.reserves.W.P).toBe(54);
-    expect(s.reserves.B).toEqual({ K: 1, Q: 1, R: 2, B: 2, N: 2, P: 54 });
+    expect(s.reserves.B).toEqual({ K: 1, Q: 1, R: 2, B: 2, N: 2 });
   });
 });
 
@@ -165,7 +164,6 @@ describe('キング配置義務（T11〜T15）', () => {
     const s = fromDiagram(['ppppppp.', E, E, E, E, E, E, E], {
       mode: 'go',
       turn: 'B',
-      reserves: { B: { P: 44 } },
     });
     expect(mustPlaceKing(s)).toBe(false);
     expect(allowedKinds(s)).toContain('P');

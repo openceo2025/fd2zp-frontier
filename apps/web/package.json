@@ -8,8 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "build:artifact": "node scripts/artifact.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@three-rules/engine": "*",

@@ -93,7 +93,7 @@ h2 {
 .menu-btn,
 .recent,
 .item,
-.start,
+.pick button,
 .pass {
   border: 0 solid transparent;
   border-image: var(--f-panel) 60 fill / 18px stretch;
@@ -217,7 +217,7 @@ input {
 .game {
   --bar: clamp(46px, 7.8cqh, 62px);
   --tray: clamp(46px, 7.8cqh, 66px);
-  --act: clamp(56px, 9.4cqh, 74px);
+  --act: clamp(76px, 11cqh, 94px);
   --gap: clamp(4px, 1.1cqh, 12px);
   --board: min(100cqw, 100cqh - 2 * var(--bar) - var(--tray) - var(--act) - 6 * var(--gap), 720px);
   display: grid;
@@ -312,17 +312,43 @@ input {
   line-height: 15px;
 }
 /* ルールチェンジをまだ使える印 */
-.change-left {
+/* ルールチェンジの印。使ったら斜線を引いて「済」を添える */
+.change-mark {
+  position: relative;
+  display: flex;
   flex: none;
-  width: 18px;
+  align-items: center;
+  gap: 2px;
   height: 18px;
   fill: #8a6428;
+  color: #8a6428;
 }
-.player-B .change-left {
+.player-B .change-mark {
   fill: var(--gold);
+  color: var(--gold);
 }
-.change-left svg {
+.change-mark svg {
   display: block;
+  width: 18px;
+  height: 18px;
+}
+.change-mark.used {
+  opacity: 0.6;
+}
+.change-mark.used::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 8px;
+  width: 20px;
+  height: 2px;
+  background: currentcolor;
+  rotate: -45deg;
+}
+.change-mark small {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 }
 .stones {
   display: flex;
@@ -613,6 +639,18 @@ button.cell:active {
   animation-delay: 0.4s;
 }
 
+/* ルールチェンジが使えるようになった知らせ。指すじゃまにならないよう、盤の上のほうに出す */
+.unlock {
+  inset: 11% 0 64%;
+  animation: reveal 2.4s 0.35s linear both;
+}
+.unlock strong {
+  font-size: clamp(26px, 8cqw, 46px);
+  letter-spacing: 0.04em;
+  text-indent: 0.04em;
+  animation: none;
+}
+
 .pass-flash {
   position: absolute;
   inset: 38% 0;
@@ -743,6 +781,15 @@ button.cell:active {
   border: 1px solid var(--gold-deep);
   font: 12px/16px var(--jp);
 }
+.kind small b {
+  font-size: 17px;
+}
+.kind sup {
+  margin-left: 2px;
+  font-size: 11px;
+  line-height: 0;
+  color: var(--gold);
+}
 .kind.on {
   background: #0f4f4d;
   box-shadow: inset 0 0 0 2px var(--teal);
@@ -826,11 +873,43 @@ button.cell:active {
   width: 22px;
   height: 22px;
 }
+/* 対局中は2段。上に手数とボタン、下にルールチェンジ */
+.lines {
+  flex-direction: column;
+}
+.lines > * {
+  flex: 1;
+  min-height: 0;
+}
+.lines > :first-child {
+  display: flex;
+  gap: 6px;
+}
+.ply-now {
+  flex: 1;
+  align-self: center;
+  font-size: 21px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  color: #f7e3b5;
+}
+.ply-now small {
+  margin-left: 2px;
+  font-size: 12px;
+}
 .rc {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 2px;
+  gap: 8px;
+}
+.fresh .gem {
+  animation: fresh 0.6s 1s 4 alternate ease-in-out both;
+}
+@keyframes fresh {
+  to {
+    filter: brightness(1.7);
+    scale: 1.04;
+  }
 }
 .rc-head {
   display: flex;
@@ -849,7 +928,6 @@ button.cell:active {
 }
 .rc-off .rc-head {
   font-size: 14px;
-  line-height: 1.35;
   color: inherit;
 }
 .armed .rc-head {
@@ -886,9 +964,9 @@ button.cell:active {
 }
 .rc-off {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   min-width: 0;
   border-image: var(--f-dark) 60 fill / 13px stretch;
   font-size: 14px;
@@ -898,8 +976,7 @@ button.cell:active {
 }
 .rc-off small {
   overflow: hidden;
-  max-width: 94%;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -935,7 +1012,7 @@ button.cell:active {
   line-height: 1.3;
   color: var(--gold);
 }
-.area-actions .pass:last-child {
+.area-actions > .pass {
   width: 64px;
 }
 .replay-keys {
@@ -1002,9 +1079,6 @@ button.cell:active {
 }
 .item b {
   color: var(--teal);
-}
-.item.danger {
-  color: var(--danger);
 }
 .profile label {
   display: flex;
@@ -1457,7 +1531,6 @@ button.cell:active {
 
 .versus {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 .versus button {
@@ -1502,48 +1575,6 @@ button.cell:active {
   text-align: center;
   text-wrap: balance;
   word-break: auto-phrase;
-}
-.starts {
-  display: grid;
-  gap: 10px;
-}
-.start {
-  display: grid;
-  grid-template: 1fr 1fr / 104px 1fr;
-  gap: 0 22px;
-  align-items: center;
-  justify-items: start;
-  padding: 11px 16px 11px 12px;
-  border-image-width: 15px;
-  line-height: 1.45;
-}
-.start strong {
-  align-self: end;
-  font-size: 25px;
-  color: #f7e3b5;
-}
-.start small {
-  font-size: 14px;
-  color: var(--muted);
-}
-.start-art {
-  position: relative;
-  grid-row: span 2;
-  width: 100%;
-  aspect-ratio: 1.2;
-  border: 1px solid var(--gold-deep);
-  background-position: 43% 43%;
-  background-size: 400%;
-}
-.start-art .disc {
-  position: absolute;
-  left: 2%;
-  top: 2%;
-  width: 46%;
-}
-.start-art .disc-B {
-  left: 52%;
-  top: 43%;
 }
 .rules {
   gap: 16px;
@@ -1684,6 +1715,170 @@ button.cell:active {
   margin-top: 10px;
 }
 
+/* ------------------------------------------------ コイントスと、最初のルール選び */
+.opening {
+  position: relative;
+  display: grid;
+  grid-template: 1fr 92px 1fr / min(100%, 480px);
+  justify-content: center;
+  height: 100%;
+  padding: 10px 14px;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 0;
+}
+.side.turned,
+.coin.turned b {
+  rotate: 180deg;
+}
+.side-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.side-who .face {
+  flex: none;
+  width: 52px;
+}
+.side-who strong {
+  overflow: hidden;
+  font-size: 17px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.order {
+  flex: none;
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.first .order {
+  color: #f7e3b5;
+}
+.order,
+.pick {
+  visibility: hidden;
+}
+.landed .order,
+.landed .pick {
+  visibility: visible;
+  animation: fade-in 0.35s both;
+}
+.landed .pick {
+  animation-delay: 0.35s;
+}
+.pick {
+  width: 100%;
+  text-align: center;
+}
+.pick h2 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: var(--gold);
+}
+.pick div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pick button {
+  display: grid;
+  justify-items: center;
+  padding: 10px 6px 8px;
+  border-image-width: 14px;
+  line-height: 1.4;
+}
+.pick i {
+  width: min(64px, 9cqh);
+  aspect-ratio: 1;
+  margin-bottom: 4px;
+  border: 1px solid var(--gold-deep);
+  background-size: 100% 100%;
+}
+.pick strong {
+  font-size: 17px;
+  color: #f7e3b5;
+}
+.pick small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.coin {
+  position: relative;
+  z-index: 2;
+  place-self: center;
+  width: 76px;
+  height: 76px;
+  perspective: 600px;
+}
+/* 表に「先」、裏に「後」。何度も裏返りながら上がって落ち、最後は「先」が上になる */
+.coin-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: toss 1.6s linear both;
+}
+.coin-body b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid #7d5a26;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e8cd92 57%, #8d6a35 58% 61%, #cfa964 62%);
+  font-size: 34px;
+  line-height: 1;
+  color: #3b2809;
+  backface-visibility: hidden;
+}
+.coin-body .back {
+  transform: rotateX(180deg);
+  background: radial-gradient(circle, #cfb27a 57%, #7d5a26 58% 61%, #b8924f 62%);
+}
+/* 先手の側を指す */
+.coin::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 5px);
+  border: 9px solid transparent;
+  border-top-color: var(--gold);
+  border-bottom: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.coin.up::after {
+  top: -17px;
+  rotate: 180deg;
+}
+.landed .coin::after {
+  opacity: 1;
+}
+@keyframes toss {
+  0% {
+    transform: translateY(0) scale(1) rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  48% {
+    transform: translateY(-110px) scale(1.35) rotateX(1260deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  92% {
+    transform: translateY(0) scale(1) rotateX(2520deg);
+  }
+  96% {
+    transform: translateY(-7px) scale(1) rotateX(2520deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotateX(2520deg);
+  }
+}
+
 /* 相手を待つ画面 */
 .lobby {
   justify-content: safe center;
@@ -1741,7 +1936,7 @@ button.cell:active {
   .game {
     --bar: clamp(48px, 9cqh, 68px);
     --tray: 64px;
-    --act: 74px;
+    --act: 92px;
     --gap: 14px;
     --board: min(100cqh - 28px, 100cqw - 372px);
     grid-template:
@@ -1765,6 +1960,8 @@ button.cell:active {
 
 @media (prefers-reduced-motion: reduce) {
   .hop,
+  .coin-body,
+  .fresh .gem,
   .drop-in,
   .flip-out,
   .flip-in {
@@ -1773,4 +1970,119 @@ button.cell:active {
   .active .face {
     animation-play-state: paused;
   }
+}
+
+/* ------------------------------------------------ クラスとアカウント */
+.tier {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.emblem {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.standing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.standing .emblem {
+  width: 40px;
+  height: 40px;
+}
+.standing .rating {
+  margin-left: 0;
+}
+.rating b.small {
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tiers ol {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+.tiers li {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 6px 10px;
+  border-radius: 3px;
+}
+.tiers li.on {
+  background: #0f2146;
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+.tiers .emblem {
+  grid-row: span 2;
+  width: 40px;
+  height: 40px;
+}
+.tiers strong {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.tiers small {
+  grid-column: 2;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.tiers span {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  font-weight: 700;
+  color: var(--muted);
+}
+.account {
+  display: grid;
+  gap: 10px;
+}
+.account-who {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.account-who strong {
+  font-size: 19px;
+}
+.account-who .tier .emblem {
+  width: 26px;
+  height: 26px;
+}
+.google-btn {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+.name-sheet {
+  text-align: left;
+}
+.name-sheet h2 {
+  text-align: center;
+}
+.name-note {
+  min-height: 1.7em;
+  font-size: 13px;
+  color: var(--muted);
+}
+[aria-invalid='true'] + .name-note {
+  color: var(--danger);
+}
+.name-sheet [aria-invalid='true'] {
+  border-color: var(--danger);
 }

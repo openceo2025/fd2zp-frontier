@@ -3,10 +3,11 @@
 import { randomBytes, randomInt } from 'node:crypto';
 import { type IncomingMessage, type Server, type ServerResponse, createServer } from 'node:http';
 import type { Color, Mode } from '@three-rules/engine';
-import { opposite } from '@three-rules/engine';
+import { MODES, opposite } from '@three-rules/engine';
 import type { ClientMessage, Clocks, Peer, Profile, ServerMessage, Snapshot, TimeControl, Turn } from '@three-rules/protocol';
 import { PROTOCOL_VERSION, TIME_CONTROLS, isKey, parseClientMessage } from '@three-rules/protocol';
 import { type WebSocket, WebSocketServer } from 'ws';
+import { type KeySource, googleVerifier } from './google';
 import { Room } from './room';
 import { Store } from './store';
 
@@ -17,12 +18,22 @@ export interface Options {
   maxConnectionsPerIp?: number;
   /** 接続が切れてから負けになるまでの長さ。持ち時間に対する割合 */
   awayRatio?: number;
+  /** 先手が最初のルールを選べる長さ（ミリ秒）。コイントスを見る時間を含む */
+  chooseMs?: number;
+  /** 先に来ていた人を先手にするか。なければ抽選 */
+  toss?: () => boolean;
+  /** Googleでのログインに使うクライアントID。なければログインできない */
+  googleClientId?: string;
+  /** Googleの公開鍵の読み方（試験用） */
+  googleKeys?: KeySource;
 }
 
 interface Conn {
   ws: WebSocket;
   /** アカウントの番号。名乗る前は0 */
   player: number;
+  /** 名乗ったときの鍵 */
+  key: string;
   rtts: number[];
   /** 応答のない ping の回数。携帯回線の瞬断では切らない */
   missed: number;
@@ -42,6 +53,8 @@ interface Table {
   room: Room;
   rated: boolean;
   seats: Record<Color, Seat | null>;
+  /** 先手が最初のルールを選ぶ期限。選ぶ段階でなければ null。この間の席は、仮に先手を白とする */
+  chooseBy: number | null;
   timer?: NodeJS.Timeout;
   idleSince: number;
 }
@@ -75,10 +88,13 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   const seated = new Map<number, Table>();
   const tables = new Map<string, Table>();
   /** 相手を探している人。待っている順 */
-  const seeks = new Map<Conn, { start: Mode; time: number }>();
+  const seeks = new Map<Conn, { time: number }>();
   /** 持ち時間ごとの、相手を待っている人の数 */
   let waiting = TIME_CONTROLS.map(() => 0);
   const now = () => performance.now();
+  const google = opts.googleClientId ? googleVerifier(opts.googleClientId, opts.googleKeys) : null;
+  /** 先に来ていた人の席 */
+  const toss = (): Color => ((opts.toss ?? (() => randomInt(2) === 1))() ? 'W' : 'B');
   const awayUntil = (t: Table) => now() + t.room.tc.base * (opts.awayRatio ?? 1 / 5);
 
   const send = (c: Conn | null | undefined, m: ServerMessage) => {
@@ -98,12 +114,14 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   function snapshot(t: Table, color: Color): Snapshot {
     const { start, tc, turns, running, ended } = t.room;
     const players = { W: t.seats.W?.profile ?? null, B: t.seats.B?.profile ?? null };
-    return { code: t.code, start, tc, turns, running, ended, players, rated: t.rated, clocks: t.room.clocksAt(now()), peer: peerOf(t, color) };
+    const choose = t.chooseBy === null ? null : Math.max(0, t.chooseBy - now());
+    const clocks = t.room.clocksAt(now());
+    return { code: t.code, start, tc, turns, running, choose, ended, players, rated: t.rated, clocks, peer: peerOf(t, color) };
   }
 
   function newTable(room: Room, rated: boolean, code = ''): Table {
     while (!code || tables.has(code)) code = Array.from({ length: 5 }, () => CODE_CHARS[randomInt(CODE_CHARS.length)]).join('');
-    const t: Table = { code, room, rated, seats: { W: null, B: null }, idleSince: now() };
+    const t: Table = { code, room, rated, seats: { W: null, B: null }, chooseBy: null, idleSince: now() };
     tables.set(code, t);
     return t;
   }
@@ -119,7 +137,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     seeks.delete(c);
     const t = seated.get(c.player);
     if (!t) return true;
-    if (t.room.running) return false;
+    if (t.room.running || t.chooseBy !== null) return false;
     const color = colorOf(t, c.player);
     // 終わった対局には、あとから戻った相手に見せる名前を残す
     if (t.room.over) Object.assign(t.seats[color]!, { player: 0, conn: null, awayUntil: 0, again: false });
@@ -131,17 +149,35 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   }
 
   // ------------------------------------------------ 対局の進行
-  /** 2人ともつながっていたら、対局を始める */
-  function begin(t: Table) {
-    if (COLORS.every((color) => t.seats[color]?.conn)) t.room.begin(now());
+  function announce(t: Table) {
     for (const color of COLORS) send(t.seats[color]?.conn, { t: 'match', color, snap: snapshot(t, color) });
     judge(t);
+  }
+
+  /** 2人ともつながっていたら、先手に最初のルールを選んでもらう */
+  function begin(t: Table) {
+    if (t.chooseBy === null && COLORS.every((color) => t.seats[color]?.conn)) t.chooseBy = now() + (opts.chooseMs ?? 25_000);
+    announce(t);
+  }
+
+  /** 最初のルールが決まった。先手の色はルールで決まるので、席を合わせて始める */
+  function choose(t: Table, start: Mode) {
+    t.chooseBy = null;
+    t.room = new Room(start, t.room.tc);
+    const { W, B } = t.seats;
+    if (t.room.state.first === 'B') t.seats = { W: B, B: W };
+    t.room.begin(now());
+    announce(t);
   }
 
   /** 時間切れの人か、接続が切れたまま戻らない人がいれば負けにする。いなければ、次に確かめる時刻を決める */
   function judge(t: Table) {
     clearTimeout(t.timer);
     const { room, seats } = t;
+    if (t.chooseBy !== null) {
+      t.timer = setTimeout(() => choose(t, MODES[randomInt(MODES.length)]!), t.chooseBy - now());
+      return;
+    }
     if (!room.running) return;
     const { turn } = room.state;
     const clock = room.remaining(now(), lagOf(seats[turn]!.conn)) + room.tc.byo;
@@ -177,7 +213,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   function hello(c: Conn, m: Extract<ClientMessage, { t: 'hello' }>) {
     if (m.v !== PROTOCOL_VERSION) return send(c, { t: 'error', code: 'old', message: 'ゲームが新しくなりました' });
     const player = store.login(m.key);
-    if (m.name !== undefined) store.rename(player, m.name, m.face!);
+    if (m.face !== undefined) store.setFace(player, m.face);
+    c.key = m.key;
 
     const old = online.get(player);
     online.set(player, c);
@@ -191,7 +228,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     const t = seated.get(player);
     const color = t && colorOf(t, player);
     if (t && color) t.seats[color]!.conn = c;
-    send(c, { t: 'welcome', me: store.account(player), game: t && color ? { color, snap: snapshot(t, color) } : null, waiting });
+    send(c, { t: 'welcome', me: store.account(player), game: t && color ? { color, snap: snapshot(t, color) } : null, waiting, google: opts.googleClientId ?? null });
     if (!t || !color) return;
     if (t.room.running || t.room.over) {
       tellPeer(t, opposite(color));
@@ -209,7 +246,15 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
       case 'hello':
         return hello(c, m);
       case 'profile':
-        return store.rename(c.player, m.name, m.face);
+        return store.setFace(c.player, m.face);
+      case 'name': {
+        const error = store.setName(c.player, m.name);
+        send(c, { t: 'named', error });
+        if (!error) send(c, { t: 'account', me: store.account(c.player) });
+        return;
+      }
+      case 'google':
+        return void signIn(c, m.credential);
       case 'games':
         return send(c, { t: 'games', ...store.games(c.player, m.before) });
       case 'leave':
@@ -223,19 +268,18 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
           seeks.set(c, m);
           return;
         }
-        const [rival, wish] = found;
+        const [rival] = found;
         seeks.delete(rival);
-        // 先手は抽選。先手が選んでいたルールから始める
-        const [first, second, { start }] = randomInt(2) ? [c, rival, m] : [rival, c, wish];
-        const table = newTable(new Room(start, TIME_CONTROLS[m.time]!.tc), true);
-        sit(table, table.room.state.first, first.player);
-        sit(table, opposite(table.room.state.first), second.player);
+        const table = newTable(new Room('chess', TIME_CONTROLS[m.time]!.tc), store.members(rival.player, c.player));
+        const seat = toss();
+        sit(table, seat, rival.player);
+        sit(table, opposite(seat), c.player);
         return begin(table);
       }
       case 'create': {
         if (!stand(c)) return;
-        const table = newTable(new Room(m.start, TIME_CONTROLS[m.time]!.tc), false);
-        sit(table, table.room.state.first, c.player);
+        const table = newTable(new Room('chess', TIME_CONTROLS[m.time]!.tc), false);
+        sit(table, toss(), c.player);
         return begin(table);
       }
       case 'join': {
@@ -260,6 +304,9 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
         if (r.ok) for (const x of COLORS) send(t.seats[x]?.conn, { t: 'turn', n: m.n, ...turn, clocks: r.clocks });
         return t.room.over ? finish(t) : judge(t);
       }
+      case 'choose':
+        if (t.chooseBy !== null && color === 'W') choose(t, m.start);
+        return;
       case 'resign':
         if (t.room.resign(color, now())) finish(t);
         return;
@@ -268,13 +315,30 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
         if (!t.room.over || !rival?.player) return;
         t.seats[color]!.again = true;
         if (!rival.again) return tellPeer(t, opposite(color));
-        // 先後を入れ替えて、同じルールから始める
-        t.room = new Room(t.room.start, t.room.tc);
-        sit(t, color, rival.player);
-        sit(t, opposite(color), c.player);
+        t.room = new Room('chess', t.room.tc);
+        const seat = toss();
+        sit(t, seat, rival.player);
+        sit(t, opposite(seat), c.player);
         return begin(t);
       }
     }
+  }
+
+  async function signIn(c: Conn, credential: string) {
+    const fail = (message: string) => send(c, { t: 'error', code: 'auth', message });
+    if (!google) return fail('ログインはまだ準備中です');
+    const player = c.player;
+    const sub = await google(credential);
+    // 確かめているあいだに、切れたり対局が始まったりしたら、何もしない
+    if (c.player !== player || c.ws.readyState !== c.ws.OPEN) return;
+    if (!sub) return fail('Googleでログインできませんでした。もう一度お試しください');
+    if (seated.get(player)?.room.running || seated.get(player)?.chooseBy) return fail('対局が終わってからログインしてください');
+    const linked = store.linkGoogle(player, c.key, sub);
+    if (linked !== 'switched') return send(c, { t: 'account', me: store.account(player) });
+    // 鍵の持ち主が変わったので、つなぎ直してもらう
+    stand(c);
+    send(c, { t: 'switched' });
+    c.ws.close();
   }
 
   // ------------------------------------------------ 接続
@@ -291,7 +355,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     });
     req.on('end', () => {
       const cookie = /(?:^|; )key=([\w-]+)/.exec(req.headers.cookie ?? '')?.[1];
-      const key = [body, cookie].find(isKey) ?? randomBytes(24).toString('base64url');
+      // ログアウトしたときは、新しいゲストの鍵を渡す
+      const key = (body === 'new' ? undefined : [body, cookie].find(isKey)) ?? randomBytes(24).toString('base64url');
       res.setHeader('set-cookie', `key=${key}; Path=/; Max-Age=34560000; HttpOnly; Secure; SameSite=Strict`);
       res.writeHead(200, { 'content-type': 'text/plain', 'cache-control': 'no-store' }).end(key);
     });
@@ -307,7 +372,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     res.end(JSON.stringify({ ok: true, connections: conns.size, playing, seeking: seeks.size, ...usage }));
   });
   // 1手は数百バイトなので圧縮しない（圧縮は遅延とメモリを増やすだけ）
-  const wss = new WebSocketServer({ noServer: true, maxPayload: 1024, perMessageDeflate: false });
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 4096, perMessageDeflate: false });
 
   http.on('upgrade', (req, socket, head) => {
     // 127.0.0.1 で待ち受け、nginx が x-real-ip を付ける前提
@@ -317,7 +382,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
       return;
     }
     wss.handleUpgrade(req, socket, head, (ws) => {
-      const c: Conn = { ws, player: 0, rtts: [], missed: 0, budget: MESSAGES_PER_PING };
+      const c: Conn = { ws, player: 0, key: '', rtts: [], missed: 0, budget: MESSAGES_PER_PING };
       conns.add(c);
       byIp.set(ip, (byIp.get(ip) ?? 0) + 1);
       ws.on('message', (data, binary) => {

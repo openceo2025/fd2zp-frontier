@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import type { Mode } from '@three-rules/engine';
-import { CHANGE_FROM, KINDS, MODES, REVERSI_ENTRY } from '@three-rules/engine';
+import { CHANGE_FROM, KINDS, KING_AFTER, MODES, REVERSI_ENTRY } from '@three-rules/engine';
 import { BOARD_ART } from '../art';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
@@ -43,7 +43,7 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
         <Disc color="B" kind="P" />
       </div>
     ),
-    text: ['先手が選びます。', 'チェスなら白が先手、囲碁とリバーシなら黒が先手です。'],
+    text: ['先手はコイントスで決まり、最初のルールを選びます。', 'チェスなら白が先手、囲碁とリバーシなら黒が先手です。'],
   },
   {
     title: 'ルールチェンジ',
@@ -106,22 +106,28 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
         ))}
       </div>
     ),
-    text: [`変えたあとに、2人とも置ける場所が${REVERSI_ENTRY}つ以上ないと変えられません。`],
+    text: [
+      `変える瞬間に、2人とも置ける場所が${REVERSI_ENTRY}つ以上あれば変えられます。`,
+      '確かめるのは、この一度だけです。変わったあとに置ける場所がなくなったら、パスになります。',
+    ],
   },
   {
-    title: 'キングの出し忘れ',
+    title: 'ポーンとキング',
     art: (
       <div className="art-discs">
         <Disc color="B" kind="P" />
         <Disc color="B" kind="K" />
       </div>
     ),
-    text: ['キングを出さないまま自分のポーンが8個以上になると、次は必ずキングを置きます。', '囲碁では、パスもできます。'],
+    text: [
+      `ポーンは何個でも置けます。ただし、盤の上の自分のポーンが${KING_AFTER}個になったら、次はキングを置きます。`,
+      'キングを置いたあとは、またいくらでも置けます。囲碁では、置かずにパスもできます。',
+    ],
   },
   {
     title: 'パス',
     art: <Symbol d="M14 22l34 28-34 28zM50 22l34 28-34 28z" />,
-    text: ['囲碁はいつでもパスできます。2回続くと終局です。', 'リバーシは、置けないときに自動でパスします。このときもルールを変えられます。'],
+    text: ['囲碁はいつでもパスできます。2回続くと終局です。', 'リバーシは、対局が進んで置ける場所がなくなったときに、自動でパスします。このときもルールを変えられます。'],
   },
   {
     title: '勝ち負け',
@@ -140,7 +146,7 @@ const DETAILS: string[] = [
   'リバーシに変わるとき、石が勝手に裏返ったり増えたりはしません。',
   'リバーシは、着手のあとどちらも置けなければその場で終局します。',
   '途中から始まるチェスでは、キャスリング・ポーンの2マス前進・アンパッサンは使えません。すでに最終段にいるポーンは昇格しません。',
-  '取られた駒は二度と使えません。手元の駒は各色キング1・クイーン1・ルーク2・ビショップ2・ナイト2・ポーン56です。',
+  '取られた駒は二度と使えません。手元の駒は各色キング1・クイーン1・ルーク2・ビショップ2・ナイト2で、ポーンだけは無限です。',
 ];
 
 export function RulesScreen({ onClose }: { onClose: () => void }) {

@@ -23,7 +23,6 @@ export default defineConfig({
   ],
   base: './',
   // 1枚のHTMLにまとめるときは、絵もすべて埋め込む
-  build: { assetsInlineLimit: process.env.VITE_ONLINE === 'off' ? 10_000_000 : 4096 },
   server: {
     port: 5180,
     strictPort: true,

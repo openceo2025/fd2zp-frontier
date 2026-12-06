@@ -92,14 +92,14 @@ describe('囲碁', () => {
     expect(() => applyMove(s, place('b3'))).toThrow(/コウ/);
   });
 
-  it('未配置在庫が尽きたらパスのみ', () => {
+  it('ほかの駒を使い切っても、ポーンはいつまでも置ける', () => {
     const s = fromDiagram([E, E, E, E, E, E, E, E], {
       ...PHASE3,
       turn: 'B',
-      reserves: { B: { K: 0, Q: 0, R: 0, B: 0, N: 0, P: 0 } },
+      reserves: { B: { K: 0, Q: 0, R: 0, B: 0, N: 0 } },
     });
-    expect(allowedKinds(s)).toEqual([]);
-    expect(legalMoves(s)).toEqual([{ type: 'pass' }]);
+    expect(allowedKinds(s)).toEqual(['P']);
+    expect(allowedKinds(applyMove(applyMove(s, place('d4')), { type: 'pass' }))).toEqual(['P']);
   });
 
   it('置いた駒種の在庫が減る', () => {

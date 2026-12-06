@@ -2,12 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Account, Profile } from '@three-rules/protocol';
 import { STARTER_AVATARS } from '@three-rules/protocol';
 
-/** me は自分、guest は1台で2人対戦するときの後手 */
+/** me は自分、guest は1台で2人対戦するときの、画面の奥に座る人 */
 export type Seat = 'me' | 'guest';
 export type Profiles = Record<Seat, Account>;
 
 const KEY = 'three-rules.profiles';
-const START = { rank: '10級', rating: 1500, avatars: [...STARTER_AVATARS] };
+const START = { kind: 'guest' as const, rating: null, games: 0, named: false, avatars: [...STARTER_AVATARS] };
 export const DEFAULT_PROFILES: Profiles = {
   me: { name: 'プレイヤー1', face: 'kaelhar', ...START },
   guest: { name: 'プレイヤー2', face: 'auralis', ...START },
@@ -17,8 +17,9 @@ export const DEFAULT_PROFILES: Profiles = {
 export const cpuProfile = (me: Profile): Profile => ({
   name: 'コンピューター',
   face: me.face === 'astra' ? 'noir' : 'astra',
-  rank: 'CPU',
-  rating: 0,
+  kind: 'cpu',
+  rating: null,
+  games: 0,
 });
 
 function load(): Profiles {
@@ -28,7 +29,12 @@ function load(): Profiles {
   } catch {
     // 読めなければ初期値を使う
   }
-  return { me: { ...DEFAULT_PROFILES.me, ...saved.me }, guest: { ...DEFAULT_PROFILES.guest, ...saved.guest } };
+  // 前の版の形（段級位があり、kind がない）は、名前とアバターだけ使う。自分の分は、サーバーにつながると置き換わる
+  const pick = (seat: Seat): Account => {
+    const s = saved[seat];
+    return { ...DEFAULT_PROFILES[seat], ...(s?.kind ? s : s && { name: s.name, face: s.face }) };
+  };
+  return { me: pick('me'), guest: pick('guest') };
 }
 
 /** 名前とアバター。段級位とレーティングは、サーバーから受け取ったものの控え */

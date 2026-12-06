@@ -52,19 +52,24 @@ function enter(on: (ws: WebSocket, m: ServerMessage) => void): Promise<WebSocket
 async function game(): Promise<void> {
   let g = pick(scripts);
   let sentAt = 0;
+  let first: WebSocket;
+  const rival = (x: WebSocket) => (x === a ? b : a);
   const say = (ws: WebSocket, m: ClientMessage) => ws.send(JSON.stringify(m));
-  const create = () => say(a, { t: 'create', start: (g = pick(scripts)).start, time: 0 });
+  const create = () => say(a, { t: 'create', time: 0 });
   const play = (n: number) => {
     const turn = g.turns[n];
     if (!turn) return say(a, { t: 'resign' });
     sentAt = performance.now();
-    say(n % 2 ? b : a, { t: 'turn', n, ...turn });
+    say(n % 2 ? rival(first) : first, { t: 'turn', n, ...turn });
   };
   const on = (me: WebSocket, m: ServerMessage) => {
     if (m.t === 'reject' || m.t === 'error') errors++;
-    else if (m.t === 'match' && me === a) m.snap.running ? play(0) : say(b, { t: 'join', code: m.snap.code });
+    else if (m.t === 'match' && m.snap.choose !== null) {
+      if (m.color === 'W') say((first = me), { t: 'choose', start: (g = pick(scripts)).start });
+    } else if (m.t === 'match' && m.snap.running) me === first && play(0);
+    else if (m.t === 'match') say(b, { t: 'join', code: m.snap.code });
     else if (m.t === 'end' && me === a) create();
-    else if (m.t === 'turn' && me === (m.n % 2 ? a : b)) {
+    else if (m.t === 'turn' && me === (m.n % 2 ? first : rival(first))) {
       latencies.push(performance.now() - sentAt); // 相手側に届いた時点
       setTimeout(() => play(m.n + 1), Number(pace) * (0.5 + Math.random()));
     }

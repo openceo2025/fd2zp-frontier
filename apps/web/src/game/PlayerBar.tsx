@@ -1,8 +1,14 @@
-import type { Color } from '@three-rules/engine';
+import type { Color, GameState } from '@three-rules/engine';
+import { hasChange } from '@three-rules/engine';
 import type { Profile } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
 import { ChangeIcon } from '../components/ChangeIcon';
+import { Badge } from '../components/Emblem';
 import { COLOR_LABEL, formatClock } from '../labels';
+
+export type ChangeState = 'left' | 'used' | null;
+export const changeState = (s: GameState, color: Color): ChangeState =>
+  s.log.some((e) => e.change && e.color === color) ? 'used' : hasChange(s, color) ? 'left' : null;
 
 interface Props {
   color: Color;
@@ -11,8 +17,8 @@ interface Props {
   clock: { left: number; byo: number } | null;
   /** 手番か */
   active: boolean;
-  /** ルールチェンジをまだ使えるか */
-  change: boolean;
+  /** ルールチェンジ。left: まだ使える、used: 使った、null: 使わないまま使えなくなった */
+  change: ChangeState;
   /** 盤上の石数（リバーシのときだけ） */
   stones: number | null;
 }
@@ -39,10 +45,11 @@ export function PlayerBar({ color, profile, clock, active, change, stones }: Pro
       <img className="face" src={avatarSrc(profile.face)} alt="" />
       <div className="who">
         <strong>{profile.name}</strong>
-        <span className="rank">{profile.rank}</span>
+        <Badge profile={profile} />
         {change && (
-          <span className="change-left" role="img" aria-label="ルールチェンジを使えます">
+          <span className={`change-mark ${change}`} role="img" aria-label={change === 'left' ? 'ルールチェンジを使えます' : 'ルールチェンジを使いました'}>
             <ChangeIcon />
+            {change === 'used' && <small>済</small>}
           </span>
         )}
       </div>

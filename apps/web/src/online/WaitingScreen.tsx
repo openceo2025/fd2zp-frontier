@@ -3,7 +3,6 @@ import { MODES, opposite } from '@three-rules/engine';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { HeroBoard } from '../components/HeroBoard';
 import { ModeIcon } from '../components/ModeIcon';
-import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import { useWakeLock } from '../wakeLock';
 import type { GameServer, Match, Wish } from './useServer';
 
@@ -47,14 +46,14 @@ function Seeking({ wish }: { wish: Wish }) {
       </div>
       {wish.t === 'seek' && (
         <p>
-          {TIME_CONTROLS[wish.time]!.main} {TIME_CONTROLS[wish.time]!.sub}・先手なら{MODE_LABEL[wish.start]}
+          {TIME_CONTROLS[wish.time]!.main} {TIME_CONTROLS[wish.time]!.sub}
         </p>
       )}
     </>
   );
 }
 
-function Room({ match: { code, me, state, players } }: { match: Match }) {
+function Room({ match: { code, me, players } }: { match: Match }) {
   const [copied, setCopied] = useState(false);
   const url = `${location.origin}${location.pathname}#${code}`;
   const invite = () => {
@@ -70,9 +69,7 @@ function Room({ match: { code, me, state, players } }: { match: Match }) {
       <button className="btn gold" onClick={invite}>
         {copied ? 'リンクをコピーしました' : '招待リンクを送る'}
       </button>
-      <p>
-        {MODE_LABEL[state.mode]}から始めます。あなたは{me === state.first ? '先手' : '後手'}（{COLOR_LABEL[me]}）です
-      </p>
+      <p>そろったら、コイントスで先手を決めます</p>
     </>
   );
 }

@@ -18,16 +18,16 @@ OUT=AI/"data"/"proof"
 SOURCE=Path(__file__).with_suffix(".cpp")
 
 
-def compile_exe():
-    files=[SOURCE,AI/"engine"/"rules.hpp",AI/"engine"/"endings.hpp"]
+def compile_exe(source=SOURCE):
+    files=[source,AI/"engine"/"rules.hpp",AI/"engine"/"endings.hpp"]
     code=hashlib.sha256(b"".join(p.read_bytes() for p in files)).hexdigest()
-    name="deadline-"+code[:12]
+    name=source.stem+"-"+code[:12]
     dest=OUT/(name+".exe")
     if not dest.exists():
         OUT.mkdir(parents=True,exist_ok=True)
         bat=VS/"Auxiliary"/"Build"/"vcvars64.bat"
         cmd=(f'"{bat}" >nul && cl /nologo /std:c++20 /O2 /EHsc /MD /utf-8 /arch:AVX2 '
-             f'"{SOURCE}" /Fe:{name}.exe /Fo:{name}.obj /link /STACK:33554432')
+             f'"{source}" /Fe:{name}.exe /Fo:{name}.obj /link /STACK:33554432')
         r=subprocess.run(f'cmd /s /c "{cmd}"',cwd=OUT,capture_output=True,text=True,encoding="cp932",errors="replace")
         if r.returncode:
             raise RuntimeError(r.stdout+r.stderr)

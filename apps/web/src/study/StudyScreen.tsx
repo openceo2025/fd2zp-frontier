@@ -15,10 +15,11 @@ import { DuelScreen } from './DuelScreen';
 import { DeadlineScreen } from './DeadlineScreen';
 
 const PuzzlesScreen = lazy(() => import('./PuzzlesScreen').then(m => ({default:m.PuzzlesScreen})));
+const TempoScreen = lazy(() => import('./TempoScreen').then(m => ({default:m.TempoScreen})));
 
 interface Props {
   profiles: Profiles;
-  exercise?: 'duel' | 'deadline' | 'puzzles';
+  exercise?: 'duel' | 'deadline' | 'puzzles' | 'tempo';
   problem?: string|null;
   onBack: () => void;
 }
@@ -42,6 +43,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   const [takeOver,setTakeOver] = useState(exercise==='duel');
   const [deadline,setDeadline] = useState(exercise==='deadline');
   const [puzzles,setPuzzles] = useState(exercise==='puzzles');
+  const [tempo,setTempo] = useState(exercise==='tempo');
   const pack = packs[group]!;
   const sample = pack.cases[index]!;
   const data = useMemo(() => tree(sample, pack.edition), [sample,pack.edition]);
@@ -66,6 +68,9 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   if (puzzles) return <Suspense fallback={<div className="page"><PageHead title={t('実戦の3手詰め')} onBack={()=>setPuzzles(false)} /></div>}>
     <PuzzlesScreen profiles={profiles} onBack={() => setPuzzles(false)} problem={problem} />
   </Suspense>;
+  if (tempo) return <Suspense fallback={<div className="page"><PageHead title={t('切るか、待つか')} onBack={()=>setTempo(false)} /></div>}>
+    <TempoScreen profiles={profiles} onBack={() => setTempo(false)} problem={problem} />
+  </Suspense>;
   if (deadline) return <DeadlineScreen onBack={() => setDeadline(false)} />;
   if (mate) return <MateScreen onBack={() => setMate(false)} />;
   if (takeOver) return <DuelScreen profiles={profiles} onBack={() => setTakeOver(false)} onAnswer={() => setMate(true)} />;
@@ -84,6 +89,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
         <button className="study-puzzle-link" onClick={() => setPuzzles(true)}>{t('実戦の3手詰め　100問')}</button>
         <button className="study-mate-link" onClick={() => setMate(true)}>{t('王を継ぐ3手詰め')}</button>
         <button className="study-due-link" onClick={() => setDeadline(true)}>{t('35手目の罠')}</button>
+        <button className="study-tempo-link" onClick={() => setTempo(true)}>{t('切るか、待つか　18問')}</button>
       </div>
       <div className="study-nav">
         <button aria-label={t('前の局面')} onClick={() => switchExample((index+pack.cases.length-1)%pack.cases.length)}>‹</button>

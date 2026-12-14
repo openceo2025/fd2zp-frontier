@@ -6,6 +6,20 @@ import { BETA, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engine'
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "本譜": "Played",
+  "変更": "Switch",
+  "温存": "Hold",
+  "切り札を使えた手": "Turns with a choice",
+  "{n}手後": "+{n}",
+  "本譜はここまで": "End of played line",
+  "次は{side}": "{side} to play",
+  "両方の続きを読んでいます": "Reading both lines…",
+  "B40で両方の続きを5手読む": "Let B40 play 5 turns each way",
+  "続きを読めませんでした。本譜と直後の盤面は比較できます。": "The AI could not finish. You can still compare both positions with the played line.",
+  "本譜は実際の対局です。変更と温存の続きは両側ともB40が指した一例です。": "Played shows the actual game. Switch and Hold each show one possible line with B40 on both sides.",
+  "AIは初回に約2.8MBを読み込みます。棋譜は送信しません。": "The AI downloads about 2.8 MB once. Your moves stay on this device.",
+  "切り札を振り返る": "Review the switch",
+  "検討": "Study",
   "自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は送信しません。": "The self-play AI downloads about 2.8 MB the first time. It runs on this device. Your moves stay here.",
   "この端末でAIを起動中…": "Starting the AI on this device…",
   "{k}枚返すか、あと{n}手": "Flip {k}+ or wait {n}",

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Color, GameState, Mode, Move } from '@three-rules/engine';
 import { FIRST_COLOR, MODES, loseOnTime, newGame, opposite, playTurn, resign } from '@three-rules/engine';
 import type { Profile, TimeControl } from '@three-rules/protocol';
@@ -12,6 +12,8 @@ import { FLIP_MS } from './TileFlip';
 import { loadCpuLevel, think } from './cpu';
 import { challengeMove, type Challenge } from './lab';
 import { t } from '../i18n';
+import { review } from '../study/review';
+import { ReviewScreen } from '../study/ReviewScreen';
 
 /** CPUが指すまでの間。自分の指した手を見る時間をとる */
 const CPU_MS = 800;
@@ -133,6 +135,11 @@ function Play({
 
   const players = { [near]: profiles.me, [opposite(near)]: far } as Record<Color, Profile>;
   useSaveRecord(state, players, near, !practice);
+  const [studying, setStudying] = useState(false);
+  const data = useMemo(() => over && !practice && state.edition
+    ? review(state, near, state.log.map(e => ({ move:e.move, change:e.change?.to })))
+    : null, [state, near, over, practice]);
+  if (studying && data) return <ReviewScreen data={data} onBack={() => setStudying(false)} />;
   return (
     <>
     <GameScreen
@@ -147,6 +154,7 @@ function Play({
       practice={practice}
       {...rest}
     >
+      {data && <button className="btn" onClick={() => setStudying(true)}>{t('切り札を振り返る')}</button>}
       <button className="btn gold" onClick={onRestart}>
         {t('もう一度')}
       </button>

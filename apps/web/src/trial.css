@@ -210,3 +210,26 @@
 .trial-mate .study-stops button { min-height: 42px; }
 .trial-mate .mate-lines button:first-child { flex: .7; }
 .trial-mate .mate-note { color: var(--ivory); }
+.with-forks.area-actions > .pass { width: clamp(46px, 14cqw, 66px); padding: 0; font-size: 14px; }
+.with-forks .replay-move { font-size: 14px; }
+.trial-fork .study-nav select {
+  flex: 1;
+  min-height: 42px;
+  min-width: 0;
+  background: #0a1325;
+  border: 1px solid #9c825a8a;
+  border-radius: 6px;
+  color: var(--ivory);
+  text-align: center;
+  padding: 4px;
+  font: inherit;
+  font-size: 16px;
+}
+.trial-fork .study-stops { gap: 4px; }
+.trial-fork .study-stops button { padding: 0; min-height: 42px; }
+.trial-fork .study-path button { font-size: clamp(12px,3.65cqw,17px); padding-inline: 1px; }
+.trial-fork .study-path button:first-child { flex: .72; }
+.trial-fork .fork-note { text-align: center; color: var(--gold); font-size: 14px; min-height: 20px; }
+.trial-fork .study-nav button:disabled,
+.trial-fork .study-stops button:disabled { opacity: .4; }
+.trial-fork > .btn { font-size: clamp(14px,4.2cqw,17px); }

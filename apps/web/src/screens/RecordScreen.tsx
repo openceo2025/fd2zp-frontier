@@ -39,7 +39,7 @@ export function RecordScreen({ profile, server, onBack }: Props) {
   const list = tab === 'online' ? games?.list : local;
   return (
     <>
-      <div className="page record">
+      <div className="page record" inert={!!shown} aria-hidden={!!shown}>
         <PageHead title={t('成績')} onBack={onBack} />
         {tabs.length > 1 && (
           <div className="btn-row tabs" role="tablist">

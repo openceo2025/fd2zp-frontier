@@ -87,7 +87,7 @@ try {
   assert.equal(await page.getByRole('checkbox',{name:/試験版で遊ぶ/}).isChecked(),false);
   assert.deepEqual(errors,[]);
   console.log('OK guest, active rules, mate, succession at 22, resume, default mode');
-  await ctx.close();
+  await context.close();
   await checkOpponent(browser,origin+'/?beta=1',shots);
 } finally {
   await browser.close();

@@ -7,6 +7,8 @@ import { PlayerBar, changeState } from '../game/PlayerBar';
 import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
 import { replay } from '../records';
 import { t } from '../i18n';
+import { review } from '../study/review';
+import { ReviewScreen } from '../study/ReviewScreen';
 
 const NONE: ReadonlySet<number> = new Set();
 
@@ -15,6 +17,9 @@ export function ReplayScreen({ record, onBack }: { record: GameRecord; onBack: (
   const states = useMemo(() => replay(record), [record]);
   const last = states.length - 1;
   const [n, setN] = useState(last);
+  const [studying, setStudying] = useState(false);
+  const data = useMemo(() => review(record,record.me,record.turns), [record]);
+  if (studying && data) return <ReviewScreen data={data} cursor={n} onBack={() => setStudying(false)} />;
   const state = states[n]!;
   const move = state.log.at(-1);
   const { result, players } = record;
@@ -33,7 +38,7 @@ export function ReplayScreen({ record, onBack }: { record: GameRecord; onBack: (
   return (
     <div className="game">
       <div className="area-far">{bar(opposite(record.me))}</div>
-      <div className="area-actions">
+      <div className={'area-actions' + (data ? ' with-forks' : '')}>
         <ModeTrail state={state} />
         <p className="replay-move" aria-live="polite">
           {move ? `${t('{n}手目', { n })} ${t(move.text)}` : t('開始')}
@@ -45,6 +50,7 @@ export function ReplayScreen({ record, onBack }: { record: GameRecord; onBack: (
                 : MODE_LABEL[state.mode]}
           </small>
         </p>
+        {data && <button className="pass" onClick={() => setStudying(true)}>{t('検討')}</button>}
         <button className="pass" onClick={onBack}>
           {t('閉じる')}
         </button>

@@ -23,12 +23,13 @@ import { TutorialScreen } from './screens/TutorialScreen';
 import { t } from './i18n';
 
 type Page = 'home' | 'battle' | 'record' | 'settings' | 'admin' | 'live' | 'tutorial' | 'study';
-type Screen = { name: Page; exercise?: 'duel' | 'deadline' } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
+type Screen = { name: Page; exercise?: 'duel' | 'deadline' | 'puzzles'; problem?: string|null } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
 
 export function App({ resume }: { resume: LocalSession | null }) {
   const exercise = betaLink && !inviteCode && new URLSearchParams(location.search).get('challenge');
   const [screen, setScreen] = useState<Screen>(
     resume ? { name: 'game', tc: resume.tc, cpu: resume.cpu, seq: 0, resume, challenge: resume.challenge }
+      : exercise==='3' ? { name:'study', exercise:'puzzles', problem:new URLSearchParams(location.search).get('problem') }
       : exercise==='1' || exercise==='2' ? { name:'study', exercise:exercise==='1' ? 'duel' : 'deadline' }
       : { name: betaLink ? 'battle' : 'home' },
   );
@@ -125,7 +126,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
       />
     );
   } else if (screen.name === 'study') {
-    page = <StudyScreen profiles={profiles} onBack={open('battle')} exercise={screen.exercise} />;
+    page = <StudyScreen profiles={profiles} onBack={open('battle')} exercise={screen.exercise} problem={screen.problem} />;
   } else if (screen.name === 'live') {
     page = <LiveScreen server={server} onBack={open('battle')} />;
   } else if (screen.name === 'admin') {

@@ -18,7 +18,7 @@ export interface Practice {
 
 interface Props extends Practice {
   frame: GameState;
-  before: GameState;
+  before?: GameState;
   near: Color;
   onBack: () => void;
 }
@@ -36,7 +36,7 @@ export function RetryScreen({ Game, profiles, frame, before, near, onBack }: Pro
   const [help, setHelp] = useState(false);
   const job = useRef<AbortController | null>(null);
   useEffect(() => () => job.current?.abort(), []);
-  const start = rewind ? before : frame;
+  const start = rewind && before ? before : frame;
   const challenge = { id: WEB_OPPONENT, sims };
   const busy = status === 'waiting';
   async function begin() {
@@ -69,10 +69,10 @@ export function RetryScreen({ Game, profiles, frame, before, near, onBack }: Pro
         marks={{ selected:null, targets:none, showTargets:false, last:start.log.at(-1)?.squares ?? [], check:null }}
         onTap={() => {}} />
     </div>
-    <div className="study-stops">
+    {before && <div className="study-stops">
       <button disabled={busy || !!frame.result} aria-pressed={!rewind} onClick={() => setRewind(false)}>{t('見ていた局面から')}</button>
       <button disabled={busy} aria-pressed={rewind} onClick={() => setRewind(true)}>{t('{n}手目を指し直す', { n:before.log.length+1 })}</button>
-    </div>
+    </div>}
     <div className="retry-options">
       <label>{t('あなたの色')}
         <select value={side} disabled={busy} onChange={e => setSide(e.target.value === 'W' ? 'W' : 'B')}>

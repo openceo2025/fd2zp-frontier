@@ -1,0 +1,5584 @@
+{
+  "tag": "pure",
+  "label": "exploration",
+  "units": "fraction",
+  "order": [
+    "chess",
+    "go",
+    "reversi"
+  ],
+  "totals": {
+    "games": 21600,
+    "per_start_per_group": 600,
+    "variants": 4
+  },
+  "checks": {
+    "pooled_points": [],
+    "each_group_points": [],
+    "pooled_intervals": []
+  },
+  "settings": {
+    "0-0": {
+      "settings": {
+        "sims": 24,
+        "noise_plies": 16,
+        "noise": 1.0,
+        "consult": 0,
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "checksums": [
+          "f9f0b5acffa415dd90f535921ad562fa6b24660a627b19c424ab42b220a856b2"
+        ],
+        "pro": null,
+        "judge": [
+          20000,
+          10,
+          16
+        ],
+        "focus": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "features": "cycle-1"
+      },
+      "blocks": [
+        [
+          580472,
+          300
+        ],
+        [
+          10670472,
+          300
+        ]
+      ],
+      "libraries": [
+        "engine-fc926197.dll"
+      ]
+    },
+    "0-1": {
+      "settings": {
+        "sims": 24,
+        "noise_plies": 16,
+        "noise": 1.0,
+        "consult": 0,
+        "nets": [
+          "lab/succession-a/s024",
+          "lab/seed-b/s040"
+        ],
+        "checksums": [
+          "f9f0b5acffa415dd90f535921ad562fa6b24660a627b19c424ab42b220a856b2",
+          "8a4d9260e53071b9308b23de0ec32fa090f1c2deb250b0c63ed9f22b8e2d5e6f"
+        ],
+        "pro": null,
+        "judge": [
+          20000,
+          10,
+          16
+        ],
+        "focus": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "features": "cycle-1"
+      },
+      "blocks": [
+        [
+          680475,
+          300
+        ],
+        [
+          10770475,
+          300
+        ]
+      ],
+      "libraries": [
+        "engine-fc926197.dll"
+      ]
+    },
+    "1-1": {
+      "settings": {
+        "sims": 24,
+        "noise_plies": 16,
+        "noise": 1.0,
+        "consult": 0,
+        "nets": [
+          "lab/seed-b/s040"
+        ],
+        "checksums": [
+          "8a4d9260e53071b9308b23de0ec32fa090f1c2deb250b0c63ed9f22b8e2d5e6f"
+        ],
+        "pro": null,
+        "judge": [
+          20000,
+          10,
+          16
+        ],
+        "focus": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "features": "cycle-1"
+      },
+      "blocks": [
+        [
+          780478,
+          300
+        ],
+        [
+          10870478,
+          300
+        ]
+      ],
+      "libraries": [
+        "engine-fc926197.dll"
+      ]
+    }
+  },
+  "sha256": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "details": {
+    "single": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 0,
+        "limit1": 0,
+        "limit2": 35,
+        "right1": 2,
+        "right2": 3,
+        "changes": 0,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 0,
+        "spark": 0,
+        "heirs": 0
+      },
+      "balance": {
+        "gap": 0.1858333333333333,
+        "band_ok": false,
+        "gap_ok": false,
+        "point_ok": false,
+        "first": [
+          {
+            "n": 1800,
+            "value": 0.5447222222222222,
+            "se": 0.01092715478640223,
+            "lo": 0.5267486520395483,
+            "hi": 0.5626957924048961,
+            "cut": 0,
+            "worst": 0.5447222222222222,
+            "best": 0.5447222222222222,
+            "win": 861,
+            "draw": 239,
+            "loss": 700
+          },
+          {
+            "n": 1800,
+            "value": 0.7305555555555555,
+            "se": 0.010460336579560027,
+            "lo": 0.713349832993533,
+            "hi": 0.747761278117578,
+            "cut": 0,
+            "worst": 0.7305555555555555,
+            "best": 0.7305555555555555,
+            "win": 1315,
+            "draw": 0,
+            "loss": 485
+          },
+          {
+            "n": 1800,
+            "value": 0.6025,
+            "se": 0.011460818661857245,
+            "lo": 0.583648630856211,
+            "hi": 0.6213513691437891,
+            "cut": 0,
+            "worst": 0.6025,
+            "best": 0.6025,
+            "win": 1073,
+            "draw": 23,
+            "loss": 704
+          }
+        ],
+        "diff": [
+          {
+            "a": 0,
+            "b": 1,
+            "value": -0.1858333333333333,
+            "se": 0.015126842138519022,
+            "lo": -0.21071477448919868,
+            "hi": -0.16095189217746791
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "value": -0.05777777777777782,
+            "se": 0.015835184751873545,
+            "lo": -0.08382433885034365,
+            "hi": -0.03173121670521198
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "value": 0.12805555555555548,
+            "se": 0.015516733089076994,
+            "lo": 0.10253280085554928,
+            "hi": 0.15357831025556168
+          }
+        ],
+        "finals": [
+          {
+            "n": 5400,
+            "value": 0.3333333333333333,
+            "se": 0.006415597055264468,
+            "lo": 0.3227806152479224,
+            "hi": 0.34388605141874423
+          },
+          {
+            "n": 5400,
+            "value": 0.3333333333333333,
+            "se": 0.006415597055264468,
+            "lo": 0.3227806152479224,
+            "hi": 0.34388605141874423
+          },
+          {
+            "n": 5400,
+            "value": 0.3333333333333333,
+            "se": 0.006415597055264468,
+            "lo": 0.3227806152479224,
+            "hi": 0.34388605141874423
+          }
+        ],
+        "finals_ok": true,
+        "cut": 0,
+        "gap_worst": 0.1858333333333333,
+        "gap_bound": 0.21071477448919868,
+        "conditional_balance": false,
+        "conditional_finals": true
+      },
+      "match": {
+        "0-0": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.20750000000000002,
+            "band_ok": false,
+            "gap_ok": false,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.5808333333333333,
+                "se": 0.018259672681835874,
+                "lo": 0.5507988444956688,
+                "hi": 0.6108678221709978,
+                "cut": 0,
+                "worst": 0.5808333333333333,
+                "best": 0.5808333333333333,
+                "win": 296,
+                "draw": 105,
+                "loss": 199
+              },
+              {
+                "n": 600,
+                "value": 0.7883333333333333,
+                "se": 0.01669043936185127,
+                "lo": 0.7608800036135787,
+                "hi": 0.815786663053088,
+                "cut": 0,
+                "worst": 0.7883333333333333,
+                "best": 0.7883333333333333,
+                "win": 473,
+                "draw": 0,
+                "loss": 127
+              },
+              {
+                "n": 600,
+                "value": 0.6175,
+                "se": 0.01952170502716147,
+                "lo": 0.5853896526817968,
+                "hi": 0.6496103473182033,
+                "cut": 0,
+                "worst": 0.6175,
+                "best": 0.6175,
+                "win": 361,
+                "draw": 19,
+                "loss": 220
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": -0.20750000000000002,
+                "se": 0.024738359131911265,
+                "lo": -0.24819097974295232,
+                "hi": -0.16680902025704772
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": -0.036666666666666736,
+                "se": 0.026730368751951117,
+                "lo": -0.08063421065806381,
+                "hi": 0.007300877324730337
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": 0.17083333333333328,
+                "se": 0.02568399761055774,
+                "lo": 0.12858691670899447,
+                "hi": 0.2130797499576721
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              },
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              },
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              }
+            ],
+            "finals_ok": true,
+            "cut": 0,
+            "gap_worst": 0.20750000000000002,
+            "gap_bound": 0.24819097974295232,
+            "conditional_balance": false,
+            "conditional_finals": true
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.5133333333333333,
+            "se": 0.011370754251642707,
+            "lo": 0.49463010696134496,
+            "hi": 0.5320365597053217
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.5091666666666667,
+              "se": 0.018552185667069333,
+              "lo": 0.47865103678431054,
+              "hi": 0.5396822965490228
+            },
+            {
+              "n": 600,
+              "value": 0.5116666666666667,
+              "se": 0.020423884054735615,
+              "lo": 0.47807236690279853,
+              "hi": 0.5452609664305349
+            },
+            {
+              "n": 600,
+              "value": 0.5191666666666667,
+              "se": 0.02008811857500621,
+              "lo": 0.4861246519699365,
+              "hi": 0.5522086813633968
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.6755555555555556,
+            "se": 0.014926268847102611,
+            "lo": 0.651004028105546,
+            "hi": 0.7001070830055651
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.3511111111111111,
+            "se": 0.015366365448854856,
+            "lo": 0.3258356891695004,
+            "hi": 0.3763865330527218
+          },
+          "winner_a": 862,
+          "a_cost": [
+            373.5511111111111,
+            140.38666666666666,
+            206.60444444444445
+          ],
+          "b_cost": [
+            373.21777777777777,
+            140.37333333333333,
+            206.08
+          ],
+          "mean_visits": [
+            720.5422222222221,
+            719.6711111111111
+          ],
+          "use_a": 0.0,
+          "uses_two": 0.0,
+          "a_first_to_act": 0.0,
+          "length": [
+            [
+              57.0,
+              78.0,
+              107.5,
+              132.25,
+              156.0
+            ],
+            [
+              37.0,
+              44.0,
+              52.5,
+              61.0,
+              67.0
+            ],
+            [
+              60.0,
+              60.0,
+              61.0,
+              61.0,
+              62.0
+            ]
+          ]
+        },
+        "0-1": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.14083333333333325,
+            "band_ok": false,
+            "gap_ok": false,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.5108333333333334,
+                "se": 0.019924704070904402,
+                "lo": 0.4780601115763715,
+                "hi": 0.5436065550902952,
+                "cut": 0,
+                "worst": 0.5108333333333334,
+                "best": 0.5108333333333334,
+                "win": 292,
+                "draw": 29,
+                "loss": 279
+              },
+              {
+                "n": 600,
+                "value": 0.6516666666666666,
+                "se": 0.01946690278936846,
+                "lo": 0.6196464610080622,
+                "hi": 0.683686872325271,
+                "cut": 0,
+                "worst": 0.6516666666666666,
+                "best": 0.6516666666666666,
+                "win": 391,
+                "draw": 0,
+                "loss": 209
+              },
+              {
+                "n": 600,
+                "value": 0.5683333333333334,
+                "se": 0.020237758539681298,
+                "lo": 0.5350451827979704,
+                "hi": 0.6016214838686963,
+                "cut": 0,
+                "worst": 0.5683333333333334,
+                "best": 0.5683333333333334,
+                "win": 341,
+                "draw": 0,
+                "loss": 259
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": -0.14083333333333325,
+                "se": 0.027855953340782218,
+                "lo": -0.18665229921810983,
+                "hi": -0.09501436744855667
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": -0.057499999999999996,
+                "se": 0.028400012377172615,
+                "lo": -0.10421386336405905,
+                "hi": -0.01078613663594094
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": 0.08333333333333326,
+                "se": 0.028080726039779756,
+                "lo": 0.037144649259370895,
+                "hi": 0.12952201740729563
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              },
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              },
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              }
+            ],
+            "finals_ok": true,
+            "cut": 0,
+            "gap_worst": 0.14083333333333325,
+            "gap_bound": 0.18665229921810983,
+            "conditional_balance": false,
+            "conditional_finals": true
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.8780555555555556,
+            "se": 0.0075683367781460955,
+            "lo": 0.8656067493560318,
+            "hi": 0.8905043617550794
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.9341666666666667,
+              "se": 0.009082810658204413,
+              "lo": 0.9192267726126057,
+              "hi": 0.9491065607207277
+            },
+            {
+              "n": 600,
+              "value": 0.805,
+              "se": 0.01618832201360063,
+              "lo": 0.7783725798216707,
+              "hi": 0.8316274201783294
+            },
+            {
+              "n": 600,
+              "value": 0.895,
+              "se": 0.012525433224541072,
+              "lo": 0.8743974957314752,
+              "hi": 0.9156025042685249
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.955,
+            "se": 0.006617122166912537,
+            "lo": 0.9441158026037729,
+            "hi": 0.965884197396227
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.8011111111111111,
+            "se": 0.013125883807140852,
+            "lo": 0.7795209535239919,
+            "hi": 0.8227012686982303
+          },
+          "winner_a": 1566,
+          "a_cost": [
+            284.08444444444444,
+            183.61777777777777,
+            207.8088888888889
+          ],
+          "b_cost": [
+            274.9422222222222,
+            183.86222222222221,
+            202.61333333333334
+          ],
+          "mean_visits": [
+            675.5111111111111,
+            661.4177777777777
+          ],
+          "use_a": 0.0,
+          "uses_two": 0.0,
+          "a_first_to_act": 0.0,
+          "length": [
+            [
+              47.900000000000006,
+              59.75,
+              77.0,
+              98.0,
+              120.0
+            ],
+            [
+              45.0,
+              52.0,
+              61.0,
+              70.25,
+              77.0
+            ],
+            [
+              60.0,
+              60.0,
+              61.0,
+              62.0,
+              63.0
+            ]
+          ]
+        },
+        "1-1": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.20916666666666672,
+            "band_ok": false,
+            "gap_ok": false,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.5425,
+                "se": 0.018474534654974752,
+                "lo": 0.5121120946665241,
+                "hi": 0.5728879053334759,
+                "cut": 0,
+                "worst": 0.5425,
+                "best": 0.5425,
+                "win": 273,
+                "draw": 105,
+                "loss": 222
+              },
+              {
+                "n": 600,
+                "value": 0.7516666666666667,
+                "se": 0.017652927743332936,
+                "lo": 0.7226301844417333,
+                "hi": 0.7807031488916001,
+                "cut": 0,
+                "worst": 0.7516666666666667,
+                "best": 0.7516666666666667,
+                "win": 451,
+                "draw": 0,
+                "loss": 149
+              },
+              {
+                "n": 600,
+                "value": 0.6216666666666667,
+                "se": 0.019745059421160723,
+                "lo": 0.5891889340633981,
+                "hi": 0.6541443992699353,
+                "cut": 0,
+                "worst": 0.6216666666666667,
+                "best": 0.6216666666666667,
+                "win": 371,
+                "draw": 4,
+                "loss": 225
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": -0.20916666666666672,
+                "se": 0.025552578903687916,
+                "lo": -0.25119691875436145,
+                "hi": -0.167136414578972
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": -0.07916666666666672,
+                "se": 0.027040262614535217,
+                "lo": -0.12364394070190525,
+                "hi": -0.03468939263142819
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": 0.13,
+                "se": 0.02648571746161507,
+                "lo": 0.08643487157085053,
+                "hi": 0.17356512842914948
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              },
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              },
+              {
+                "n": 1800,
+                "value": 0.3333333333333333,
+                "se": 0.011114198817468094,
+                "lo": 0.31505210309776116,
+                "hi": 0.35161456356890547
+              }
+            ],
+            "finals_ok": true,
+            "cut": 0,
+            "gap_worst": 0.20916666666666672,
+            "gap_bound": 0.25119691875436145,
+            "conditional_balance": false,
+            "conditional_finals": true
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.5075,
+            "se": 0.0114245199453508,
+            "lo": 0.4887083369317103,
+            "hi": 0.5262916630682897
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.5041666666666667,
+              "se": 0.018555184979699508,
+              "lo": 0.47364610335405244,
+              "hi": 0.5346872299792809
+            },
+            {
+              "n": 600,
+              "value": 0.49833333333333335,
+              "se": 0.020429332663897536,
+              "lo": 0.46473007140492334,
+              "hi": 0.5319365952617434
+            },
+            {
+              "n": 600,
+              "value": 0.52,
+              "se": 0.020344829212399197,
+              "lo": 0.48653573388027693,
+              "hi": 0.5534642661197231
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.6461111111111111,
+            "se": 0.015426070452222945,
+            "lo": 0.6207374831781632,
+            "hi": 0.6714847390440589
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.3688888888888889,
+            "se": 0.015545488205449771,
+            "lo": 0.3433188362314235,
+            "hi": 0.39445894154635425
+          },
+          "winner_a": 859,
+          "a_cost": [
+            395.25333333333333,
+            182.4488888888889,
+            216.8488888888889
+          ],
+          "b_cost": [
+            394.4711111111111,
+            182.34666666666666,
+            216.34666666666666
+          ],
+          "mean_visits": [
+            794.5511111111111,
+            793.1644444444445
+          ],
+          "use_a": 0.0,
+          "uses_two": 0.0,
+          "a_first_to_act": 0.0,
+          "length": [
+            [
+              59.0,
+              83.75,
+              117.0,
+              144.25,
+              182.0
+            ],
+            [
+              45.0,
+              51.0,
+              57.0,
+              69.0,
+              109.0
+            ],
+            [
+              60.0,
+              60.0,
+              60.0,
+              61.0,
+              62.0
+            ]
+          ]
+        }
+      },
+      "summary": {
+        "n": 5400,
+        "first": 0.6259259259259259,
+        "estimated": null,
+        "a_score": 0.632962962962963,
+        "draw": 0.048518518518518516,
+        "length": [
+          49.0,
+          59.0,
+          61.0,
+          79.0,
+          122.0
+        ],
+        "avg": 74.42222222222222,
+        "long": 0.05648148148148148,
+        "no_change": 1.0,
+        "two": 0.0,
+        "finals": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "changer": null,
+        "used": 0,
+        "deadline": 0,
+        "forced_score": null,
+        "no_offer": 1.0,
+        "no_response": null,
+        "tail": 12.411296296296296,
+        "settled": null,
+        "settled_overall": null,
+        "decisive_n": 0,
+        "seen": 5400,
+        "evaluated": 0,
+        "confirmed": null,
+        "after": null,
+        "at": null
+      },
+      "by_start": [
+        {
+          "n": 1800,
+          "first": 0.5447222222222222,
+          "estimated": null,
+          "a_score": 0.6491666666666667,
+          "draw": 0.13277777777777777,
+          "length": [
+            54.0,
+            69.0,
+            96.0,
+            130.0,
+            160.0
+          ],
+          "avg": 103.07055555555556,
+          "long": 0.16944444444444445,
+          "no_change": 1.0,
+          "two": 0.0,
+          "finals": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "changer": null,
+          "used": 0,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 1.0,
+          "no_response": null,
+          "tail": 25.170555555555556,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 1800,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": null,
+          "at": null
+        },
+        {
+          "n": 1800,
+          "first": 0.7305555555555555,
+          "estimated": null,
+          "a_score": 0.605,
+          "draw": 0.0,
+          "length": [
+            41.0,
+            49.0,
+            57.0,
+            67.0,
+            77.0
+          ],
+          "avg": 59.35388888888889,
+          "long": 0.0,
+          "no_change": 1.0,
+          "two": 0.0,
+          "finals": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "changer": null,
+          "used": 0,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 1.0,
+          "no_response": null,
+          "tail": 7.857777777777778,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 1800,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": null,
+          "at": null
+        },
+        {
+          "n": 1800,
+          "first": 0.6025,
+          "estimated": null,
+          "a_score": 0.6447222222222222,
+          "draw": 0.012777777777777779,
+          "length": [
+            60.0,
+            60.0,
+            61.0,
+            62.0,
+            62.0
+          ],
+          "avg": 60.84222222222222,
+          "long": 0.0,
+          "no_change": 1.0,
+          "two": 0.0,
+          "finals": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "changer": null,
+          "used": 0,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 1.0,
+          "no_response": null,
+          "tail": 4.205555555555556,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 1800,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": null,
+          "at": null
+        }
+      ],
+      "calibration": {
+        "all": {
+          "n": 0,
+          "predicted": null,
+          "actual": null,
+          "bias": null,
+          "squared_error": null,
+          "confident": null
+        },
+        "by_end": [
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          }
+        ],
+        "by_start": [
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          }
+        ]
+      },
+      "openings": {
+        "plies": 8,
+        "first": [
+          {
+            "n": 1800,
+            "value": 0.5447222222222222,
+            "se": 0.02036164012173788,
+            "lo": 0.511230304617301,
+            "hi": 0.5782141398271434,
+            "clusters": 676,
+            "effective_n": 93.29110279297437,
+            "modal": 0.04611111111111111
+          },
+          {
+            "n": 1800,
+            "value": 0.7305555555555555,
+            "se": 0.011941867399395976,
+            "lo": 0.7109129316510855,
+            "hi": 0.7501981794600255,
+            "clusters": 1299,
+            "effective_n": 586.3192182410423,
+            "modal": 0.01
+          },
+          {
+            "n": 1800,
+            "value": 0.6025,
+            "se": 0.04412357240460649,
+            "lo": 0.5299231818962272,
+            "hi": 0.6750768181037728,
+            "clusters": 108,
+            "effective_n": 10.781312391854119,
+            "modal": 0.24833333333333332
+          }
+        ],
+        "gap_bound": 0.22466040145220217
+      },
+      "tails": {
+        "mean": 12.411296296296296,
+        "any": 0.5553703703703704,
+        "conditional": [
+          4.0,
+          8.0,
+          14.0,
+          27.0,
+          52.0
+        ],
+        "wrong": 0.04168056018672891,
+        "late20": 0.21037037037037037,
+        "fraction": 0.16676868498325348
+      },
+      "last": {
+        "plies": 401880,
+        "adverse": 124907,
+        "multiple": 27541,
+        "options": 0.22049204608228523,
+        "meaningful": 0.34748432367871007,
+        "volatile": 0.13948193490594207
+      },
+      "after_change": {
+        "plies": 0,
+        "adverse": 0,
+        "multiple": 0,
+        "options": null,
+        "meaningful": null,
+        "volatile": null
+      },
+      "fixed": {
+        "plies": 401880,
+        "adverse": 124907,
+        "multiple": 27541,
+        "options": 0.22049204608228523,
+        "meaningful": 0.34748432367871007,
+        "volatile": 0.13948193490594207
+      },
+      "ending_by_mode": [
+        {
+          "plies": 0,
+          "adverse": 0,
+          "multiple": 0,
+          "options": null,
+          "meaningful": null,
+          "volatile": null
+        },
+        {
+          "plies": 0,
+          "adverse": 0,
+          "multiple": 0,
+          "options": null,
+          "meaningful": null,
+          "volatile": null
+        },
+        {
+          "plies": 0,
+          "adverse": 0,
+          "multiple": 0,
+          "options": null,
+          "meaningful": null,
+          "volatile": null
+        }
+      ],
+      "games_behind": 5400,
+      "options_in_game": 0.9477777777777778,
+      "abrupt": null,
+      "middle2": null,
+      "early": null,
+      "forced": 0,
+      "distinct": 4109,
+      "max_repetitions": 61,
+      "turns": {
+        "n": 0,
+        "used": 0,
+        "behind": 0,
+        "ahead": 0,
+        "holder_gain": null,
+        "now_gain": null,
+        "immediate": null,
+        "latent": {
+          "2": null,
+          "3": null,
+          "5": null
+        },
+        "visible": null,
+        "seen_once": null,
+        "retained": null,
+        "illusion": null,
+        "close_choice": null,
+        "both_paths": null,
+        "behind_now": null,
+        "escape": null,
+        "threat": null,
+        "squeeze": null,
+        "worst_lock": null,
+        "samples": 0,
+        "voluntary": 0
+      },
+      "availability": {
+        "bands": [
+          [
+            {
+              "active": 0,
+              "can": 0,
+              "rate": null,
+              "used": 0
+            },
+            {
+              "active": 0,
+              "can": 0,
+              "rate": null,
+              "used": 0
+            },
+            {
+              "active": 0,
+              "can": 0,
+              "rate": null,
+              "used": 0
+            }
+          ],
+          [
+            {
+              "active": 0,
+              "can": 0,
+              "rate": null,
+              "used": 0
+            },
+            {
+              "active": 0,
+              "can": 0,
+              "rate": null,
+              "used": 0
+            },
+            {
+              "active": 0,
+              "can": 0,
+              "rate": null,
+              "used": 0
+            }
+          ]
+        ],
+        "floor": null,
+        "difference": null
+      },
+      "access": [
+        [
+          {
+            "n": 0,
+            "never": 0,
+            "no_voluntary": null,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": null,
+            "declined_despite_option": null,
+            "early_offer": null,
+            "early_used": 0,
+            "both_turns": null,
+            "no_normal_turn": null,
+            "at_least_twice": null
+          },
+          {
+            "n": 0,
+            "never": 0,
+            "no_voluntary": null,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": null,
+            "declined_despite_option": null,
+            "early_offer": null,
+            "early_used": 0,
+            "both_turns": null,
+            "no_normal_turn": null,
+            "at_least_twice": null
+          }
+        ],
+        [
+          {
+            "n": 0,
+            "never": 0,
+            "no_voluntary": null,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": null,
+            "declined_despite_option": null,
+            "early_offer": null,
+            "early_used": 0,
+            "both_turns": null,
+            "no_normal_turn": null,
+            "at_least_twice": null
+          },
+          {
+            "n": 0,
+            "never": 0,
+            "no_voluntary": null,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": null,
+            "declined_despite_option": null,
+            "early_offer": null,
+            "early_used": 0,
+            "both_turns": null,
+            "no_normal_turn": null,
+            "at_least_twice": null
+          }
+        ],
+        [
+          {
+            "n": 0,
+            "never": 0,
+            "no_voluntary": null,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": null,
+            "declined_despite_option": null,
+            "early_offer": null,
+            "early_used": 0,
+            "both_turns": null,
+            "no_normal_turn": null,
+            "at_least_twice": null
+          },
+          {
+            "n": 0,
+            "never": 0,
+            "no_voluntary": null,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": null,
+            "declined_despite_option": null,
+            "early_offer": null,
+            "early_used": 0,
+            "both_turns": null,
+            "no_normal_turn": null,
+            "at_least_twice": null
+          }
+        ]
+      ]
+    },
+    "v12": {
+      "rule": {
+        "komi": 7.5,
+        "komi_to": 0,
+        "hold1": 20,
+        "hold2": 0,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 4,
+        "order": 4,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 0,
+        "spark": 0,
+        "heirs": 0
+      },
+      "balance": {
+        "gap": 0.009444444444444422,
+        "band_ok": true,
+        "gap_ok": true,
+        "point_ok": true,
+        "first": [
+          {
+            "n": 1800,
+            "value": 0.49416666666666664,
+            "se": 0.011357285803893728,
+            "lo": 0.4754855939198076,
+            "hi": 0.5128477394135257,
+            "cut": 0,
+            "worst": 0.49416666666666664,
+            "best": 0.49416666666666664,
+            "win": 825,
+            "draw": 129,
+            "loss": 846
+          },
+          {
+            "n": 1800,
+            "value": 0.5,
+            "se": 0.011550214222366002,
+            "lo": 0.4810015882442748,
+            "hi": 0.5189984117557251,
+            "cut": 0,
+            "worst": 0.5,
+            "best": 0.5,
+            "win": 864,
+            "draw": 72,
+            "loss": 864
+          },
+          {
+            "n": 1800,
+            "value": 0.4905555555555556,
+            "se": 0.01164128694011216,
+            "lo": 0.47140734250972927,
+            "hi": 0.5097037686013819,
+            "cut": 0,
+            "worst": 0.4905555555555556,
+            "best": 0.4905555555555556,
+            "win": 861,
+            "draw": 44,
+            "loss": 895
+          }
+        ],
+        "diff": [
+          {
+            "a": 0,
+            "b": 1,
+            "value": -0.005833333333333357,
+            "se": 0.016198623071541355,
+            "lo": -0.03247769724417794,
+            "hi": 0.020811030577511228
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "value": 0.003611111111111065,
+            "se": 0.01626368661937852,
+            "lo": -0.02314027281237581,
+            "hi": 0.03036249503459794
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "value": 0.009444444444444422,
+            "se": 0.01639899418271047,
+            "lo": -0.017529500615342974,
+            "hi": 0.03641838950423182
+          }
+        ],
+        "finals": [
+          {
+            "n": 5400,
+            "value": 0.2788888888888889,
+            "se": 0.006103234206534507,
+            "lo": 0.2688499619681363,
+            "hi": 0.2889278158096415
+          },
+          {
+            "n": 5400,
+            "value": 0.06129629629629629,
+            "se": 0.0032645604806485046,
+            "lo": 0.055926572149299164,
+            "hi": 0.06666602044329342
+          },
+          {
+            "n": 5400,
+            "value": 0.6598148148148149,
+            "se": 0.0064478075399170215,
+            "lo": 0.6492091151968973,
+            "hi": 0.6704205144327324
+          }
+        ],
+        "finals_ok": false,
+        "cut": 0,
+        "gap_worst": 0.009444444444444422,
+        "gap_bound": 0.03641838950423182,
+        "conditional_balance": false,
+        "conditional_finals": false
+      },
+      "match": {
+        "0-0": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.0708333333333333,
+            "band_ok": false,
+            "gap_ok": false,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.46166666666666667,
+                "se": 0.019815392670383958,
+                "lo": 0.429073246163318,
+                "hi": 0.49426008717001535,
+                "cut": 0,
+                "worst": 0.46166666666666667,
+                "best": 0.46166666666666667,
+                "win": 261,
+                "draw": 32,
+                "loss": 307
+              },
+              {
+                "n": 600,
+                "value": 0.5091666666666667,
+                "se": 0.01992610048694529,
+                "lo": 0.4763911480097152,
+                "hi": 0.5419421853236182,
+                "cut": 0,
+                "worst": 0.5091666666666667,
+                "best": 0.5091666666666667,
+                "win": 291,
+                "draw": 29,
+                "loss": 280
+              },
+              {
+                "n": 600,
+                "value": 0.5325,
+                "se": 0.020059472649112432,
+                "lo": 0.49950510365837353,
+                "hi": 0.5654948963416264,
+                "cut": 0,
+                "worst": 0.5325,
+                "best": 0.5325,
+                "win": 310,
+                "draw": 19,
+                "loss": 271
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": -0.04749999999999999,
+                "se": 0.028101588341183627,
+                "lo": -0.09372299950609306,
+                "hi": -0.0012770004939069088
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": -0.0708333333333333,
+                "se": 0.028196315887753776,
+                "lo": -0.11721214578797451,
+                "hi": -0.024454520878692106
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": -0.023333333333333317,
+                "se": 0.02827422719680117,
+                "lo": -0.06984029848724166,
+                "hi": 0.023173631820575025
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.26222222222222225,
+                "se": 0.010370076258067941,
+                "lo": 0.24516496467737586,
+                "hi": 0.27927947976706863
+              },
+              {
+                "n": 1800,
+                "value": 0.09111111111111111,
+                "se": 0.006784619354056534,
+                "lo": 0.07995140535910608,
+                "hi": 0.10227081686311615
+              },
+              {
+                "n": 1800,
+                "value": 0.6466666666666666,
+                "se": 0.011269819522388006,
+                "lo": 0.6281294631501781,
+                "hi": 0.6652038701831551
+              }
+            ],
+            "finals_ok": false,
+            "cut": 0,
+            "gap_worst": 0.0708333333333333,
+            "gap_bound": 0.11721214578797451,
+            "conditional_balance": false,
+            "conditional_finals": false
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.5094444444444445,
+            "se": 0.011521295056396923,
+            "lo": 0.49049360048375196,
+            "hi": 0.528395288405137
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.49166666666666664,
+              "se": 0.019874280248502848,
+              "lo": 0.45897638471686675,
+              "hi": 0.5243569486164665
+            },
+            {
+              "n": 600,
+              "value": 0.5208333333333334,
+              "se": 0.01991143323412984,
+              "lo": 0.4880819401603728,
+              "hi": 0.5535847265062939
+            },
+            {
+              "n": 600,
+              "value": 0.5158333333333334,
+              "se": 0.020092965857310692,
+              "lo": 0.4827833455667238,
+              "hi": 0.548883321099943
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.5105555555555555,
+            "se": 0.016268880049568953,
+            "lo": 0.48379562919958363,
+            "hi": 0.5373154819115274
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.5083333333333333,
+            "se": 0.01632718778393571,
+            "lo": 0.4814774992890089,
+            "hi": 0.5351891673776578
+          },
+          "winner_a": 877,
+          "a_cost": [
+            246.14888888888888,
+            153.84222222222223,
+            279.9066666666667
+          ],
+          "b_cost": [
+            247.0822222222222,
+            154.30444444444444,
+            279.9222222222222
+          ],
+          "mean_visits": [
+            679.8977777777777,
+            681.3088888888889
+          ],
+          "use_a": 0.5611111111111111,
+          "uses_two": 0.22944444444444445,
+          "a_first_to_act": 0.44666666666666666,
+          "length": [
+            [
+              54.0,
+              56.0,
+              59.0,
+              67.25,
+              81.0
+            ],
+            [
+              26.900000000000006,
+              32.0,
+              62.0,
+              74.0,
+              98.10000000000002
+            ],
+            [
+              39.0,
+              52.75,
+              61.0,
+              71.0,
+              94.10000000000002
+            ]
+          ]
+        },
+        "0-1": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.015000000000000069,
+            "band_ok": true,
+            "gap_ok": true,
+            "point_ok": true,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.5116666666666667,
+                "se": 0.019518289963746445,
+                "lo": 0.47956193662790786,
+                "hi": 0.5437713967054255,
+                "cut": 0,
+                "worst": 0.5116666666666667,
+                "best": 0.5116666666666667,
+                "win": 281,
+                "draw": 52,
+                "loss": 267
+              },
+              {
+                "n": 600,
+                "value": 0.5083333333333333,
+                "se": 0.020358387002667937,
+                "lo": 0.47484676663311326,
+                "hi": 0.5418199000335534,
+                "cut": 0,
+                "worst": 0.5083333333333333,
+                "best": 0.5083333333333333,
+                "win": 303,
+                "draw": 4,
+                "loss": 293
+              },
+              {
+                "n": 600,
+                "value": 0.49666666666666665,
+                "se": 0.020154752801043126,
+                "lo": 0.46351504842156055,
+                "hi": 0.5298182849117727,
+                "cut": 0,
+                "worst": 0.49666666666666665,
+                "best": 0.49666666666666665,
+                "win": 290,
+                "draw": 16,
+                "loss": 294
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": 0.0033333333333334103,
+                "se": 0.02820332541490957,
+                "lo": -0.04305700876747321,
+                "hi": 0.04972367543414003
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": 0.015000000000000069,
+                "se": 0.02805668732370308,
+                "lo": -0.031149143904636314,
+                "hi": 0.06114914390463645
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": 0.011666666666666659,
+                "se": 0.028647477756716288,
+                "lo": -0.035454241024479735,
+                "hi": 0.05878757435781305
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.27444444444444444,
+                "se": 0.010520756671112307,
+                "lo": 0.25713933967569147,
+                "hi": 0.2917495492131974
+              },
+              {
+                "n": 1800,
+                "value": 0.03888888888888889,
+                "se": 0.004558101426062222,
+                "lo": 0.03139147922621777,
+                "hi": 0.04638629855156001
+              },
+              {
+                "n": 1800,
+                "value": 0.6866666666666666,
+                "se": 0.010936055374125776,
+                "lo": 0.6686784563199938,
+                "hi": 0.7046548770133395
+              }
+            ],
+            "finals_ok": false,
+            "cut": 0,
+            "gap_worst": 0.015000000000000069,
+            "gap_bound": 0.06114914390463645,
+            "conditional_balance": false,
+            "conditional_finals": false
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.9272222222222222,
+            "se": 0.005652586653489876,
+            "lo": 0.9179245445635719,
+            "hi": 0.9365198998808725
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.875,
+              "se": 0.01210060314818254,
+              "lo": 0.8550962790234116,
+              "hi": 0.8949037209765884
+            },
+            {
+              "n": 600,
+              "value": 0.985,
+              "se": 0.004678001180771662,
+              "lo": 0.9773053727909244,
+              "hi": 0.9926946272090755
+            },
+            {
+              "n": 600,
+              "value": 0.9216666666666666,
+              "se": 0.010459441945068726,
+              "lo": 0.904462415647432,
+              "hi": 0.9388709176859013
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.9327777777777778,
+            "se": 0.007555100242920531,
+            "lo": 0.920350743741228,
+            "hi": 0.9452048118143276
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.9216666666666666,
+            "se": 0.008410102452432597,
+            "lo": 0.9078332791447494,
+            "hi": 0.9355000541885838
+          },
+          "winner_a": 1633,
+          "a_cost": [
+            259.4266666666667,
+            146.42666666666668,
+            313.56888888888886
+          ],
+          "b_cost": [
+            272.11555555555555,
+            136.36222222222221,
+            266.7577777777778
+          ],
+          "mean_visits": [
+            719.4222222222222,
+            675.2355555555555
+          ],
+          "use_a": 0.74,
+          "uses_two": 0.042777777777777776,
+          "a_first_to_act": 0.7194444444444444,
+          "length": [
+            [
+              53.0,
+              56.0,
+              62.0,
+              75.0,
+              112.20000000000005
+            ],
+            [
+              48.0,
+              60.0,
+              66.0,
+              69.0,
+              72.0
+            ],
+            [
+              27.0,
+              41.0,
+              60.0,
+              63.0,
+              73.10000000000002
+            ]
+          ]
+        },
+        "1-1": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.06666666666666665,
+            "band_ok": false,
+            "gap_ok": false,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.5091666666666667,
+                "se": 0.019644842072933235,
+                "lo": 0.47685377693211356,
+                "hi": 0.5414795564012198,
+                "cut": 0,
+                "worst": 0.5091666666666667,
+                "best": 0.5091666666666667,
+                "win": 283,
+                "draw": 45,
+                "loss": 272
+              },
+              {
+                "n": 600,
+                "value": 0.4825,
+                "se": 0.019741389365750078,
+                "lo": 0.45002830410068473,
+                "hi": 0.5149716958993152,
+                "cut": 0,
+                "worst": 0.4825,
+                "best": 0.4825,
+                "win": 270,
+                "draw": 39,
+                "loss": 291
+              },
+              {
+                "n": 600,
+                "value": 0.4425,
+                "se": 0.02013907198376526,
+                "lo": 0.4093741744040669,
+                "hi": 0.4756258255959331,
+                "cut": 0,
+                "worst": 0.4425,
+                "best": 0.4425,
+                "win": 261,
+                "draw": 9,
+                "loss": 330
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": 0.026666666666666672,
+                "se": 0.027850355009597958,
+                "lo": -0.01914309078275661,
+                "hi": 0.07247642411608995
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": 0.06666666666666665,
+                "se": 0.028133646056595057,
+                "lo": 0.020390936911107306,
+                "hi": 0.112942396422226
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": 0.03999999999999998,
+                "se": 0.028201146686924437,
+                "lo": -0.006386758412178159,
+                "hi": 0.08638675841217812
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.3,
+                "se": 0.010804236090984295,
+                "lo": 0.28222861307930447,
+                "hi": 0.3177713869206955
+              },
+              {
+                "n": 1800,
+                "value": 0.05388888888888889,
+                "se": 0.00532359617486374,
+                "lo": 0.045132352412239285,
+                "hi": 0.06264542536553849
+              },
+              {
+                "n": 1800,
+                "value": 0.6461111111111111,
+                "se": 0.011273830130382221,
+                "lo": 0.6275673107315171,
+                "hi": 0.6646549114907051
+              }
+            ],
+            "finals_ok": false,
+            "cut": 0,
+            "gap_worst": 0.06666666666666665,
+            "gap_bound": 0.112942396422226,
+            "conditional_balance": false,
+            "conditional_finals": false
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.5047222222222222,
+            "se": 0.011479276199905516,
+            "lo": 0.4858404931300299,
+            "hi": 0.5236039513144145
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.49083333333333334,
+              "se": 0.019644842072933235,
+              "lo": 0.45852044359878025,
+              "hi": 0.5231462230678865
+            },
+            {
+              "n": 600,
+              "value": 0.5025,
+              "se": 0.0197540701835012,
+              "lo": 0.4700074460116141,
+              "hi": 0.5349925539883859
+            },
+            {
+              "n": 600,
+              "value": 0.5208333333333334,
+              "se": 0.0202577700924584,
+              "lo": 0.4875122667228041,
+              "hi": 0.5541543999438626
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.48277777777777775,
+            "se": 0.016167269866906874,
+            "lo": 0.45618498529929274,
+            "hi": 0.5093705702562628
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.5266666666666666,
+            "se": 0.016276865454680954,
+            "lo": 0.49989360548813355,
+            "hi": 0.5534397278451997
+          },
+          "winner_a": 862,
+          "a_cost": [
+            333.6777777777778,
+            177.38888888888889,
+            329.9088888888889
+          ],
+          "b_cost": [
+            332.1488888888889,
+            177.67111111111112,
+            329.00888888888886
+          ],
+          "mean_visits": [
+            840.9755555555556,
+            838.828888888889
+          ],
+          "use_a": 0.5411111111111111,
+          "uses_two": 0.22444444444444445,
+          "a_first_to_act": 0.425,
+          "length": [
+            [
+              52.0,
+              56.0,
+              62.0,
+              77.0,
+              114.0
+            ],
+            [
+              57.0,
+              65.0,
+              69.0,
+              79.0,
+              112.10000000000002
+            ],
+            [
+              38.900000000000006,
+              57.75,
+              61.0,
+              71.0,
+              100.10000000000002
+            ]
+          ]
+        }
+      },
+      "summary": {
+        "n": 5400,
+        "first": 0.4949074074074074,
+        "estimated": null,
+        "a_score": 0.6471296296296296,
+        "draw": 0.04537037037037037,
+        "length": [
+          37.0,
+          55.0,
+          62.0,
+          71.0,
+          94.0
+        ],
+        "avg": 66.55537037037037,
+        "long": 0.02962962962962963,
+        "no_change": 0.1425925925925926,
+        "two": 0.16555555555555557,
+        "finals": [
+          0.2788888888888889,
+          0.06129629629629629,
+          0.6598148148148149
+        ],
+        "changer": 0.7264578833693305,
+        "used": 4630,
+        "deadline": 0,
+        "forced_score": null,
+        "no_offer": 0.10907407407407407,
+        "no_response": 0.5721382289416846,
+        "tail": 13.402962962962963,
+        "settled": null,
+        "settled_overall": null,
+        "decisive_n": 0,
+        "seen": 2350,
+        "evaluated": 0,
+        "confirmed": null,
+        "after": [
+          8.0,
+          24.0,
+          35.0,
+          42.0,
+          52.0
+        ],
+        "at": [
+          20.0,
+          21.0,
+          25.0,
+          32.0,
+          44.0
+        ]
+      },
+      "by_start": [
+        {
+          "n": 1800,
+          "first": 0.49416666666666664,
+          "estimated": null,
+          "a_score": 0.6191666666666666,
+          "draw": 0.07166666666666667,
+          "length": [
+            53.0,
+            56.0,
+            61.0,
+            72.25,
+            101.0
+          ],
+          "avg": 68.8861111111111,
+          "long": 0.034444444444444444,
+          "no_change": 0.07944444444444444,
+          "two": 0.08388888888888889,
+          "finals": [
+            0.07944444444444444,
+            0.027777777777777776,
+            0.8927777777777778
+          ],
+          "changer": 0.6587205793602897,
+          "used": 1657,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 0.007222222222222222,
+          "no_response": 0.8847314423657212,
+          "tail": 8.477777777777778,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 1607,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            23.0,
+            33.0,
+            36.0,
+            39.0,
+            43.0
+          ],
+          "at": [
+            20.0,
+            21.0,
+            24.0,
+            33.0,
+            51.0
+          ]
+        },
+        {
+          "n": 1800,
+          "first": 0.5,
+          "estimated": null,
+          "a_score": 0.6694444444444444,
+          "draw": 0.04,
+          "length": [
+            33.0,
+            56.0,
+            67.0,
+            73.0,
+            91.0
+          ],
+          "avg": 67.72833333333334,
+          "long": 0.03277777777777778,
+          "no_change": 0.011111111111111112,
+          "two": 0.2677777777777778,
+          "finals": [
+            0.23944444444444443,
+            0.011111111111111112,
+            0.7494444444444445
+          ],
+          "changer": 0.7269662921348314,
+          "used": 1780,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 0.0,
+          "no_response": 0.6646067415730337,
+          "tail": 14.33611111111111,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 482,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            8.0,
+            22.0,
+            36.0,
+            46.0,
+            55.0
+          ],
+          "at": [
+            20.0,
+            21.0,
+            24.0,
+            33.0,
+            45.0
+          ]
+        },
+        {
+          "n": 1800,
+          "first": 0.4905555555555556,
+          "estimated": null,
+          "a_score": 0.6527777777777778,
+          "draw": 0.024444444444444446,
+          "length": [
+            34.0,
+            50.0,
+            61.0,
+            67.0,
+            91.10000000000014
+          ],
+          "avg": 63.05166666666667,
+          "long": 0.021666666666666667,
+          "no_change": 0.3372222222222222,
+          "two": 0.145,
+          "finals": [
+            0.5177777777777778,
+            0.145,
+            0.3372222222222222
+          ],
+          "changer": 0.8197820620284996,
+          "used": 1193,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 0.32,
+          "no_response": 0.0,
+          "tail": 17.395,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 261,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            4.0,
+            14.0,
+            28.0,
+            46.0,
+            68.79999999999995
+          ],
+          "at": [
+            21.0,
+            23.0,
+            26.0,
+            30.0,
+            36.0
+          ]
+        }
+      ],
+      "calibration": {
+        "all": {
+          "n": 0,
+          "predicted": null,
+          "actual": null,
+          "bias": null,
+          "squared_error": null,
+          "confident": null
+        },
+        "by_end": [
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          }
+        ],
+        "by_start": [
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          }
+        ]
+      },
+      "openings": {
+        "plies": 8,
+        "first": [
+          {
+            "n": 1800,
+            "value": 0.49416666666666664,
+            "se": 0.01175960755847549,
+            "lo": 0.4748238335225823,
+            "hi": 0.513509499810751,
+            "clusters": 1480,
+            "effective_n": 461.14432109308285,
+            "modal": 0.023333333333333334
+          },
+          {
+            "n": 1800,
+            "value": 0.5,
+            "se": 0.011957619168865261,
+            "lo": 0.4803314667403875,
+            "hi": 0.5196685332596125,
+            "clusters": 1714,
+            "effective_n": 1455.5256064690027,
+            "modal": 0.008333333333333333
+          },
+          {
+            "n": 1800,
+            "value": 0.4905555555555556,
+            "se": 0.01207425468287834,
+            "lo": 0.47069517394768734,
+            "hi": 0.5104159371634238,
+            "clusters": 1421,
+            "effective_n": 358.4863907944235,
+            "modal": 0.03222222222222222
+          }
+        ],
+        "gap_bound": 0.03739593739553082
+      },
+      "tails": {
+        "mean": 13.402962962962963,
+        "any": 0.5853703703703703,
+        "conditional": [
+          4.0,
+          8.0,
+          15.0,
+          28.0,
+          50.0
+        ],
+        "wrong": 0.05694400506168934,
+        "late20": 0.2375925925925926,
+        "fraction": 0.2013806402683258
+      },
+      "last": {
+        "plies": 213417,
+        "adverse": 87773,
+        "multiple": 12081,
+        "options": 0.1376391373201326,
+        "meaningful": 0.25028465398726435,
+        "volatile": 0.0762357263010913
+      },
+      "after_change": {
+        "plies": 162843,
+        "adverse": 69628,
+        "multiple": 8921,
+        "options": 0.12812374332165222,
+        "meaningful": 0.22427123057177772,
+        "volatile": 0.06759271199867357
+      },
+      "fixed": {
+        "plies": 88052,
+        "adverse": 33796,
+        "multiple": 4758,
+        "options": 0.14078589182151735,
+        "meaningful": 0.29224776268568575,
+        "volatile": 0.08722118748012538
+      },
+      "ending_by_mode": [
+        {
+          "plies": 50981,
+          "adverse": 25447,
+          "multiple": 3356,
+          "options": 0.13188195072110662,
+          "meaningful": 0.1355995370824425,
+          "volatile": 0.0580412310468606
+        },
+        {
+          "plies": 12737,
+          "adverse": 5873,
+          "multiple": 1205,
+          "options": 0.20517623020602757,
+          "meaningful": 0.17586558844311848,
+          "volatile": 0.08557745151919605
+        },
+        {
+          "plies": 99125,
+          "adverse": 38308,
+          "multiple": 4360,
+          "options": 0.11381434687271588,
+          "meaningful": 0.27609583858764186,
+          "volatile": 0.07019419924337957
+        }
+      ],
+      "games_behind": 5286,
+      "options_in_game": 0.5245932652289066,
+      "abrupt": 0.09114470842332613,
+      "middle2": 0.3434004474272931,
+      "early": 0.47775377969762417,
+      "forced": 0,
+      "distinct": 5371,
+      "max_repetitions": 5,
+      "turns": {
+        "n": 7637,
+        "used": 5524,
+        "behind": 3529,
+        "ahead": 2089,
+        "holder_gain": 0.25285778178178436,
+        "now_gain": -0.026635998976828463,
+        "immediate": 0.7092686459087618,
+        "latent": {
+          "2": 0.049058653149891385,
+          "3": 0.09829833454018827,
+          "5": 0.09485879797248371
+        },
+        "visible": 0.2179580014482259,
+        "seen_once": 0.12635771180304128,
+        "retained": 0.09485879797248371,
+        "illusion": 0.022085445329471397,
+        "close_choice": 0.5275631792588713,
+        "both_paths": 0.461961503208066,
+        "behind_now": 0.010701227471861564,
+        "escape": 0.14395012751487674,
+        "threat": 1.3336524652943993,
+        "squeeze": 0.28817616084250836,
+        "worst_lock": 0.21206318812829106,
+        "samples": 7637,
+        "voluntary": 5524
+      },
+      "availability": {
+        "bands": [
+          [
+            {
+              "active": 4534,
+              "can": 0,
+              "rate": 0.0,
+              "used": 0
+            },
+            {
+              "active": 4666,
+              "can": 2851,
+              "rate": 0.6110158594084869,
+              "used": 1177
+            },
+            {
+              "active": 1858,
+              "can": 1220,
+              "rate": 0.6566200215285253,
+              "used": 634
+            }
+          ],
+          [
+            {
+              "active": 2825,
+              "can": 1714,
+              "rate": 0.6067256637168141,
+              "used": 515
+            },
+            {
+              "active": 1770,
+              "can": 810,
+              "rate": 0.4576271186440678,
+              "used": 79
+            },
+            {
+              "active": 1180,
+              "can": 473,
+              "rate": 0.40084745762711865,
+              "used": 34
+            }
+          ]
+        ],
+        "floor": 0.0,
+        "difference": 0.6566200215285253
+      },
+      "access": [
+        [
+          {
+            "n": 1800,
+            "never": 13,
+            "no_voluntary": 0.007222222222222222,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.9205555555555556,
+            "declined_despite_option": 0.07222222222222222,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.8633333333333333,
+            "no_normal_turn": 0.007222222222222222,
+            "at_least_twice": 0.8633333333333333
+          },
+          {
+            "n": 201,
+            "never": 1,
+            "no_voluntary": 0.004975124378109453,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.7512437810945274,
+            "declined_despite_option": 0.24378109452736318,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.9253731343283582
+          }
+        ],
+        [
+          {
+            "n": 1800,
+            "never": 0,
+            "no_voluntary": 0.0,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.9888888888888889,
+            "declined_despite_option": 0.011111111111111112,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.6338888888888888,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.7477777777777778
+          },
+          {
+            "n": 1780,
+            "never": 1125,
+            "no_voluntary": 0.6320224719101124,
+            "old_block": 797,
+            "old_block_never": 794,
+            "missing": 169,
+            "touching": 628,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.27078651685393257,
+            "declined_despite_option": 0.09719101123595505,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.14101123595505619
+          }
+        ],
+        [
+          {
+            "n": 1800,
+            "never": 95,
+            "no_voluntary": 0.05277777777777778,
+            "old_block": 386,
+            "old_block_never": 42,
+            "missing": 0,
+            "touching": 386,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.6627777777777778,
+            "declined_despite_option": 0.28444444444444444,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.16111111111111112,
+            "no_normal_turn": 0.0038888888888888888,
+            "at_least_twice": 0.5911111111111111
+          },
+          {
+            "n": 1193,
+            "never": 0,
+            "no_voluntary": 0.0,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.21877619446772842,
+            "declined_despite_option": 0.7812238055322716,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.8524727577535625
+          }
+        ]
+      ]
+    },
+    "v13": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 0,
+        "limit1": 0,
+        "limit2": 35,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 0,
+        "spark": 0,
+        "heirs": 0
+      },
+      "balance": {
+        "gap": 0.03138888888888891,
+        "band_ok": false,
+        "gap_ok": false,
+        "point_ok": false,
+        "first": [
+          {
+            "n": 1800,
+            "value": 0.5027777777777778,
+            "se": 0.010775416528192056,
+            "lo": 0.48505379481946825,
+            "hi": 0.5205017607360873,
+            "cut": 0,
+            "worst": 0.5027777777777778,
+            "best": 0.5027777777777778,
+            "win": 757,
+            "draw": 296,
+            "loss": 747
+          },
+          {
+            "n": 1800,
+            "value": 0.5094444444444445,
+            "se": 0.011601427541766976,
+            "lo": 0.4903617942745544,
+            "hi": 0.5285270946143346,
+            "cut": 0,
+            "worst": 0.5094444444444445,
+            "best": 0.5094444444444445,
+            "win": 889,
+            "draw": 56,
+            "loss": 855
+          },
+          {
+            "n": 1800,
+            "value": 0.5341666666666667,
+            "se": 0.011698304728404942,
+            "lo": 0.5149246677049663,
+            "hi": 0.5534086656283671,
+            "cut": 0,
+            "worst": 0.5341666666666667,
+            "best": 0.5341666666666667,
+            "win": 952,
+            "draw": 19,
+            "loss": 829
+          }
+        ],
+        "diff": [
+          {
+            "a": 0,
+            "b": 1,
+            "value": -0.00666666666666671,
+            "se": 0.0158335947391268,
+            "lo": -0.032710612400999164,
+            "hi": 0.01937727906766575
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "value": -0.03138888888888891,
+            "se": 0.0159047142342972,
+            "lo": -0.05754981578279936,
+            "hi": -0.005227961994978464
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "value": -0.0247222222222222,
+            "se": 0.016475541099626765,
+            "lo": -0.05182207575593132,
+            "hi": 0.0023776313114869177
+          }
+        ],
+        "finals": [
+          {
+            "n": 5400,
+            "value": 0.2562962962962963,
+            "se": 0.005941751350654276,
+            "lo": 0.24652298503672881,
+            "hi": 0.2660696075558638
+          },
+          {
+            "n": 5400,
+            "value": 0.2487037037037037,
+            "se": 0.005882881313455676,
+            "lo": 0.2390272250383411,
+            "hi": 0.2583801823690663
+          },
+          {
+            "n": 5400,
+            "value": 0.495,
+            "se": 0.006804428027786804,
+            "lo": 0.4838077118791646,
+            "hi": 0.5061922881208354
+          }
+        ],
+        "finals_ok": true,
+        "cut": 0,
+        "gap_worst": 0.03138888888888891,
+        "gap_bound": 0.05754981578279936,
+        "conditional_balance": false,
+        "conditional_finals": true
+      },
+      "match": {
+        "0-0": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.08916666666666667,
+            "band_ok": false,
+            "gap_ok": false,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.4925,
+                "se": 0.0186282683507447,
+                "lo": 0.4618592252394523,
+                "hi": 0.5231407747605478,
+                "cut": 0,
+                "worst": 0.4925,
+                "best": 0.4925,
+                "win": 245,
+                "draw": 101,
+                "loss": 254
+              },
+              {
+                "n": 600,
+                "value": 0.5325,
+                "se": 0.019920281440979015,
+                "lo": 0.4997340528219116,
+                "hi": 0.5652659471780884,
+                "cut": 0,
+                "worst": 0.5325,
+                "best": 0.5325,
+                "win": 306,
+                "draw": 27,
+                "loss": 267
+              },
+              {
+                "n": 600,
+                "value": 0.5816666666666667,
+                "se": 0.020051292971834254,
+                "lo": 0.5486852246968785,
+                "hi": 0.6146481086364548,
+                "cut": 0,
+                "worst": 0.5816666666666667,
+                "best": 0.5816666666666667,
+                "win": 346,
+                "draw": 6,
+                "loss": 248
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": -0.03999999999999998,
+                "se": 0.027273246862725562,
+                "lo": -0.08486049902089696,
+                "hi": 0.004860499020897004
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": -0.08916666666666667,
+                "se": 0.02736908349926403,
+                "lo": -0.13418480292676876,
+                "hi": -0.044148530406564565
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": -0.04916666666666669,
+                "se": 0.028264323139430437,
+                "lo": -0.09565734109588725,
+                "hi": -0.0026759922374461342
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.29444444444444445,
+                "se": 0.010746120558066405,
+                "lo": 0.2767686490688512,
+                "hi": 0.3121202398200377
+              },
+              {
+                "n": 1800,
+                "value": 0.2061111111111111,
+                "se": 0.009537070266914912,
+                "lo": 0.19042402649208506,
+                "hi": 0.22179819573013715
+              },
+              {
+                "n": 1800,
+                "value": 0.49944444444444447,
+                "se": 0.011788380750145813,
+                "lo": 0.48005428361168223,
+                "hi": 0.5188346052772067
+              }
+            ],
+            "finals_ok": true,
+            "cut": 0,
+            "gap_worst": 0.08916666666666667,
+            "gap_bound": 0.13418480292676876,
+            "conditional_balance": false,
+            "conditional_finals": false
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.5,
+            "se": 0.011341112764520518,
+            "lo": 0.48134552953561277,
+            "hi": 0.5186544704643872
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.5241666666666667,
+              "se": 0.018604603828645466,
+              "lo": 0.49356481658112394,
+              "hi": 0.5547685167522094
+            },
+            {
+              "n": 600,
+              "value": 0.48583333333333334,
+              "se": 0.019956099797416995,
+              "lo": 0.45300847020174645,
+              "hi": 0.5186581964649202
+            },
+            {
+              "n": 600,
+              "value": 0.49,
+              "se": 0.020322935389309866,
+              "lo": 0.45657174601459327,
+              "hi": 0.5234282539854067
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.5355555555555556,
+            "se": 0.01602827120951962,
+            "lo": 0.5091913955228153,
+            "hi": 0.5619197155882958
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.46444444444444444,
+            "se": 0.015970333941784532,
+            "lo": 0.43817558273667395,
+            "hi": 0.4907133061522149
+          },
+          "winner_a": 833,
+          "a_cost": [
+            569.7577777777777,
+            278.31111111111113,
+            247.10222222222222
+          ],
+          "b_cost": [
+            569.72,
+            277.4866666666667,
+            248.14888888888888
+          ],
+          "mean_visits": [
+            1095.171111111111,
+            1095.3555555555556
+          ],
+          "use_a": 0.6794444444444444,
+          "uses_two": 0.5344444444444445,
+          "a_first_to_act": 0.4083333333333333,
+          "length": [
+            [
+              55.900000000000006,
+              85.0,
+              116.0,
+              148.0,
+              175.0
+            ],
+            [
+              36.0,
+              61.75,
+              70.0,
+              83.0,
+              119.0
+            ],
+            [
+              35.0,
+              54.0,
+              61.0,
+              84.0,
+              100.0
+            ]
+          ]
+        },
+        "0-1": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.011666666666666659,
+            "band_ok": true,
+            "gap_ok": true,
+            "point_ok": true,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.49916666666666665,
+                "se": 0.01999927539959877,
+                "lo": 0.46627078598923527,
+                "hi": 0.5320625473440981,
+                "cut": 0,
+                "worst": 0.49916666666666665,
+                "best": 0.49916666666666665,
+                "win": 287,
+                "draw": 25,
+                "loss": 288
+              },
+              {
+                "n": 600,
+                "value": 0.4925,
+                "se": 0.020376004333226033,
+                "lo": 0.4589844553697143,
+                "hi": 0.5260155446302858,
+                "cut": 0,
+                "worst": 0.4925,
+                "best": 0.4925,
+                "win": 294,
+                "draw": 3,
+                "loss": 303
+              },
+              {
+                "n": 600,
+                "value": 0.5041666666666667,
+                "se": 0.020240593996590547,
+                "lo": 0.4708738522197225,
+                "hi": 0.5374594811136107,
+                "cut": 0,
+                "worst": 0.5041666666666667,
+                "best": 0.5041666666666667,
+                "win": 297,
+                "draw": 11,
+                "loss": 292
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": 0.006666666666666654,
+                "se": 0.028550876853376022,
+                "lo": -0.04029534667825371,
+                "hi": 0.05362868001158702
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": -0.0050000000000000044,
+                "se": 0.0284543961778108,
+                "lo": -0.051803316755786186,
+                "hi": 0.04180331675578618
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": -0.011666666666666659,
+                "se": 0.02872043171546109,
+                "lo": -0.058907572941454905,
+                "hi": 0.03557423960812159
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.19444444444444445,
+                "se": 0.009331037537006768,
+                "lo": 0.17909625350847855,
+                "hi": 0.20979263538041035
+              },
+              {
+                "n": 1800,
+                "value": 0.29833333333333334,
+                "se": 0.010787001306942216,
+                "lo": 0.28059029510967914,
+                "hi": 0.31607637155698753
+              },
+              {
+                "n": 1800,
+                "value": 0.5072222222222222,
+                "se": 0.011787158186496538,
+                "lo": 0.4878340723277127,
+                "hi": 0.5266103721167318
+              }
+            ],
+            "finals_ok": false,
+            "cut": 0,
+            "gap_worst": 0.011666666666666659,
+            "gap_bound": 0.058907572941454905,
+            "conditional_balance": false,
+            "conditional_finals": false
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.9652777777777778,
+            "se": 0.0039521824199764,
+            "lo": 0.9587770161899057,
+            "hi": 0.9717785393656498
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.9775,
+              "se": 0.004396288336857605,
+              "lo": 0.9702687491839953,
+              "hi": 0.9847312508160048
+            },
+            {
+              "n": 600,
+              "value": 0.9925,
+              "se": 0.0032156104009063912,
+              "lo": 0.9872107915692063,
+              "hi": 0.9977892084307938
+            },
+            {
+              "n": 600,
+              "value": 0.9258333333333333,
+              "se": 0.010343244300149209,
+              "lo": 0.9088202104317877,
+              "hi": 0.9428464562348788
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.9638888888888889,
+            "se": 0.005677048755458795,
+            "lo": 0.9545509746530921,
+            "hi": 0.9732268031246857
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.9666666666666667,
+            "se": 0.005502777357426745,
+            "lo": 0.9576154033719969,
+            "hi": 0.9757179299613364
+          },
+          "winner_a": 1718,
+          "a_cost": [
+            370.3822222222222,
+            304.3177777777778,
+            236.90666666666667
+          ],
+          "b_cost": [
+            395.73777777777775,
+            279.18444444444447,
+            205.12
+          ],
+          "mean_visits": [
+            911.6066666666667,
+            880.0422222222222
+          ],
+          "use_a": 0.7155555555555555,
+          "uses_two": 0.24444444444444444,
+          "a_first_to_act": 0.5666666666666667,
+          "length": [
+            [
+              58.0,
+              72.0,
+              92.0,
+              114.0,
+              140.10000000000002
+            ],
+            [
+              55.0,
+              64.0,
+              66.0,
+              69.0,
+              72.0
+            ],
+            [
+              26.0,
+              33.0,
+              52.0,
+              66.25,
+              90.0
+            ]
+          ]
+        },
+        "1-1": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.01333333333333342,
+            "band_ok": true,
+            "gap_ok": true,
+            "point_ok": true,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.5166666666666667,
+                "se": 0.017281374114934127,
+                "lo": 0.48824133577501205,
+                "hi": 0.5450919975583214,
+                "cut": 0,
+                "worst": 0.5166666666666667,
+                "best": 0.5166666666666667,
+                "win": 225,
+                "draw": 170,
+                "loss": 205
+              },
+              {
+                "n": 600,
+                "value": 0.5033333333333333,
+                "se": 0.01998144195573257,
+                "lo": 0.4704667860607263,
+                "hi": 0.5361998806059404,
+                "cut": 0,
+                "worst": 0.5033333333333333,
+                "best": 0.5033333333333333,
+                "win": 289,
+                "draw": 26,
+                "loss": 285
+              },
+              {
+                "n": 600,
+                "value": 0.5166666666666667,
+                "se": 0.020383996836403937,
+                "lo": 0.4831379755385404,
+                "hi": 0.550195357794793,
+                "cut": 0,
+                "worst": 0.5166666666666667,
+                "best": 0.5166666666666667,
+                "win": 309,
+                "draw": 2,
+                "loss": 289
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": 0.01333333333333342,
+                "se": 0.026417871108978957,
+                "lo": -0.030120197776607113,
+                "hi": 0.05678686444327395
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": 0.0,
+                "se": 0.02672364530386603,
+                "lo": -0.0439564849034287,
+                "hi": 0.0439564849034287
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": -0.01333333333333342,
+                "se": 0.02854409482987393,
+                "lo": -0.0602841912422983,
+                "hi": 0.03361752457563146
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.28,
+                "se": 0.01058594619338954,
+                "lo": 0.2625876680090901,
+                "hi": 0.29741233199090994
+              },
+              {
+                "n": 1800,
+                "value": 0.24166666666666667,
+                "se": 0.010093060287887133,
+                "lo": 0.22506505984509564,
+                "hi": 0.25826827348823767
+              },
+              {
+                "n": 1800,
+                "value": 0.47833333333333333,
+                "se": 0.011777314839705589,
+                "lo": 0.4589613743034942,
+                "hi": 0.49770529236317246
+              }
+            ],
+            "finals_ok": true,
+            "cut": 0,
+            "gap_worst": 0.01333333333333342,
+            "gap_bound": 0.0602841912422983,
+            "conditional_balance": false,
+            "conditional_finals": true
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.5027777777777778,
+            "se": 0.01112095018631411,
+            "lo": 0.48448544252867237,
+            "hi": 0.5210701130268832
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.505,
+              "se": 0.017293579471275654,
+              "lo": 0.47655459308369874,
+              "hi": 0.5334454069163013
+            },
+            {
+              "n": 600,
+              "value": 0.525,
+              "se": 0.019955780275108893,
+              "lo": 0.49217566243584054,
+              "hi": 0.5578243375641595
+            },
+            {
+              "n": 600,
+              "value": 0.47833333333333333,
+              "se": 0.020376146575980626,
+              "lo": 0.44481755473453677,
+              "hi": 0.5118491119321299
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.515,
+            "se": 0.01570442518722051,
+            "lo": 0.4891685192716123,
+            "hi": 0.5408314807283877
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.4905555555555556,
+            "se": 0.015748522822996512,
+            "lo": 0.4646515406710217,
+            "hi": 0.5164595704400894
+          },
+          "winner_a": 806,
+          "a_cost": [
+            686.9066666666666,
+            369.43111111111114,
+            247.67111111111112
+          ],
+          "b_cost": [
+            688.9044444444445,
+            367.86,
+            246.63111111111112
+          ],
+          "mean_visits": [
+            1304.0088888888888,
+            1303.3955555555556
+          ],
+          "use_a": 0.5905555555555555,
+          "uses_two": 0.4444444444444444,
+          "a_first_to_act": 0.3572222222222222,
+          "length": [
+            [
+              77.0,
+              107.0,
+              134.0,
+              169.0,
+              203.10000000000002
+            ],
+            [
+              55.0,
+              65.0,
+              69.0,
+              80.0,
+              110.10000000000002
+            ],
+            [
+              39.900000000000006,
+              58.0,
+              61.0,
+              103.0,
+              165.0
+            ]
+          ]
+        }
+      },
+      "summary": {
+        "n": 5400,
+        "first": 0.515462962962963,
+        "estimated": null,
+        "a_score": 0.6560185185185186,
+        "draw": 0.0687037037037037,
+        "length": [
+          41.0,
+          60.0,
+          71.0,
+          107.0,
+          151.0
+        ],
+        "avg": 86.58740740740741,
+        "long": 0.13037037037037036,
+        "no_change": 0.17962962962962964,
+        "two": 0.4077777777777778,
+        "finals": [
+          0.2562962962962963,
+          0.2487037037037037,
+          0.495
+        ],
+        "changer": 0.5713318284424379,
+        "used": 4430,
+        "deadline": 934,
+        "forced_score": 0.4079229122055675,
+        "no_offer": 0.09,
+        "no_response": 0.28465011286681713,
+        "tail": 11.731851851851852,
+        "settled": null,
+        "settled_overall": null,
+        "decisive_n": 0,
+        "seen": 2202,
+        "evaluated": 0,
+        "confirmed": null,
+        "after": [
+          9.0,
+          17.0,
+          28.0,
+          41.0,
+          53.0
+        ],
+        "at": [
+          19.0,
+          24.0,
+          34.0,
+          55.0,
+          82.09999999999991
+        ]
+      },
+      "by_start": [
+        {
+          "n": 1800,
+          "first": 0.5027777777777778,
+          "estimated": null,
+          "a_score": 0.6688888888888889,
+          "draw": 0.16444444444444445,
+          "length": [
+            62.0,
+            84.0,
+            112.0,
+            146.0,
+            180.10000000000014
+          ],
+          "avg": 117.98944444444444,
+          "long": 0.28888888888888886,
+          "no_change": 0.16722222222222222,
+          "two": 0.5738888888888889,
+          "finals": [
+            0.16722222222222222,
+            0.2588888888888889,
+            0.5738888888888889
+          ],
+          "changer": 0.1781187458305537,
+          "used": 1499,
+          "deadline": 456,
+          "forced_score": 0.7050438596491229,
+          "no_offer": 0.0,
+          "no_response": 0.11874583055370247,
+          "tail": 4.733333333333333,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 1033,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            14.0,
+            18.0,
+            27.0,
+            37.0,
+            46.0
+          ],
+          "at": [
+            31.0,
+            45.5,
+            64.0,
+            87.0,
+            114.0
+          ]
+        },
+        {
+          "n": 1800,
+          "first": 0.5094444444444445,
+          "estimated": null,
+          "a_score": 0.6677777777777778,
+          "draw": 0.03111111111111111,
+          "length": [
+            48.0,
+            64.0,
+            68.0,
+            75.0,
+            101.10000000000014
+          ],
+          "avg": 72.77222222222223,
+          "long": 0.03388888888888889,
+          "no_change": 0.09944444444444445,
+          "two": 0.26166666666666666,
+          "finals": [
+            0.26166666666666666,
+            0.09944444444444445,
+            0.6388888888888888
+          ],
+          "changer": 0.7371992597162246,
+          "used": 1621,
+          "deadline": 23,
+          "forced_score": 0.32608695652173914,
+          "no_offer": 0.012777777777777779,
+          "no_response": 0.6674892041949414,
+          "tail": 14.188333333333333,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 471,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            12.0,
+            20.0,
+            34.0,
+            47.0,
+            58.0
+          ],
+          "at": [
+            16.0,
+            20.0,
+            32.0,
+            46.0,
+            54.0
+          ]
+        },
+        {
+          "n": 1800,
+          "first": 0.5341666666666667,
+          "estimated": null,
+          "a_score": 0.6313888888888889,
+          "draw": 0.010555555555555556,
+          "length": [
+            30.0,
+            46.0,
+            61.0,
+            79.0,
+            112.0
+          ],
+          "avg": 69.00055555555555,
+          "long": 0.06833333333333333,
+          "no_change": 0.2722222222222222,
+          "two": 0.3877777777777778,
+          "finals": [
+            0.34,
+            0.3877777777777778,
+            0.2722222222222222
+          ],
+          "changer": 0.816030534351145,
+          "used": 1310,
+          "deadline": 455,
+          "forced_score": 0.11428571428571428,
+          "no_offer": 0.25722222222222224,
+          "no_response": 0.0007633587786259542,
+          "tail": 16.273888888888887,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 698,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            4.0,
+            10.0,
+            23.0,
+            36.0,
+            73.20000000000027
+          ],
+          "at": [
+            20.0,
+            22.0,
+            25.0,
+            29.0,
+            35.0
+          ]
+        }
+      ],
+      "calibration": {
+        "all": {
+          "n": 0,
+          "predicted": null,
+          "actual": null,
+          "bias": null,
+          "squared_error": null,
+          "confident": null
+        },
+        "by_end": [
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          }
+        ],
+        "by_start": [
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          }
+        ]
+      },
+      "openings": {
+        "plies": 8,
+        "first": [
+          {
+            "n": 1800,
+            "value": 0.5027777777777778,
+            "se": 0.010798725552764333,
+            "lo": 0.48501545488585984,
+            "hi": 0.5205401006696957,
+            "clusters": 1631,
+            "effective_n": 1072.137657180675,
+            "modal": 0.012777777777777779
+          },
+          {
+            "n": 1800,
+            "value": 0.5094444444444445,
+            "se": 0.011626867004240482,
+            "lo": 0.4903199500824371,
+            "hi": 0.5285689388064518,
+            "clusters": 1695,
+            "effective_n": 1090.1749663526246,
+            "modal": 0.015555555555555555
+          },
+          {
+            "n": 1800,
+            "value": 0.5341666666666667,
+            "se": 0.012373866235133896,
+            "lo": 0.5138134679103943,
+            "hi": 0.5545198654229391,
+            "clusters": 1317,
+            "effective_n": 231.92555476020044,
+            "modal": 0.03166666666666667
+          }
+        ],
+        "gap_bound": 0.05840282629403365
+      },
+      "tails": {
+        "mean": 11.731851851851852,
+        "any": 0.5318518518518518,
+        "conditional": [
+          4.0,
+          7.0,
+          14.0,
+          27.0,
+          48.0
+        ],
+        "wrong": 0.059192200557103065,
+        "late20": 0.21,
+        "fraction": 0.13549143075942993
+      },
+      "last": {
+        "plies": 222556,
+        "adverse": 86732,
+        "multiple": 15407,
+        "options": 0.17763916432228014,
+        "meaningful": 0.20103704236237172,
+        "volatile": 0.08708819353331296
+      },
+      "after_change": {
+        "plies": 143685,
+        "adverse": 64709,
+        "multiple": 6608,
+        "options": 0.10211871609822436,
+        "meaningful": 0.16257090162508264,
+        "volatile": 0.062323833385530845
+      },
+      "fixed": {
+        "plies": 79949,
+        "adverse": 35674,
+        "multiple": 3417,
+        "options": 0.09578404440208556,
+        "meaningful": 0.15975184179914695,
+        "volatile": 0.07536054234574541
+      },
+      "ending_by_mode": [
+        {
+          "plies": 29971,
+          "adverse": 14857,
+          "multiple": 838,
+          "options": 0.056404388503735615,
+          "meaningful": 0.15057889292983218,
+          "volatile": 0.07427179606953388
+        },
+        {
+          "plies": 51757,
+          "adverse": 22846,
+          "multiple": 3895,
+          "options": 0.17048936356473782,
+          "meaningful": 0.13188554205228278,
+          "volatile": 0.058079100411538534
+        },
+        {
+          "plies": 61957,
+          "adverse": 27006,
+          "multiple": 1875,
+          "options": 0.06942901577427238,
+          "meaningful": 0.1940055199573898,
+          "volatile": 0.060090062462675724
+        }
+      ],
+      "games_behind": 5369,
+      "options_in_game": 0.48165393928105793,
+      "abrupt": 0.07200902934537246,
+      "middle2": 0.17257039055404177,
+      "early": 0.43340857787810383,
+      "forced": 934,
+      "distinct": 5351,
+      "max_repetitions": 5,
+      "turns": {
+        "n": 7845,
+        "used": 5698,
+        "behind": 2693,
+        "ahead": 1852,
+        "holder_gain": 0.18207152272729527,
+        "now_gain": -0.04260859871609641,
+        "immediate": 0.7648297648297648,
+        "latent": {
+          "2": 0.041242541242541245,
+          "3": 0.04720954720954721,
+          "5": 0.04247104247104247
+        },
+        "visible": 0.21621621621621623,
+        "seen_once": 0.0637065637065637,
+        "retained": 0.04247104247104247,
+        "illusion": 0.015268515268515269,
+        "close_choice": 0.5305289993626514,
+        "both_paths": 0.5165073295092416,
+        "behind_now": 0.045872418135902586,
+        "escape": 0.16524322317118456,
+        "threat": 0.5691144708423326,
+        "squeeze": 0.15712742980561556,
+        "worst_lock": 0.10745140388768898,
+        "samples": 7845,
+        "voluntary": 5698
+      },
+      "availability": {
+        "bands": [
+          [
+            {
+              "active": 3206,
+              "can": 974,
+              "rate": 0.3038053649407361,
+              "used": 76
+            },
+            {
+              "active": 3988,
+              "can": 2712,
+              "rate": 0.6800401203610833,
+              "used": 616
+            },
+            {
+              "active": 3208,
+              "can": 2682,
+              "rate": 0.8360349127182045,
+              "used": 1688
+            }
+          ],
+          [
+            {
+              "active": 2853,
+              "can": 1763,
+              "rate": 0.6179460217315107,
+              "used": 449
+            },
+            {
+              "active": 1827,
+              "can": 873,
+              "rate": 0.47783251231527096,
+              "used": 91
+            },
+            {
+              "active": 1201,
+              "can": 519,
+              "rate": 0.4321398834304746,
+              "used": 14
+            }
+          ]
+        ],
+        "floor": 0.3038053649407361,
+        "difference": 0.5322295477774683
+      },
+      "access": [
+        [
+          {
+            "n": 1800,
+            "never": 0,
+            "no_voluntary": 0.0,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.8327777777777777,
+            "declined_despite_option": 0.16722222222222222,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 1.0,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 1.0
+          },
+          {
+            "n": 1499,
+            "never": 39,
+            "no_voluntary": 0.09939959973315543,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.6891260840560374,
+            "declined_despite_option": 0.2848565710473649,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.8278852568378919
+          }
+        ],
+        [
+          {
+            "n": 1800,
+            "never": 0,
+            "no_voluntary": 0.0,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.9005555555555556,
+            "declined_despite_option": 0.09944444444444445,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.8116666666666666,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.9394444444444444
+          },
+          {
+            "n": 1621,
+            "never": 1058,
+            "no_voluntary": 0.6551511412708205,
+            "old_block": 836,
+            "old_block_never": 832,
+            "missing": 215,
+            "touching": 621,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.2905613818630475,
+            "declined_despite_option": 0.0567550894509562,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.11042566317088218
+          }
+        ],
+        [
+          {
+            "n": 1800,
+            "never": 23,
+            "no_voluntary": 0.012777777777777779,
+            "old_block": 291,
+            "old_block_never": 9,
+            "missing": 0,
+            "touching": 291,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.7277777777777777,
+            "declined_despite_option": 0.2594444444444444,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.15166666666666667,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.6783333333333333
+          },
+          {
+            "n": 1310,
+            "never": 0,
+            "no_voluntary": 0.0,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.5328244274809161,
+            "declined_despite_option": 0.467175572519084,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.8465648854961833
+          }
+        ]
+      ]
+    },
+    "wave": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0
+      },
+      "balance": {
+        "gap": 0.03305555555555556,
+        "band_ok": false,
+        "gap_ok": false,
+        "point_ok": false,
+        "first": [
+          {
+            "n": 1800,
+            "value": 0.5319444444444444,
+            "se": 0.011106043483358677,
+            "lo": 0.5136766285397611,
+            "hi": 0.5502122603491277,
+            "cut": 0,
+            "worst": 0.5319444444444444,
+            "best": 0.5319444444444444,
+            "win": 860,
+            "draw": 195,
+            "loss": 745
+          },
+          {
+            "n": 1800,
+            "value": 0.4988888888888889,
+            "se": 0.01151671517770039,
+            "lo": 0.4799455781582813,
+            "hi": 0.5178321996194964,
+            "cut": 0,
+            "worst": 0.4988888888888889,
+            "best": 0.4988888888888889,
+            "win": 857,
+            "draw": 82,
+            "loss": 861
+          },
+          {
+            "n": 1800,
+            "value": 0.5094444444444445,
+            "se": 0.011694221469408213,
+            "lo": 0.4902091618461146,
+            "hi": 0.5286797270427743,
+            "cut": 0,
+            "worst": 0.5094444444444445,
+            "best": 0.5094444444444445,
+            "win": 903,
+            "draw": 28,
+            "loss": 869
+          }
+        ],
+        "diff": [
+          {
+            "a": 0,
+            "b": 1,
+            "value": 0.03305555555555556,
+            "se": 0.015999341559530762,
+            "lo": 0.006738980562525972,
+            "hi": 0.059372130548585145
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "value": 0.022499999999999964,
+            "se": 0.016127585610680284,
+            "lo": -0.004027517685697864,
+            "hi": 0.0490275176856978
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "value": -0.010555555555555596,
+            "se": 0.01641309063704464,
+            "lo": -0.03755268721938171,
+            "hi": 0.01644157610827052
+          }
+        ],
+        "finals": [
+          {
+            "n": 5400,
+            "value": 0.44037037037037036,
+            "se": 0.006756203645236931,
+            "lo": 0.42925740430007964,
+            "hi": 0.4514833364406611
+          },
+          {
+            "n": 5400,
+            "value": 0.22203703703703703,
+            "se": 0.0056563400253254415,
+            "lo": 0.2127331856311097,
+            "hi": 0.23134088844296435
+          },
+          {
+            "n": 5400,
+            "value": 0.3375925925925926,
+            "se": 0.0064357976499305,
+            "lo": 0.3270066474857787,
+            "hi": 0.34817853769940654
+          }
+        ],
+        "finals_ok": true,
+        "cut": 0,
+        "gap_worst": 0.03305555555555556,
+        "gap_bound": 0.059372130548585145,
+        "conditional_balance": false,
+        "conditional_finals": true
+      },
+      "match": {
+        "0-0": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.03250000000000003,
+            "band_ok": false,
+            "gap_ok": false,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.49833333333333335,
+                "se": 0.02001657169133018,
+                "lo": 0.46540900278771474,
+                "hi": 0.5312576638789519,
+                "cut": 0,
+                "worst": 0.49833333333333335,
+                "best": 0.49833333333333335,
+                "win": 287,
+                "draw": 24,
+                "loss": 289
+              },
+              {
+                "n": 600,
+                "value": 0.5308333333333334,
+                "se": 0.019678805333046268,
+                "lo": 0.49846457900720026,
+                "hi": 0.5632020876594664,
+                "cut": 0,
+                "worst": 0.5308333333333334,
+                "best": 0.5308333333333334,
+                "win": 298,
+                "draw": 41,
+                "loss": 261
+              },
+              {
+                "n": 600,
+                "value": 0.49833333333333335,
+                "se": 0.02025837099204536,
+                "lo": 0.4650112783309391,
+                "hi": 0.5316553883357277,
+                "cut": 0,
+                "worst": 0.49833333333333335,
+                "best": 0.49833333333333335,
+                "win": 294,
+                "draw": 10,
+                "loss": 296
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": -0.03250000000000003,
+                "se": 0.02806988638398971,
+                "lo": -0.07867085442682123,
+                "hi": 0.013670854426821172
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": 0.0,
+                "se": 0.028479198330105884,
+                "lo": -0.04684411266594495,
+                "hi": 0.04684411266594495
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": 0.03250000000000003,
+                "se": 0.028242821647053523,
+                "lo": -0.013955307621499491,
+                "hi": 0.07895530762149955
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.39166666666666666,
+                "se": 0.01150836244976196,
+                "lo": 0.37273709495090357,
+                "hi": 0.41059623838242976
+              },
+              {
+                "n": 1800,
+                "value": 0.2127777777777778,
+                "se": 0.009649309250774422,
+                "lo": 0.1969060764590651,
+                "hi": 0.22864947909649047
+              },
+              {
+                "n": 1800,
+                "value": 0.39555555555555555,
+                "se": 0.011528328885151075,
+                "lo": 0.37659314197612537,
+                "hi": 0.41451796913498573
+              }
+            ],
+            "finals_ok": true,
+            "cut": 0,
+            "gap_worst": 0.03250000000000003,
+            "gap_bound": 0.07895530762149955,
+            "conditional_balance": false,
+            "conditional_finals": false
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.49694444444444447,
+            "se": 0.011539958780068544,
+            "lo": 0.4779629013901782,
+            "hi": 0.5159259874987107
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.5116666666666667,
+              "se": 0.020011010695695844,
+              "lo": 0.4787514831448867,
+              "hi": 0.5445818501884467
+            },
+            {
+              "n": 600,
+              "value": 0.4791666666666667,
+              "se": 0.019700708820450982,
+              "lo": 0.44676188430983305,
+              "hi": 0.5115714490235004
+            },
+            {
+              "n": 600,
+              "value": 0.5,
+              "se": 0.02025848544708872,
+              "lo": 0.4666777567358125,
+              "hi": 0.5333222432641875
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.5061111111111111,
+            "se": 0.016271412174276988,
+            "lo": 0.4793470197806292,
+            "hi": 0.5328752024415929
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.48777777777777775,
+            "se": 0.01637171549632524,
+            "lo": 0.4608487021642296,
+            "hi": 0.5147068533913259
+          },
+          "winner_a": 857,
+          "a_cost": [
+            174.3088888888889,
+            266.14666666666665,
+            207.36888888888888
+          ],
+          "b_cost": [
+            175.6688888888889,
+            266.5133333333333,
+            208.06444444444443
+          ],
+          "mean_visits": [
+            647.8244444444445,
+            650.2466666666667
+          ],
+          "use_a": 0.6666666666666666,
+          "uses_two": 0.355,
+          "a_first_to_act": 0.4855555555555556,
+          "length": [
+            [
+              35.0,
+              38.0,
+              42.0,
+              46.0,
+              55.0
+            ],
+            [
+              30.0,
+              50.75,
+              69.0,
+              80.0,
+              121.0
+            ],
+            [
+              27.0,
+              32.0,
+              42.5,
+              71.0,
+              89.20000000000005
+            ]
+          ]
+        },
+        "0-1": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.026666666666666727,
+            "band_ok": false,
+            "gap_ok": true,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.5308333333333334,
+                "se": 0.019784564742253943,
+                "lo": 0.49829062025938076,
+                "hi": 0.563376046407286,
+                "cut": 0,
+                "worst": 0.5308333333333334,
+                "best": 0.5308333333333334,
+                "win": 301,
+                "draw": 35,
+                "loss": 264
+              },
+              {
+                "n": 600,
+                "value": 0.5075,
+                "se": 0.020307612795484056,
+                "lo": 0.4740969494386219,
+                "hi": 0.540903050561378,
+                "cut": 0,
+                "worst": 0.5075,
+                "best": 0.5075,
+                "win": 301,
+                "draw": 7,
+                "loss": 292
+              },
+              {
+                "n": 600,
+                "value": 0.5041666666666667,
+                "se": 0.020274931637442983,
+                "lo": 0.4708173718266254,
+                "hi": 0.5375159615067079,
+                "cut": 0,
+                "worst": 0.5041666666666667,
+                "best": 0.5041666666666667,
+                "win": 298,
+                "draw": 9,
+                "loss": 293
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": 0.023333333333333428,
+                "se": 0.028351863069148484,
+                "lo": -0.023301331466786937,
+                "hi": 0.0699679981334538
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": 0.026666666666666727,
+                "se": 0.028328463688372236,
+                "lo": -0.019929509577115402,
+                "hi": 0.07326284291044885
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": 0.0033333333333332993,
+                "se": 0.02869620167120196,
+                "lo": -0.04386771806527412,
+                "hi": 0.05053438473194072
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.35833333333333334,
+                "se": 0.011305317474503236,
+                "lo": 0.33973774088155884,
+                "hi": 0.37692892578510784
+              },
+              {
+                "n": 1800,
+                "value": 0.3011111111111111,
+                "se": 0.010815631377230295,
+                "lo": 0.2833209806125037,
+                "hi": 0.3189012416097185
+              },
+              {
+                "n": 1800,
+                "value": 0.34055555555555556,
+                "se": 0.011172941116549703,
+                "lo": 0.32217770283628355,
+                "hi": 0.35893340827482756
+              }
+            ],
+            "finals_ok": true,
+            "cut": 0,
+            "gap_worst": 0.026666666666666727,
+            "gap_bound": 0.07326284291044885,
+            "conditional_balance": false,
+            "conditional_finals": true
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.8575,
+            "se": 0.007999111146656067,
+            "lo": 0.8443426330180349,
+            "hi": 0.8706573669819652
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.8841666666666667,
+              "se": 0.012109174965512327,
+              "lo": 0.8642488463052538,
+              "hi": 0.9040844870280795
+            },
+            {
+              "n": 600,
+              "value": 0.9391666666666667,
+              "se": 0.009513716678850917,
+              "lo": 0.9235179952816701,
+              "hi": 0.9548153380516633
+            },
+            {
+              "n": 600,
+              "value": 0.7491666666666666,
+              "se": 0.017534415109314215,
+              "lo": 0.7203251203776385,
+              "hi": 0.7780082129556948
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.8716666666666667,
+            "se": 0.01100148302943139,
+            "lo": 0.8535708374038614,
+            "hi": 0.889762495929472
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.8433333333333334,
+            "se": 0.0116019977907949,
+            "lo": 0.8242497451872615,
+            "hi": 0.8624169214794053
+          },
+          "winner_a": 1518,
+          "a_cost": [
+            295.5111111111111,
+            265.6355555555556,
+            215.29777777777778
+          ],
+          "b_cost": [
+            284.85777777777776,
+            259.28444444444443,
+            191.30444444444444
+          ],
+          "mean_visits": [
+            776.4444444444446,
+            735.4466666666667
+          ],
+          "use_a": 0.7861111111111111,
+          "uses_two": 0.19666666666666666,
+          "a_first_to_act": 0.6983333333333334,
+          "length": [
+            [
+              38.0,
+              40.0,
+              46.0,
+              87.5,
+              128.10000000000002
+            ],
+            [
+              46.0,
+              59.0,
+              67.0,
+              71.0,
+              82.10000000000002
+            ],
+            [
+              27.0,
+              31.0,
+              43.0,
+              78.25,
+              99.10000000000002
+            ]
+          ]
+        },
+        "1-1": {
+          "n": 1800,
+          "balance": {
+            "gap": 0.10833333333333334,
+            "band_ok": false,
+            "gap_ok": false,
+            "point_ok": false,
+            "first": [
+              {
+                "n": 600,
+                "value": 0.5666666666666667,
+                "se": 0.01775782594008471,
+                "lo": 0.5374576422623454,
+                "hi": 0.5958756910709879,
+                "cut": 0,
+                "worst": 0.5666666666666667,
+                "best": 0.5666666666666667,
+                "win": 272,
+                "draw": 136,
+                "loss": 192
+              },
+              {
+                "n": 600,
+                "value": 0.4583333333333333,
+                "se": 0.019769000801545915,
+                "lo": 0.42581622066370395,
+                "hi": 0.4908504460029627,
+                "cut": 0,
+                "worst": 0.4583333333333333,
+                "best": 0.4583333333333333,
+                "win": 258,
+                "draw": 34,
+                "loss": 308
+              },
+              {
+                "n": 600,
+                "value": 0.5258333333333334,
+                "se": 0.020248153273812766,
+                "lo": 0.49252808498183315,
+                "hi": 0.5591385816848337,
+                "cut": 0,
+                "worst": 0.5258333333333334,
+                "best": 0.5258333333333334,
+                "win": 311,
+                "draw": 9,
+                "loss": 280
+              }
+            ],
+            "diff": [
+              {
+                "a": 0,
+                "b": 1,
+                "value": 0.10833333333333334,
+                "se": 0.02657355404927742,
+                "lo": 0.0646237265743884,
+                "hi": 0.15204294009227826
+              },
+              {
+                "a": 0,
+                "b": 2,
+                "value": 0.04083333333333328,
+                "se": 0.02693191588279898,
+                "lo": -0.0034657261872405656,
+                "hi": 0.08513239285390711
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "value": -0.06750000000000006,
+                "se": 0.028298429350254364,
+                "lo": -0.11404677415379592,
+                "hi": -0.020953225846204196
+              }
+            ],
+            "finals": [
+              {
+                "n": 1800,
+                "value": 0.5711111111111111,
+                "se": 0.01166855615840578,
+                "lo": 0.5519180441926704,
+                "hi": 0.5903041780295518
+              },
+              {
+                "n": 1800,
+                "value": 0.15222222222222223,
+                "se": 0.008469630449891356,
+                "lo": 0.1382909198577798,
+                "hi": 0.16615352458666466
+              },
+              {
+                "n": 1800,
+                "value": 0.27666666666666667,
+                "se": 0.010547076030693676,
+                "lo": 0.25931827040384725,
+                "hi": 0.2940150629294861
+              }
+            ],
+            "finals_ok": false,
+            "cut": 0,
+            "gap_worst": 0.10833333333333334,
+            "gap_bound": 0.15204294009227826,
+            "conditional_balance": false,
+            "conditional_finals": false
+          },
+          "a": {
+            "n": 1800,
+            "value": 0.4875,
+            "se": 0.011183015363624526,
+            "lo": 0.4691055766188882,
+            "hi": 0.5058944233811118
+          },
+          "a_starts": [
+            {
+              "n": 600,
+              "value": 0.4683333333333333,
+              "se": 0.017918874668206266,
+              "lo": 0.4388594073444454,
+              "hi": 0.49780725932222125
+            },
+            {
+              "n": 600,
+              "value": 0.49666666666666665,
+              "se": 0.01984170336331115,
+              "lo": 0.4640299689246291,
+              "hi": 0.5293033644087042
+            },
+            {
+              "n": 600,
+              "value": 0.4975,
+              "se": 0.0202753890797989,
+              "lo": 0.46414995273424053,
+              "hi": 0.5308500472657595
+            }
+          ],
+          "a_first": {
+            "n": 900,
+            "value": 0.5044444444444445,
+            "se": 0.015642710098132485,
+            "lo": 0.4787144760041808,
+            "hi": 0.5301744128847081
+          },
+          "a_second": {
+            "n": 900,
+            "value": 0.47055555555555556,
+            "se": 0.015974493102687295,
+            "lo": 0.44427985263688907,
+            "hi": 0.49683125847422205
+          },
+          "winner_a": 788,
+          "a_cost": [
+            701.4355555555555,
+            289.93333333333334,
+            203.9688888888889
+          ],
+          "b_cost": [
+            702.2133333333334,
+            290.6688888888889,
+            202.64666666666668
+          ],
+          "mean_visits": [
+            1195.3377777777778,
+            1195.528888888889
+          ],
+          "use_a": 0.5288888888888889,
+          "uses_two": 0.2561111111111111,
+          "a_first_to_act": 0.40555555555555556,
+          "length": [
+            [
+              54.0,
+              80.0,
+              119.5,
+              151.0,
+              180.10000000000002
+            ],
+            [
+              64.0,
+              67.0,
+              71.5,
+              79.0,
+              111.0
+            ],
+            [
+              27.0,
+              32.0,
+              46.5,
+              86.0,
+              121.30000000000007
+            ]
+          ]
+        }
+      },
+      "summary": {
+        "n": 5400,
+        "first": 0.513425925925926,
+        "estimated": null,
+        "a_score": 0.6139814814814815,
+        "draw": 0.05648148148148148,
+        "length": [
+          32.0,
+          40.0,
+          64.0,
+          82.0,
+          126.0
+        ],
+        "avg": 69.76388888888889,
+        "long": 0.0725925925925926,
+        "no_change": 0.10592592592592592,
+        "two": 0.26925925925925925,
+        "finals": [
+          0.44037037037037036,
+          0.22203703703703703,
+          0.3375925925925926
+        ],
+        "changer": 0.6812344656172328,
+        "used": 4828,
+        "deadline": 0,
+        "forced_score": null,
+        "no_offer": 0.010185185185185186,
+        "no_response": 0.4977216238608119,
+        "tail": 12.057407407407407,
+        "settled": null,
+        "settled_overall": null,
+        "decisive_n": 0,
+        "seen": 1454,
+        "evaluated": 0,
+        "confirmed": null,
+        "after": [
+          4.0,
+          11.0,
+          23.0,
+          37.0,
+          52.0
+        ],
+        "at": [
+          7.0,
+          20.0,
+          25.0,
+          38.0,
+          49.0
+        ]
+      },
+      "by_start": [
+        {
+          "n": 1800,
+          "first": 0.5319444444444444,
+          "estimated": null,
+          "a_score": 0.6213888888888889,
+          "draw": 0.10833333333333334,
+          "length": [
+            38.0,
+            40.0,
+            51.0,
+            110.25,
+            152.0
+          ],
+          "avg": 77.79722222222222,
+          "long": 0.14055555555555554,
+          "no_change": 0.26222222222222225,
+          "two": 0.3188888888888889,
+          "finals": [
+            0.26222222222222225,
+            0.41888888888888887,
+            0.3188888888888889
+          ],
+          "changer": 0.5030120481927711,
+          "used": 1328,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 0.0,
+          "no_response": 0.36596385542168675,
+          "tail": 8.602777777777778,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 574,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            10.0,
+            12.0,
+            31.0,
+            37.0,
+            44.0
+          ],
+          "at": [
+            5.0,
+            5.0,
+            9.0,
+            22.0,
+            63.299999999999955
+          ]
+        },
+        {
+          "n": 1800,
+          "first": 0.4988888888888889,
+          "estimated": null,
+          "a_score": 0.6383333333333333,
+          "draw": 0.04555555555555556,
+          "length": [
+            44.0,
+            64.0,
+            69.0,
+            76.0,
+            105.0
+          ],
+          "avg": 74.16555555555556,
+          "long": 0.045,
+          "no_change": 0.04,
+          "two": 0.2816666666666667,
+          "finals": [
+            0.2816666666666667,
+            0.04,
+            0.6783333333333333
+          ],
+          "changer": 0.7696759259259259,
+          "used": 1728,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 0.017777777777777778,
+          "no_response": 0.5,
+          "tail": 14.578333333333333,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 507,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            7.0,
+            17.0,
+            23.0,
+            36.0,
+            52.0
+          ],
+          "at": [
+            18.0,
+            25.0,
+            38.0,
+            46.0,
+            53.0
+          ]
+        },
+        {
+          "n": 1800,
+          "first": 0.5094444444444445,
+          "estimated": null,
+          "a_score": 0.5822222222222222,
+          "draw": 0.015555555555555555,
+          "length": [
+            27.0,
+            31.0,
+            44.0,
+            78.0,
+            102.0
+          ],
+          "avg": 57.32888888888889,
+          "long": 0.03222222222222222,
+          "no_change": 0.015555555555555555,
+          "two": 0.20722222222222222,
+          "finals": [
+            0.7772222222222223,
+            0.20722222222222222,
+            0.015555555555555555
+          ],
+          "changer": 0.7285553047404063,
+          "used": 1772,
+          "deadline": 0,
+          "forced_score": null,
+          "no_offer": 0.012777777777777779,
+          "no_response": 0.5942437923250564,
+          "tail": 12.991111111111111,
+          "settled": null,
+          "settled_overall": null,
+          "decisive_n": 0,
+          "seen": 373,
+          "evaluated": 0,
+          "confirmed": null,
+          "after": [
+            2.0,
+            4.0,
+            14.0,
+            37.25,
+            56.0
+          ],
+          "at": [
+            22.0,
+            23.0,
+            25.0,
+            28.0,
+            35.0
+          ]
+        }
+      ],
+      "calibration": {
+        "all": {
+          "n": 0,
+          "predicted": null,
+          "actual": null,
+          "bias": null,
+          "squared_error": null,
+          "confident": null
+        },
+        "by_end": [
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          }
+        ],
+        "by_start": [
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "actual": null,
+            "bias": null,
+            "squared_error": null,
+            "confident": null
+          }
+        ]
+      },
+      "openings": {
+        "plies": 8,
+        "first": [
+          {
+            "n": 1800,
+            "value": 0.5319444444444444,
+            "se": 0.01373077937314463,
+            "lo": 0.509359322191657,
+            "hi": 0.5545295666972319,
+            "clusters": 1266,
+            "effective_n": 138.81748071979433,
+            "modal": 0.07
+          },
+          {
+            "n": 1800,
+            "value": 0.4988888888888889,
+            "se": 0.01158747512426605,
+            "lo": 0.4798291884035299,
+            "hi": 0.5179485893742478,
+            "clusters": 1633,
+            "effective_n": 1080.0,
+            "modal": 0.009444444444444445
+          },
+          {
+            "n": 1800,
+            "value": 0.5094444444444445,
+            "se": 0.012874141090871353,
+            "lo": 0.4882683667772398,
+            "hi": 0.5306205221116492,
+            "clusters": 974,
+            "effective_n": 51.480869454684125,
+            "modal": 0.09444444444444444
+          }
+        ],
+        "gap_bound": 0.0626082192217117
+      },
+      "tails": {
+        "mean": 12.057407407407407,
+        "any": 0.4866666666666667,
+        "conditional": [
+          4.0,
+          8.0,
+          16.0,
+          31.0,
+          56.0
+        ],
+        "wrong": 0.1343226788432268,
+        "late20": 0.20851851851851852,
+        "fraction": 0.17283163964748383
+      },
+      "last": {
+        "plies": 198566,
+        "adverse": 77586,
+        "multiple": 21859,
+        "options": 0.2817389735261516,
+        "meaningful": 0.1877108870602218,
+        "volatile": 0.10670003928164942
+      },
+      "after_change": {
+        "plies": 132306,
+        "adverse": 57593,
+        "multiple": 9077,
+        "options": 0.15760595905752436,
+        "meaningful": 0.17642434961377412,
+        "volatile": 0.08776623887049718
+      },
+      "fixed": {
+        "plies": 45759,
+        "adverse": 19884,
+        "multiple": 2457,
+        "options": 0.12356668678334339,
+        "meaningful": 0.1568653161126773,
+        "volatile": 0.09976179549378264
+      },
+      "ending_by_mode": [
+        {
+          "plies": 44395,
+          "adverse": 21950,
+          "multiple": 2347,
+          "options": 0.1069248291571754,
+          "meaningful": 0.1346548034688591,
+          "volatile": 0.08816308142808875
+        },
+        {
+          "plies": 47579,
+          "adverse": 18438,
+          "multiple": 5636,
+          "options": 0.30567306649311204,
+          "meaningful": 0.22680174026356165,
+          "volatile": 0.09607179638075622
+        },
+        {
+          "plies": 40332,
+          "adverse": 17205,
+          "multiple": 1094,
+          "options": 0.06358616681197327,
+          "meaningful": 0.16297232966379055,
+          "volatile": 0.0775314886442527
+        }
+      ],
+      "games_behind": 5362,
+      "options_in_game": 0.48899664304364043,
+      "abrupt": 0.1576222038111019,
+      "middle2": 0.0,
+      "early": 0.41694283347141675,
+      "forced": 0,
+      "distinct": 5225,
+      "max_repetitions": 36,
+      "turns": {
+        "n": 7770,
+        "used": 6282,
+        "behind": 2840,
+        "ahead": 1723,
+        "holder_gain": 0.2172972725318359,
+        "now_gain": 0.07497346370530097,
+        "immediate": 0.705507800063674,
+        "latent": {
+          "2": 0.09471505889844,
+          "3": 0.09439668895256288,
+          "5": 0.0953517987901942
+        },
+        "visible": 0.23416109519261383,
+        "seen_once": 0.13021330786373767,
+        "retained": 0.0953517987901942,
+        "illusion": 0.026106335561922954,
+        "close_choice": 0.6577863577863577,
+        "both_paths": 0.5897039897039897,
+        "behind_now": 0.10501952758977111,
+        "escape": 0.2007042253521127,
+        "threat": 0.3139872315728381,
+        "squeeze": 0.0742890307603018,
+        "worst_lock": 0.057457922228670924,
+        "samples": 7770,
+        "voluntary": 6282
+      },
+      "availability": {
+        "bands": [
+          [
+            {
+              "active": 3363,
+              "can": 1023,
+              "rate": 0.30419268510258696,
+              "used": 76
+            },
+            {
+              "active": 3701,
+              "can": 2570,
+              "rate": 0.6944069170494461,
+              "used": 833
+            },
+            {
+              "active": 2085,
+              "can": 1952,
+              "rate": 0.93621103117506,
+              "used": 918
+            }
+          ],
+          [
+            {
+              "active": 3981,
+              "can": 0,
+              "rate": 0.0,
+              "used": 0
+            },
+            {
+              "active": 2994,
+              "can": 1670,
+              "rate": 0.5577822311289246,
+              "used": 783
+            },
+            {
+              "active": 1239,
+              "can": 660,
+              "rate": 0.5326876513317191,
+              "used": 184
+            }
+          ]
+        ],
+        "floor": 0.0,
+        "difference": 0.6320183460724731
+      },
+      "access": [
+        [
+          {
+            "n": 1800,
+            "never": 0,
+            "no_voluntary": 0.0,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.7377777777777778,
+            "declined_despite_option": 0.26222222222222225,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 1.0,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 1.0
+          },
+          {
+            "n": 1328,
+            "never": 446,
+            "no_voluntary": 0.3358433734939759,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.4322289156626506,
+            "declined_despite_option": 0.2319277108433735,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.0007530120481927711,
+            "at_least_twice": 0.2688253012048193
+          }
+        ],
+        [
+          {
+            "n": 1800,
+            "never": 1,
+            "no_voluntary": 0.0005555555555555556,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.96,
+            "declined_despite_option": 0.03944444444444444,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.7833333333333333,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.9177777777777778
+          },
+          {
+            "n": 1728,
+            "never": 855,
+            "no_voluntary": 0.4947916666666667,
+            "old_block": 419,
+            "old_block_never": 205,
+            "missing": 269,
+            "touching": 150,
+            "reopened": 214,
+            "converted": 127,
+            "used": 0.2934027777777778,
+            "declined_despite_option": 0.21180555555555555,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.31655092592592593,
+            "at_least_twice": 0.31886574074074076
+          }
+        ],
+        [
+          {
+            "n": 1800,
+            "never": 14,
+            "no_voluntary": 0.0077777777777777776,
+            "old_block": 154,
+            "old_block_never": 1,
+            "missing": 0,
+            "touching": 154,
+            "reopened": 152,
+            "converted": 150,
+            "used": 0.9844444444444445,
+            "declined_despite_option": 0.0077777777777777776,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.35777777777777775,
+            "no_normal_turn": 0.0,
+            "at_least_twice": 0.6527777777777778
+          },
+          {
+            "n": 1772,
+            "never": 1045,
+            "no_voluntary": 0.5897291196388262,
+            "old_block": 0,
+            "old_block_never": 0,
+            "missing": 0,
+            "touching": 0,
+            "reopened": 0,
+            "converted": 0,
+            "used": 0.21049661399548533,
+            "declined_despite_option": 0.19977426636568849,
+            "early_offer": 0.0,
+            "early_used": 0,
+            "both_turns": 0.0,
+            "no_normal_turn": 0.5897291196388262,
+            "at_least_twice": 0.27257336343115124
+          }
+        ]
+      ]
+    }
+  },
+  "observations": {
+    "single": {
+      "first": [
+        0.5447222222222222,
+        0.7305555555555555,
+        0.6025
+      ],
+      "gap": 0.1858333333333333,
+      "finals": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "cut": 0,
+      "point": false,
+      "interval": false,
+      "proxies": {
+        "blocked": null,
+        "rushed": null,
+        "dead": 0.21037037037037037,
+        "thin": null,
+        "miss": null,
+        "squeeze": null,
+        "transparent": null,
+        "closing": null,
+        "unavailable": null,
+        "timing_gap": null
+      },
+      "groups": {
+        "0-0": {
+          "first": [
+            0.5808333333333333,
+            0.7883333333333333,
+            0.6175
+          ],
+          "gap": 0.20750000000000002,
+          "finals": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        },
+        "0-1": {
+          "first": [
+            0.5108333333333334,
+            0.6516666666666666,
+            0.5683333333333334
+          ],
+          "gap": 0.14083333333333325,
+          "finals": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        },
+        "1-1": {
+          "first": [
+            0.5425,
+            0.7516666666666667,
+            0.6216666666666667
+          ],
+          "gap": 0.20916666666666672,
+          "finals": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        }
+      },
+      "all_groups": false
+    },
+    "v12": {
+      "first": [
+        0.49416666666666664,
+        0.5,
+        0.4905555555555556
+      ],
+      "gap": 0.009444444444444422,
+      "finals": [
+        0.2788888888888889,
+        0.06129629629629629,
+        0.6598148148148149
+      ],
+      "cut": 0,
+      "point": false,
+      "interval": false,
+      "proxies": {
+        "blocked": 0.6320224719101124,
+        "rushed": 0.47775377969762417,
+        "dead": 0.2375925925925926,
+        "thin": 0.8718762566783478,
+        "miss": 0.8560498724851233,
+        "squeeze": 0.28817616084250836,
+        "transparent": 0.9051412020275162,
+        "closing": 0.7757287694282222,
+        "unavailable": 1.0,
+        "timing_gap": 0.6566200215285253
+      },
+      "groups": {
+        "0-0": {
+          "first": [
+            0.46166666666666667,
+            0.5091666666666667,
+            0.5325
+          ],
+          "gap": 0.0708333333333333,
+          "finals": [
+            0.26222222222222225,
+            0.09111111111111111,
+            0.6466666666666666
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        },
+        "0-1": {
+          "first": [
+            0.5116666666666667,
+            0.5083333333333333,
+            0.49666666666666665
+          ],
+          "gap": 0.015000000000000069,
+          "finals": [
+            0.27444444444444444,
+            0.03888888888888889,
+            0.6866666666666666
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        },
+        "1-1": {
+          "first": [
+            0.5091666666666667,
+            0.4825,
+            0.4425
+          ],
+          "gap": 0.06666666666666665,
+          "finals": [
+            0.3,
+            0.05388888888888889,
+            0.6461111111111111
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        }
+      },
+      "all_groups": false
+    },
+    "v13": {
+      "first": [
+        0.5027777777777778,
+        0.5094444444444445,
+        0.5341666666666667
+      ],
+      "gap": 0.03138888888888891,
+      "finals": [
+        0.2562962962962963,
+        0.2487037037037037,
+        0.495
+      ],
+      "cut": 0,
+      "point": false,
+      "interval": false,
+      "proxies": {
+        "blocked": 0.6551511412708205,
+        "rushed": 0.43340857787810383,
+        "dead": 0.21,
+        "thin": 0.8978812839017757,
+        "miss": 0.8347567768288154,
+        "squeeze": 0.15712742980561556,
+        "transparent": 0.9575289575289575,
+        "closing": 0.8374290983749173,
+        "unavailable": 0.6961946350592638,
+        "timing_gap": 0.5322295477774683
+      },
+      "groups": {
+        "0-0": {
+          "first": [
+            0.4925,
+            0.5325,
+            0.5816666666666667
+          ],
+          "gap": 0.08916666666666667,
+          "finals": [
+            0.29444444444444445,
+            0.2061111111111111,
+            0.49944444444444447
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        },
+        "0-1": {
+          "first": [
+            0.49916666666666665,
+            0.4925,
+            0.5041666666666667
+          ],
+          "gap": 0.011666666666666659,
+          "finals": [
+            0.19444444444444445,
+            0.29833333333333334,
+            0.5072222222222222
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        },
+        "1-1": {
+          "first": [
+            0.5166666666666667,
+            0.5033333333333333,
+            0.5166666666666667
+          ],
+          "gap": 0.01333333333333342,
+          "finals": [
+            0.28,
+            0.24166666666666667,
+            0.47833333333333333
+          ],
+          "cut": 0,
+          "point": true,
+          "interval": false
+        }
+      },
+      "all_groups": false
+    },
+    "wave": {
+      "first": [
+        0.5319444444444444,
+        0.4988888888888889,
+        0.5094444444444445
+      ],
+      "gap": 0.03305555555555556,
+      "finals": [
+        0.44037037037037036,
+        0.22203703703703703,
+        0.3375925925925926
+      ],
+      "cut": 0,
+      "point": false,
+      "interval": false,
+      "proxies": {
+        "blocked": 0.4947916666666667,
+        "rushed": 0.41694283347141675,
+        "dead": 0.20851851851851852,
+        "thin": 0.8423940409424756,
+        "miss": 0.7992957746478873,
+        "squeeze": 0.0742890307603018,
+        "transparent": 0.9046482012098058,
+        "closing": 0.8235756503862259,
+        "unavailable": 1.0,
+        "timing_gap": 0.6320183460724731
+      },
+      "groups": {
+        "0-0": {
+          "first": [
+            0.49833333333333335,
+            0.5308333333333334,
+            0.49833333333333335
+          ],
+          "gap": 0.03250000000000003,
+          "finals": [
+            0.39166666666666666,
+            0.2127777777777778,
+            0.39555555555555555
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        },
+        "0-1": {
+          "first": [
+            0.5308333333333334,
+            0.5075,
+            0.5041666666666667
+          ],
+          "gap": 0.026666666666666727,
+          "finals": [
+            0.35833333333333334,
+            0.3011111111111111,
+            0.34055555555555556
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        },
+        "1-1": {
+          "first": [
+            0.5666666666666667,
+            0.4583333333333333,
+            0.5258333333333334
+          ],
+          "gap": 0.10833333333333334,
+          "finals": [
+            0.5711111111111111,
+            0.15222222222222223,
+            0.27666666666666667
+          ],
+          "cut": 0,
+          "point": false,
+          "interval": false
+        }
+      },
+      "all_groups": false
+    }
+  },
+  "rules": {
+    "single": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 0,
+      "limit1": 0,
+      "limit2": 35,
+      "right1": 2,
+      "right2": 3,
+      "changes": 0,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 0,
+      "spark": 0,
+      "heirs": 0
+    },
+    "v12": {
+      "komi": 7.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 0,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 4,
+      "order": 4,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 0,
+      "spark": 0,
+      "heirs": 0
+    },
+    "v13": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 0,
+      "limit1": 0,
+      "limit2": 35,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 0,
+      "spark": 0,
+      "heirs": 0
+    },
+    "wave": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 13,
+      "spark": 0,
+      "heirs": 0
+    }
+  }
+}

@@ -202,7 +202,7 @@
 .study-title p { font-size: clamp(14px, 4.3cqw, 18px); }
 .study-notes { display: grid; gap: 6px; font-size: 15px; text-align: center; }
 .study-notes button { width: 100%; }
-.study-mate-link {
+.study-mate-link, .study-puzzle-link {
   width: 100%; border: 1px solid var(--gold); background: rgb(221 181 105 / 8%);
   color: var(--gold); min-height: 38px; font-size: 16px;
 }
@@ -224,6 +224,7 @@
 .trial-retry .study-stops button { min-height: 44px; padding-inline: 3px; font-size: clamp(12px, 3.8cqw, 16px); }
 .trial-retry .study-stops button:disabled { opacity: .4; }
 .retry-options select,
+.trial-puzzles select,
 .trial-fork .study-nav select {
   flex: 1;
   min-height: 42px;
@@ -245,8 +246,24 @@
 .trial-fork .study-nav button:disabled,
 .trial-fork .study-stops button:disabled { opacity: .4; }
 .trial-fork > .btn { font-size: clamp(14px,4.2cqw,17px); }
-.study-exercises { display:grid; gap:5px; grid-template-columns:1fr 1.18fr .88fr; }
-.study-duel-link, .study-mate-link, .study-due-link {
+.study-exercises { display:grid; gap:5px; grid-template-columns:1fr 1fr; }
+.trial-puzzles[hidden] { display:none; }
+.trial-puzzles .branches button { font-size: clamp(12px,3.6cqw,16px); padding-inline: 1px; min-height:42px; }
+.trial-puzzles .branches span { color:var(--gold); font-size:13px; }
+.trial-puzzles .branches button:first-child { flex:0 0 17%; }
+.trial-puzzles .puzzles-answers { flex-wrap:wrap; }
+.trial-puzzles .puzzles-answers button { min-width:50px; padding-inline:2px; }
+.trial-puzzles .study-nav select { font-size:clamp(13px,4cqw,16px); }
+.trial-puzzles .study-nav span { font-size:13px; }
+.trial-puzzles .puzzles-scores {
+  display:grid; gap:5px; padding:10px 14px; background:#101e33; border:1px solid #877b6070;
+  color:var(--ivory); border-radius:6px; font-size:14px;
+}
+.puzzles-scores strong { color:var(--gold); }
+.puzzles-scores p { display:flex; align-items:center; justify-content:space-between; margin:0; gap:6px; }
+.puzzles-scores b { text-align:right; color:var(--teal); }
+.trial-puzzles > .btn { font-size:16px; }
+.study-duel-link, .study-mate-link, .study-puzzle-link, .study-due-link {
   flex: 1; min-width: 0; border: 1px solid var(--gold); border-radius: 5px;
   font-size: clamp(12px, 3.7cqw, 16px); min-height: 42px; padding: 5px 2px;
 }

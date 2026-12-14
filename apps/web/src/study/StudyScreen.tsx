@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { type Edition, nextMode } from '@three-rules/engine';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { PageHead } from '../components/PageHead';
@@ -14,9 +14,12 @@ import { MateScreen } from './MateScreen';
 import { DuelScreen } from './DuelScreen';
 import { DeadlineScreen } from './DeadlineScreen';
 
+const PuzzlesScreen = lazy(() => import('./PuzzlesScreen').then(m => ({default:m.PuzzlesScreen})));
+
 interface Props {
   profiles: Profiles;
-  exercise?: 'duel' | 'deadline';
+  exercise?: 'duel' | 'deadline' | 'puzzles';
+  problem?: string|null;
   onBack: () => void;
 }
 type Pick = 'change' | 'keep';
@@ -27,7 +30,7 @@ const tc = TIME_CONTROLS[1]!.tc;
 const actions: Pick[] = ['change','keep'];
 const name = (key: Pick) => key === 'change' ? t('今、変える') : t('温存する');
 
-export function StudyScreen({ profiles, onBack, exercise }: Props) {
+export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   const [group,setGroup] = useState(0);
   const [index,setIndex] = useState(0);
   const [pick,setPick] = useState<Pick|null>(null);
@@ -38,6 +41,7 @@ export function StudyScreen({ profiles, onBack, exercise }: Props) {
   const [mate,setMate] = useState(false);
   const [takeOver,setTakeOver] = useState(exercise==='duel');
   const [deadline,setDeadline] = useState(exercise==='deadline');
+  const [puzzles,setPuzzles] = useState(exercise==='puzzles');
   const pack = packs[group]!;
   const sample = pack.cases[index]!;
   const data = useMemo(() => tree(sample, pack.edition), [sample,pack.edition]);
@@ -59,6 +63,9 @@ export function StudyScreen({ profiles, onBack, exercise }: Props) {
     setChoice('change');
     setPly(0);
   }
+  if (puzzles) return <Suspense fallback={<div className="page"><PageHead title={t('実戦の3手詰め')} onBack={()=>setPuzzles(false)} /></div>}>
+    <PuzzlesScreen profiles={profiles} onBack={() => setPuzzles(false)} problem={problem} />
+  </Suspense>;
   if (deadline) return <DeadlineScreen onBack={() => setDeadline(false)} />;
   if (mate) return <MateScreen onBack={() => setMate(false)} />;
   if (takeOver) return <DuelScreen profiles={profiles} onBack={() => setTakeOver(false)} onAnswer={() => setMate(true)} />;
@@ -74,6 +81,7 @@ export function StudyScreen({ profiles, onBack, exercise }: Props) {
       <PageHead title={t('切り札の研究')} onBack={onBack} />
       <div className="study-exercises">
         <button className="study-duel-link" onClick={() => setTakeOver(true)}>{t('黒でAIに挑む')}</button>
+        <button className="study-puzzle-link" onClick={() => setPuzzles(true)}>{t('実戦の3手詰め　100問')}</button>
         <button className="study-mate-link" onClick={() => setMate(true)}>{t('王を継ぐ3手詰め')}</button>
         <button className="study-due-link" onClick={() => setDeadline(true)}>{t('35手目の罠')}</button>
       </div>

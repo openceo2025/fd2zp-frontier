@@ -9,6 +9,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from frontier.core import State, lib, ptr, rules, NGL, NPL, MAXL, TO, KEEP, PASS
 from frontier.endings import squares
 from frontier.tactics import mates,check as prove_mate
+from frontier.door import probe as door, label as door_label
+from frontier.five import witness, verify as check_five
 from frontier.arena import V13,portions,feature_version,FEATURES,VERSIONS
 from frontier.balance import gates,point,clustered_moments,opening_sensitivity
 from frontier.sizing import equivalent,needed
@@ -205,6 +207,66 @@ def sequence(crown):
         if s.info()["stage"]==1:
             break
     return s,line
+
+class ChessOpportunity(unittest.TestCase):
+    def test_five_from_start(self):
+        for key in ("wave","v13"):
+            path=Path(__file__).resolve().parents[1]/"reports"/"frontier-next"/f"five-pure-{key}.json"
+            data=json.loads(path.read_text(encoding="utf8"))
+            self.assertEqual(len(data["cases"]),data["found"])
+            for item in data["cases"]:
+                s=State(1,rules(**data["rule"]))
+                for m in item["prefix"]:s.apply(m)
+                self.assertEqual(witness(s)["tree"],item["tree"])
+                with self.assertRaises(ValueError):
+                    check_five(s,item["tree"][:-1]+[-1])
+
+    def enter(self,moves):
+        s=State(1,rules(**V13))
+        a=moves.split()
+        for i,m in enumerate(a):
+            pos="abcdefgh".index(m[1])+8*(int(m[2])-1)
+            t=0x8000+64*"KQRBNP".index(m[0])+pos
+            self.assertIn(t,s.moves())
+            s.apply(t)
+            if s.info()["stage"]==1:
+                s.apply(KEEP if i+1<len(a) else TO+2)
+        self.assertEqual(s.info()["mode"],2)
+        return s
+
+    def test_proven_closed(self):
+        for line,cause in [("Re4 Ke3 Rd3 Rd2 Ke2 Rc3 Nb3 Ne1 Ba1 Nf2 Qd4 Bc2 Pc4",1),
+                           ("Qd5 Qa1 Rb2 Rc2 Rc3 Rb3 Kc1 Kd2",2)]:
+            s=self.enter(line)
+            before=s.board()
+            a=door(s,rules(**V13),1)
+            self.assertEqual(door_label(a),"closed")
+            self.assertEqual(a[2],cause)
+            b=door(s,rules(**dict(V13,limit2=0,crown=1)),1)
+            self.assertEqual(door_label(b),"forced")
+            self.assertEqual(b[8],1)
+            self.assertEqual(s.board(),before)
+
+    def test_last_turn_precedes_release(self):
+        s=self.enter("Qa8 Rd5 Ra7 Re5 Bh1 Nf5 Rg1 Ph8 Ba1 Ph7 Nf1 Bh6 Na6 Pd7 Pc4 Kg5 Kh4 Qh5 Ph2 Ng8 "
+                     "Ph3 Pg7 Pb8 Pf8 Pa5 Pe8 Pe1 Pg6 Pa4 Pf7 Pd1 Pg4 Pc1 Pd8 Pb1 Pc8 Pb7 Bc5 Pb5 Pc6 Pb6 "
+                     "Pc7 Pe3 Pa3 Pb4 Pb3 Pc3 Pg3 Pb2 Pd4 Pd3 Pf3 Pe4")
+        for h in (22,23):
+            r=dict(V13,limit2=0,crown=13,hold2=h)
+            a=door(s,rules(**r),1)
+            self.assertEqual(a[5],11)
+            self.assertEqual(a[2],3)
+            self.assertEqual(door_label(a),"closed")
+            self.assertEqual(door_label(door(s,rules(**dict(r,spark=3)),1)),"forced")
+
+    def test_denied_is_not_closed(self):
+        s=self.enter("Qa1 Qh8 Rh1 Ba8 Ra2 Ph7 Ph5 Rh6 Pa3 Nh3 Ng1 Bg5 Pb8 Rf1 Pf2 Pa7 Bb7 Pb2")
+        r=rules(**dict(V13,limit2=0,crown=13,hold2=5))
+        self.assertEqual(door_label(door(s,r,1)),"undecided")
+        self.assertEqual(door_label(door(s,r,32768)),"deniable")
+        with self.assertRaises(ValueError):
+            door(State(2,r),r,500)
+
 
 class Study(unittest.TestCase):
     def test_role_split(self):

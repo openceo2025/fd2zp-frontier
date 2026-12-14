@@ -247,7 +247,7 @@
   color: var(--teal);
   padding-inline: 7px;
 }
-.study-mate-link, .study-puzzle-link {
+.study-mate-link, .study-puzzle-link, .study-five-link {
   width: 100%; border: 1px solid var(--gold); background: rgb(221 181 105 / 8%);
   color: var(--gold); min-height: 38px; font-size: 16px;
 }
@@ -293,6 +293,9 @@
 .trial-fork .study-stops button:disabled { opacity: .4; }
 .trial-fork > .btn { font-size: clamp(14px,4.2cqw,17px); }
 .study-exercises { display:grid; gap:5px; grid-template-columns:1fr 1fr; }
+.study-exercises > button:last-child { grid-column: 1 / -1; }
+.trial-five .branches button:not(:first-child) { font-size: clamp(11px,3.4cqw,15px); }
+.trial-five .branches { gap: 4px; }
 .trial-tempo[hidden], .trial-puzzles[hidden] { display:none; }
 .study-tempo-link {
   min-height: 38px;
@@ -354,7 +357,7 @@
 .puzzles-scores p { display:flex; align-items:center; justify-content:space-between; margin:0; gap:6px; }
 .puzzles-scores b { text-align:right; color:var(--teal); }
 .trial-puzzles > .btn { font-size:16px; }
-.study-duel-link, .study-mate-link, .study-puzzle-link, .study-due-link {
+.study-duel-link, .study-mate-link, .study-puzzle-link, .study-due-link, .study-five-link {
   flex: 1; min-width: 0; border: 1px solid var(--gold); border-radius: 5px;
   font-size: clamp(12px, 3.7cqw, 16px); min-height: 42px; padding: 5px 2px;
 }

@@ -108,6 +108,8 @@ struct Mgr {
 #define API extern "C" __declspec(dllexport)
 #include "observer.hpp"
 #include "endings.hpp"
+#include "door.hpp"
+#include "five.hpp"
 
 API Mgr* fr_new(int games, int slots, int threads, u64 seed) { return new Mgr(games, slots, threads, seed); }
 API void fr_free(Mgr* m) { delete m; }
@@ -340,6 +342,13 @@ API void st_copy(Box* a, const Box* b) {
 }
 API int st_moves(const Box* b, u16* out) { return b->s.moves(out); }
 API void st_apply(Box* b, u16 m) { b->s.apply(m); }
+API int st_door(const Box* b,const float* variant,int budget,int* out) {
+  Rules r;
+  std::memcpy(r.v,variant,sizeof r.v);
+  State s=b->s;
+  s.ru=&r;
+  return door::solve(s,budget,out);
+}
 API int st_drop(Box* b, int c) {
   if (c<0 || c>1 || b->s.stage!=MOVE || !b->s.mayChange(c,b->s.phase)) return 0;
   observer::removeOption(b->s,b->ru,c);

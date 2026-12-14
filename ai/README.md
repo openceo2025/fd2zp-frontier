@@ -191,3 +191,19 @@ AIは練習させるほど強くなり続けています（探索のあとのAI�
 - `frontier/` 学習・採点・ルール探し（Python）
 - `teachers/` 本物のAI。`tests/masters.py` で、チェスの合法手が Fairy-Stockfish と同じことを確認済み
 - `models/` 育ったAI、`data/` 学習データ、`reports/` 結果
+
+## チェスへの移行を強制できるか、5手で詰むか
+
+作業場所は `ai`。以下の探索と出題検査は CPU。元の対局セット `pure` はこのPCの研究用データ。配布する局面の検算は棋譜の控えとアプリのAIで実行できる。
+
+```powershell
+.venv\Scripts\python.exe -B -m frontier.door door1 pure v13 wave --threads 2 --budgets 256 4096 32768 --report --verify
+.venv\Scripts\python.exe -B -m frontier.door ladder pure v13 wave --threads 1 --ladder --budgets 512 8192 --report --verify
+.venv\Scripts\python.exe -B -m frontier.five pure v13 wave --threads 1 --report
+node proof/check-five.mjs --classic
+node proof/check-five.mjs
+node proof/check-five.mjs --models --verify
+node browser/line.mjs frontier-b1 a8 --verify
+```
+
+door は両者が協力しても切れない条件と、妨害されても切れる条件を別に検査する。相手の勝ちを減らせるかは採点していない。未確定を不可能に変換しない。check-five の最後の行は配布AIを全35問・各3段階で読み直すため時間がかかる。試験対局とWebの合致、駒を置ける場合の3手詰みの不在、連続王手で5手以内に詰む全変化を検査。詳細は[検証記録](../docs/FRONTIER_FINDINGS.md)参照。

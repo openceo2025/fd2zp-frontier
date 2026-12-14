@@ -18,10 +18,18 @@ import { DeadlineScreen } from './DeadlineScreen';
 const PuzzlesScreen = lazy(() => import('./PuzzlesScreen').then(m => ({default:m.PuzzlesScreen})));
 const TempoScreen = lazy(() => import('./TempoScreen').then(m => ({default:m.TempoScreen})));
 const InitialScreen = lazy(() => import('./InitialScreen').then(m => ({default:m.InitialScreen})));
+const FiveScreen = lazy(() => import('./FiveScreen').then(m => ({default:m.FiveScreen})));
+
+// 公開した番号と問題番号の組は配信後も固定する。
+const exercises=['duel','deadline','puzzles','tempo','branches','initial','five'] as const;
+export type StudyExercise=(typeof exercises)[number];
+export function studyExercise(raw:string|null) {
+  return raw && /^[1-9]\d*$/.test(raw) ? exercises[Number(raw)-1] : undefined;
+}
 
 interface Props {
   profiles: Profiles;
-  exercise?: 'duel' | 'deadline' | 'puzzles' | 'tempo' | 'branches' | 'initial';
+  exercise?: StudyExercise;
   problem?: string|null;
   onBack: () => void;
 }
@@ -50,10 +58,9 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   const [rules,setRules] = useState(false);
   const [mate,setMate] = useState(false);
   const [takeOver,setTakeOver] = useState(exercise==='duel');
-  const [deadline,setDeadline] = useState(exercise==='deadline');
-  const [puzzles,setPuzzles] = useState(exercise==='puzzles');
-  const [tempo,setTempo] = useState(exercise==='tempo');
-  const [initial,setInitial] = useState(exercise==='initial');
+  const [section,setSection] = useState<StudyExercise>(exercise??'branches');
+  const backToStudy = () => setSection('branches');
+  const number = exercise===section ? problem : undefined;
   const pack = packs[group]!;
   const sample = pack.cases[index]!;
   const data = useMemo(() => tree(sample, pack.edition), [sample,pack.edition]);
@@ -83,16 +90,13 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
     setGuesses({});
     setSeen(0);
   }
-  if (initial) return <Suspense fallback={<div className="page"><PageHead title={t('A50の一局')} onBack={()=>setInitial(false)} /></div>}>
-    <InitialScreen profiles={profiles} onBack={() => setInitial(false)} />
-  </Suspense>;
-  if (puzzles) return <Suspense fallback={<div className="page"><PageHead title={t('実戦の3手詰め')} onBack={()=>setPuzzles(false)} /></div>}>
-    <PuzzlesScreen profiles={profiles} onBack={() => setPuzzles(false)} problem={problem} />
-  </Suspense>;
-  if (tempo) return <Suspense fallback={<div className="page"><PageHead title={t('切るか、待つか')} onBack={()=>setTempo(false)} /></div>}>
-    <TempoScreen profiles={profiles} onBack={() => setTempo(false)} problem={problem} />
-  </Suspense>;
-  if (deadline) return <DeadlineScreen onBack={() => setDeadline(false)} />;
+  if (section==='deadline') return <DeadlineScreen onBack={backToStudy} />;
+  if (section==='initial' || section==='five' || section==='puzzles' || section==='tempo') {
+    const Component={initial:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen}[section];
+    return <Suspense fallback={<div className="page"><PageHead title={t('切り札の研究')} onBack={backToStudy} /></div>}>
+      <Component profiles={profiles} onBack={backToStudy} problem={number} />
+    </Suspense>;
+  }
   if (mate) return <MateScreen onBack={() => setMate(false)} />;
   if (takeOver) return <DuelScreen profiles={profiles} onBack={() => setTakeOver(false)} onAnswer={() => setMate(true)} />;
   const help=rules && <RulesScreen edition={pack.edition} onClose={() => setRules(false)} />;
@@ -106,12 +110,13 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
     <div className="page trial-study" inert={rules} aria-hidden={rules}>
       <PageHead title={t('切り札の研究')} onBack={onBack} />
       <div className="study-exercises">
+        <button className="study-puzzle-link" onClick={() => setSection('puzzles')}>{t('実戦の3手詰め　100問')}</button>
+        <button className="study-five-link" onClick={() => setSection('five')}>{t('実戦の5手詰め　35問')}</button>
         <button className="study-duel-link" onClick={() => setTakeOver(true)}>{t('黒でAIに挑む')}</button>
-        <button className="study-puzzle-link" onClick={() => setPuzzles(true)}>{t('実戦の3手詰め　100問')}</button>
+        <button className="study-tempo-link" onClick={() => setSection('initial')}>{t('初手からA50に挑む')}</button>
         <button className="study-mate-link" onClick={() => setMate(true)}>{t('王を継ぐ3手詰め')}</button>
-        <button className="study-due-link" onClick={() => setDeadline(true)}>{t('35手目の罠')}</button>
-        <button className="study-tempo-link" onClick={() => setTempo(true)}>{t('切るか、待つか　18問')}</button>
-        <button className="study-tempo-link" onClick={() => setInitial(true)}>{t('初手からA50に挑む')}</button>
+        <button className="study-due-link" onClick={() => setSection('deadline')}>{t('35手目の罠')}</button>
+        <button className="study-tempo-link" onClick={() => setSection('tempo')}>{t('切るか、待つか　18問')}</button>
       </div>
       <div className="study-nav">
         <button aria-label={t('前の局面')} onClick={() => switchExample((index+pack.cases.length-1)%pack.cases.length)}>‹</button>

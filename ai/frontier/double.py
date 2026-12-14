@@ -122,7 +122,7 @@ def candidate(job):
                 routes=results)
 
 
-def find():
+def find(max_replies=12):
     with contextlib.redirect_stdout(io.StringIO()):
         rows=calculate(TAG,KEY,1)
     src={}
@@ -134,7 +134,7 @@ def find():
             src[stem]=(rules(**cfg["rules"][KEY]),lines)
         ru,lines=src[stem]
         for v in r["table"]:
-            if not v[F["offer"]] or v[F["replies"]]>12:
+            if not v[F["offer"]] or (max_replies is not None and v[F["replies"]]>max_replies):
                 continue
             needs=bool(v[F["b5"]] and not v[F["c5"]])
             if v[F["a5"]] and v[F["bLoss"]]:

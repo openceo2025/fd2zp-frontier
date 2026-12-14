@@ -8,10 +8,13 @@ import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import type { Profiles } from '../profile';
 import { choice, firstIndex, puzzles, walk, type Pick, type Route } from './double';
 import { RetryScreen } from './RetryScreen';
+import { cases, declareChoice, type Level } from './versus';
+import { ScoreBoard } from './ScoreBoard';
 
 interface Props {
   profiles: Profiles;
   problem?: string|null;
+  versus?: boolean;
   onBack: () => void;
 }
 const none=new Set<number>();
@@ -24,18 +27,20 @@ function label(s:GameState) {
   return t(last.text)+(last.change?' → '+MODE_LABEL[last.change.to]:'');
 }
 
-export function DoubleScreen({profiles,onBack,problem}:Props) {
-  const [index,setIndex]=useState(()=>firstIndex(problem));
+export function DoubleScreen({profiles,onBack,problem,versus}:Props) {
+  const bank=versus?cases:puzzles;
+  const [level,setLevel]=useState<Level>('64');
+  const [index,setIndex]=useState(()=>firstIndex(problem,bank.length));
   const [picks,setPicks]=useState<Partial<Record<number,Pick>>>({});
   const [branch,setBranch]=useState<Route>(0);
   const [turns,setTurns]=useState<number[]>([]);
   const [next,setNext]=useState(0);
   const [retry,setRetry]=useState(false);
   const page=useRef<HTMLDivElement>(null);
-  const q=puzzles[index]!;
+  const q=bank[index]!;
   const {position,paths,answer,winners}=useMemo(()=>choice(q),[q]);
   const actor=position.turn;
-  const correct=puzzles.filter((p,i)=>picks[i]===p.variant).length;
+  const correct=bank.filter((p,i)=>picks[i]===p.variant).length;
   const pick=picks[index];
   const solved=pick!==undefined;
   const root=paths[branch];
@@ -53,7 +58,7 @@ export function DoubleScreen({profiles,onBack,problem}:Props) {
     setPicks({...picks,[index]:v}); view(v===1?1:0);
   }
   function go(i:number) {
-    setIndex((i+puzzles.length)%puzzles.length);
+    setIndex((i+bank.length)%bank.length);
     view(0);
     page.current?.scrollTo({top:0});
   }
@@ -70,15 +75,15 @@ export function DoubleScreen({profiles,onBack,problem}:Props) {
   const shown=critical && !turns.length && head.moves[next]?.tokens.join()===critical.join();
   return <>
     <div ref={page} className="page trial-study trial-tempo trial-double" hidden={retry}>
-      <PageHead title={t('切り札の二択')} onBack={onBack} />
+      <PageHead title={versus?t('AIと二択勝負'):t('切り札の二択')} onBack={onBack} />
       <div className="study-nav">
         <button aria-label={t('前の問題')} onClick={()=>go(index-1)}>‹</button>
         <select aria-label={t('問題を選ぶ')} value={index} onChange={e=>go(Number(e.target.value))}>
-          {puzzles.map((p,i)=><option key={p.history} value={i}>
+          {bank.map((p,i)=><option key={p.history} value={i}>
             {picks[i]===undefined?'':picks[i]===p.variant?'✓ ':'× '}{t('第{n}問',{n:i+1})}
           </option>)}
         </select>
-        <span>{t('正解 {n}',{n:correct})} / {puzzles.length}</span>
+        <span>{t('正解 {n}',{n:correct})} / {bank.length}</span>
         <button aria-label={t('次の問題')} onClick={()=>go(index+1)}>›</button>
       </div>
       <div className="study-title" aria-live="polite">
@@ -93,10 +98,11 @@ export function DoubleScreen({profiles,onBack,problem}:Props) {
           marks={{selected:null,targets:none,showTargets:false,last:last.squares,check}} onTap={()=>{}}/>
       </div>
       {!solved ? <>
-        <div className="tempo-options">
-          {guesses.map(v=><button key={v} onClick={()=>answerNow(v)}>{prediction(v)}</button>)}
+        <div className={versus?'tempo-options double-routes':'tempo-options'}>
+          {(versus?routes:guesses).map(v=><button key={v} onClick={()=>answerNow(v)}>{versus?route(v as Route):prediction(v)}</button>)}
         </div>
         <div className="tempo-guide">
+          {versus && <p>{t('β1・二択編。回答後、同じ局面でのA50とB40の判断を見られます。')}</p>}
           <p>{t('今、石を置き終えました。チェスに変えれば、相手が先に動きます。')}</p>
           <p>{t('待つとリバーシで相手の番。次の自分の手で切ってもかまいません。')}</p>
           <p className="hint">{t('ここから4手以内。相手のどの応手にも勝てる方を選びます。')}</p>
@@ -116,6 +122,9 @@ export function DoubleScreen({profiles,onBack,problem}:Props) {
           {result ? <button onClick={()=>view(branch)}>{t('直後')}</button>
             :<button aria-label={t('1手進む')} onClick={step}>{t('指す')} ›</button>}
         </div>
+        {versus && <ScoreBoard i={index} picks={picks} level={level} onLevel={setLevel}
+          hit={(j,k)=>bank[j]!.variant===k} guess={declareChoice} label={k=>route(k as Route)}
+          inspecting={branch} onInspect={k=>view(k as Route)} />}
         <div className="tempo-guide">
           <strong>{t('検算した終局　{n}通り',{n:root.count})}　{MODE_LABEL[frame.mode]}</strong>
           {shown && <p>{t('この応手には、次に切る権利が必要です。使わないと4手以内の勝ちは保証できません。')}</p>}
@@ -127,8 +136,8 @@ export function DoubleScreen({profiles,onBack,problem}:Props) {
           <button className="btn" onClick={()=>go(index+1)}>{t('次の問題へ')}</button>
         </div>
       </>}
-      <p className="hint">{q.historical?t('β1の対局で指された手です。'):t('β1の対局で、最後の一手だけを別の合法手に替えた問題です。')}
-        {t('回答は端末の外に送りません。')}</p>
+      {(!versus || solved) && <p className="hint">{q.historical?t('β1の対局で指された手です。'):t('β1の対局で、最後の一手だけを別の合法手に替えた問題です。')}</p>}
+      <p className="hint">{t('回答は端末の外に送りません。')}</p>
     </div>
     {retry && <RetryScreen Game={LocalGame} profiles={profiles} frame={root.state} near={actor} onBack={()=>setRetry(false)} />}
   </>;

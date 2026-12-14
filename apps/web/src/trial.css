@@ -365,11 +365,42 @@
 .puzzles-scores p { display:flex; align-items:center; justify-content:space-between; margin:0; gap:6px; }
 .puzzles-scores b { text-align:right; color:var(--teal); }
 .trial-puzzles > .btn { font-size:16px; }
-.study-duel-link, .study-mate-link, .study-puzzle-link, .study-due-link, .study-five-link {
+.study-find-link, .study-duel-link, .study-mate-link, .study-puzzle-link, .study-due-link, .study-five-link {
   flex: 1; min-width: 0; border: 1px solid var(--gold); border-radius: 5px;
   font-size: clamp(12px, 3.7cqw, 16px); min-height: 42px; padding: 5px 2px;
 }
 .study-duel-link { color: var(--teal); background-color: #0d323c; border-color: #64918b; }
+.study-find-link { color:var(--gold); background:#342918; }
+.trial-find > .tray {
+  --tray:clamp(46px,14cqw,60px);
+  height:var(--tray);
+  flex:0 0 var(--tray);
+}
+.trial-find .tempo-options button:disabled { opacity:.46; }
+.trial-find .tempo-options button:enabled { background:#13413e; border-color:#79ccc2; color:var(--teal); }
+.trial-find .find-answers {
+  justify-content:space-between; gap:8px; color:var(--gold);
+  font-size:clamp(13px,3.9cqw,18px);
+}
+.trial-find .find-answers select { color:var(--gold); }
+.trial-scores { display:grid; gap:5px; font-size:clamp(13px,3.75cqw,16px); }
+.score-head, .score-head label { display:flex; align-items:center; gap:6px; }
+.score-head { justify-content:space-between; }
+.score-head select { min-height:40px; width:70px; }
+.score-picks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+.score-picks button {
+  display:grid; gap:3px; place-items:center; min-height:56px; padding:5px 1px;
+  border:1px solid #88785f; border-radius:6px; line-height:1.3;
+  color:var(--ivory); background:#111e31; font-size:inherit;
+}
+.score-picks strong { color:var(--gold); }
+.score-picks b { color:#ffb4a6; }
+.score-picks button[aria-pressed=true] { border-color:var(--teal); background-color:#11353b; }
+.trial-find .find-alternate {
+  padding:6px; color:var(--teal); min-height:42px;
+  font-size:clamp(14px,4cqw,17px); border:1px solid #80c3bd70;
+  border-radius:7px; background:#0d2636;
+}
 .study-due-link { color:var(--ivory); background-color:#17223b; border-color:#71819c; }
 .trial-due .due-action { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
 .trial-due .due-action > button { font-size:clamp(13px,4.15cqw,17px); padding-inline:1px; }

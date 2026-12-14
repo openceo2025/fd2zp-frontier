@@ -2,12 +2,12 @@
 import { registerHooks } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { createServer } from 'vite';
+import { createServer, preview as builtPreview } from 'vite';
 import { betaCpu } from './beta-cpu.mjs';
 
 const root = fileURLToPath(new URL('../apps/web/', import.meta.url));
 const host = '127.0.0.1';
-export async function preview(port = 5185, options = {}) {
+export async function preview(port = 5185, options = {}, distribution) {
   const hook = registerHooks({
     resolve(id, context, next) {
       if (/^\.\.?\/[^.]+$/.test(id) && context.parentURL?.endsWith('.ts')) id += '.ts';
@@ -22,14 +22,17 @@ export async function preview(port = 5185, options = {}) {
   const addr = host + ':' + server.http.address().port;
   let web;
   try {
-    web = await createServer({
-      root, logLevel: 'error', clearScreen: false, plugins: [betaCpu(BETA)],
-      server: { host, port, strictPort: true, open: false, proxy: {
+    const serverOptions = { host, port, strictPort: true, open: false, proxy: {
         '/ws': { target: 'ws://' + addr, ws: true },
         '/key': 'http://' + addr, '/api': 'http://' + addr,
-      } },
-    });
-    await web.listen();
+      } };
+    const common = { root, logLevel: 'error', clearScreen: false };
+    if (distribution) {
+      web = await builtPreview({ ...common, build:{outDir:resolve(distribution)}, preview:serverOptions });
+    } else {
+      web = await createServer({ ...common, plugins:[betaCpu(BETA)],server:serverOptions });
+      await web.listen();
+    }
     return {
       url: 'http://' + host + ':' + web.httpServer.address().port + '/?beta=1',
       close: async () => { server.close(); await web.close(); },

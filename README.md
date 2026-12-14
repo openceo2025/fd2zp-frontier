@@ -7,6 +7,7 @@
 ## 開発中の試験対局
 
 - [試験版で遊ぶ](https://play.mind-atlas.org/?beta=1) · [遊び方とネットβの検証](docs/FRONTIER_BETA.md)
+- [自己対局AIに挑戦する](https://play.mind-atlas.org/?beta=1&ai=1) を開き、「自己対局AIに挑む」にチェック。棋譜は端末にだけ残る。
 - [v1.3 の独立検証](docs/FRONTIER_REVIEW.md) · [測定の定義と合格条件](docs/FRONTIER_EXPERIMENT.md) · [得られた棋譜と結果](docs/FRONTIER_FINDINGS.md)
 
 通常版と同じサイトで試験版を選べる。先手は勝ち1、引分0.5、負け0で測り、各開始47〜53%かつ開始間の最高と最低の差3ポイント以内が目標。試験版は選抜の途中でも体験できる。ネット対局はレーティング対象外。正式リリースには別の独自ドメインを使う予定。
@@ -46,6 +47,7 @@ npm run dev        # http://localhost:5180 で起動
 npm run dev:server # 対局サーバー（オンライン対戦を試すとき、いっしょに動かす）
 npm run beta       # このPCだけで試験版と対局サーバーを起動。ローカルの学習済みAIにも挑戦できる
 npm run test:beta  # Chromiumで王の継承、詰め問題、招待、感想などを検査
+npm run test:opponent # 配布用の画面とWeb用AIを端末内で検査
 npm test           # ルールエンジン、対局サーバー、CPUのテスト
 npm run typecheck
 npm run build      # apps/web/dist に出力
@@ -75,7 +77,7 @@ Git Bash で `bash deploy/deploy.sh` を実行する。テスト、ビルド、�
 
 - 登録なしのオンライン対戦（ゲスト）と、Googleでの登録（アカウント名、クラスとレーティング）。相手を探すか、合言葉や招待リンクで友だちと対局する。切断しても戻れる
 - 持ち時間3種類（10分＋秒読み30秒、5分＋1手5秒追加、3分切れ負け）
-- CPUとの対局。遊んでいる端末の中だけで考えるので、サーバーを使わない（`apps/web/src/game/cpu.ts`）
+- CPUとの対局。標準CPUは `apps/web/src/game/cpu.ts`。試験版では別途、自己対局AIを選べる。どちらも手を選ぶためにサーバーを使わない。
 - 1台での2人対戦
 - クラス（ブロンズ〜レジェンド）とレーティング（Glicko-2）、成績（勝率、ルールごとの勝敗、棋譜の再生）
 - アバターの設定

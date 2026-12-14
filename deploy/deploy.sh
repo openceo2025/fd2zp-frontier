@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 vps() { ssh -i ~/.ssh/mind-atlas-api-key-01.pem -o BatchMode=yes root@160.251.141.158 "$@"; }
-release=$(TZ=Asia/Tokyo date +%Y%m%d-%H%M%S)
+release=$(TZ=JST-9 date +%Y%m%d-%H%M%S)
 revision=$(git rev-parse --short=12 HEAD)
 if [ -n "$(git status --porcelain -- apps/web apps/server packages deploy package.json package-lock.json)" ]; then
   revision="$revision-worktree"

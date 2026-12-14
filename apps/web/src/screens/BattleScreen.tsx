@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BETA_ID } from '@three-rules/engine';
 import { localAI, warm, type Challenge } from '../game/lab';
+import { WEB_OPPONENT } from '../game/portable';
 import type { Account, TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
@@ -44,7 +45,8 @@ const SEATS: [Seat, string][] = [
 const LEVEL_LABEL: Record<CpuLevel, string> = { easy: t('やさしい'), normal: t('ふつう'), hard: t('つよい') };
 
 export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onStudy, onBack, beta, invite, onBeta, onRules }: Props) {
-  const [tab, setTab] = useState<(typeof ALL_TABS)[number][0]>(ONLINE && invite ? 'create' : TABS[0]![0]);
+  const directAI = beta && new URLSearchParams(location.search).get('ai') === '1';
+  const [tab, setTab] = useState<(typeof ALL_TABS)[number][0]>(ONLINE && invite ? 'create' : directAI ? 'cpu' : TABS[0]![0]);
   const [level, setLevel] = useState(loadCpuLevel);
   /** 1台で2人のときだけ、持ち時間のあとに名前を確かめる */
   const [time, setTime] = useState<number | null>(null);
@@ -119,6 +121,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
             {beta && (
               <p>{tab === 'seek' || tab === 'create'
                 ? t('レート対象外。棋譜と手ごとの経過時間をルール改善に利用します。感想の送信は任意です。')
+                : available?.id === WEB_OPPONENT ? t('自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は送信しません。')
                 : challenge ? t('このPC内のAIに手順だけを渡します。棋譜は外部へ送りません。')
                   : t('この端末で試せます。棋譜と感想は送信しません。')}</p>
             )}
@@ -128,8 +131,8 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
                 {t('自己対局AIに挑む')}　{available.id}
               </label>
               {challenge && <p role="status">{loading === 'ready'
-                ? t('1手あたり最大{n}回探索。最後まで同じAIが指します。', { n: available.sims })
-                : loading === 'loading' ? t('このPCでAIを起動中…') : t('AIを起動できません。チェックを外すと通常のCPUで遊べます。')}</p>}
+                ? t('着手は基本{n}回探索。最後まで同じAIが指します。', { n: available.sims })
+                : loading === 'loading' ? t('この端末でAIを起動中…') : t('AIを起動できません。チェックを外すと通常のCPUで遊べます。')}</p>}
             </>}
           </section>
           {beta && tab !== 'create' && (

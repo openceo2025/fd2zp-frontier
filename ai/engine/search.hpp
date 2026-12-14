@@ -2,12 +2,14 @@
 #pragma once
 #include "text.hpp"
 #include <algorithm>
+#ifndef FRONTIER_SINGLE
 #include <atomic>
 #include <condition_variable>
 #include <functional>
 #include <memory>
 #include <mutex>
 #include <thread>
+#endif
 #include <vector>
 
 const int NPL = 24, NGL = 64;             // 盤面の面の数、盤面以外の数値の数
@@ -176,6 +178,7 @@ struct Sample {
   int8_t hasOwn, fin, turnable; // hasOwn: 0=なし 1=地と点差 2=点差だけ。turnable: 向きを変えても同じ局面か 0=不可 1=左右 2=8方向
 };
 
+#ifndef FRONTIER_SINGLE
 inline u64 symBits(u64 x, int k) { // k: 1=左右 2=上下 4=転置
   if (k & 1) {
     x = (x >> 1 & 0x5555555555555555ull) | (x & 0x5555555555555555ull) << 1;
@@ -233,6 +236,9 @@ struct Replay {
     total++;
   }
 };
+#else
+struct Replay;
+#endif
 
 // ------------------------------------------------------------ 補助
 struct Rng {
@@ -248,6 +254,7 @@ struct Rng {
   int n(int k) { return (int)(next() >> 33) % k; }
 };
 
+#ifndef FRONTIER_SINGLE
 class Pool {
   std::vector<std::thread> th;
   std::mutex m;
@@ -306,6 +313,7 @@ public:
     done.wait(l, [&] { return busy == 0; });
   }
 };
+#endif
 
 // ------------------------------------------------------------ 探索
 struct Cfg {
@@ -418,12 +426,16 @@ struct Verdict {
 };
 struct Game;
 /** 本物のAIに聞く順番待ちの置き場 */
+#ifndef FRONTIER_SINGLE
 struct Desk {
   std::mutex m;
   std::vector<std::unique_ptr<Game>> late;       // 決着だけが残っている対局
   std::vector<std::unique_ptr<Spot>> what, seen; // もし今変えたら／判定だけほしい局面
   Replay* book = nullptr;                        // 手本の置き場
 };
+#else
+struct Desk;
+#endif
 
 struct Game {
   Rules ru;
@@ -604,6 +616,7 @@ struct Game {
     std::memset(chg, 0, sizeof chg);
     randLeft = cf->randP > 0 && rng.f() < cf->randP ? 1 + rng.n(cf->randMax) : 0;
   }
+#ifndef FRONTIER_SINGLE
   void play(u16 m) {
     if (root.stage == MOVE) modePly[root.mode]++;
     // 序盤の確率選択・期限の自動変更でも宣言者を落とさない。読んでいない比較値は欠測。
@@ -803,6 +816,7 @@ struct Game {
     waitRoot = true;
     return true;
   }
+#endif
 
   /** 根から1回読み進める。評価が要る葉に着いたら true */
   bool descend() {
@@ -831,12 +845,14 @@ struct Game {
           backup(nodes[id].raw);
           return false;
         }
+#ifndef FRONTIER_SINGLE
         if ((cf->consult >> side & 1) && mv >= TO && mv != TO + GO && path.size() == 2 && leaf.fixed()) { // 囲碁はネットの形勢判断で足りる（KataGo は待ち時間が長い）
           nodes[id].term = 1;
           nodes[id].raw = masterView(leaf, cf->effort, desk->book);
           backup(nodes[id].raw);
           return false;
         }
+#endif
         nl = std::min(leaf.moves(lm), MAXL);
         if (winNow()) {
           nodes[id].term = 1;
@@ -868,6 +884,7 @@ struct Game {
     return false;
   }
 
+#ifndef FRONTIER_SINGLE
   void commit() {
     int mx;
     float vm = rootMix(&mx), val = 0;
@@ -934,4 +951,5 @@ struct Game {
         }
     play(rm[a]);
   }
+#endif
 };

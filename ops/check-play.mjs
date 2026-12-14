@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { strict as assert } from 'node:assert';
 import { join } from 'node:path';
 import { BETA, BETA_ID } from '../packages/engine/src/edition.ts';
+import { checkOpponent } from './check-opponent.mjs';
 
 const origin = 'https://play.mind-atlas.org';
 const rev = process.argv[2] ?? execFileSync('git',['rev-parse','--short=12','HEAD'],{encoding:'utf8'}).trim();
@@ -79,12 +80,15 @@ try {
   await shot('chess');
   await page.goto(origin+'/');
   await badge.waitFor();
-  await page.evaluate(()=>localStorage.removeItem('three-rules.local'));
+  // pagehide で再保存されるため、次の読み込み時だけテスト用の中断局をクリアする。
+  await page.addInitScript(()=>localStorage.removeItem('three-rules.local'));
   await page.reload();
-  await click('対戦');
+  await page.locator('.nav-battle').click();
   assert.equal(await page.getByRole('checkbox',{name:/試験版で遊ぶ/}).isChecked(),false);
   assert.deepEqual(errors,[]);
   console.log('OK guest, active rules, mate, succession at 22, resume, default mode');
+  await ctx.close();
+  await checkOpponent(browser,origin+'/?beta=1',shots);
 } finally {
   await browser.close();
 }

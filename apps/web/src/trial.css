@@ -34,7 +34,14 @@
 }
 .trial-tag {
   color: var(--gold);
-  margin-inline-end: 3px;
+  margin-inline-end: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.game .trial-tag {
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 1px solid #cca66480;
+  vertical-align: 1px;
 }
 .trial-heirs {
   display: grid;

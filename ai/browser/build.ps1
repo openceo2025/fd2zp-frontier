@@ -1,0 +1,36 @@
+# Zig 0.14.1 を使って自己対局AIの配布候補を作る。既存の配布物には上書きしない。
+[CmdletBinding()]
+param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate')
+$ErrorActionPreference = 'Stop'
+Push-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
+try {
+  $compiler = (Resolve-Path -LiteralPath $Zig).Path
+  if ((& $compiler version) -ne '0.14.1') { throw 'Expected Zig 0.14.1' }
+  $root = Split-Path -Parent $compiler
+  $build = (New-Item -ItemType Directory -Path $OutputFolder -Force).FullName
+  $oldGlobal = $env:ZIG_GLOBAL_CACHE_DIR
+  $oldLocal = $env:ZIG_LOCAL_CACHE_DIR
+  try {
+    $env:ZIG_GLOBAL_CACHE_DIR = Join-Path $build 'zig-cache'
+    $env:ZIG_LOCAL_CACHE_DIR = Join-Path $build 'zig-local'
+    & $compiler c++ -O3 -std=c++20 -target wasm32-wasi -fno-exceptions -fno-rtti -ffp-contract=off -msimd128 -mexec-model=reactor '-Wl,--strip-all' '-Wl,-z,stack-size=2097152' -Iengine browser/player.cpp -o "$build/player.wasm"
+    if ($LASTEXITCODE) { throw 'Wasm build failed' }
+  } finally {
+    $env:ZIG_GLOBAL_CACHE_DIR = $oldGlobal
+    $env:ZIG_LOCAL_CACHE_DIR = $oldLocal
+  }
+  & .venv/Scripts/python.exe -B -m frontier.portable lab/seed-b/s040 "$build/b40.bin"
+  if ($LASTEXITCODE) { throw 'Model export failed' }
+  $files = @('LICENSE', 'lib/libcxx/LICENSE.TXT','lib/libcxxabi/LICENSE.TXT','lib/libunwind/LICENSE.TXT',
+    'lib/libc/wasi/LICENSE','lib/libc/wasi/LICENSE-APACHE','lib/libc/wasi/LICENSE-APACHE-LLVM',
+    'lib/libc/wasi/LICENSE-MIT','lib/libc/wasi/libc-bottom-half/cloudlibc/LICENSE',
+    'lib/libc/wasi/libc-top-half/musl/COPYRIGHT')
+  $notices = @("Third-party notices for the optional Frontier web opponent","Zig 0.14.1 / LLVM / WASI libc","")
+  foreach ($file in $files) {
+    $license=[IO.File]::ReadAllText((Join-Path $root $file)).Replace("`r`n","`n")
+    $notices += @("------- $file -------", $license.TrimEnd(), "")
+  }
+  $text=($notices -join "`n") -replace "(?m)[ \t]+$",""
+  [IO.File]::WriteAllText("$build/ai-notices.txt",$text,[Text.UTF8Encoding]::new($false))
+  Get-FileHash -Algorithm SHA256 "$build/player.wasm","$build/b40.bin","$build/ai-notices.txt"
+} finally { Pop-Location }

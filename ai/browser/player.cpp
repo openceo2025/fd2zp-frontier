@@ -1,0 +1,69 @@
+// 端末内の1局専用。学習用の記録、ファイル入出力、外部エンジン、通信は使わない。
+#define FRONTIER_SINGLE
+#include "single.hpp"
+#include "sense.hpp"
+#include "network.hpp"
+
+#define EXPORT(name) extern "C" __attribute__((export_name(#name)))
+using mobile::model;
+static Rules trial;
+static State state;
+static bool ready=false;
+
+EXPORT(weights) void* weights() { return &model; }
+EXPORT(size) int size() { return sizeof(model)/sizeof(float); }
+EXPORT(prepare) void prepare() { mobile::prepare(); ready=true; }
+EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first,int second,int flips,int spots,float komi) {
+  if (!ready || unsigned(start)>2 || least<1 || least>32 || unsigned(first)>64 || unsigned(second)>64 ||
+      unsigned(flips)>32 || spots<1 || spots>60 || !std::isfinite(komi) || std::abs(komi)>64) return 0;
+  trial=Rules();
+  trial.v[KOMI]=komi; trial.v[HOLD1]=first; trial.v[HOLD2]=second;
+  trial.v[RIGHT1]=2; trial.v[RIGHT2]=3; trial.v[SAFE]=spots+1;
+  trial.v[ORDER]=1; trial.v[KPASS]=1; trial.v[CROWN]=least;
+  trial.v[SPARK]=flips; trial.v[NOCHECK]=!!safe; trial.v[HEIRS]=!!natural;
+  state.init(&trial,start);
+  return 1;
+}
+static int apply(int move) {
+  if (state.stage==OVER || move<0 || move>TO+2) return -1;
+  u16 legal[MAXMOVES];
+  int n=state.moves(legal);
+  if (std::find(legal,legal+n,move)==legal+n) {
+    // チェスに入る余地がないフェーズで、探索が同じ場所の駒種をまとめているとき。
+    if (move<0x8000 || move>=0x8180 || state.chessAhead()) return -1;
+    move=(0x8000|(pP<<6)|(move&63));
+    if (std::find(legal,legal+n,move)==legal+n) return -1;
+  }
+  state.apply(move);
+  return state.stage;
+}
+EXPORT(put) int put(int move,int to) {
+  if (!ready || state.stage!=MOVE || move>PASS || to < -2 || to>2) return -1;
+  const int stage=apply(move);
+  if (to==-2) return stage; // 照合時だけ、宣言直前に止める
+  if (stage==CHANGE) return apply(to==-1 ? KEEP : TO+to);
+  return to==-1 ? stage : -1;
+}
+// 推論の移植精度の検算。全手の点と勝ち−負けを返す。
+EXPORT(view) float* view() {
+  if (!ready || state.stage==OVER) return nullptr;
+  u64 pl[NPL]; float gl[NGL];
+  features(state,pl,gl);
+  mobile::predict(pl,gl,nullptr,NPOL,mobile::result);
+  return mobile::result;
+}
+EXPORT(choose) int choose(int sims) {
+  if (!ready || state.stage==OVER || sims<1 || sims>256) return -1;
+  return think(trial,state,sims,mobile::predict);
+}
+EXPORT(reply) int reply(int sims) {
+  if (state.stage!=MOVE) return -1;
+  int first=choose(sims);
+  int stage=apply(first);
+  if (stage<0) return -1;
+  if (stage!=CHANGE) return first;
+  int answer=choose(sims);
+  if (answer==KEEP) return first;
+  if (answer<TO || answer>TO+2) return -1;
+  return first|((answer-TO+1)<<16);
+}

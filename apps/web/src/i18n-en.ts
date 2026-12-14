@@ -6,6 +6,8 @@ import { BETA, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engine'
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は送信しません。": "The self-play AI downloads about 2.8 MB the first time. It runs on this device. Your moves stay here.",
+  "この端末でAIを起動中…": "Starting the AI on this device…",
   "{k}枚返すか、あと{n}手": "Flip {k}+ or wait {n}",
   "駒を取るか、あと{n}手": "Capture or wait {n}",
   "最初のルールは、{n}手目から変えられます。変えずに終わってもかまいません。": "You can switch from the first ruleset from move {n} onward. You may also keep it for the whole game.",
@@ -33,8 +35,7 @@ export const EN: Record<string, string> = {
   "この問題は試作案のルールです。双方8枚以上で王を継承できます。黒の王はh8に残り、g7の王はポーンに。白は自陣の最奥、中央寄りの駒が王になります。": "This puzzle uses an experimental rule. Both sides need eight pieces for succession. Black keeps the king on h8 and demotes g7 to a pawn. White crowns a central piece on the home rank.",
   "このPC内のAIに手順だけを渡します。棋譜は外部へ送りません。": "Only the moves are sent to the AI running on this PC. They stay on this device.",
   "自己対局AIに挑む": "Challenge the trained AI",
-  "1手あたり最大{n}回探索。最後まで同じAIが指します。": "Up to {n} simulations per move. The same AI plays to the end.",
-  "このPCでAIを起動中…": "Starting the AI on this PC…",
+  "着手は基本{n}回探索。最後まで同じAIが指します。": "The same AI plays throughout with a base budget of {n} simulations per move.",
   "AIを起動できません。チェックを外すと通常のCPUで遊べます。": "Could not launch the AI. Uncheck to use the regular CPU.",
   "対局AIの応答がありません。時計を止めました。": "The AI did not respond. The clock is paused.",
   "もう一度試す": "Retry",

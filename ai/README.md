@@ -20,6 +20,15 @@ Set-Location ai
 
 これは手元の教師と重みがそろった環境での小さな動作確認例。実際の学習量、試験条件、版ごとの集計は [frontier-next](reports/frontier-next) に置く。`ai/models` と `ai/data` は配布物にもGitにも入れない。共有GPUを使う試験は `frontier.coexist` 経由で1件ずつ行う。競合したときに止めるのはこのプロセスが起動した専用ジョブだけ。
 
+### Webの挑戦用AI
+
+研究用のチェックポイントのうち、B40から推論用の係数だけを取り出し、端末で動く [対局エンジン](browser/player.cpp) と一緒に配信する。学習、評価用教師、GPU、別プロセス、運営用の鍵、棋譜データは含めない。Webサイトで任意に読み込むのは `apps/web/src/game/portable/` の2ファイル。
+
+- [Zig 0.14.1](https://pypi.org/project/ziglang/0.14.1/) で `ai` を作業ディレクトリとして `./browser/build.ps1 -Zig <zig.exe>` を実行すると比較用ビルドを作る。公開版は Windows x64 wheel のSHA-256が `e4f7e089a44d5ce34181853a90cdb8456e63c6640f5d44b844a117055326c375` のものを使用。C++の入力、局面遷移、探索は実験版と共通。重みは半精度、展開後の演算は単精度。3×3の畳み込みには Winograd F(2×2, 3×3) を使う。
+- 同じモデルの書き出しを2回行ってエンジンと重みがそれぞれ同じハッシュになることを確認した。配信物を入れ替えるときは署名の代わりに使わず、ファイルの取り違えを避けるため `portable.ts` の SHA-256 と配布用表示 `public/ai-notices.txt` をそろえる。
+- `node browser/games.mjs 8 64 256` で端末AI同士の9局を TypeScript 版の合法手で照合。`.venv/Scripts/python.exe -B -m frontier.transfer wave c13h23n0` はβ1用。別の版では同条件の案名を指定する。開始ごと着手50局面、宣言50局面、各元対局から種類ごとに最大1局面を採る。推論値には勝ちの予測から負けの予測を引いた値、方策の比較には合法手のロジットを使う。観測した差の小ささを未知の局面に対する上限にしない。
+- モデルを読み込むのは「自己対局AIに挑む」を選んだ人だけ。Workerのみに [WebAssembly 用の CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src) を設定し、Worker では通信を許可しない。[専用ワーカーの CSP](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers#content_security_policy) を参照。端末内の手順をWebの対局サーバーには送らない。
+
 ## しくみ
 
 - **ルールがまだ変わるあいだ**は、3つのルールを1つで指せる「統合AI」が指します。自己対局で育てました。

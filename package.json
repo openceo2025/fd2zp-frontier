@@ -10,6 +10,7 @@
   "scripts": {
     "beta": "node ops/play-beta.mjs",
     "test:beta": "node ops/test-beta.mjs",
+    "test:opponent": "npm run build -w @three-rules/web && node ops/test-opponent.mjs",
     "dev": "npm run dev -w @three-rules/web",
     "build": "npm run build -w @three-rules/web",
     "test": "npm run test --workspaces --if-present",

@@ -158,7 +158,7 @@ try {
   await local.goto(app.url);
   await tab(local,'CPU');
   const trained=local.getByRole('checkbox',{name:/自己対局AIに挑む/});
-  if (await trained.count()) {
+  if (await trained.count() && await local.locator('meta[name="frontier-lab"]').count()) {
     await trained.check();
     await local.getByText(/最後まで同じAI/).waitFor({timeout:50000});
     await local.getByRole('radio',{name:'ふつう'}).click();

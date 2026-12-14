@@ -26,13 +26,71 @@ from frontier.depth import delta,before_fixed,normalized_settings
 from frontier.pawns import enumerate_pawns,counts as pawn_counts
 from frontier.komi import rescore
 from frontier.force import scan as scan_proof,K as FORCE
-from frontier import paths
+from frontier import paths,timing,replicate
 from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
 from frontier.searchplan import features as trial_features,kernel,left_out
 from frontier.debut import enumerate_jobs,notation
 from frontier.debut_report import candidates,played
+
+
+class LearnableTiming(unittest.TestCase):
+    def test_that_different_games_are_used_as_controls(self):
+        g=np.array([1,2,2,3,3,3,4,1,2,4,5,1])
+        s=np.array([1]*7+[2]*4+[3])
+        x=np.array([-1,0,-.5,1,0,1,-1,-1,1,1,0,.5])
+        y=np.array([-1,.5,1,1,0,1,1,.5,1,-1,1,-.5])
+        q,j=replicate.peer(x,y,g,s)
+        self.assertEqual(q["excluded"],1)
+        for row,missing in enumerate([0,1,2,3,4,5]):
+            use=(g!=missing)&(s!=3)
+            direct=np.mean(np.sign(x[use])*y[use])*.5
+            reference=np.mean([np.mean(np.sign(x[use&(g!=g[i])&(s==s[i])]))*y[i]*.5 for i in np.flatnonzero(use)])
+            np.testing.assert_allclose(j[row],[direct,reference,direct-reference],atol=1e-10)
+
+    def test_common_strategy_is_not_position_specific(self):
+        groups=np.arange(20)
+        m=np.repeat([0,1],10)
+        mode_rule=m*2-1
+        q=replicate.both(mode_rule,mode_rule,groups,m)["symmetric"]
+        self.assertEqual(q["same"]["value"],.5)
+        self.assertEqual(q["gain"]["value"],0.)
+        varied=(groups%2)*2-1
+        self.assertGreater(replicate.both(varied,varied,groups,m)["symmetric"]["gain"]["value"],.49)
+        self.assertLess(replicate.both(-varied,varied,groups,m)["symmetric"]["gain"]["value"],-.49)
+
+    def test_connect_games_and_shared_boards(self):
+        g,f=timing.partitions([1,1,2,3,4,5,6],list("abbcdef"))
+        self.assertEqual(len(set(f)),5)
+        self.assertEqual(len(set(g[:3])),1)
+        self.assertEqual(len(set(f[:3])),1)
+        with self.assertRaises(ValueError):
+            timing.partitions([1,2,3,4,5],list("aabcd"))
+
+    def test_hidden_results_do_not_change_their_rule(self):
+        n=80
+        e=np.zeros((n,len(timing.E)))
+        e[:,timing.E["phase"]]=1
+        features=dict(white=np.arange(n)%2)
+        adv=np.where(features["white"],1.,-1.)
+        folds=np.arange(n)%5
+        first,trees=timing.predict(e,features,adv,folds)
+        np.testing.assert_array_equal(first["visible"],adv>0)
+        self.assertFalse(first["constant"].any())
+        adv[folds==1]*=-1
+        e[:,timing.E["actual"]]=1
+        e[:,timing.E["score"]]=1
+        second,after=timing.predict(e,features,adv,folds)
+        self.assertEqual(trees[1],after[1])
+        for key in first:
+            np.testing.assert_array_equal(first[key][folds==1],second[key][folds==1])
+
+    def test_small_leaves_and_ties(self):
+        adv=np.array([1,-1]*29)
+        features={"side":adv>0}
+        self.assertFalse(timing.tree(features,adv,np.ones(58,bool)))
+        self.assertEqual(timing.tree(features,adv,np.ones(58,bool),minimum=29),["side",True,False])
 
 
 class Power(unittest.TestCase):

@@ -392,3 +392,23 @@
 .trial-guard .guard-result { display: grid; gap: 10px; color: var(--teal); }
 .trial-guard .guard-result .study-stops { flex-wrap: wrap; }
 .trial-guard .guard-result .study-stops button { flex: 1 0 60px; }
+
+.trial-capture .capture-lines {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  font-size: clamp(13px, 3.6cqw, 16px);
+  color: var(--gold);
+}
+.trial-capture .capture-lines .study-stops { flex-wrap: wrap; gap: 4px; }
+.trial-capture .capture-lines .study-stops button { padding-inline: 4px; min-width: 56px; }
+.trial-capture .study-stops button { padding-inline: 4px; font-size: clamp(12px,3.7cqw,15px); }
+.trial-capture .study-notes p, .trial-capture .capture-message {
+  font-size: clamp(13px,4cqw,16px);
+  line-height: 1.55;
+  text-align: left;
+}
+.trial-capture .capture-message { color: var(--gold); }
+.trial-capture select { min-width: 0; width: 100%; }
+.trial-capture .study-nav select { width: auto; }

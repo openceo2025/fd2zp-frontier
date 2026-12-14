@@ -1,0 +1,24 @@
+{
+  "edition": "frontier-b1",
+  "plan": "d5dd0fdd53b09109aa740b020be71aafef1f5a845d3b99acd67afc4b063c7235",
+  "source": "357b9a3d130eeeccba92d24f4d498056848f72b9fcc40f6922f5d3fae56badc2",
+  "inputs": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "verification": {
+    "n": 597,
+    "original": 597,
+    "keep": 7362,
+    "entries": 17,
+    "one": 8,
+    "stay": 494,
+    "preempt": 3,
+    "no_defense": 100,
+    "no_turn": 0
+  }
+}

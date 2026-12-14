@@ -1,0 +1,326 @@
+{
+  "tag": "pure",
+  "inputs": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "code": "ad7b651f32afa59901a5b25886a130668886086cf71b296b59326fb4c0593ace",
+  "variants": {
+    "wave": {
+      "spec": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0
+      },
+      "starts": {
+        "0": {
+          "games": 1800,
+          "available": 88340,
+          "legal": 2432021,
+          "peak": 3,
+          "at_least": {
+            "1": {
+              "opportunities": 4492,
+              "games": 715,
+              "one_move": 2323,
+              "from_check": 139,
+              "played": 25,
+              "played_games": 25
+            },
+            "2": {
+              "opportunities": 67,
+              "games": 24,
+              "one_move": 45,
+              "from_check": 2,
+              "played": 0,
+              "played_games": 0
+            },
+            "3": {
+              "opportunities": 1,
+              "games": 1,
+              "one_move": 1,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "4": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "5": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "8": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "10": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            }
+          }
+        },
+        "2": {
+          "games": 1800,
+          "available": 6091,
+          "legal": 79879,
+          "peak": 3,
+          "at_least": {
+            "1": {
+              "opportunities": 218,
+              "games": 101,
+              "one_move": 107,
+              "from_check": 18,
+              "played": 21,
+              "played_games": 21
+            },
+            "2": {
+              "opportunities": 6,
+              "games": 4,
+              "one_move": 2,
+              "from_check": 1,
+              "played": 0,
+              "played_games": 0
+            },
+            "3": {
+              "opportunities": 1,
+              "games": 1,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "4": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "5": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "8": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "10": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            }
+          }
+        }
+      }
+    },
+    "v13": {
+      "spec": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 0,
+        "limit1": 0,
+        "limit2": 35,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 0,
+        "spark": 0,
+        "heirs": 0
+      },
+      "starts": {
+        "0": {
+          "games": 1800,
+          "available": 139017,
+          "legal": 4169806,
+          "peak": 3,
+          "at_least": {
+            "1": {
+              "opportunities": 1436,
+              "games": 606,
+              "one_move": 803,
+              "from_check": 46,
+              "played": 7,
+              "played_games": 7
+            },
+            "2": {
+              "opportunities": 20,
+              "games": 16,
+              "one_move": 16,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "3": {
+              "opportunities": 1,
+              "games": 1,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "4": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "5": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "8": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            },
+            "10": {
+              "opportunities": 0,
+              "games": 0,
+              "one_move": 0,
+              "from_check": 0,
+              "played": 0,
+              "played_games": 0
+            }
+          }
+        },
+        "2": {
+          "games": 1800,
+          "available": 13403,
+          "legal": 185935,
+          "peak": 22,
+          "at_least": {
+            "1": {
+              "opportunities": 1174,
+              "games": 439,
+              "one_move": 621,
+              "from_check": 122,
+              "played": 29,
+              "played_games": 29
+            },
+            "2": {
+              "opportunities": 117,
+              "games": 70,
+              "one_move": 86,
+              "from_check": 18,
+              "played": 6,
+              "played_games": 6
+            },
+            "3": {
+              "opportunities": 41,
+              "games": 30,
+              "one_move": 32,
+              "from_check": 11,
+              "played": 6,
+              "played_games": 6
+            },
+            "4": {
+              "opportunities": 16,
+              "games": 15,
+              "one_move": 12,
+              "from_check": 6,
+              "played": 6,
+              "played_games": 6
+            },
+            "5": {
+              "opportunities": 12,
+              "games": 12,
+              "one_move": 9,
+              "from_check": 5,
+              "played": 5,
+              "played_games": 5
+            },
+            "8": {
+              "opportunities": 7,
+              "games": 7,
+              "one_move": 6,
+              "from_check": 4,
+              "played": 4,
+              "played_games": 4
+            },
+            "10": {
+              "opportunities": 3,
+              "games": 3,
+              "one_move": 2,
+              "from_check": 1,
+              "played": 1,
+              "played_games": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

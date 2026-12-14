@@ -26,13 +26,59 @@ from frontier.depth import delta,before_fixed,normalized_settings
 from frontier.pawns import enumerate_pawns,counts as pawn_counts
 from frontier.komi import rescore
 from frontier.force import scan as scan_proof,K as FORCE
-from frontier import paths,timing_policy as timing,replicate
+from frontier.capture import scan as scan_capture,K as CAPTURE
+from frontier.parry import distance as move_distance
+from frontier import paths,timing_policy as timing,replicate,strike
 from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
 from frontier.searchplan import features as trial_features,kernel,left_out
 from frontier.debut import enumerate_jobs,notation
 from frontier.debut_report import candidates,played
+
+
+class ImmediateMate(unittest.TestCase):
+    def test_nearest_defense_prefers_the_same_piece(self):
+        king=0x8000
+        pawn=king+(5<<6)
+        self.assertLess(move_distance(pawn,pawn+63),move_distance(pawn,king))
+        self.assertLess(move_distance(pawn+7,pawn+15),move_distance(pawn+7,pawn+8))
+        self.assertLess(move_distance(pawn,pawn+1),move_distance(pawn,PASS))
+
+    def test_forced_capture_at_chess_to_go(self):
+        path=Path(__file__).resolve().parents[1]/"reports/frontier-next/verified-capture-pure.json"
+        exercises=json.loads(path.read_text(encoding="utf8"))["examples"]
+        self.assertEqual(len(exercises),24)
+        for q in exercises:
+            ru=rules(**(dict(V13,limit2=0,crown=13,hold2=23) if q["edition"] else V13))
+            a=scan_capture(ru,q["start"],q["prefix"]+[q["answers"][0],TO+1])
+            last=a[-1]
+            self.assertEqual(last[CAPTURE["ply"]],q["ply"])
+            self.assertEqual(last[CAPTURE["actual"]],q["target"])
+            self.assertEqual(last[CAPTURE["best"]],q["target"])
+            self.assertEqual(last[CAPTURE["ties"]],len(q["answers"]))
+            self.assertEqual(last[CAPTURE["played"]],1)
+        self.assertEqual(last[CAPTURE["best"]],22)
+        self.assertEqual(last[CAPTURE["bonus"]],3)
+        self.assertEqual(last[CAPTURE["chess_take"]],1)
+
+    def test_stop_at_the_first_eligible_chance(self):
+        def row(ply,actor,n,quiet):
+            r=np.zeros(len(FORCE),int)
+            for k,v in zip(("ply","who","force","quiet"),(ply,actor,n,quiet)):
+                r[FORCE[k]]=v
+            return r
+        chances=[row(29,1,1,1),row(30,0,2,1),row(33,1,1,0)]
+        m=strike.matrix(2,.5,2,60,chances)
+        np.testing.assert_array_equal(m[0,0],[.5,2,60,0,0])
+        np.testing.assert_array_equal(m[1,1],[0,0,32,-1,1])
+        np.testing.assert_array_equal(m[1,0],[1,0,35,1,1])
+        np.testing.assert_array_equal(m[2,1],[1,0,31,1,2])
+        np.testing.assert_array_equal(m[0,2],[0,0,32,-1,1])
+        with self.assertRaises(ValueError):
+            strike.matrix(2,.5,2,60,list(reversed(chances)))
+        with self.assertRaises(ValueError):
+            strike.matrix(0,.5,2,60,chances)
 
 
 class LearnableTiming(unittest.TestCase):

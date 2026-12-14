@@ -33,20 +33,24 @@ def fingerprint():
         ROOT/"proof/force.cpp",ROOT/"engine/rules.hpp"])).hexdigest()
 
 
-@lru_cache(maxsize=1)
-def library():
+def proof_library(name,digest):
     # 独立の検算用DLL。対局中の探索本体や再開時のハッシュは変更しない。
-    out=DIR/("force-"+fingerprint()[:12]+".dll")
+    out=DIR/(name+"-"+digest[:12]+".dll")
     out.parent.mkdir(exist_ok=True,parents=True)
     if not out.exists():
         bat=VS/"Auxiliary/Build/vcvars64.bat"
-        src=ROOT/"proof/force.cpp"
+        src=ROOT/("proof/"+name+".cpp")
         cmd=(f'"{bat}" >nul && cl /nologo /std:c++20 /O2 /Ob3 /EHsc /MD /utf-8 /arch:AVX2 '
              f'/LD "{src}" /Fe:"{out}" /Fo:"{out.with_suffix(".obj")}"')
         r=subprocess.run(f'cmd /s /c "{cmd}"',cwd=DIR,capture_output=True,text=True,encoding="cp932",errors="replace")
         if r.returncode:
             raise RuntimeError(r.stdout+r.stderr)
-    dll=ct.CDLL(str(out))
+    return ct.CDLL(str(out))
+
+
+@lru_cache(maxsize=1)
+def library():
+    dll=proof_library("force",fingerprint())
     if dll.force_width()!=len(KEYS):
         raise ValueError("判定表の形式")
     p=ct.c_void_p

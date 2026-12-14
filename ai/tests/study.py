@@ -26,7 +26,7 @@ from frontier.depth import delta,before_fixed,normalized_settings
 from frontier.pawns import enumerate_pawns,counts as pawn_counts
 from frontier.komi import rescore
 from frontier.force import scan as scan_proof,K as FORCE
-from frontier import paths,timing,replicate
+from frontier import paths,timing_policy as timing,replicate
 from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy

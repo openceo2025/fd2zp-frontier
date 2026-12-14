@@ -8,7 +8,7 @@ from .branches import BASE
 from .evidence import files, store
 from .insight import E
 from .joker import load
-from .timing import cards, partitions
+from .timing_policy import cards, partitions
 
 
 def uncertainty(point,omitted):

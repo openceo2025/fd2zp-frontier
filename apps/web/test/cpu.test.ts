@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Move } from '@three-rules/engine';
-import { MODES, newGame, parseSquare, playTurn } from '@three-rules/engine';
+import { MODES, applyMove, fromDiagram, legalMoves, mustChange, newGame, parseSquare, playTurn } from '@three-rules/engine';
 import { think } from '../src/game/cpu';
 
 const move = (from: string, to: string): Move => ({ type: 'move', from: parseSquare(from), to: parseSquare(to) });
@@ -14,6 +14,33 @@ describe('CPU', () => {
       expect(s.log.at(-1)!.change?.to).toBe(t.change); // 期限の手でも、変えることを自分で宣言する
     }
     expect(s.stage).toBe('over');
+  });
+
+  it('読み始めに時間を使い切っても、期限で強制される変更を返す', () => {
+    const e = '........';
+    const s = fromDiagram(['.......k', e, e, '...pP...', '...Pp...', e, e, 'K.......'], {
+      mode:'reversi', modes:['go','reversi'], changedBy:['B'], turn:'W', ply:35,
+      reserves:{ W:{ K:0 }, B:{ K:0 } },
+    });
+    expect(mustChange(s)).toBe(true);
+    expect(legalMoves(s).every(m => applyMove(s, m).stage === 'change')).toBe(true);
+    const now = vi.spyOn(performance, 'now').mockReturnValueOnce(0).mockReturnValue(1000);
+    try {
+      const t = think(s);
+      expect(t.change).toBe('chess');
+      expect(playTurn(s, t.move, t.change).mode).toBe('chess');
+      // 同じ期限でも、両王が隣り合っている盤は切り替えない。
+      const blocked = fromDiagram([e, e, e, '...pP...', '...Pp...', e, e, 'Kk......'], {
+        mode:'reversi', modes:['go','reversi'], changedBy:['B'], turn:'W', ply:35,
+        reserves:{ W:{ K:0 }, B:{ K:0 } },
+      });
+      now.mockReturnValueOnce(0);
+      const still = think(blocked);
+      expect(still.change).toBeUndefined();
+      expect(playTurn(blocked, still.move, still.change).mode).toBe('reversi');
+    } finally {
+      now.mockRestore();
+    }
   });
 
   it('1手で詰むときは詰ませる', () => {

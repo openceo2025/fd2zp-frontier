@@ -238,7 +238,13 @@ export function think(s: GameState, level: CpuLevel = 'normal'): Turn {
     })
     .sort((a, b) => b.rough - a.rough);
 
-  let turn: Turn = { move: list[0]!.move };
+  // 遅い端末では、候補を並べただけで時間を使い切ることもある。
+  // その場合の予備の手にも、実際の盤で必要になる宣言を付ける。
+  const due = mustChange(s);
+  const first = list[0]!.move;
+  let turn: Turn = due && applyMove(s, first).stage === 'change'
+    ? { move: first, change: nextMode(s)! }
+    : { move: first };
   let best = -2;
   const consider = (t: Turn, value: number) => {
     if (value <= best || performance.now() > until) return;
@@ -246,8 +252,8 @@ export function think(s: GameState, level: CpuLevel = 'normal'): Turn {
     best = value;
   };
   // 変える期限の手では、変えられる手を指すと必ず変わる
-  const due = mustChange(s);
   for (const { move, next } of list) {
+    if (performance.now() > until) return turn;
     if (due && applyMove(s, move).stage === 'change') continue;
     // 囲碁では、打っても良くならなければパスする
     consider({ move }, reply(next, s, depth[s.mode] - 1, best, 2) + (move.type === 'pass' ? 0.01 : 0) + Math.random() * noise);
@@ -259,6 +265,7 @@ export function think(s: GameState, level: CpuLevel = 'normal'): Turn {
     best += worth();
   }
   for (const { move } of list) {
+    if (performance.now() > until) return turn;
     const after = applyMove(s, move);
     const mode = nextMode(s)!;
     if (after.stage === 'change') {

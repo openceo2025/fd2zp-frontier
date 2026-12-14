@@ -1,0 +1,20 @@
+{
+  "reader": "1202ff2115a85c9d8c6c1d9b77d656a8b761a36a1e7ca939025c2082074b560d",
+  "verifier": "1851fb5ab5037a28cb63d45745e426b2f4c811b7ce9ad7877df2fc54a65e43cd",
+  "n": 128,
+  "outcomes": {
+    "change": {
+      "5": 7,
+      "0": 14
+    },
+    "stay": {
+      "0": 51,
+      "5": 56
+    }
+  },
+  "rated_win": {
+    "0": 65,
+    "5": 63
+  },
+  "examined": 190212
+}

@@ -30,11 +30,78 @@ from frontier.capture import scan as scan_capture,K as CAPTURE
 from frontier.parry import distance as move_distance
 from frontier import paths,timing_policy as timing,replicate,strike
 from frontier import teacher_sets
+from frontier import reader,continuations,after,trump
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
 from frontier.searchplan import features as trial_features,kernel,left_out
 from frontier.debut import enumerate_jobs,notation
 from frontier.debut_report import candidates,played
+
+
+class SeparateReader(unittest.TestCase):
+    def test_legal_game_and_repeatability(self):
+        ru=rules(**dict(V13,limit2=0,hold2=23,crown=13))
+        for mode in range(3):
+            info,steps=reader.match(ru,mode,[],2,3,6,10,631703)
+            self.assertEqual((info,steps),reader.match(ru,mode,[],2,3,6,10,631703))
+            row,line=reader.complete(ru,mode,2,3,631703)
+            self.assertEqual(line,steps)
+            reader.replay(ru,row,line)
+            self.assertEqual(row[4:8],info[1:5])
+            with self.assertRaises(ValueError):
+                reader.replay(ru,row,[KEEP]+line)
+            with self.assertRaises(ValueError):
+                reader.rank(ru,mode,[],0)
+            with self.assertRaises(ValueError):
+                reader.rank(ru,mode,[KEEP],2)
+            with self.assertRaises(ValueError):
+                reader.rank(ru,mode,[],2,25)
+        visit,stage=reader.rank(ru,0,[1292],0)
+        self.assertEqual(visit,2)
+        self.assertEqual({x[1] for x in stage},{KEEP,TO+1})
+        self.assertTrue(all(x[0]==-1 for x in stage))
+
+    def test_bounded_results_are_not_estimates(self):
+        src=Path(__file__).resolve().parents[1]/"reports"/"frontier-next"/"five-pure-wave.json"
+        data=json.loads(src.read_text(encoding="utf8"))
+        ru=rules(**data["rule"])
+        for item in data["cases"]:
+            prefix=item["prefix"]
+            first=item["tree"][0]
+            self.assertEqual(continuations.verify(ru,1,prefix+[first,TO])["length"],5)
+            self.assertEqual(after.forced(ru,1,prefix,[first,TO])["length"],5)
+        with self.assertRaises(ValueError):
+            continuations.verify(ru,1,prefix+[first,KEEP])
+        with self.assertRaises(ValueError):
+            after.forced(ru,1,prefix,[first])
+        item=data["cases"][0]
+        prefix=item["prefix"]
+        table,nodes=trump.probe(ru,1,prefix)
+        self.assertGreater(nodes,0)
+        col=trump.F
+        row=table[table[:,col["move"]]==item["tree"][0]][0]
+        self.assertEqual(row[col["a5"]],1)
+        self.assertEqual(row[col["a3"]],0)
+        self.assertEqual(row[col["aLoss"]],0)
+        for v in table:
+            m=int(v[col["move"]])
+            seq=[m,KEEP] if v[col["offer"]] else [m]
+            direct=after.forced(ru,1,prefix,seq)
+            self.assertEqual(bool(v[col["b5"]]),bool(direct["length"]))
+            self.assertGreaterEqual(v[col["b5"]],v[col["c5"]])
+            self.assertLessEqual(v[col["safeSites"]],v[col["safeSites0"]])
+        with self.assertRaises(ValueError):
+            trump.probe(rules(**V13),1,prefix)
+
+    def test_two_kinds_of_confusion(self):
+        def guess(a,b):
+            return dict(answer=a,took=b,estimates={
+                k:dict(change=b,tie=False,visited=4) for k in ("0","2","3","5")})
+        t=reader.score_tempo([guess(True,True),guess(True,False),guess(False,False)])
+        self.assertEqual(t["always"]["balanced"],.5)
+        self.assertEqual(t["5"]["balanced"],.75)
+        self.assertEqual(t["5"]["accuracy"],2/3)
+        self.assertEqual(t["5"]["new"]+t["5"]["lost"],0)
 
 
 class ImmediateMate(unittest.TestCase):

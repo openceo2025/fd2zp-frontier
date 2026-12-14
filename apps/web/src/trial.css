@@ -294,7 +294,7 @@
 .trial-fork .study-stops button:disabled { opacity: .4; }
 .trial-fork > .btn { font-size: clamp(14px,4.2cqw,17px); }
 .study-exercises { display:grid; gap:5px; grid-template-columns:1fr 1fr; }
-.study-exercises > button:last-child { grid-column: 1 / -1; }
+.study-exercises > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .trial-five .branches button:not(:first-child) { font-size: clamp(11px,3.4cqw,15px); }
 .trial-five .branches { gap: 4px; }
 .trial-tempo[hidden], .trial-puzzles[hidden] { display:none; }
@@ -325,6 +325,13 @@
 }
 .tempo-options b { display:block; font-size:13px; color:var(--gold); }
 .tempo-options [aria-pressed=true] { background:#18413b; color:var(--teal); border-color:var(--teal); }
+.double-routes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.double-routes button b { display:inline; margin-inline-start:6px; }
+.double-controls button { flex:0 0 auto; min-height:44px; font-size:clamp(14px,4.1cqw,17px); padding-inline:10px; }
+.double-controls button:disabled { opacity:.4; }
+.double-controls button:first-child { font-size:22px; }
+.double-controls span { text-align:center; min-width:0; font-size:clamp(13px,3.9cqw,17px); }
+.double-controls select { min-height:44px; font-size:clamp(13px,3.8cqw,16px); }
 .tempo-guide {
   display:grid;
   gap:4px;

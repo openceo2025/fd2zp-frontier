@@ -6,6 +6,20 @@ import { TRIALS, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engin
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "切り札の二択": "Use it or keep it?",
+  "切り札の二択　15問": "Two paths · 15",
+  "{side}の勝ち": "{side} wins",
+  "今、石を置き終えました。チェスに変えれば、相手が先に動きます。": "You just placed a disc. Switch to Chess and your opponent moves first.",
+  "待つとリバーシで相手の番。次の自分の手で切ってもかまいません。": "Wait and your opponent plays Reversi. You can still switch on your next move if allowed.",
+  "ここから4手以内。相手のどの応手にも勝てる方を選びます。": "Which choice guarantees a win within four more plies against every reply?",
+  "受け手の応手": "Defensive reply",
+  "指す": "Play",
+  "検算した終局　{n}通り": "Verified lines · {n}",
+  "この応手には、次に切る権利が必要です。使わないと4手以内の勝ちは保証できません。": "After this reply you need your switch to force a win in the four plies after the decision.",
+  "受けを選び直せます。勝つ側の手は一例です。": "Choose a different defense to test it. One winning continuation is shown.",
+  "β1の対局で指された手です。": "This move was played in a Beta 1 game.",
+  "β1の対局で、最後の一手だけを別の合法手に替えた問題です。": "A Beta 1 game with a different legal move on the last turn.",
+  "回答は端末の外に送りません。": "Answers stay on your device.",
   "第{n}問　{k}個取り": "#{n} · Capture {k}",
   "その手では囲碁に変えられません。": "That move cannot lead to Go.",
   "動かせる自分の駒を選びます。": "Select one of your pieces that can move.",

@@ -20,6 +20,68 @@ from frontier.selection import AXES, dominates
 from frontier.calibrate import evaluate, classify
 from frontier.matrix import solve,detail
 from frontier.depth import delta,before_fixed
+from frontier import teacher_sets
+from frontier.specialists import assess,local_skill
+
+
+class Specialization(unittest.TestCase):
+    def test_seat_and_start(self):
+        # 各人は自分の分野だけ勝つ。3番目の分野は引き分け。
+        x=np.zeros((6*20,40))
+        x[:,1]=np.tile([0,0,1,1,2,2],20)
+        x[:,2]=np.tile([1,-1],60)
+        x[:,3]=np.tile([1,-1,-1,1,0,0],20)
+        d=assess(x,0,1)
+        self.assertAlmostEqual(d["left"]["value"],.5)
+        self.assertAlmostEqual(d["first_own"]["value"],1.)
+        self.assertAlmostEqual(d["choice_effect"]["value"],.5)
+        self.assertTrue(d["interval"])
+        self.assertTrue(local_skill(x,0)["checked"])
+        self.assertFalse(local_skill(x,1)["checked"])
+        with_more=np.vstack([x,x[::6],x[::6]])
+        self.assertAlmostEqual(assess(with_more,0,1)["left"]["value"],.5)
+        x[0,4]=9
+        self.assertFalse(assess(x,0,1)["interval"])
+        self.assertFalse(local_skill(x,0)["checked"])
+
+    def test_general_ability(self):
+        # 複数分野で一様に強いだけでは専門性を確認済みにしない。
+        x=np.zeros((60,40))
+        x[:,1]=np.tile([0,0,1,1,2,2],10)
+        x[:,2]=np.tile([1,-1],30)
+        x[:,3]=x[:,2]
+        self.assertFalse(local_skill(x,0)["checked"])
+        self.assertAlmostEqual(assess(x,0,1)["choice_effect"]["value"],0.)
+        self.assertFalse(assess(x,0,1)["point"])
+
+
+class TeacherSets(unittest.TestCase):
+    def test_uniform(self):
+        t=teacher_sets
+        data=bytearray()
+        for i in range(45):
+            j=len(data)
+            size=i%7
+            data.extend(bytes(t.START+4+size*4))
+            t.MODE.pack_into(data,j+t.INDEX,*np.eye(3)[i%3])
+            t.COUNTER.pack_into(data,j+t.START,size)
+        offsets,modes=t.index(data)
+        self.assertEqual(offsets[-1],len(data))
+        groups=t.select(modes,12,89673)
+        self.assertEqual(len(groups),4)
+        self.assertEqual(np.bincount(modes[groups[3]]).tolist(),[4,4,4])
+        for m,g in enumerate(groups):
+            self.assertEqual(len(set(g)),12)
+            np.testing.assert_array_equal(g,t.select(modes,12,89673)[m])
+            if m<3:
+                self.assertTrue(np.all(modes[g]==m))
+                self.assertEqual(len(set(groups[3]) & set(g)),4)
+        with self.assertRaises(ValueError):
+            t.index(data[:-1])
+        with self.assertRaises(ValueError):
+            t.select(modes,18,89673)
+        with self.assertRaises(ValueError):
+            t.select(modes,10,89673)
 
 def sequence(crown):
     s=State(2,rules(**dict(V13,crown=crown,nocheck=1,limit2=0,hold2=21)))

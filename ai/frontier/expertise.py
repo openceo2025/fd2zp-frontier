@@ -12,6 +12,7 @@ from .core import ROOT,lib,guard
 from .net import load
 from .refine import checkpoint
 from .train import Trainer,check_stop,KEEPS
+from . import teacher_sets as sets
 
 
 def bucket(size):
@@ -20,26 +21,18 @@ def bucket(size):
     return h
 
 
-def teachers(mode):
-    """どの生徒にも90万例。対照は30万例ずつ。"""
+def teachers(name,seed):
+    """どの生徒にも全採取期間から無作為に90万例。対照は30万例ずつ。"""
     book=bucket(900_000)
-    for k in (range(3) if mode==3 else (mode,)):
-        check_stop()
-        n=300_000 if mode==3 else 900_000
-        buf=bucket(n)
-        try:
-            size=lib.fr_load_mode(buf,str(KEEPS[1]).encode("cp932"),k)
-            if size<n or lib.fr_move(book,buf)!=n:
-                raise RuntimeError(("手本不足",mode,k,size))
-        finally:
-            lib.fr_free(buf)
-    if lib.fr_size(book)!=900_000:
+    path=sets.folder_for(ROOT,seed)/(name+".bin")
+    if lib.fr_load(book,str(path).encode("cp932"))!=900_000 or lib.fr_size(book)!=900_000:
+        lib.fr_free(book)
         raise RuntimeError("教師数が不一致")
     return book
 
 
 def learn(o,out,src,spec,own,m):
-    name=("chess","go","reversi","mixed")[m]
+    name=sets.NAMES[m]
     final=out/(name+".pt")
     temp=out/(name+"-resume.pt")
     if final.exists():
@@ -47,7 +40,7 @@ def learn(o,out,src,spec,own,m):
     check_stop()
     torch.manual_seed(o.seed)
     net,record=load(temp if temp.exists() else src)
-    book=teachers(m)
+    book=teachers(name,o.seed)
     try:
         t=Trainer(net,own,book,batch=o.batch,share=o.share)
         t.steps=600
@@ -95,7 +88,8 @@ def main():
     prepare()
     _,record=load(src,"cpu")
     shards=record["progress"]["shards"]
-    spec=dict(**vars(o),base=sha(src),shards=shards)
+    chosen=sets.prepare(KEEPS[1],sets.folder_for(ROOT,o.seed),900_000,o.seed)
+    spec=dict(**vars(o),base=sha(src),shards=shards,selection=chosen)
     manifest=out/"study.json"
     if manifest.exists() and json.loads(manifest.read_text(encoding="utf8"))!=spec:
         raise ValueError("別の実験です")

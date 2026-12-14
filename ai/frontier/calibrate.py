@@ -5,22 +5,14 @@ import json
 from pathlib import Path
 import sqlite3
 import statistics
-import subprocess
 import numpy as np
 
-from .core import State, ROOT, rules, lib, ptr, PASS, KEEP, TO
-from .edition import game_rules
+from .core import State, rules, lib, ptr, PASS, KEEP, TO
+from .edition import edition,game_rules
 from .insight import VIEW, V, probe, trailing
 
 MODES=("chess","go","reversi")
 KIND="KQRBNP"
-
-
-def edition():
-    result=subprocess.run(["node","--input-type=module","-e",
-        "import {BETA} from './packages/engine/src/edition.ts'; console.log(JSON.stringify(BETA))"],
-        cwd=ROOT.parent,capture_output=True,check=True,timeout=15)
-    return json.loads(result.stdout)
 
 
 def play(s,move):
@@ -184,8 +176,10 @@ def evaluate(version,rows):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("database",type=Path)
-    v=edition()
-    data=evaluate(v,records(p.parse_args().database,v))
+    p.add_argument("--edition",help="指定しなければ現在の試験版")
+    o=p.parse_args()
+    v=edition(o.edition)
+    data=evaluate(v,records(o.database,v))
     print(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False))
 
 

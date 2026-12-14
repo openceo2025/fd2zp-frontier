@@ -442,6 +442,29 @@ struct Verdict {
 struct Game;
 /** 本物のAIに聞く順番待ちの置き場 */
 #ifndef FRONTIER_SINGLE
+// 手を選ぶ前からの局面比較。正ならその手で変更、負ならその手では見送る。
+// 一つ先の節でも同じ制約を守り、その後は解除する。通常の対局では一度も使わない。
+inline int trialMoves(const State& s,u16* a,int n,int onlyAt) {
+  const int at=std::abs(onlyAt);
+  if (!at || (s.stage==MOVE ? s.ply+1 : s.ply)!=at) return n;
+  if (s.stage==CHANGE) {
+    int k=0;
+    for (int i=0;i<n;i++) if ((a[i]!=KEEP)==(onlyAt>0)) a[k++]=a[i];
+    return k;
+  }
+  if (s.stage!=MOVE) return n;
+  int lim=s.ru->i(s.phase==1 ? LIMIT1 : LIMIT2);
+  if (onlyAt<0 && (lim<=0 || s.phasePly+1<lim)) return n;
+  int k=0;
+  for (int i=0;i<n;i++) {
+    State t=s;
+    t.apply(a[i]);
+    // 期限後の延期は終局する手を含めない。「今使う」も実際に宣言できる手だけ。
+    if (t.stage==(onlyAt>0?CHANGE:MOVE)) a[k++]=a[i];
+  }
+  return k;
+}
+
 struct Desk {
   std::mutex m;
   std::vector<std::unique_ptr<Game>> late;       // 決着だけが残っている対局
@@ -477,6 +500,9 @@ struct Game {
   double sumLeg = 0, sumEff = 0;
   int decisions = 0, modePly[3];
   int visits[2][3]{}; // 研究用。双方が各ルールで実際に割り当てた探索回数。宣言の判断を含む。
+#ifndef FRONTIER_SINGLE
+  int onlyAt=0;
+#endif
   int offers[2][2]{};
   std::vector<u16> line; // 棋譜（ルールチェンジの判断も1手として入る）
   Trail trail;           // 本物のAIに伝える、ここまでの手順
@@ -612,6 +638,9 @@ struct Game {
 
   // -------------------------------------------------------- 1局の進行
   void begin(const Job& j, u64 seed) {
+#ifndef FRONTIER_SINGLE
+    onlyAt=0;
+#endif
     job = j;
     ru = j.ru;
     rng.x = seed;
@@ -783,7 +812,9 @@ struct Game {
           desk->seen.push_back(std::move(p));
         }
       }
-      nr = std::min(root.moves(rm), MAXL);
+      nr = root.moves(rm);
+      if (onlyAt) nr=trialMoves(root,rm,nr,onlyAt);
+      nr=std::min(nr,MAXL);
       side = (root.turn == root.first) == (job.aFirst != 0) ? 0 : 1;
       const int strategy=job.policy[side]>=0 ? job.policy[side] : side==0 ? cf->strategy : 0;
       if (strategy>=5 && strategy<=7 && root.stage==MOVE && nr>1 && !root.fixed()) {
@@ -868,7 +899,11 @@ struct Game {
           return false;
         }
 #endif
-        nl = std::min(leaf.moves(lm), MAXL);
+        nl = leaf.moves(lm);
+#ifndef FRONTIER_SINGLE
+        if (onlyAt) nl=trialMoves(leaf,lm,nl,onlyAt);
+#endif
+        nl = std::min(nl, MAXL);
         if (winNow()) {
           nodes[id].term = 1;
           nodes[id].raw = leaf.turn ? -1.f : 1.f;

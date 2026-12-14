@@ -57,6 +57,13 @@ try {
   await click('g2');
   await shot('puzzle');
   await click('戻る');
+  await page.locator('.study-due-link').click();
+  await click('b2');
+  await click('パス');
+  await page.getByText('連続パスで黒の5.5目勝ち',{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
+  await shot('deadline');
+  await click('戻る');
   await click('戻る');
   await page.getByRole('tab',{name:'1台で2人',exact:true}).click();
   await page.locator('.time').first().click();

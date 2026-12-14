@@ -1,7 +1,7 @@
 // 無指定の棋譜は v1.3 以前と同じ遷移。試験版の定数を変えて公開する際は、別の識別子を割り当てる。
 export const BETA1_ID = 'frontier-b1' as const;
 export const BETA_ID = BETA1_ID;
-export type Edition = typeof BETA_ID;
+export type Edition = typeof BETA1_ID | typeof BETA_ID;
 
 export interface TrialSettings {
   id: Edition;
@@ -33,3 +33,18 @@ export const BETA1: Readonly<TrialSettings> = Object.freeze({
   komi: 2.5,
 });
 export const BETA = BETA1;
+
+/** 公開した試験版は棋譜・中断局と対局用AIのために残す。新規対局の受付は BETA_ID だけ。 */
+export const TRIALS: Readonly<Record<Edition, Readonly<TrialSettings>>> = Object.freeze({
+  [BETA1_ID]: BETA1,
+});
+
+export function isEdition(value: unknown): value is Edition {
+  return typeof value === 'string' && Object.hasOwn(TRIALS, value);
+}
+
+export function trialSettings(edition?: Edition) {
+  if (edition === undefined) return;
+  if (!isEdition(edition)) throw new RangeError('Unknown trial edition');
+  return TRIALS[edition];
+}

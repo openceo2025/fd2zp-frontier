@@ -23,16 +23,18 @@ import { TutorialScreen } from './screens/TutorialScreen';
 import { t } from './i18n';
 
 type Page = 'home' | 'battle' | 'record' | 'settings' | 'admin' | 'live' | 'tutorial' | 'study';
-type Screen = { name: Page; duel?: boolean } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
+type Screen = { name: Page; exercise?: 'duel' | 'deadline' } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
 
 export function App({ resume }: { resume: LocalSession | null }) {
+  const exercise = betaLink && !inviteCode && new URLSearchParams(location.search).get('challenge');
   const [screen, setScreen] = useState<Screen>(
     resume ? { name: 'game', tc: resume.tc, cpu: resume.cpu, seq: 0, resume, challenge: resume.challenge }
-      : betaLink && !inviteCode && new URLSearchParams(location.search).get('challenge')==='1'
-        ? { name:'study', duel:true } : { name: betaLink ? 'battle' : 'home' },
+      : exercise==='1' || exercise==='2' ? { name:'study', exercise:exercise==='1' ? 'duel' : 'deadline' }
+      : { name: betaLink ? 'battle' : 'home' },
   );
   const [beta, setBeta] = useState(resume ? Boolean(resume.game.edition) : betaLink);
   const edition = beta ? BETA_ID : undefined;
+  const localEdition = screen.name === 'game' && screen.resume ? screen.resume.game.edition : edition;
   const [profiles, setProfile] = useProfiles();
   const server = useServer(profiles.me, (me) => setProfile('me', me));
   /** 最後に相手を探したときの条件 */
@@ -93,7 +95,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
   } else if (screen.name === 'game') {
     page = (
       <LocalGame
-        edition={edition}
+        edition={localEdition}
         key={screen.seq}
         tc={screen.tc}
         cpu={screen.cpu}
@@ -123,7 +125,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
       />
     );
   } else if (screen.name === 'study') {
-    page = <StudyScreen profiles={profiles} onBack={open('battle')} duel={screen.duel} />;
+    page = <StudyScreen profiles={profiles} onBack={open('battle')} exercise={screen.exercise} />;
   } else if (screen.name === 'live') {
     page = <LiveScreen server={server} onBack={open('battle')} />;
   } else if (screen.name === 'admin') {
@@ -157,7 +159,8 @@ export function App({ resume }: { resume: LocalSession | null }) {
   return (
     <>
       <div style={{ display: 'contents' }} inert={rulesOpen} aria-hidden={rulesOpen}>{page}</div>
-      {rulesOpen && <RulesScreen beta={match || watching ? !!(match ?? watching)!.state.edition : screen.name !== 'home' && beta} onClose={() => setRulesOpen(false)} />}
+      {rulesOpen && <RulesScreen edition={match || watching ? (match ?? watching)!.state.edition
+        : screen.name === 'home' ? undefined : localEdition} onClose={() => setRulesOpen(false)} />}
       {/* Googleで登録したら、まずアカウント名を決めてもらう */}
       {server.ready && profiles.me.kind === 'member' && !profiles.me.named && (
         <NameSheet server={server} current={profiles.me.name} />

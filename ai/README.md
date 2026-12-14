@@ -27,6 +27,20 @@ Set-Location ai
 - `frontier.design depth` で作る3案を、同じAI・席・開始・乱数、`--paired-variants` で調べる。読み3、16の各々で、全手を自力、固定後のみ専門AI、変更の判断にも専門AIを使う。`frontier.depth --report` は実際に同じ変更まで進んだ対と全対を分けて記録する。
 - `frontier.arena` の `--policies 0 1 3 4 8` は片側ずつの戦略を総当たりで測る。`frontier.matrix 試験名 --report` で、均衡の混合比や対策側の利得を計算する。全ての戦略を集めたゲームの解にはならない。
 
+### 手を選ぶ前の4通り
+
+`frontier.initiative` は、今の着手から変える、今は変えない、権利を取り消す、通常のまま、を比較する。着手直後まで固定する `frontier.branches` と母集団が異なる。CPUを使う場合の例を示す。結果を比べる2回は抽出条件を変えず、元の対局で同一の着手列だったことも確認する。
+
+```powershell
+.venv\Scripts\python.exe -B -m frontier.initiative due-a baseline v13 --deadline --n 2160 --sims 24 --seed 815442 --net lab/succession-a/s024 --cpu 2 --threads 2
+.venv\Scripts\python.exe -B -m frontier.initiative due-b baseline v13 --deadline --n 2160 --sims 24 --seed 815442 --net lab/seed-b/s040 --cpu 2 --threads 2
+.venv\Scripts\python.exe -B -m frontier.precompare due-a due-b --report deadline
+```
+
+- `--deadline` なしでは各回、時間帯、着手前の形勢ごとに指定局数まで抽出する。ありなら元の各局で延ばすか切るか選べた手を形勢ごとに最大1手ずつ採る。母数よりも多い上限を指定し、全ての該当局を含める。終局する手は延期に数えない。
+- `frontier.design reply` で作る8つの基本設定のそれぞれで、特例なしと6種の特例を試す。`--paired-variants` を使った対局の後に `frontier.reply reply --n 120 --report` で比較。同じ乱数を使った8条件を独立な反復としない。
+- `frontier.searchplan 試験名 tempo wave spark reply --reply --broad` は探索済みの案から、2系列のAIで成績が大きく崩れにくいと予想した案と、手触りの異なる案を選ぶ。予測の誤差は1案ずつ除いた検算で記録する。実際に別の対局で測るまで、合格や採用の根拠に使わない。
+
 ### Webの挑戦用AI
 
 研究用のチェックポイントのうち、B40から推論用の係数だけを取り出し、端末で動く [対局エンジン](browser/player.cpp) と一緒に配信する。学習、評価用教師、GPU、別プロセス、運営用の鍵、棋譜データは含めない。Webサイトで任意に読み込むのは `apps/web/src/game/portable/` の2ファイル。

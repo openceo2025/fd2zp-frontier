@@ -15,7 +15,7 @@ export async function preview(port = 5185, options = {}, distribution) {
     },
   });
   const { createGameServer } = await import('../apps/server/src/server.ts');
-  const { BETA } = await import('../packages/engine/src/edition.ts');
+  const { TRIALS } = await import('../packages/engine/src/edition.ts');
   hook.deregister();
   const server = createGameServer({ ...options, db: ':memory:' });
   await new Promise((ok, fail) => server.http.once('error', fail).listen(0, host, ok));
@@ -30,7 +30,7 @@ export async function preview(port = 5185, options = {}, distribution) {
     if (distribution) {
       web = await builtPreview({ ...common, build:{outDir:resolve(distribution)}, preview:serverOptions });
     } else {
-      web = await createServer({ ...common, plugins:[betaCpu(BETA)],server:serverOptions });
+      web = await createServer({ ...common, plugins:[betaCpu(TRIALS)],server:serverOptions });
       await web.listen();
     }
     return {

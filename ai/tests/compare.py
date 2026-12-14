@@ -2,6 +2,7 @@
 
   python tests/compare.py 1500      1500局ぶん
   python tests/compare.py 1500 --beta     試験版を同じ方法で照合
+  python tests/compare.py 1500 --edition frontier-b1     旧版も指定できる
 """
 import json, pathlib, subprocess, sys
 
@@ -11,12 +12,13 @@ from frontier.core import *
 from frontier.edition import game_rules
 
 count = next((int(a) for a in sys.argv[1:] if a.isdigit()),1500)
-beta = "--beta" in sys.argv
-cmd = ["node", "ai/tests/compare.mjs", str(count), "-"] + (["--beta"] if beta else [])
+name=sys.argv[sys.argv.index("--edition")+1] if "--edition" in sys.argv else None
+args=["--edition", name] if name else ["--beta"] if "--beta" in sys.argv else []
+cmd = ["node", "ai/tests/compare.mjs", str(count), "-"] + args
 worker = subprocess.Popen(cmd,cwd=AI.parent,stdout=subprocess.PIPE,encoding="utf-8")
 version = json.loads(worker.stdout.readline())
 rule = game_rules(version)
-assert bool(version)==beta
+assert bool(version)==bool(args) and (not name or version["id"]==name)
 print(version or "v1.3",flush=True)
 games = (json.loads(line) for line in worker.stdout)
 n = ends = 0

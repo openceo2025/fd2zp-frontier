@@ -8,7 +8,8 @@ import numpy as np
 
 from .arena import STORE,read,sha
 from .branches import BASE
-from .core import ROOT,TO,KEEP
+from .core import ROOT,TO,KEEP,rules
+from .edition import edition,game_rules
 from .insight import E
 from .measure import C
 
@@ -79,9 +80,11 @@ def main():
     p.add_argument("--beta",action="store_true",help="既定はv1.3の研究問題")
     o=p.parse_args()
     bundle=pick(o.tag)
-    if not o.beta and bundle["variant"]!="v13":
-        raise ValueError("v1.3 の問題ではありません")
-    name="beta" if o.beta else "reference"
+    version=edition() if o.beta else None
+    if not np.array_equal(rules(**bundle["rule"]),rules(**game_rules(version))):
+        raise ValueError("研究問題と配布中のルールが一致しません")
+    if version: bundle["edition"]=version["id"]
+    name=version["id"] if version else "reference"
     dest=ROOT.parent/"apps"/"web"/"src"/"study"/f"{name}.json"
     dest.parent.mkdir(exist_ok=True,parents=True)
     text=json.dumps(bundle,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n"

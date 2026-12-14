@@ -12,10 +12,11 @@ import { tree, type Example } from './read';
 import reference from './reference.json';
 import { MateScreen } from './MateScreen';
 import { DuelScreen } from './DuelScreen';
+import { DeadlineScreen } from './DeadlineScreen';
 
 interface Props {
   profiles: Profiles;
-  duel?: boolean;
+  exercise?: 'duel' | 'deadline';
   onBack: () => void;
 }
 type Pick = 'change' | 'keep';
@@ -26,7 +27,7 @@ const tc = TIME_CONTROLS[1]!.tc;
 const actions: Pick[] = ['change','keep'];
 const name = (key: Pick) => key === 'change' ? t('今、変える') : t('温存する');
 
-export function StudyScreen({ profiles, onBack, duel }: Props) {
+export function StudyScreen({ profiles, onBack, exercise }: Props) {
   const [group,setGroup] = useState(0);
   const [index,setIndex] = useState(0);
   const [pick,setPick] = useState<Pick|null>(null);
@@ -35,7 +36,8 @@ export function StudyScreen({ profiles, onBack, duel }: Props) {
   const [training,setTraining] = useState(0);
   const [rules,setRules] = useState(false);
   const [mate,setMate] = useState(false);
-  const [takeOver,setTakeOver] = useState(!!duel);
+  const [takeOver,setTakeOver] = useState(exercise==='duel');
+  const [deadline,setDeadline] = useState(exercise==='deadline');
   const pack = packs[group]!;
   const sample = pack.cases[index]!;
   const data = useMemo(() => tree(sample, pack.edition), [sample,pack.edition]);
@@ -57,9 +59,10 @@ export function StudyScreen({ profiles, onBack, duel }: Props) {
     setChoice('change');
     setPly(0);
   }
+  if (deadline) return <DeadlineScreen onBack={() => setDeadline(false)} />;
   if (mate) return <MateScreen onBack={() => setMate(false)} />;
   if (takeOver) return <DuelScreen profiles={profiles} onBack={() => setTakeOver(false)} onAnswer={() => setMate(true)} />;
-  const help=rules && <RulesScreen beta={!!pack.edition} onClose={() => setRules(false)} />;
+  const help=rules && <RulesScreen edition={pack.edition} onClose={() => setRules(false)} />;
   if (training) return <>
     <LocalGame key={training} edition={pack.edition} tc={tc} profiles={profiles} cpu practice
       resume={{ game: line[0]!, cpu: true, tc, near: actor, clocks: { W: tc.base, B: tc.base } }}
@@ -69,9 +72,10 @@ export function StudyScreen({ profiles, onBack, duel }: Props) {
   return <>
     <div className="page trial-study" inert={rules} aria-hidden={rules}>
       <PageHead title={t('切り札の研究')} onBack={onBack} />
-      <div className="btn-row">
-        <button className="study-duel-link" onClick={() => setTakeOver(true)}>{t('黒でAIに挑む')}　›</button>
-        <button className="study-mate-link" onClick={() => setMate(true)}>{t('王を継ぐ3手詰め')}　›</button>
+      <div className="study-exercises">
+        <button className="study-duel-link" onClick={() => setTakeOver(true)}>{t('黒でAIに挑む')}</button>
+        <button className="study-mate-link" onClick={() => setMate(true)}>{t('王を継ぐ3手詰め')}</button>
+        <button className="study-due-link" onClick={() => setDeadline(true)}>{t('35手目の罠')}</button>
       </div>
       <div className="study-nav">
         <button aria-label={t('前の局面')} onClick={() => switchExample((index+pack.cases.length-1)%pack.cases.length)}>‹</button>

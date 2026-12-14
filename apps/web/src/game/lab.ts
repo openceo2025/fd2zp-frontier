@@ -1,4 +1,4 @@
-import { BETA_ID, legalMoves, MODES, playTurn, type GameState, type Move } from '@three-rules/engine';
+import { trialSettings, legalMoves, MODES, playTurn, type GameState, type Move } from '@three-rules/engine';
 import type { CpuLevel } from './cpu';
 import { compute, ready, WEB_OPPONENT } from './portable';
 
@@ -38,11 +38,12 @@ function encode(m: Move) {
 }
 
 export async function challengeMove(challenge: Challenge, s: GameState, signal: AbortSignal) {
-  if (s.edition !== BETA_ID) throw Error('Trial only');
+  const rule = trialSettings(s.edition);
+  if (!rule) throw Error('Trial only');
   const start = MODES.indexOf(s.modes[0]!);
   const turns = s.log.map((x): [number,number|null] => [encode(x.move), x.change ? MODES.indexOf(x.change.to) : null]);
   const { move, to } = challenge.id === WEB_OPPONENT
-    ? await compute(start, turns, challenge.sims, signal)
+    ? await compute(rule, start, turns, challenge.sims, signal)
     : await ask(challenge, { edition:s.edition, start, turns }, signal);
   const m = legalMoves(s).find((x) => encode(x) === move);
   if (!m || ![0,1,2,null].includes(to)) throw Error('Invalid reply');

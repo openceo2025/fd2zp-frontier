@@ -46,6 +46,7 @@ struct Mgr {
     x.begin(jobs[i], seed * 0x9E3779B97F4A7C15ull);
     if (!prefixes.empty()) {
       for (auto mv : prefixes[i]) x.play(mv);
+      if (drop[i]==-2 || drop[i]==-3) x.onlyAt=(drop[i]==-2 ? 1 : -1)*(x.root.ply+1);
       if (drop[i]>=0) {
         if (x.root.phase == 1) x.ru.v[RIGHT1] = drop[i] == x.root.first ? 0.f : 1.f;
         x.ru.v[RIGHT2] = -1;
@@ -184,6 +185,11 @@ API int fr_prefix(Mgr* m, int n, const u64* offsets, const u16* line, const u64*
       s.apply(line[k]);
     }
     if (drop[i]>=0 && (s.stage!=MOVE || drop[i]>1 || !s.mayChange(drop[i],s.phase))) return i+1;
+    if (drop[i]<-1) {
+      if (drop[i]<-3 || s.stage!=MOVE || !s.mayChange(s.turn,s.phase) || s.fixed()) return i+1;
+      u16 legal[MAXMOVES];
+      if (!trialMoves(s,legal,s.moves(legal),(drop[i]==-2?1:-1)*(s.ply+1))) return i+1;
+    }
     m->prefixes[i].assign(line+offsets[i],line+offsets[i+1]);
   }
   return 0;

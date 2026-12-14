@@ -93,7 +93,9 @@ def reply(request,version,engine):
 def main():
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
-    version=json.loads(sys.argv[1])
+    versions=json.loads(sys.argv[1])
+    if "id" in versions: # 従来の1版だけの呼び出しも許可
+        versions={versions["id"]:versions}
     file=(ROOT/"models"/"lab"/sys.argv[2]).resolve()
     if not file.is_relative_to((ROOT/"models"/"lab").resolve()) or file.suffix!=".pt":
         raise ValueError("対人用モデル")
@@ -101,7 +103,7 @@ def main():
     for line in sys.stdin:
         try:
             x=json.loads(line)
-            result={"ready":True} if x=={"hello":True} else reply(x,version,engine)
+            result={"ready":True} if x=={"hello":True} else reply(x,versions[x["edition"]],engine)
         except Exception as exc:
             print("対人用AI",type(exc).__name__,str(exc)[:80],file=sys.stderr,flush=True)
             result={"error":True}

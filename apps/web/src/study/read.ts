@@ -24,7 +24,7 @@ const modes: Mode[] = ['chess','go','reversi'];
 const PASS = 0xc000, KEEP = PASS + 1, CHANGE = PASS + 2;
 
 /** 研究用の短い表記から、Web版と同じ判定を通して一手ずつ再生する。宣言だけでは手数は増えない。 */
-function perform(s: GameState, token: number) {
+export function perform(s: GameState, token: number) {
   if (token === KEEP) return declineChange(s);
   if (token >= CHANGE) return declareChange(s,modes[token - CHANGE]!);
   let move: Move;

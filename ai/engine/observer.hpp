@@ -233,7 +233,7 @@ API int st_probe(Box* b, int to, int width, float* out) {
 
 // 棋譜の上に現れなかった宣言機会も含める。その手番の全合法手を順に試し、1つ見つければ十分。
 // R で残存Kと手元Kが合計2未満、または盤上のKが隣接なら、従来のK規則ではその後の反転でも直らない。
-static int accessByPeriod(const float* rule,int start,const u16* line,int n,int* out,int* periods) {
+static int accessByPeriod(const float* rule,int start,const u16* line,int n,int* out,int* periods,float* turns=nullptr) {
   Rules r;
   std::memcpy(r.v,rule,sizeof(r.v));
   State s;
@@ -290,19 +290,34 @@ static int accessByPeriod(const float* rule,int start,const u16* line,int n,int*
     if (can && !actual && due && after.stage!=OVER) p[10]++;
     if (can && !actual && after.stage==OVER) p[11]++;
     bool switched=actual && j+1<n && line[j+1]>=TO;
-    if (periods) {
+    if (periods || turns) {
       // 宣言する手を選ぶ前に形勢を分類する。後の勝者を分類に使わない。
       float strength=observer::side(observer::surface(s,true),s.turn);
       int risk=strength<=.35f?0:strength>=.65f?2:1;
       int window=ply<=15?0:ply<=30?1:2;
-      int offset=(((s.phase-1)*2+(s.turn!=s.first))*3+window)*3+risk;
-      int* q=periods+offset*6;
-      q[0]++;
-      q[1]+=can&&!due;
-      q[2]+=actual&&!due;
-      q[3]+=switched&&!due;
-      q[4]+=switched&&due;
-      q[5]+=can&&due;
+      if (periods) {
+        int offset=(((s.phase-1)*2+(s.turn!=s.first))*3+window)*3+risk;
+        int* q=periods+offset*6;
+        q[0]++;
+        q[1]+=can&&!due;
+        q[2]+=actual&&!due;
+        q[3]+=switched&&!due;
+        q[4]+=switched&&due;
+        q[5]+=can&&due;
+      }
+      if (turns) {
+        float* q=turns+j*15;
+        q[0]=1; q[1]=s.turn; q[2]=s.phase; q[3]=s.mode; q[4]=ply; q[5]=risk; q[6]=window;
+        q[7]=strength; q[8]=due; q[9]=can; q[10]=actual; q[11]=switched;
+        q[12]=1; q[13]=s.ply; q[14]=after.stage==OVER;
+        if (due && can) {
+          bool delay=false;
+          for (int i=0;i<len && !delay;i++) {
+            State t=s; t.apply(ms[i]); delay=t.stage==MOVE;
+          }
+          q[12]=delay;
+        }
+      }
     }
     if (switched) {
       p[14]=ply;
@@ -334,4 +349,9 @@ API int fr_access(const float* rule,int start,const u16* line,int n,int* out) {
 }
 API int fr_periods(const float* rule,int start,const u16* line,int n,int* out,int* periods) {
   return accessByPeriod(rule,start,line,n,out,periods);
+}
+API int fr_premove(const float* rule,int start,const u16* line,int n,float* turns) {
+  int out[50]={};
+  std::fill_n(turns,15*n,0.f);
+  return accessByPeriod(rule,start,line,n,out,nullptr,turns);
 }

@@ -5,7 +5,6 @@ import argparse
 from collections import defaultdict
 import itertools
 import json
-from pathlib import Path
 import numpy as np
 
 from .core import ROOT
@@ -13,7 +12,7 @@ from .contrast import read
 from .selection import load,axes
 from .design import V13,V12,plan
 
-KEYS=("hold1","hold2","crown","nocheck","heirs","spark","safe","komi")
+KEYS=("hold1","hold2","crown","nocheck","heirs","spark","safe","komi","response")
 
 
 def key(rule):
@@ -23,18 +22,24 @@ def key(rule):
 def eligible(r):
     return (r.get("crown",0)>0 and not r.get("limit2") and not r.get("limit1") and
             r["changes"]==2 and r["right1"]==2 and r["right2"]==3 and r["order"]==1 and
-            not any(r.get(x) for x in ("again","free2","kingback","revkomi","komi_to","cdraw","response")) and
+            not any(r.get(x) for x in ("again","free2","kingback","revkomi","komi_to","cdraw")) and
+            r.get("response",0) in (0,1,2) and (not r.get("response") or r.get("spark",0)>0) and
             not r.get("spark",0)<0 and r["safe"]>1 and r["kingp"]==8 and r["kpass"]==1)
 
 
 def features(raw,m):
     """規則上の無関係な軸を取り除く。変更順はチェスから囲碁へ、次にリバーシ。"""
-    a,h,c,n,b,f,s,k=raw.T
-    g=[a/6,(a==0)*1.3,(a%2)*.9,h/4,k/2,(f>0)*.9,((a>0)&(f>0))*.8]
+    a,h,c,n,b,f,s,k,r=raw.T
+    a=np.maximum(1,a)
+    h=h+(h%2==0)
+    g=[a/6,(a==1)*1.3,((a%2)*(a>1))*.9,h/4,k/2,
+       ((a>1)&(f>0))*.8,((h>1)&(f>0))*.8,
+       ((f>0)&(r!=1))*.9,((f>0)&(r!=0))*.9]
     if m!=2:
         g.extend([s/1.7])
     if m!=0:
-        g.extend([c/2.5,n*.9,b*.8,(f>0)*(f-3)/1.5])
+        rev=(a>1) if m==2 else (h>1) if m==1 else ((a>1)|(h>1))
+        g.extend([c/2.5,n*.9,b*.8,rev*(f>0)*(f-3)/1.5])
     return np.array(g).T
 
 
@@ -48,15 +53,19 @@ def estimate(raw,y,candidates,m,sigma,noise):
     X=features(raw,m)
     a=kernel(X,X)+np.diag((noise/sigma)**2+.02)
     inv=np.linalg.solve(a,np.eye(len(y)))
-    weights=inv@(y-y.mean(axis=0))
-    loo=np.sqrt(np.mean((weights/np.diag(inv)[:,None])**2,axis=0))
+    # 常数項も各回学び直す形の一つ抜き誤差。外した応答を平均値に混ぜない。
+    z=inv.sum(1)
+    projection=inv-np.outer(z,z)/z.sum()
+    avg=z@y/z.sum()
+    weights=projection@y
+    loo=np.sqrt(np.mean((weights/np.diag(projection)[:,None])**2,axis=0))
     base=np.std(y,axis=0)
     blocks=[]
     for j in range(0,len(candidates),2048):
         z=features(candidates[j:j+2048],m)
         xy=kernel(z,X)
-        pred=xy@weights+y.mean(axis=0)
-        support=np.sqrt(np.maximum(0,1-(xy*(xy@inv)).sum(axis=1)))
+        pred=xy@weights+avg
+        support=np.sqrt(np.maximum(0,1-(xy*(xy@inv)).sum(axis=1)+(1-xy@inv.sum(1))**2/inv.sum()))
         blocks.append(np.c_[pred,support*sigma])
     return np.vstack(blocks),dict(leave_one_out=loo.tolist(),spread=base.tolist())
 
@@ -109,18 +118,41 @@ def signals(conf,candidates):
     return np.hstack(estimates),np.array(stderr).T,errors
 
 
+def candidate_pool(args,env):
+    """全直積を作らず添字をサンプリング。コミとR入口が従来通りの近傍も残す。"""
+    triggers=[(0,0)]+list(itertools.product([2,3,4],range(3 if args.reply else 1)))
+    rng=np.random.default_rng(args.seed)
+    pool={}
+    def include(r):
+        if not all(r in conf for conf in env.values()):
+            pool[r]=None
+    def pick(base,n):
+        values=([0,*range(6,26)],range(9,30,2),range(7,16),range(2),range(2),triggers,
+                [6] if base else range(4,9),[2.5] if base else [.5,1.5,2.5,3.5,4.5,5.5])
+        shape=list(map(len,values))
+        count=int(np.prod(shape))
+        ids=np.arange(count) if count<=n else rng.choice(count,n,replace=False)
+        for idx in zip(*np.unravel_index(ids,shape)):
+            a,h,c,n,b,(f,d),s,k=(v[i] for v,i in zip(values,idx))
+            include((a,h,c,n,b,f,s,k,d))
+    pick(True,16000 if args.broad else 52000)
+    if args.broad:
+        pick(False,52000)
+        # 過去の候補で1点だけ変えた近傍。元の母集団を水増しはしない。
+        for r in sorted(set().union(*(v.keys() for v in env.values()))):
+            for f,d in triggers:
+                include((*r[:5],f,r[6],r[7],d))
+            for s,k in itertools.product(range(4,9),[.5,1.5,2.5,3.5,4.5,5.5]):
+                include((*r[:6],s,k,r[8]))
+    return list(pool)
+
+
 def explore(args):
     env,feelings=samples(args.tags)
     env={k:v for k,v in env.items() if len(v)>=15}
-    choices=itertools.product([0,*range(6,26)],range(15,28,2),range(8,15),range(2),range(2),[0,2,3,4],
-                               [6] if not args.broad else [4,5,6,7,8],[2.5] if not args.broad else [.5,1.5,2.5,3.5,4.5])
-    pool=[r for r in choices if not all(r in conf for conf in env.values())]
+    pool=candidate_pool(args,env)
     if not env or len(feelings)<10 or len(pool)<args.n:
         raise ValueError("学習条件・候補が不足しています")
-    if len(pool)>60000:
-        # 事前固定した乱数で調べる近傍を絞る。メモリー消費を上限内に保つ。
-        ids=np.random.default_rng(args.seed).choice(len(pool),60000,replace=False)
-        pool=[pool[i] for i in ids]
     candidates=np.array(pool,dtype=float)
     pred,support,details={},{},{}
     for name,conf in env.items():
@@ -147,9 +179,12 @@ def explore(args):
     for j in range(Y.shape[1]):
         order.append(near[np.argsort(feel[near,j],kind="stable")])
     order.extend([ranking[(candidates[ranking,5]==s)&(candidates[ranking,4]==b)] for s in [0,2,3,4] for b in [0,1]])
+    if args.reply:
+        order.extend(ranking[(candidates[ranking,8]==d)&(candidates[ranking,5]==s)] for d in [1,2] for s in [2,3,4])
+    order.extend([ranking[candidates[ranking,0]==0],ranking[candidates[ranking,1]<=15]])
     def spread(i):
-        a,h,c,n,b,f,s,k=pool[i]
-        return (a//4,a%2,h//4,n,b,f)
+        a,h,c,n,b,f,s,k,d=pool[i]
+        return (a//4,a%2,h//4,n,b,f,d)
     seen=set()
     selected=[]
     for r in range(args.n):
@@ -176,8 +211,13 @@ def explore(args):
                           estimates={k:v[j].tolist() for k,v in pred.items()},proxies=feel[j,:-1].tolist())
     plan(args.name,trials)
     path=ROOT/"data"/"insight"/f"forecast-{args.name}.json"
-    path.write_text(json.dumps(dict(settings=vars(args),models=details,proxy_fit=diagnostic,forecast=report),
-                                allow_nan=False,indent=2),encoding="utf8")
+    path.parent.mkdir(parents=True,exist_ok=True)
+    content=json.dumps(dict(settings=vars(args),pool=len(pool),models=details,proxy_fit=diagnostic,forecast=report),
+                       allow_nan=False,indent=2)
+    if path.exists() and path.read_text(encoding="utf8")!=content:
+        raise ValueError("既存の予測を上書きできません")
+    if not path.exists():
+        path.write_text(content,encoding="utf8")
     print("対局前の予測。観測済み条件", {k:len(v) for k,v in env.items()},"選定数",len(selected),
           "予測値の最大超過ptの最小値",round(float(risk.min()*100),2))
 
@@ -187,6 +227,7 @@ def main():
     p.add_argument("name")
     p.add_argument("tags",nargs="+")
     p.add_argument("--broad",action="store_true")
+    p.add_argument("--reply",action="store_true")
     p.add_argument("--n",type=int,default=51)
     p.add_argument("--seed",type=int,default=192142)
     explore(p.parse_args())

@@ -11,7 +11,7 @@ const py = resolve(ai, '.venv/Scripts/python.exe');
 const weights = 'succession-a/s024.pt';
 const label = 'A24';
 
-export function betaCpu(version) {
+export function betaCpu(versions) {
   if (!existsSync(py) || !existsSync(resolve(ai,'models/lab',weights))) return undefined;
   let worker;
   let pending;
@@ -27,7 +27,7 @@ export function betaCpu(version) {
   }
   function boot() {
     if (worker) return worker;
-    const child = worker = spawn(py, ['-B','-u','-m','frontier.challenger',JSON.stringify(version),weights], {
+    const child = worker = spawn(py, ['-B','-u','-m','frontier.challenger',JSON.stringify(versions),weights], {
       windowsHide: true, cwd: ai, env: { ...process.env, CUDA_VISIBLE_DEVICES: '', PYTHONIOENCODING: 'utf-8' },
       stdio: ['pipe','pipe','inherit'],
     });
@@ -65,7 +65,7 @@ export function betaCpu(version) {
             if (body.length > 12000) { res.writeHead(413).end(); return; }
           }
           const { id, turns, edition, sims, start, hello } = JSON.parse(body);
-          if (id !== label || (hello !== true && (edition !== version.id || ![8,64,256].includes(sims) ||
+          if (id !== label || (hello !== true && (typeof edition !== 'string' || !Object.hasOwn(versions, edition) || ![8,64,256].includes(sims) ||
               ![0,1,2].includes(start) || !Array.isArray(turns) || turns.length >= 399 ||
               turns.some((x) => !Array.isArray(x) || x.length !== 2 || !Number.isInteger(x[0]) ||
                 ![null,0,1,2].includes(x[1]))))) { res.writeHead(400).end(); return; }

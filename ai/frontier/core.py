@@ -49,6 +49,7 @@ for name, res, args in [
     ("fr_view", C.c_int, [P,C.c_int,P,C.c_int,C.c_int,C.c_int,P]),
     ("fr_access", C.c_int, [P,C.c_int,P,C.c_int,P]),
     ("fr_periods", C.c_int, [P,C.c_int,P,C.c_int,P,P]),
+    ("fr_premove", C.c_int, [P,C.c_int,P,C.c_int,P]),
     ("st_probe", C.c_int, [P,C.c_int,C.c_int,P]),
     ("st_endings", C.c_int, [P,P]),
     ("st_mates", C.c_int, [P,P]),

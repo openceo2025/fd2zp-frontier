@@ -2,10 +2,35 @@
 // 画面の文のほか、サーバーとルールエンジンから届く文も入れる。訳がない文は、英語の画面でも日本語で出る。
 // 訳のもれは test/i18n.test.ts が見つける。
 
-import { BETA, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engine';
+import { TRIALS, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engine';
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "35手目の罠": "The turn 35 trap",
+  "黒 {play}　リバーシの着手点　黒{b}・白{w}": "Black {play} · Reversi moves · Black {b} / White {w}",
+  "v1.3の実戦　囲碁の35手目・黒番": "v1.3 · Go turn 35 · Black to play",
+  "3手以内に、囲碁で勝てますか？": "Can you win at Go within three turns?",
+  "連続パスで黒の5.5目勝ち": "Two passes. Black wins by 5.5.",
+  "白はパス。黒の次の一手は？": "White passes. Your next move?",
+  "リバーシ　{n}手目　{side} {move}": "Reversi · Turn {n} · {side} {move}",
+  "リバーシに強制変更。次は白です。": "Forced into Reversi. White plays first.",
+  "囲碁が続きます。白にまだ手があります。": "Still Go. White can play a stone.",
+  "別の手を試す": "Try another move",
+  "白がチェスから囲碁へ変えました。黒には切り札が残っています。": "White switched from chess to Go. Black can still switch.",
+  "この手が期限。": "This is the deadline. ",
+  "着手後に、リバーシで双方が5か所以上に置けると強制変更です。黒の置く場所を選ぶか、パスしてください。": "If both sides have at least five Reversi moves after your turn, the game must switch. Place a black stone or pass.",
+  "黒35目、白はコミ込みで29.5目。": "Black 35, White 29.5 with komi.",
+  "黒の着手点を4か所に減らし、白には置く場所を残さない一手でした。最後は終局が変更より先です。": "You reduced Black’s Reversi moves to four and left White no place to play in Go. The second pass ends the game before the switch.",
+  "すぐリバーシに変わる5通りは、すべて白の勝ち。別の手で最善の続きを確かめられます。": "White wins after all five moves that force Reversi. Try a different move to see a line of best play.",
+  "黒の着手点が5か所に届かず、変更は延期。白はどこにも置けません。": "Black has fewer than five Reversi moves, so the switch can wait. White has no legal placement.",
+  "石を置くと、連続パスになりません。": "Playing a stone breaks the streak of passes.",
+  "最善同士で白の{n}石勝ち。": "White wins by {n} discs with best play.",
+  "このリバーシの全応手を終局まで調べました。上のボタンで最善手の一例をたどれます。": "Every Reversi continuation was checked to the end. Use the controls above to follow a line of best play.",
+  "白が置ける点は{n}か所。": "White has {n} places to play.",
+  "白が石を置けば、次の黒の手では連続パスになりません。この先の勝敗は未判定です。": "If White plays, Black cannot end Go on the next turn. The eventual winner is unknown.",
+  "使うなら、駒を置く前に変更先を押します。": "To switch, tap the next game before placing your disc.",
+  "相手に駒を取られたら、手数を待たず、その直後の自分の手で変更できます。リバーシでは{n}枚以上返されたときです。次のルールに入れる形が必要です。": "You can switch early on your very next move after your opponent captures a piece or, in Reversi, flips at least {n} discs. Entry conditions still apply.",
+  "駒を取った手と、取られた直後の自分の手でも、手数を待たずに変更できます。リバーシでは{n}枚以上の反転が条件です。次のルールに入れる形が必要です。": "You can switch early on a capture or on your very next move after an opponent’s capture. In Reversi, this takes at least {n} flips in a single move. Entry conditions still apply.",
   "黒でAIに挑む": "Challenge as Black",
   "3手で詰み。黒を持ったB40が見落とした勝ち筋です。": "Mate in three turns. B40 missed this win as Black.",
   "この局面には、黒から3手で詰ませる順がありました。": "Black had a forced mate in three turns.",
@@ -130,9 +155,11 @@ export const EN: Record<string, string> = {
   "まず変える人、次に相手の順に王を探します。今の王を優先し、自陣の奥から各段で e、d、f、c、g、b、h、a の順に試し、最初の合法な組に決めます。組がなければ変えられません。": "For each candidate of the player switching, try the opposing candidates. Try existing kings first, then scan from each home rank in file order e, d, f, c, g, b, h, a. Use the first legal pair. Without a pair, you cannot switch.",
   "試験版の遊び方": "How to play the beta",
   "まだルールを変えられる手数に達していません": "The next switch is not available yet",
-  [`王を継ぐには、白と黒それぞれ${BETA.chessMinimum}個以上の駒が必要です`]: `Succession requires at least ${BETA.chessMinimum} pieces of each color`,
-  [`2人とも${BETA.reversiPoints}か所以上置ける形でないと、リバーシに変えられません`]: `Reversi needs at least ${BETA.reversiPoints} legal places for both players`,
-  [`チェスに変えるには、白と黒それぞれ${BETA.chessMinimum}個以上の駒が必要です`]: `Chess requires at least ${BETA.chessMinimum} pieces of each color`,
+  ...Object.fromEntries(Object.values(TRIALS).flatMap(({chessMinimum, reversiPoints}) => [
+    [`王を継ぐには、白と黒それぞれ${chessMinimum}個以上の駒が必要です`, `Succession requires at least ${chessMinimum} pieces of each color`],
+    [`2人とも${reversiPoints}か所以上置ける形でないと、リバーシに変えられません`, `Reversi needs at least ${reversiPoints} legal places for both players`],
+    [`チェスに変えるには、白と黒それぞれ${chessMinimum}個以上の駒が必要です`, `Chess requires at least ${chessMinimum} pieces of each color`],
+  ])),
   "チェスを始められるキングの組み合わせがありません": "No legal pair of kings for Chess",
   "友だちと同じルールの版を選んでください": "Choose the same rule version as your friend",
   "試験対局のレーティングは動かせません": "Beta games cannot change ratings",

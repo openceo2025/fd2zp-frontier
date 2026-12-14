@@ -233,11 +233,19 @@
 .trial-fork .study-nav button:disabled,
 .trial-fork .study-stops button:disabled { opacity: .4; }
 .trial-fork > .btn { font-size: clamp(14px,4.2cqw,17px); }
-.study-duel-link, .study-mate-link {
+.study-exercises { display:grid; gap:5px; grid-template-columns:1fr 1.18fr .88fr; }
+.study-duel-link, .study-mate-link, .study-due-link {
   flex: 1; min-width: 0; border: 1px solid var(--gold); border-radius: 5px;
   font-size: clamp(12px, 3.7cqw, 16px); min-height: 42px; padding: 5px 2px;
 }
 .study-duel-link { color: var(--teal); background-color: #0d323c; border-color: #64918b; }
+.study-due-link { color:var(--ivory); background-color:#17223b; border-color:#71819c; }
+.trial-due .due-action { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+.trial-due .due-action > button { font-size:clamp(13px,4.15cqw,17px); padding-inline:1px; }
+.trial-due .due-status { font-size:clamp(14px,4.1cqw,17px); line-height:1.65; }
+.trial-due .due-status strong { color:var(--gold); }
+.trial-due .due-status .won { color:var(--teal); }
+.trial-due .study-stops button:disabled { opacity:.45; }
 .trial-duel .duel-brief, .sheet.result .duel-feedback {
   font-size: clamp(14px, 4.2cqw, 18px); line-height: 1.6; text-align: left;
 }

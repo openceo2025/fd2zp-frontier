@@ -326,6 +326,85 @@ class Study(unittest.TestCase):
             self.assertEqual([x.isupper() for x in initial],[x.isupper() for x in s.board()])
             self.assertEqual([x=='.' for x in initial],[x=='.' for x in s.board()])
 
+    def test_reply_pairs(self):
+        from frontier.reply import NAMES,effect
+        # 8つの条件を同じ乱数で指したら独立な8標本には数えない。
+        block=np.zeros((10,3,len(NAMES)))
+        block[:5,1,0]=1
+        ok=np.ones((10,3),bool)
+        ok[9,0]=False
+        row=effect([block.copy() for _ in range(8)],ok)
+        self.assertEqual(row["by_start"][0]["n"],9)
+        self.assertEqual(row["by_start"][1]["n"],10)
+        self.assertEqual(row["by_start"][1]["value"],.5)
+        self.assertAlmostEqual(row["by_start"][1]["se"],1/6)
+        self.assertEqual(row["two"]["n"],29)
+
+    def test_forecast(self):
+        from frontier.searchplan import features,estimate
+        x=np.array([[0,24,12,1,0,2,6,2.5,1],[0,25,12,1,0,4,6,2.5,1],
+                    [8,23,13,1,0,2,6,2.5,2],[8,23,13,1,0,2,6,2.5,0]],float)
+        self.assertTrue(np.array_equal(*features(x[:2],2)))
+        self.assertTrue(np.array_equal(*features(x[:2],0)))
+        self.assertFalse(np.array_equal(*features(x[:2],1)))
+        self.assertFalse(np.array_equal(*features(x[2:],0)))
+        y=np.array([[.2],[.4],[.5],[.3]])
+        hit,d=estimate(x,y,x,1,.15,np.full(len(x),.04))
+        loo=[]
+        for i in range(len(x)):
+            idx=np.arange(len(x))!=i
+            p,_=estimate(x[idx],y[idx],x[[i]],1,.15,np.full(idx.sum(),.04))
+            loo.append((p[0,0]-y[i,0])**2)
+        self.assertAlmostEqual(np.sqrt(np.mean(loo)),d["leave_one_out"][0])
+
+    def test_paired_positions(self):
+        from frontier.precompare import paired
+        # 同じ局の3場面は合わせて1票。1系列でも打ち切った局面は全枝から除く。
+        y=np.array([[[1,0,.5,1]]*2]*3+[[[0,1,1,0],[1,0,0,1]],[[1,0,0,0],[1,np.nan,1,1]]])
+        s=paired(y,np.array([8,8,8,9,10]))
+        self.assertEqual([s[k] for k in ("sampled","cut","games","switch_better","opposite")],[5,1,2,1,1])
+        self.assertEqual(s["models"][0]["now"]["value"],0)
+        self.assertEqual(s["models"][1]["now"]["value"],1)
+        self.assertEqual(s["pooled"]["delay"]["value"],-.5)
+
+    def test_premove(self):
+        from frontier.initiative import scan, I
+        # 初手に宣言可、手番側は白。相手には宣言権が残る。待機の制約は1手限り。
+        cfg=dict(V13)
+        r=Runner.__new__(Runner)
+        r.h=lib.fr_new(4,1,1,34)
+        r.b=[]
+        lib.fr_research(r.h,90211)
+        r.config(sims=3,keep=1,noise_plies=0)
+        r.jobs([(rules(**cfg),i,0,1) for i in range(4)],loop=False)
+        drop=[-2,-3,0,-1]
+        with self.assertRaises(ValueError):
+            r.prefixes([[]]*4,[1]*4,[-4,-3,0,-1])
+        r.prefixes([[]]*4,[1]*4,drop)
+        arrays=[np.zeros(shape,dtype) for shape,dtype in
+                [((4,NPL),np.uint64),((4,NGL),np.float32),((4,MAXL),np.uint16),(4,np.uint16),(4,np.uint8)]]
+        val=np.zeros(4,np.float32)
+        logit=np.zeros((4,MAXL),np.float32)
+        for step in range(6000):
+            n=lib.fr_step(r.h,0,ptr(val),ptr(logit),MAXL,*map(ptr,arrays))
+            if not n: break
+        x=r.results()
+        self.assertEqual(len(x),4)
+        for i,row in enumerate(x):
+            k=int(row[0])
+            played=r.line(i)
+            if k==0: self.assertEqual(played[1],TO+1)
+            if k==1: self.assertEqual(played[1],KEEP)
+            if k==2: self.assertLess(played[1],KEEP)
+            check(cfg,played,row,0,drop[k])
+            if k==2: continue
+            first=scan(rules(**cfg),0,played)[0]
+            self.assertEqual([first[I[c]] for c in ("active","side","phase","mode","can","wait")],
+                             [1,0,1,0,1,1])
+        # 初手にまだ宣言できないルールの場合、今切る枝は作れない。
+        r.jobs([(rules(**dict(cfg,hold1=3)),0,0,1)],loop=False)
+        with self.assertRaises(ValueError): r.prefixes([[]],[1],[-2])
+
     def test_three_prefixes(self):
         # 乱数を使わない同一のダミー評価で、3枝の起点と権利の違いを検査。
         state,line=sequence(10)

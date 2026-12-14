@@ -1,5 +1,5 @@
 // Web版の対人用AI。使う人だけ重みとWasmを取得し、棋譜はこの端末内にとどめる。
-import { BETA } from '@three-rules/engine';
+import type { TrialSettings } from '@three-rules/engine';
 import modelUrl from './portable/b40.bin?url';
 import engineUrl from './portable/player.wasm?url';
 
@@ -88,7 +88,7 @@ export async function ready(signal: AbortSignal) {
   return worker;
 }
 
-export async function compute(start: number, turns: [number,number|null][], sims: number, signal: AbortSignal) {
+export async function compute(rule: Readonly<TrialSettings>, start: number, turns: [number,number|null][], sims: number, signal: AbortSignal) {
   const worker = await ready(signal);
-  return message<Answer>(worker,{game:{ rule:BETA, start, turns, sims }},[],signal);
+  return message<Answer>(worker,{game:{ rule, start, turns, sims }},[],signal);
 }

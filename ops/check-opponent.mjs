@@ -96,6 +96,18 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     await click('閉じる');
     assert.equal(await number(),1);
     console.log('OK opened finished local game and returned from review');
+    await page.goto(url+'&challenge=2');
+    await page.getByText('3手以内に、囲碁で勝てますか？').waitFor();
+    assert.doesNotMatch(await page.locator('body').innerText(),/b2|5\.5目|連続パス/);
+    await click('パス');
+    await page.getByText('最善同士で白の46石勝ち。').waitFor();
+    await click('別の手を試す');
+    await click('b2');
+    await click('パス');
+    await page.getByText('連続パスで黒の5.5目勝ち').waitFor();
+    assert.equal(await number(),1);
+    assert.equal(downloaded.length,2);
+    console.log('OK v1.3 deadline challenge, no download or result');
     await page.goto(url+'&challenge=1');
     await page.getByText('AIが落とした一局。ここから勝てますか？').waitFor();
     assert.doesNotMatch(await page.locator('body').innerText(),/f2|詰み|3手詰め/);

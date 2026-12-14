@@ -78,7 +78,8 @@ class Runner:
         lib.fr_jobs(self.h, len(jobs), ptr(r), ptr(i[0]), ptr(i[1]), ptr(i[2]), int(loop))
 
     def prefixes(self, lines, salts, drop):
-        """指し手の順に再現し、同じ局面から別々の続きを指す。drop=-1 は元の権利を保つ。"""
+        """同じ局面から指し直す。drop=-1 は自由、-2 は今度の手で宣言、-3 で見送り。
+        0,1 なら白、黒の以後の権利を消す。"""
         if len(lines) != len(salts) or len(lines) != len(drop) or not len(lines):
             raise ValueError("比較の件数不一致")
         offsets = np.cumsum([0] + list(map(len, lines)), dtype=np.uint64)

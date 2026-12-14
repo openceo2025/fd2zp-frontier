@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  BETA,
-  BETA_ID,
+  BETA1 as BETA,
+  BETA1_ID as BETA_ID,
+  isEdition, trialSettings, TRIALS,
   applyMove,
   changeDeadline,
   changeOption,
@@ -27,6 +28,18 @@ function put(s: GameState, notation: string) {
 }
 
 describe('β 王の継承', () => {
+  it('旧版の番号を固定し、未定義の試験版を別の版として再生しない', () => {
+    expect(trialSettings(undefined)).toBeUndefined();
+    expect(trialSettings('frontier-b1')).toBe(BETA);
+    expect(isEdition('__proto__')).toBe(false);
+    expect(isEdition('toString')).toBe(false);
+    for (const [id, edition] of Object.entries(TRIALS)) {
+      expect(edition.id).toBe(id);
+      expect(Object.isFrozen(edition)).toBe(true);
+      expect(newGame('go',edition.id).edition).toBe(id);
+    }
+    expect(() => newGame('chess','frontier-unknown' as typeof BETA_ID)).toThrow(RangeError);
+  });
   it('B1の公開用手順。各色13個で初めて黒の王冠をg7に引き継ぐ', () => {
     const places = 'd3 c3 e6 f6 c4 e3 f4 g5 c2 d6 e2 b4 a5 c5 b6 f1 h6 g3 g7 c1 h2 g4'.split(' ');
     let s = newGame('reversi', 'frontier-b1');

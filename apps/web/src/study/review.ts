@@ -1,5 +1,5 @@
 import {
-  applyMove, BETA_ID, declareChange, declineChange, mustChange, newGame, nextMode,
+  applyMove, isEdition, declareChange, declineChange, mustChange, newGame, nextMode,
   type Color, type GameState, type Mode, type Move,
 } from '@three-rules/engine';
 
@@ -20,7 +20,7 @@ type Turn = { move: Move; change?: Mode };
 
 /** 終局済みの現行試験版を厳密に再生する。読み替えた旧棋譜や強制変更を反実仮想に混ぜない。 */
 export function review(game: Pick<GameState, 'edition' | 'result' | 'modes'>, near: Color, turns: Turn[]): Review | null {
-  if (game.edition !== BETA_ID || !game.result || !game.modes.length) return null;
+  if (!isEdition(game.edition) || !game.result || !game.modes.length) return null;
   try {
     const forks: Fork[] = [];
     const actual = [newGame(game.modes[0]!, game.edition)];

@@ -51,7 +51,7 @@ export function DuelScreen({ profiles, onBack, onAnswer }: Props) {
       <button className="btn" onClick={onAnswer}>{t('全ての応手を確かめる')}</button>
     </>;
   }
-  const rules = help && <RulesScreen beta onClose={() => setHelp(false)} />;
+  const rules = help && <RulesScreen edition={BETA1_ID} onClose={() => setHelp(false)} />;
   if (seq) return <>
     <LocalGame key={seq} profiles={profiles} edition={BETA1_ID} practice cpu tc={tc} challenge={challenge}
       resume={{ game, cpu:true, near:'B', tc, challenge, clocks:{ B:tc.base, W:tc.base } }}
@@ -69,7 +69,8 @@ export function DuelScreen({ profiles, onBack, onAnswer }: Props) {
         <Board board={game.board} mode={game.mode} flip
           marks={{selected:null,targets:empty,showTargets:false,last:game.log.at(-1)!.squares,check:null}} onTap={() => {}} />
       </div>
-      <p className="duel-brief">{t('囲碁からリバーシへ。あなたは黒。白は切り札を使い、黒はまだ持っています。')}</p>
+      <p className="duel-brief">{t('囲碁からリバーシへ。あなたは黒。白は切り札を使い、黒はまだ持っています。')}
+        <br />{t('使うなら、駒を置く前に変更先を押します。')}</p>
       <button className="btn gold" disabled={status==='waiting'} onClick={begin}>
         {status==='waiting' ? t('AIを準備しています') : t('黒で指し継ぐ')}
       </button>

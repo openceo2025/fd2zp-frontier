@@ -13,8 +13,7 @@ from .arena import STORE, read, sha
 from .core import State,rules,ROOT,lib,ptr,NPL,NGL,NPOL,KEEP,TO
 from .challenger import predict
 from .portable import read as model_from
-from .edition import game_rules
-from .calibrate import edition
+from .edition import game_rules, edition
 
 
 def replay(line):

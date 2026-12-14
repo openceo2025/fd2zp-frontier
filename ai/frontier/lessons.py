@@ -78,9 +78,10 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("tag")
     p.add_argument("--beta",action="store_true",help="既定はv1.3の研究問題")
+    p.add_argument("--edition",help="過去の試験版の識別子")
     o=p.parse_args()
     bundle=pick(o.tag)
-    version=edition() if o.beta else None
+    version=edition(o.edition) if o.beta or o.edition else None
     if not np.array_equal(rules(**bundle["rule"]),rules(**game_rules(version))):
         raise ValueError("研究問題と配布中のルールが一致しません")
     if version: bundle["edition"]=version["id"]

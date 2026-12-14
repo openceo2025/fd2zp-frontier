@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { BETA1_ID, type GameState } from '@three-rules/engine';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { PageHead } from '../components/PageHead';
 import { Board } from '../game/Board';
 import { LocalGame } from '../game/LocalGame';
-import { warm } from '../game/lab';
+import { useDuel } from './useDuel';
 import { WEB_OPPONENT } from '../game/portable';
 import { t } from '../i18n';
 import type { Profiles } from '../profile';
@@ -24,25 +24,8 @@ interface Props {
 /** 黒にヒントを出さずに依頼された局面を引き継ぐ。先に解答を開くこともできる。 */
 export function DuelScreen({ profiles, onBack, onAnswer }: Props) {
   const [game] = useState(startAt60);
-  const [seq,setSeq] = useState(0);
+  const {seq,setSeq,status,begin} = useDuel(challenge);
   const [help,setHelp] = useState(false);
-  const [status,setStatus] = useState<'ready'|'waiting'|'error'>('ready');
-  const job = useRef<AbortController | null>(null);
-  useEffect(() => () => job.current?.abort(), []);
-  async function begin() {
-    job.current?.abort();
-    const ctrl=new AbortController();
-    job.current=ctrl;
-    setStatus('waiting');
-    try {
-      await warm(challenge,ctrl.signal);
-      if (ctrl.signal.aborted) return;
-      setStatus('ready');
-      setSeq(1);
-    } catch {
-      if (!ctrl.signal.aborted) setStatus('error');
-    }
-  }
   function result(state: GameState) {
     const quick = state.result?.winner==='B' && state.result.reason==='checkmate' && state.log.length===63;
     return <>

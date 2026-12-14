@@ -1,0 +1,362 @@
+{
+ "spec": {
+  "edition": "frontier-b1",
+  "trial": {
+   "id": "frontier-b1",
+   "chessMinimum": 13,
+   "bothSafe": false,
+   "natural": false,
+   "firstFrom": 0,
+   "secondFrom": 23,
+   "earlyFlip": 0,
+   "earlyResponse": 0,
+   "reversiPoints": 5,
+   "komi": 2.5
+  },
+  "method": "a8",
+  "white": "A50",
+  "sims": 256,
+  "assets": {
+   "a50.wasm": "b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d",
+   "a50.bin": "8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae"
+  }
+ },
+ "tested": [
+  {
+   "first": 32787,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "K@d6→chess"
+  },
+  {
+   "first": 32851,
+   "n": 28,
+   "proof": false,
+   "ending": null,
+   "last": "B@b4→chess"
+  },
+  {
+   "first": 32915,
+   "n": 26,
+   "proof": false,
+   "ending": null,
+   "last": "B@c2→chess"
+  },
+  {
+   "first": 32979,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "P@d2→chess"
+  },
+  {
+   "first": 33043,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "N@d2→chess"
+  },
+  {
+   "first": 33107,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "K@b4→chess"
+  },
+  {
+   "first": 32794,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "K@b5→chess"
+  },
+  {
+   "first": 32858,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "N@d6→chess"
+  },
+  {
+   "first": 32922,
+   "n": 26,
+   "proof": false,
+   "ending": null,
+   "last": "B@b1→chess"
+  },
+  {
+   "first": 32986,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "P@b7→chess"
+  },
+  {
+   "first": 33050,
+   "n": 23,
+   "proof": false,
+   "ending": null,
+   "last": "K@f2→chess"
+  },
+  {
+   "first": 33114,
+   "n": 29,
+   "proof": true,
+   "ending": "checkmate",
+   "last": "Rd8xe8"
+  },
+  {
+   "first": 32805,
+   "n": 26,
+   "proof": false,
+   "ending": null,
+   "last": "P@g7→chess"
+  },
+  {
+   "first": 32869,
+   "n": 30,
+   "proof": false,
+   "ending": null,
+   "last": "P@g5→chess"
+  },
+  {
+   "first": 32933,
+   "n": 39,
+   "proof": false,
+   "ending": null,
+   "last": "P@b6→chess"
+  },
+  {
+   "first": 32997,
+   "n": 29,
+   "proof": false,
+   "ending": null,
+   "last": "N@c3→chess"
+  },
+  {
+   "first": 33061,
+   "n": 48,
+   "proof": false,
+   "ending": null,
+   "last": "P@e2→chess"
+  },
+  {
+   "first": 33125,
+   "n": 25,
+   "proof": false,
+   "ending": null,
+   "last": "R@h4→chess"
+  },
+  {
+   "first": 32812,
+   "n": 34,
+   "proof": false,
+   "ending": null,
+   "last": "P@e1→chess"
+  },
+  {
+   "first": 32876,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "P@f2→chess"
+  },
+  {
+   "first": 32940,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "P@h5→chess"
+  },
+  {
+   "first": 33004,
+   "n": 34,
+   "proof": false,
+   "ending": null,
+   "last": "P@g4→chess"
+  },
+  {
+   "first": 33068,
+   "n": 31,
+   "proof": false,
+   "ending": null,
+   "last": "K@e2→chess"
+  },
+  {
+   "first": 33132,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "N@a1→chess"
+  }
+ ],
+ "wins": [
+  {
+   "first": 33114,
+   "turns": [
+    [
+     33114,
+     null
+    ],
+    [
+     33106,
+     null
+    ],
+    [
+     33107,
+     null
+    ],
+    [
+     33122,
+     null
+    ],
+    [
+     33133,
+     null
+    ],
+    [
+     33108,
+     null
+    ],
+    [
+     33100,
+     null
+    ],
+    [
+     32901,
+     null
+    ],
+    [
+     33098,
+     null
+    ],
+    [
+     32898,
+     null
+    ],
+    [
+     33097,
+     null
+    ],
+    [
+     32812,
+     null
+    ],
+    [
+     33003,
+     null
+    ],
+    [
+     32832,
+     null
+    ],
+    [
+     32897,
+     null
+    ],
+    [
+     33140,
+     null
+    ],
+    [
+     32955,
+     null
+    ],
+    [
+     33085,
+     null
+    ],
+    [
+     33011,
+     null
+    ],
+    [
+     33138,
+     null
+    ],
+    [
+     33066,
+     null
+    ],
+    [
+     33057,
+     null
+    ],
+    [
+     32890,
+     null
+    ],
+    [
+     33137,
+     null
+    ],
+    [
+     33065,
+     null
+    ],
+    [
+     33142,
+     null
+    ],
+    [
+     32814,
+     0
+    ],
+    [
+     3891,
+     null
+    ],
+    [
+     3899,
+     null
+    ]
+   ],
+   "where": 27,
+   "proof": {
+    "move": 32814,
+    "lines": {
+     "3891": [
+      3899
+     ]
+    }
+   },
+   "notation": [
+    "P@c4",
+    "P@c3",
+    "P@d3",
+    "P@c5",
+    "P@f6",
+    "P@e3",
+    "P@e2",
+    "R@f1",
+    "P@c2",
+    "R@c1",
+    "P@b2",
+    "K@e6",
+    "B@d6",
+    "Q@a1",
+    "R@b1",
+    "P@e7",
+    "R@d8",
+    "N@f8",
+    "B@d7",
+    "P@c7",
+    "N@c6",
+    "N@b5",
+    "Q@c8",
+    "P@b7",
+    "N@b6",
+    "P@g7",
+    "K@g6→chess",
+    "Bd7-e8",
+    "Rd8xe8"
+   ],
+   "result": {
+    "winner": "B",
+    "reason": "checkmate",
+    "mode": "chess"
+   }
+  }
+ ]
+}

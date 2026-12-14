@@ -23,12 +23,14 @@ import { TutorialScreen } from './screens/TutorialScreen';
 import { t } from './i18n';
 
 type Page = 'home' | 'battle' | 'record' | 'settings' | 'admin' | 'live' | 'tutorial' | 'study';
-type Screen = { name: Page; exercise?: 'duel' | 'deadline' | 'puzzles' | 'tempo'; problem?: string|null } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
+type Screen = { name: Page; exercise?: 'duel' | 'deadline' | 'puzzles' | 'tempo' | 'branches' | 'initial'; problem?: string|null } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
 
 export function App({ resume }: { resume: LocalSession | null }) {
   const exercise = betaLink && !inviteCode && new URLSearchParams(location.search).get('challenge');
   const [screen, setScreen] = useState<Screen>(
     resume ? { name: 'game', tc: resume.tc, cpu: resume.cpu, seq: 0, resume, challenge: resume.challenge }
+      : exercise==='6' ? { name:'study', exercise:'initial' }
+      : exercise==='5' ? { name:'study', exercise:'branches', problem:new URLSearchParams(location.search).get('problem') }
       : exercise==='3' || exercise==='4' ? { name:'study', exercise:exercise==='3'?'puzzles':'tempo', problem:new URLSearchParams(location.search).get('problem') }
       : exercise==='1' || exercise==='2' ? { name:'study', exercise:exercise==='1' ? 'duel' : 'deadline' }
       : { name: betaLink ? 'battle' : 'home' },

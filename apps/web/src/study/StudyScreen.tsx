@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { type Edition, nextMode } from '@three-rules/engine';
+import { BETA1_ID, type Edition, nextMode } from '@three-rules/engine';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { PageHead } from '../components/PageHead';
 import { Board } from '../game/Board';
@@ -10,22 +10,26 @@ import type { Profiles } from '../profile';
 import { RulesScreen } from '../screens/RulesScreen';
 import { tree, type Example } from './read';
 import reference from './reference.json';
+import trialOne from './frontier-b1.json';
 import { MateScreen } from './MateScreen';
 import { DuelScreen } from './DuelScreen';
 import { DeadlineScreen } from './DeadlineScreen';
 
 const PuzzlesScreen = lazy(() => import('./PuzzlesScreen').then(m => ({default:m.PuzzlesScreen})));
 const TempoScreen = lazy(() => import('./TempoScreen').then(m => ({default:m.TempoScreen})));
+const InitialScreen = lazy(() => import('./InitialScreen').then(m => ({default:m.InitialScreen})));
 
 interface Props {
   profiles: Profiles;
-  exercise?: 'duel' | 'deadline' | 'puzzles' | 'tempo';
+  exercise?: 'duel' | 'deadline' | 'puzzles' | 'tempo' | 'branches' | 'initial';
   problem?: string|null;
   onBack: () => void;
 }
 type Pick = 'change' | 'keep';
-interface Pack { edition?: Edition; cases: Example[] }
-const packs: Pack[] = [{ cases: reference.cases }];
+interface Pack { name:string; edition?: Edition; cases: Example[] }
+const packs: Pack[] = [{name:'β1',edition:BETA1_ID,cases:trialOne.cases},{name:'v1.3',cases:reference.cases}];
+const stops = [2,3,5];
+type Guess = Pick | 'unknown';
 const empty = new Set<number>();
 const tc = TIME_CONTROLS[1]!.tc;
 const actions: Pick[] = ['change','keep'];
@@ -33,7 +37,12 @@ const name = (key: Pick) => key === 'change' ? t('今、変える') : t('温存�
 
 export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   const [group,setGroup] = useState(0);
-  const [index,setIndex] = useState(0);
+  const [index,setIndex] = useState(() => {
+    const n = Number(problem);
+    return exercise==='branches' && Number.isInteger(n) && n>=1 && n<=packs[0]!.cases.length ? n-1 : 0;
+  });
+  const [guesses,setGuesses] = useState<Record<number,Guess>>({});
+  const [seen,setSeen] = useState(0);
   const [pick,setPick] = useState<Pick|null>(null);
   const [choice,setChoice] = useState<Pick>('change');
   const [ply,setPly] = useState(0);
@@ -44,6 +53,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   const [deadline,setDeadline] = useState(exercise==='deadline');
   const [puzzles,setPuzzles] = useState(exercise==='puzzles');
   const [tempo,setTempo] = useState(exercise==='tempo');
+  const [initial,setInitial] = useState(exercise==='initial');
   const pack = packs[group]!;
   const sample = pack.cases[index]!;
   const data = useMemo(() => tree(sample, pack.edition), [sample,pack.edition]);
@@ -53,18 +63,29 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   const cursor = Math.min(ply,end);
   const frame = pick ? line[cursor]! : position;
   const last = frame.log.at(-1)!;
-  const version = pack.edition ? t('試験版') : 'v1.3';
+  const version = pack.name;
+  const otherPack = (group+1)%packs.length;
+  const guessName = (g: Guess) => g==='unknown' ? t('まだ不明') : name(g);
+  function go(n:number) {
+    setSeen(v=>Math.max(n,v));
+    setPly(n);
+  }
   function select(which: Pick) {
     setPick((p) => p ?? which);
     setChoice(which);
-    setPly((n) => pick && n === end ? data[which].length-1 : Math.min(n,data[which].length-1));
+    go(pick && ply === end ? data[which].length-1 : Math.min(ply,data[which].length-1));
   }
   function switchExample(i: number) {
     setIndex(i);
     setPick(null);
     setChoice('change');
     setPly(0);
+    setGuesses({});
+    setSeen(0);
   }
+  if (initial) return <Suspense fallback={<div className="page"><PageHead title={t('A50の一局')} onBack={()=>setInitial(false)} /></div>}>
+    <InitialScreen profiles={profiles} onBack={() => setInitial(false)} />
+  </Suspense>;
   if (puzzles) return <Suspense fallback={<div className="page"><PageHead title={t('実戦の3手詰め')} onBack={()=>setPuzzles(false)} /></div>}>
     <PuzzlesScreen profiles={profiles} onBack={() => setPuzzles(false)} problem={problem} />
   </Suspense>;
@@ -90,12 +111,13 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
         <button className="study-mate-link" onClick={() => setMate(true)}>{t('王を継ぐ3手詰め')}</button>
         <button className="study-due-link" onClick={() => setDeadline(true)}>{t('35手目の罠')}</button>
         <button className="study-tempo-link" onClick={() => setTempo(true)}>{t('切るか、待つか　18問')}</button>
+        <button className="study-tempo-link" onClick={() => setInitial(true)}>{t('初手からA50に挑む')}</button>
       </div>
       <div className="study-nav">
         <button aria-label={t('前の局面')} onClick={() => switchExample((index+pack.cases.length-1)%pack.cases.length)}>‹</button>
         <span>{version}　{index+1} / {pack.cases.length}</span>
-        {packs.length > 1 && <button onClick={() => { setGroup((group+1)%packs.length); switchExample(0); }}>
-          {pack.edition ? 'v1.3' : t('試験版')}
+        {packs.length > 1 && <button className="switch-study" onClick={() => { setGroup(otherPack); switchExample(0); }}>
+          {packs[otherPack]!.name}
         </button>}
         <button className="text-btn" onClick={() => setRules(true)}>{t('ルール')}</button>
         <button aria-label={t('次の局面')} onClick={() => switchExample((index+1)%pack.cases.length)}>›</button>
@@ -121,19 +143,35 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
       ) : <>
         <div className="study-stops">
           {[0,2,3,5,end].map((n,i) => (
-            <button key={i} aria-pressed={n===cursor} onClick={() => setPly(n)}>
+            <button key={i} aria-pressed={n===cursor} onClick={() => go(n)}>
               {i===0 ? t('直後') : i===4 ? t('終局') : t('{n}手', { n })}
             </button>
           ))}
         </div>
         <div className="study-steps">
-          <button disabled={!cursor} aria-label={t('1手戻る')} onClick={() => setPly(cursor-1)}>−</button>
+          <button disabled={!cursor} aria-label={t('1手戻る')} onClick={() => go(cursor-1)}>−</button>
           <input type="range" min={0} max={end} value={cursor} aria-label={t('分岐後の手数')}
-            onChange={(e) => setPly(e.target.valueAsNumber)} />
-          <button disabled={cursor===end} aria-label={t('1手進む')} onClick={() => setPly(cursor+1)}>＋</button>
+            onChange={(e) => go(e.target.valueAsNumber)} />
+          <button disabled={cursor===end} aria-label={t('1手進む')} onClick={() => go(cursor+1)}>＋</button>
         </div>
         <div className="study-notes">
           <p>{t('最初の選択　{pick}', { pick: name(pick) })}</p>
+          {stops.includes(cursor) && !frame.result && cursor>=seen && seen<Math.min(data.keep.length,data.change.length)-1 &&
+            <div className="study-guess">
+              <p>{t('両方を見比べて、今ならどちらを選ぶ？')}</p>
+              <div className="study-stops">
+                {(['change','keep','unknown'] as const).map(g=>
+                  <button key={g} aria-pressed={guesses[cursor]===g}
+                    onClick={()=>setGuesses(v=>({...v,[cursor]:g}))}>
+                    {g==='change' ? t('変更') : g==='keep' ? t('温存') : t('まだ不明')}
+                  </button>)}
+              </div>
+              <p className="hint">{t('任意のメモです。次の問題に移ると消えます。')}</p>
+            </div>}
+          {stops.some(n=>guesses[n]) && <p className="study-reading">
+            {stops.filter(n=>guesses[n]).map(n=>
+              <span key={n}>{t('{n}手後',{n})}　{guessName(guesses[n]!)}</span>)}
+          </p>}
           {frame.result && <>
             <p>{t('元のAIの選択　{pick}', { pick: name(sample.recordedChange ? 'change':'keep') })}</p>
             <p>{t('指し直して勝った選択　{pick}', { pick: name(sample.changeWon ? 'change':'keep') })}</p>

@@ -3,6 +3,7 @@ import type { TimeControl } from '@three-rules/protocol';
 
 /** この端末だけで指している途中の対局 */
 export interface LocalSession {
+  challenge?: import('./game/lab').Challenge;
   game: GameState;
   tc: TimeControl;
   /** 画面の手前に座る色 */

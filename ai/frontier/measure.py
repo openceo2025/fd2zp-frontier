@@ -9,6 +9,7 @@ import numpy as np
 import torch
 
 from .core import MODES, ROOT, RULES, State, lib, ptr, rules
+from .balance import GAP, point
 from .net import fast, load
 from .play import COLS, Runner
 from .space import NOW, describe, parse
@@ -109,6 +110,9 @@ def stats(x, r=None):
         d["first"].append(mean(p))
         d["err"].append(float(p.std() / math.sqrt(max(len(p), 1))) if len(p) else 0.5)
         d["by_start"].append(dict(plies=mean(y[:, C["plies"]]), draw=mean(y[:, C["result"]] == 0), phases=mean(y[:, C["phases"]]), finals=[mean(y[:, C["final"]] == k) for k in range(3)]))
+    if all(np.any(x[:, C["start"]] == m) for m in range(3)):
+        d["balance"] = point(d["first"])
+        d["played_balance"] = point(d["own"])
     return d
 
 
@@ -137,9 +141,8 @@ def score(s, base):
     avg = lambda k: sum(q[k] for q in b) / 3
     bad = sum(max(0, (p - 0.5) ** 2 - e * e) for p, e in zip(s["first"], s["err"])) / 3
     fair = max(0, 1 - math.sqrt(bad) / 0.25)
-    e2 = sum(e * e for e in s["err"]) / 3
-    gap = math.sqrt(max(0, (max(s["first"]) - min(s["first"])) ** 2 - 3.65 * e2))  # 局数が少ないせいで出る差は引く
-    even = max(0, 1 - gap / 0.25)
+    gap = point(s["first"])["gap"]
+    even = max(0, 1 - max(0, gap - GAP) / 0.12)
     parts = [min(1.2, s["choices"] / avg("choices")), min(1.2, s["tension"] / avg("tension"))]
     if "skill" in s:
         parts += [max(0, min(1.2, elo(s["skill"]) / (sum(elo(q["skill"]) for q in b) / 3)))] * 2

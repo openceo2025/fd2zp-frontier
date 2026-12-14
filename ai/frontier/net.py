@@ -74,15 +74,15 @@ def fuse(conv, bn):
     return f
 
 
-def fast(net):
-    """評価専用の写し（畳み込みと正規化を1つにまとめて半精度にする）"""
+def fast(net,half=True):
+    """評価専用の写し。GPUでは半精度、対人用のCPUでは単精度。"""
     n = copy.deepcopy(net).eval()
     for b in n.body:
         b.c1, b.n1 = fuse(b.c1, b.n1), nn.Identity()
         b.c2, b.n2 = fuse(b.c2, b.n2), nn.Identity()
     n.pc, n.pn = fuse(n.pc, n.pn), nn.Identity()
     n.vc, n.vn = fuse(n.vc, n.vn), nn.Identity()
-    n = n.half().to(memory_format=torch.channels_last)
+    n = (n.half() if half else n.float()).to(memory_format=torch.channels_last)
     for p in n.parameters():
         p.requires_grad_(False)
     return n

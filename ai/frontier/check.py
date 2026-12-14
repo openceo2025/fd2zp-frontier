@@ -14,6 +14,7 @@ import numpy as np
 import torch
 
 from .core import MODES, ROOT, RULES, guard
+from .balance import GAP, point
 from .fun import shape
 from .measure import C, DUEL, FINALS, OPEN, PAIRS, a_side, duels, play, rate, stats
 from .net import fast, load
@@ -57,13 +58,16 @@ def rank(e):
     """小さいほど目標に近い。ポイントの2乗で数え、今のルールから変えるところが1つ増えるごとに 0.5 を足す（同じくらいなら、覚えることの少ない案を選ぶ）"""
     s, n = e["s"], e["s"]["games"]
     v = sum(off(p, q, 0.5 - FIRST, 0.5 + FIRST) for p, q, *_ in e["first"]["normal"])
+    for i,(p,q,*_) in enumerate(e["first"]["normal"]):
+        for p2,q2,*_ in e["first"]["normal"][:i]:
+            v += off(p-p2, math.hypot(q,q2), -GAP, GAP)
     v += sum(off(p, (p * (1 - p) / n) ** 0.5, FINALS, 9) for p in s["finals"]) + sum(off(p, q, 0.5 - DUEL, 0.5 + DUEL) for p, q in s.get("duel", []))
     return 1e4 * v + 0.5 * len(e["text"])
 
 
 def short(r):
     """案を、命令に渡せる短い文字にする"""
-    return " ".join(f"{k}={r[k]:g}" for k in RULES if r[k] != NOW[k])
+    return " ".join(f"{k}={r[k]:g}" for k in RULES if r.get(k,RULES[k]) != NOW[k])
 
 
 def show(d):
@@ -71,6 +75,8 @@ def show(d):
         s, sh = e["s"], e["shape"]
         print("■", "、".join(e["text"]), f"\n  {short(e['rule'])}  目標からの遠さ {rank(e):.1f}")
         for k, v in e["first"].items():
+            bal=point([row[0] for row in v])
+            print(f"  {NAMES[k]}の開始間の得点率差 {100*bal['gap']:.2f}ポイント {'○' if bal['gap_ok'] else '×'}（点推定、上限3）")
             print(f"  先手の勝率 {NAMES[k]}: " + "  ".join(f"{MODES[m]}開始 {p:.1%}±{q:.1%}{mark(p, q, 0.5 - FIRST, 0.5 + FIRST)}（{a:.0%}〜{b:.0%}）" for m, (p, q, a, b) in enumerate(v)))
         n = s["games"]
         print("  決着するルール: " + "  ".join(f"{MODES[m]} {p:.1%}{mark(p, (p * (1 - p) / n) ** 0.5, FINALS, 1)}" for m, p in enumerate(s["finals"]))

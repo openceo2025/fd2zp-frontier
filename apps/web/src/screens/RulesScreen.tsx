@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { CHANGE_BY, KINDS, KING_AFTER, KOMI, MODES, REVERSI_ENTRY } from '@three-rules/engine';
+import { BETA, CHANGE_BY, KINDS, KING_AFTER, KOMI, MODES, REVERSI_ENTRY } from '@three-rules/engine';
 import { BOARD_ART } from '../art';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
@@ -14,7 +14,9 @@ const Symbol = ({ d }: { d: string }) => (
   </svg>
 );
 
-const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
+function cards(beta: boolean): { title: string; art: ReactNode; text: string[] }[] {
+  const entry = beta ? BETA.reversiPoints : REVERSI_ENTRY;
+  return [
   {
     title: t('盤は一つ'),
     art: (
@@ -41,8 +43,14 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
     art: <ChangeIcon className="symbol" />,
     text: [
       t('1人1回ずつ、どちらが先でも使えます。'),
-      t('最初のルールは、いつでも変えられます。変えずに終わってもかまいません。'),
-      t('2番目のルールは、{n}手目までに必ず変えます。変えるのは、まだ使っていない人です。', { n: CHANGE_BY }),
+      beta && BETA.firstFrom > 1
+        ? t('最初のルールは、{n}手目から変えられます。変えずに終わってもかまいません。', { n: BETA.firstFrom })
+        : t('最初のルールは、いつでも変えられます。変えずに終わってもかまいません。'),
+      beta ? t('2番目のルールは、変わってから{n}手目以降に、まだ使っていない人が変えられます。使わずに終わってもかまいません。', { n: BETA.secondFrom })
+        : t('2番目のルールは、{n}手目までに必ず変えます。変えるのは、まだ使っていない人です。', { n: CHANGE_BY }),
+      ...(beta && BETA.earlyFlip > 0
+        ? [t('その前でも、チェスや囲碁で相手の駒を取った手、リバーシで{n}枚以上返した手は変更できます。次のルールに入れる形が必要です。', { n: BETA.earlyFlip })]
+        : []),
       t('指す前にボタンを押すと、着手と同時に変わります。'),
       t('名前の下の矢印は、まだ使える印です。'),
     ],
@@ -86,7 +94,13 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
         <Disc color="B" kind="K" />
       </div>
     ),
-    text: [
+    text: beta ? [
+      BETA.natural
+        ? t('今のキングで始められないとき、白黒ともに{n}個以上の駒があれば、別の駒が王冠を継げます。', { n: BETA.chessMinimum })
+        : t('白黒ともに{n}個以上の駒が必要です。キングが消えたり隣り合ったりしたときは、盤上の別の駒が王冠を継ぎます。', { n: BETA.chessMinimum }),
+      t('王冠を譲った駒はポーンになります。位置と色はそのままです。変更前に両方のキングの位置を確認できます。'),
+      BETA.bothSafe ? t('両方のキングが安全で、勝負が続く配置だけを使います。') : t('変える人のキングが安全で、勝負が続く配置だけを使います。'),
+    ] : [
       t('盤の上に、白と黒のキングが1個ずつ必要です。'),
       t('すぐに自分のキングを取られる形や、その場で終わる形では変えられません。'),
     ],
@@ -95,7 +109,7 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
     title: t('リバーシに変えるには'),
     art: (
       <div className="art-kinds art-reversi" style={{ backgroundImage: `url("${BOARD_ART.reversi}")` }}>
-        {Array.from({ length: REVERSI_ENTRY }, (_, i) => (
+        {Array.from({ length: entry }, (_, i) => (
           <Fragment key={i}>
             <i />
             <Disc color="W" kind="P" />
@@ -105,7 +119,7 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
       </div>
     ),
     text: [
-      t('変える瞬間に、2人とも置ける場所が{n}つ以上あれば変えられます。', { n: REVERSI_ENTRY }),
+      t('変える瞬間に、2人とも置ける場所が{n}つ以上あれば変えられます。', { n: entry }),
       t('確かめるのは、この一度だけです。変わったあとに置ける場所がなくなったら、パスになります。'),
     ],
   },
@@ -135,14 +149,16 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
     art: <Symbol d="M22 8h7v84h-7zM33 14c16-9 27 7 49-2v42c-22 9-33-7-49 2z" />,
     text: [
       t('終局したときのルールで決まります。終局した後にルールは変えられません。'),
-      t('チェスはチェックメイト。囲碁は石と地の合計（白に{n}を足す）。リバーシは石の数です。', { n: KOMI }),
+      t('チェスはチェックメイト。囲碁は石と地の合計（白に{n}を足す）。リバーシは石の数です。', { n: beta ? BETA.komi : KOMI }),
     ],
   },
-];
+  ];
+}
 
-const DETAILS: string[] = [
-  t('2番目のルールの「{n}手目」は、そのルールに変わってから、2人の手を合わせて数えます。パスも1手です。', { n: CHANGE_BY }),
-  t('{n}手目に変えられない形なら、そのまま続けます。次の自分の手から、変えられる形になったら必ず変えます。', { n: CHANGE_BY }),
+const details = (beta: boolean) => [
+  t('2番目のルールの「{n}手目」は、そのルールに変わってから、2人の手を合わせて数えます。パスも1手です。', { n: beta ? BETA.secondFrom : CHANGE_BY }),
+  beta ? t('まず変える人、次に相手の順に王を探します。今の王を優先し、自陣の奥から各段で e、d、f、c、g、b、h、a の順に試し、最初の合法な組に決めます。組がなければ変えられません。')
+    : t('{n}手目に変えられない形なら、そのまま続けます。次の自分の手から、変えられる形になったら必ず変えます。', { n: CHANGE_BY }),
   t('囲碁に変わる瞬間、呼吸点のない石は白黒同時に取り除かれます。'),
   t('囲碁の終局では、盤の上の石をすべて生きていると数えます。'),
   t('リバーシに変わるとき、石が勝手に裏返ったり増えたりはしません。'),
@@ -153,14 +169,14 @@ const DETAILS: string[] = [
   t('取られた駒は二度と使えません。手元の駒は各色キング1・クイーン1・ルーク2・ビショップ2・ナイト2で、ポーンだけは無限です。'),
 ];
 
-export function RulesScreen({ onClose }: { onClose: () => void }) {
+export function RulesScreen({ onClose, beta = false }: { onClose: () => void; beta?: boolean }) {
   return (
     <div className="page rules">
-      <PageHead title={t('遊び方')} onBack={onClose} />
+      <PageHead title={beta ? t('試験版の遊び方') : t('遊び方')} onBack={onClose} />
       <HeroBoard />
 
       <ol className="cards">
-        {CARDS.map((c, i) => (
+        {cards(beta).map((c, i) => (
           <li key={c.title} className="panel card">
             <h2>
               <span className="diamond">
@@ -181,7 +197,7 @@ export function RulesScreen({ onClose }: { onClose: () => void }) {
       <details className="panel details">
         <summary>{t('細かい決まり')}</summary>
         <ul>
-          {DETAILS.map((d) => (
+          {details(beta).map((d) => (
             <li key={d}>{d}</li>
           ))}
         </ul>

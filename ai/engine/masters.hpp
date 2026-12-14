@@ -244,7 +244,8 @@ struct Kata {
   std::thread rd;
   Kata() {
     std::string k = home + "\\teachers\\katago\\";
-    ok = p.start(k + "cuda\\katago.exe", "analysis -config engine/katago.cfg -model teachers/katago/net9x9.bin.gz", home, home + "\\data\\katago.log", BELOW_NORMAL_PRIORITY_CLASS);
+    ok = p.start(k + "cuda\\katago.exe", "analysis -config engine/katago.cfg -model teachers/katago/net9x9.bin.gz", home,
+                 home + "\\data\\katago-" + std::to_string(GetCurrentProcessId()) + ".log", BELOW_NORMAL_PRIORITY_CLASS);
     if (ok) rd = std::thread([this] { read(); });
   }
   static const char* skip(const char* t, const char* key) {

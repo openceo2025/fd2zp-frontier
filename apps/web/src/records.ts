@@ -17,14 +17,15 @@ export function loadRecords(): GameRecord[] {
 }
 
 /** 終局したら一度だけ、この端末に記録する */
-export function useSaveRecord(state: GameState, players: Record<Color, Profile>, me: Color) {
+export function useSaveRecord(state: GameState, players: Record<Color, Profile>, me: Color, enabled = true) {
   const done = useRef(state.result !== null);
   useEffect(() => {
-    if (!state.result || done.current) return;
+    if (!enabled || !state.result || done.current) return;
     done.current = true;
     if (state.log.length === 0) return;
     const record: GameRecord = {
       at: Date.now(),
+      ...(state.edition && { edition: state.edition }),
       modes: state.modes,
       turns: state.log.map((e) => (e.change ? { move: e.move, change: e.change.to } : { move: e.move })),
       me,
@@ -36,7 +37,7 @@ export function useSaveRecord(state: GameState, players: Record<Color, Profile>,
     } catch {
       // 保存できない環境では記録が残らないだけ
     }
-  }, [state, players]);
+  }, [state, players, enabled]);
 }
 
 export const outcomeOf = (r: GameRecord): Outcome => (!r.result.winner ? 'draw' : r.result.winner === r.me ? 'win' : 'loss');
@@ -49,7 +50,7 @@ export function winRate(t: Record<Outcome, number>): string {
 
 /** 初手から順の全局面。今のルールでは指せない手があれば、その手前まで */
 export function replay(r: GameRecord): GameState[] {
-  const states = [newGame(r.modes[0]!)];
+  const states = [newGame(r.modes[0]!, r.edition)];
   try {
     for (const t of r.turns) {
       const s = applyMove(states.at(-1)!, t.move);

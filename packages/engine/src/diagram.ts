@@ -6,6 +6,7 @@ import { countOnBoard, emptyBoard, opposite, sq } from './board';
 import { FIRST_COLOR, INITIAL_RESERVE, initModeState } from './game';
 
 export interface DiagramOptions {
+  edition?: GameState['edition'];
   mode: Mode;
   turn: Color;
   /** 使用済みモードの順序（最後が現在モード）。省略時は [mode]。 */
@@ -44,6 +45,7 @@ export function fromDiagram(rows: readonly string[], o: DiagramOptions): GameSta
   const first = o.first ?? FIRST_COLOR[modes[0]!];
   const changedBy = o.changedBy ?? [opposite(first), first];
   const state: GameState = {
+    ...(o.edition && { edition: o.edition }),
     board,
     nextId,
     first,

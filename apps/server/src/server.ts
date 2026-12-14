@@ -2,8 +2,8 @@
 
 import { randomBytes, randomInt } from 'node:crypto';
 import { type IncomingMessage, type Server, type ServerResponse, createServer } from 'node:http';
-import type { Color, Mode } from '@three-rules/engine';
-import { MODES, opposite } from '@three-rules/engine';
+import type { Color, Edition, Mode } from '@three-rules/engine';
+import { BETA_ID, MODES, opposite } from '@three-rules/engine';
 import type {
   AdminOp,
   ClientMessage,
@@ -19,7 +19,7 @@ import type {
 import { DRAW_EVERY, PLACEMENT_GAMES, PROTOCOL_VERSION, TIME_CONTROLS, isKey, parseClientMessage } from '@three-rules/protocol';
 import { type WebSocket, WebSocketServer } from 'ws';
 import { type KeySource, googleVerifier } from './google';
-import { Room } from './room';
+import { type BetaTiming, Room } from './room';
 import { PAIR_RATED_PER_DAY, Store } from './store';
 
 export interface Options {
@@ -80,6 +80,7 @@ interface Seat {
   saidAt: number;
 }
 interface Table {
+  studyAt?: number;
   code: string;
   room: Room;
   rated: boolean;
@@ -96,6 +97,8 @@ interface Table {
 }
 /** サーバーを更新するあいだ預けておく対局 */
 interface SavedTable {
+  edition?: Edition;
+  timing?: BetaTiming;
   /** 保存したときの版。ルールが変わった対局は続けない */
   v: number;
   code: string;
@@ -109,6 +112,7 @@ interface SavedTable {
   players: Record<Color, number | null>;
 }
 interface Seek {
+  edition?: Edition;
   time: number;
   /** 探し始めた時刻 */
   since: number;
@@ -162,6 +166,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   const errorsFrom = new Map<string, number>();
   /** 持ち時間ごとの、相手を待っている人の数 */
   let waiting = TIME_CONTROLS.map(() => 0);
+  let betaWaiting = TIME_CONTROLS.map(() => 0);
   const now = () => performance.now();
   const google = opts.googleClientId ? googleVerifier(opts.googleClientId, opts.googleKeys) : null;
   /** 先に来ていた人の席 */
@@ -197,7 +202,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     const players = { W: t.seats.W?.profile ?? null, B: t.seats.B?.profile ?? null };
     const choose = t.chooseBy === null ? null : Math.max(0, t.chooseBy - now());
     const clocks = t.room.clocksAt(now());
-    return { code: t.code, start, tc, turns, running, choose, ended, players, rated: t.rated, clocks, peer: peerOf(t, color) };
+    return { code: t.code, edition: t.room.state.edition, start, tc, turns, running, choose, ended, players, rated: t.rated, clocks, peer: peerOf(t, color) };
   }
 
   function newTable(room: Room, rated: boolean, seek: boolean, code = ''): Table {
@@ -260,6 +265,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   function fits(a: [Conn, Seek], b: [Conn, Seek], at: number): boolean {
     const [ca, sa] = a;
     const [cb, sb] = b;
+    if (sa.edition !== sb.edition) return false;
     if (sa.time !== sb.time || ca.missed >= 2 || cb.missed >= 2 || ca.player === cb.player) return false;
     const longest = at - Math.min(sa.since, sb.since);
     if (sa.rating === null && sb.rating === null) return true;
@@ -284,14 +290,15 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
 
   /** 先に待っていた first と、あとから来た second で対局を始める */
   function pair(first: Conn, second: Conn, time: number) {
+    const edition = seeks.get(first)?.edition;
     seeks.delete(first);
     seeks.delete(second);
     // 同じ所からの対局と、同じ2人の続けての対局では、レーティングを動かさない（自分どうしで上げられないように）
-    const rated =
+    const rated = !edition &&
       store.members(first.player, second.player) &&
       first.ip !== second.ip &&
       store.pairRated(first.player, second.player) < PAIR_RATED_PER_DAY;
-    const table = newTable(new Room('chess', TIME_CONTROLS[time]!.tc), rated, true);
+    const table = newTable(new Room('chess', TIME_CONTROLS[time]!.tc, [], undefined, edition), rated, true);
     const seat = toss();
     sit(table, seat, first.player);
     sit(table, opposite(seat), second.player);
@@ -311,12 +318,12 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   }
 
   /** 最初のルールが決まった。先手の色はルールで決まるので、席を合わせて始める */
-  function choose(t: Table, start: Mode) {
+  function choose(t: Table, start: Mode, automatic = false) {
     t.chooseBy = null;
-    t.room = new Room(start, t.room.tc);
+    t.room = new Room(start, t.room.tc, [], undefined, t.room.state.edition);
     const { W, B } = t.seats;
     if (t.room.state.first === 'B') t.seats = { W: B, B: W };
-    t.room.begin(now());
+    t.room.begin(now(), automatic);
     announce(t);
   }
 
@@ -325,7 +332,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     clearTimeout(t.timer);
     const { room, seats } = t;
     if (t.chooseBy !== null) {
-      t.timer = setTimeout(() => choose(t, MODES[randomInt(MODES.length)]!), t.chooseBy - now());
+      t.timer = setTimeout(() => choose(t, MODES[randomInt(MODES.length)]!, true), t.chooseBy - now());
       return;
     }
     if (!room.running) return;
@@ -353,8 +360,13 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     // どちらかが一度も指さずに終わった対局は、残さない
     if (room.turns.length >= 2) {
       const players = { W: W.profile, B: B.profile };
-      const game = { modes: room.state.modes, turns: room.turns, players, result: room.state.result! };
-      store.finish({ W: W.player, B: B.player }, game, t.rated);
+      const game = { edition: room.state.edition, modes: room.state.modes, turns: room.turns, players, result: room.state.result! };
+      const timing = room.timing(t.idleSince);
+      const at = store.finish({ W: W.player, B: B.player }, game, t.rated,
+        timing && { ...timing, tc: room.tc, seek: t.seek, abandoned: !!t.abandoned });
+      if (timing) t.studyAt = at;
+    } else if (room.state.edition) {
+      store.shortBeta(room.state.edition, room.start, t.abandoned ? 'abandoned' : room.state.result!.reason);
     }
     // 相手探しの対局で、接続を切ったまま戻らない人と、すぐに投了した人を数える
     const quitter =
@@ -362,7 +374,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     if (t.seek && quitter && seats[quitter]!.player) store.strike(seats[quitter]!.player);
     lastRival.set(W.player, B.player).set(B.player, W.player);
     for (const { conn, player } of [W, B]) {
-      send(conn, { t: 'end', ended: room.ended, clocks: { ...room.clocks }, me: store.account(player) });
+      send(conn, { t: 'end', ended: room.ended, clocks: { ...room.clocks }, me: store.account(player), studyAt: t.studyAt });
     }
     for (const w of t.watchers) send(w, { t: 'end', ended: room.ended, clocks: { ...room.clocks }, me: null });
   }
@@ -401,6 +413,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
       me: store.account(player),
       game: t && color ? { color, snap: snapshot(t, color) } : null,
       waiting,
+      betaWaiting,
       google: opts.googleClientId ?? null,
     });
     if (!t || !color) return;
@@ -415,6 +428,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
       .filter((t) => t.seek && t.room.running && t.seats.W && t.seats.B)
       .map((t) => ({
         code: t.code,
+        edition: t.room.state.edition,
         players: { W: t.seats.W!.profile, B: t.seats.B!.profile },
         rated: t.rated,
         tc: t.room.tc,
@@ -475,6 +489,10 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     switch (m.t) {
       case 'hello':
         return hello(c, m);
+      case 'betaReply': {
+        const ok = !!t && !!color && t.room.over && t.studyAt === m.at && store.saveBetaReply(c.player, m.at, color, m.reply);
+        return send(c, { t: 'betaSaved', at: m.at, ok });
+      }
       case 'profile':
         return store.setFace(c.player, m.face);
       case 'name': {
@@ -529,18 +547,20 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
         const left = store.waitLeft(c.player);
         if (left > 0) return send(c, { t: 'penalty', left });
         const { games } = store.profile(c.player);
-        seeks.set(c, { time: m.time, since: now(), rating: store.rating(c.player), placing: games < PLACEMENT_GAMES });
+        seeks.set(c, { time: m.time, edition: m.edition, since: now(), rating: store.rating(c.player), placing: games < PLACEMENT_GAMES });
         return matchmake();
       }
       case 'create': {
         if (!stand(c)) return;
-        const table = newTable(new Room('chess', TIME_CONTROLS[m.time]!.tc), false, false);
+        const table = newTable(new Room('chess', TIME_CONTROLS[m.time]!.tc, [], undefined, m.edition), false, false);
         sit(table, toss(), c.player);
         return begin(table);
       }
       case 'join': {
         const table = tables.get(m.code);
         if (table && table === t) return;
+        if (table && !table.seek && table.room.state.edition !== m.edition)
+          return send(c, { t: 'error', code: 'room', message: '友だちと同じルールの版を選んでください' });
         const seat = table && !table.seek && COLORS.find((x) => !table.seats[x]);
         if (!seat || table.room.over) {
           const message = table ? 'その対局はもう2人そろっています' : 'その合言葉の対局は見つかりません';
@@ -601,7 +621,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
         if (!t.room.over || !rival?.player) return;
         me.again = true;
         if (!rival.again) return tellPeer(t, opposite(color));
-        t.room = new Room('chess', t.room.tc);
+        t.room = new Room('chess', t.room.tc, [], undefined, t.room.state.edition);
+        delete t.studyAt;
         t.abandoned = null;
         for (const w of t.watchers) w.watching = null;
         t.watchers.clear();
@@ -682,7 +703,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     // サーバー内（nginxを通らない）からの確認にだけ、使用量も返す
     const usage = req.headers['x-real-ip'] === undefined ? { cpu: process.cpuUsage(), rss: process.memoryUsage().rss } : {};
     res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
-    res.end(JSON.stringify({ ok: true, connections: conns.size, playing, seeking: seeks.size, ...usage }));
+    res.end(JSON.stringify({ ok: true, connections: conns.size, playing, seeking: seeks.size,
+      protocol: PROTOCOL_VERSION, trial: BETA_ID, ...usage }));
   });
   // 1手は数百バイトなので圧縮しない（圧縮は遅延とメモリを増やすだけ）
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4096, perMessageDeflate: false });
@@ -742,10 +764,13 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     beats++;
     // 待つほど、組める相手を広げる
     matchmake();
-    const count = TIME_CONTROLS.map((_, i) => [...seeks.values()].filter((s) => s.time === i).length);
-    if (String(count) !== String(waiting)) {
+    const counts = (edition?: Edition) => TIME_CONTROLS.map((_, i) =>
+      [...seeks.values()].filter((s) => s.time === i && s.edition === edition).length);
+    const count = counts(), beta = counts(BETA_ID);
+    if (String(count) !== String(waiting) || String(beta) !== String(betaWaiting)) {
       waiting = count;
-      for (const c of online.values()) if (!seated.has(c.player)) send(c, { t: 'waiting', waiting });
+      betaWaiting = beta;
+      for (const c of online.values()) if (!seated.has(c.player)) send(c, { t: 'waiting', waiting, betaWaiting });
     }
     for (const c of conns) {
       c.budget = MESSAGES_PER_PING;
@@ -766,10 +791,11 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   const forget = setInterval(() => errorsFrom.clear(), 3_600_000);
 
   for (const s of store.takeTables() as SavedTable[]) {
-    if (s.v !== PROTOCOL_VERSION) continue;
+    if (s.v !== PROTOCOL_VERSION && !(s.v === 7 && !s.edition)) continue;
+    if (s.edition && (s.edition !== BETA_ID || s.rated)) continue;
     let room;
     try {
-      room = new Room(s.start, s.tc, s.turns, s.clocks);
+      room = new Room(s.start, s.tc, s.turns, s.clocks, s.edition, s.timing);
     } catch (e) {
       // 壊れていて、続けられない対局
       console.error(e);
@@ -794,7 +820,9 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
         open.map(({ code, room, rated, seek, seats }): SavedTable => {
           const { start, tc, turns, running } = room;
           const players = { W: seats.W?.player ?? null, B: seats.B?.player ?? null };
-          return { v: PROTOCOL_VERSION, code, start, tc, turns, clocks: room.clocksAt(now()), running, rated, seek, players };
+          const at = now();
+          return { v: PROTOCOL_VERSION, code, start, edition: room.state.edition, timing: room.timing(at),
+            tc, turns, clocks: room.clocksAt(at), running, rated, seek, players };
         }),
       );
       store.close();

@@ -13,3 +13,5 @@ export { goArea, zeroLibertyStones } from './go';
 export { reversiFlips } from './reversi';
 export * from './game';
 export * from './diagram';
+export * from './crown';
+export * from './edition';

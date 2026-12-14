@@ -12,11 +12,7 @@ def build():
     out = ROOT / "engine" / f"engine-{h}.dll"  # 中身ごとに別の名前にして、動いている学習のじゃまをしない
     if out.exists():
         return out
-    for p in (ROOT / "engine").glob("engine*.*"):
-        try:
-            p.unlink()
-        except OSError:
-            pass  # ほかで使用中
+    # 別の試験が使っているDLLや、旧ルールの再現に必要な版を消さない。
     bat = VS / "Auxiliary" / "Build" / "vcvars64.bat"
     cmd = (f'"{bat}" >nul && cl /nologo /std:c++20 /O2 /Ob3 /fp:fast /EHsc /MD /utf-8 /arch:AVX2 /wd4200 '
            f'/LD "{src}" /Fe:"{out}" /Fo:"{out.with_suffix(".obj")}"')

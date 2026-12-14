@@ -1,14 +1,14 @@
 // オンライン対戦の通信形式。サーバーとブラウザの両方が使う。
 // 1手 = 「着手 + 任意のルールチェンジ」を1メッセージで送る。両端が同じルールエンジンで再生するので盤面は送らない。
 
-import type { Color, GameResult, Mode, Move } from '@three-rules/engine';
-import { KINDS, MODES } from '@three-rules/engine';
+import type { Color, Edition, GameResult, Mode, Move } from '@three-rules/engine';
+import { BETA_ID, KINDS, MODES } from '@three-rules/engine';
 
 export * from './name';
 export * from './tier';
 
 /** 通信形式かルールを変えたら増やす。古い画面を開いている人には、読み込み直してもらう */
-export const PROTOCOL_VERSION = 7;
+export const PROTOCOL_VERSION = 8;
 
 /** 持ち時間（ミリ秒） */
 export interface TimeControl {
@@ -69,6 +69,7 @@ export type Clocks = Record<Color, number>;
 
 /** 終わった対局 */
 export interface GameRecord {
+  edition?: Edition;
   /** 終局した時刻（ミリ秒） */
   at: number;
   modes: Mode[];
@@ -83,6 +84,7 @@ export type Outcome = 'win' | 'loss' | 'draw';
 export type Tally = Record<Mode, Record<Outcome, number>>;
 
 export interface Snapshot {
+  edition?: Edition;
   code: string;
   start: Mode;
   tc: TimeControl;
@@ -144,6 +146,7 @@ export interface RankRow {
 
 /** 観戦できる対局 */
 export interface LiveGame {
+  edition?: Edition;
   code: string;
   players: Record<Color, Profile>;
   rated: boolean;
@@ -184,6 +187,19 @@ export type AdminOp =
   | { op: 'ban'; id: number; on: boolean }
   | { op: 'done'; kind: 'report' | 'inquiry'; id: number };
 
+/** 任意の振り返り。未回答は null、最後まで決まらなかった場合は settled=0。 */
+export interface BetaReply {
+  settled: number | null;
+  prediction?: Color | 'draw';
+  /** 最後のルールを迎えた時に劣勢と感じていたか。判断不能と無回答は null。 */
+  behind: boolean | null;
+  enjoyed: number | null;
+  options: number | null;
+  specialty: Mode | 'mixed' | 'new' | null;
+  /** understood は気付いた手数。0 は直後、6 は6手以降、-1 は最後まで不明。 */
+  changes: { ply: number; surprise: number | null; clear: number | null; understood?: number | null }[];
+}
+
 export type ClientMessage =
   /** つないだら最初に送る。アバターは、この端末で選んであるときだけ付ける */
   | { t: 'hello'; v: number; key: string; face?: string }
@@ -193,10 +209,11 @@ export type ClientMessage =
   /** Googleでログインする。credential は Google が出した ID トークン */
   | { t: 'google'; credential: string }
   /** 相手を自動で探す。time は TIME_CONTROLS の番号 */
-  | { t: 'seek'; time: number }
+  | { t: 'seek'; time: number; edition?: Edition }
   /** 合言葉の対局を作る */
-  | { t: 'create'; time: number }
-  | { t: 'join'; code: string }
+  | { t: 'create'; time: number; edition?: Edition }
+  | { t: 'join'; code: string; edition?: Edition }
+  | { t: 'betaReply'; at: number; reply: BetaReply }
   /** 先手が最初のルールを選ぶ */
   | { t: 'choose'; start: Mode }
   /** 待つのをやめる。または、終わった対局から離れる */
@@ -229,19 +246,20 @@ export type ClientMessage =
 export type ServerMessage =
   /** waiting は持ち時間ごとの、相手を待っている人の数 */
   /** google はログインに使う Google のクライアントID。ログインを用意していなければ null */
-  | { t: 'welcome'; me: Account; game: { color: Color; snap: Snapshot } | null; waiting: number[]; google: string | null }
+  | { t: 'welcome'; me: Account; game: { color: Color; snap: Snapshot } | null; waiting: number[]; betaWaiting?: number[]; google: string | null }
   /** 自分のアカウントが変わった */
   | { t: 'account'; me: Account }
   /** アカウント名の申し込みの結果。だめなら理由 */
   | { t: 'named'; error: string | null }
   /** この端末が、Googleで前に登録したアカウントに切り替わった。つなぎ直すと、そのアカウントで入る */
   | { t: 'switched' }
-  | { t: 'waiting'; waiting: number[] }
+  | { t: 'waiting'; waiting: number[]; betaWaiting?: number[] }
   | { t: 'match'; color: Color; snap: Snapshot }
   /** n は何手目か（0始まり）。clocks は加算後の残り時間 */
   | ({ t: 'turn'; n: number; clocks: Clocks } & Turn)
   /** 対局が終わった。me は更新後の自分（観戦では null） */
-  | { t: 'end'; ended: Snapshot['ended']; clocks: Clocks; me: Account | null }
+  | { t: 'end'; ended: Snapshot['ended']; clocks: Clocks; me: Account | null; studyAt?: number }
+  | { t: 'betaSaved'; at: number; ok: boolean }
   /** 相手が決まった言葉を送った */
   | { t: 'said'; color: Color; phrase: number }
   /** 途中で抜けた対局が続いたので、left ミリ秒のあいだ相手を探せない */
@@ -298,6 +316,8 @@ export function parseClientMessage(text: string): ClientMessage | null {
     return null;
   }
   if (!isObj(v)) return null;
+  if (v.edition !== undefined && v.edition !== BETA_ID) return null;
+  const version = v.edition === BETA_ID ? { edition: BETA_ID } as const : {};
   switch (v.t) {
     case 'hello': {
       if (!isCount(v.v, 1e6) || !isKey(v.key)) return null;
@@ -311,11 +331,33 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return isText(v.credential, 4000) ? { t: 'google', credential: v.credential } : null;
     case 'seek':
     case 'create':
-      return isCount(v.time, TIME_CONTROLS.length) ? { t: v.t, time: v.time } : null;
+      return isCount(v.time, TIME_CONTROLS.length) ? { t: v.t, time: v.time, ...version } : null;
     case 'choose':
       return isMode(v.start) ? { t: 'choose', start: v.start } : null;
     case 'join':
-      return isText(v.code, 12) ? { t: 'join', code: v.code.toUpperCase() } : null;
+      return isText(v.code, 12) ? { t: 'join', code: v.code.toUpperCase(), ...version } : null;
+    case 'betaReply': {
+      if (!isCount(v.at, Number.MAX_SAFE_INTEGER) || !isObj(v.reply)) return null;
+      const { settled, prediction, behind, enjoyed, options, specialty, changes } = v.reply;
+      if (behind !== null && typeof behind !== 'boolean') return null;
+      const rating = (x: unknown): x is number | null => x === null || (isCount(x, 6) && x > 0);
+      if (settled !== null && !isCount(settled, 1e5)) return null;
+      if (prediction !== undefined && (!settled || (prediction !== 'W' && prediction !== 'B' && prediction !== 'draw'))) return null;
+      if (!rating(enjoyed) || !rating(options)) return null;
+      if (specialty !== null && specialty !== 'new' && specialty !== 'mixed' && !isMode(specialty)) return null;
+      if (!Array.isArray(changes) || changes.length > 2) return null;
+      const turns: BetaReply['changes'] = [];
+      for (const entry of changes) {
+        if (!isObj(entry) || !isCount(entry.ply, 1e5) || entry.ply < 1 || !rating(entry.surprise) || !rating(entry.clear)) return null;
+        if (turns.some((c) => c.ply === entry.ply)) return null;
+        const u = entry.understood;
+        if (u != null && u !== -1 && !isCount(u, 7)) return null;
+        turns.push({ ply: entry.ply, surprise: entry.surprise, clear: entry.clear, ...(u != null && { understood: u }) });
+      }
+      if (settled === null && behind === null && enjoyed === null && options === null && specialty === null &&
+        !turns.some((v) => v.surprise !== null || v.clear !== null || v.understood != null)) return null;
+      return { t: 'betaReply', at: v.at, reply: { settled, behind, enjoyed, options, specialty, changes: turns, ...(prediction && { prediction }) } };
+    }
     case 'turn': {
       const move = parseMove(v.move);
       if (!move || !isCount(v.n, 1e5) || (v.change !== undefined && !isMode(v.change))) return null;

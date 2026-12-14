@@ -1,22 +1,28 @@
 """公式エンジン（packages/engine）にでたらめな対局をさせ、C++ 版で再現して、合法手・盤面・結果が同じか確かめる。
 
   python tests/compare.py 1500      1500局ぶん
+  python tests/compare.py 1500 --beta     試験版を同じ方法で照合
 """
 import json, pathlib, subprocess, sys
 
 AI = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(AI))
 from frontier.core import *
-from frontier.space import NOW
+from frontier.edition import game_rules
 
-(AI / "data").mkdir(exist_ok=True)
-for c in ("npx rolldown packages/engine/src/index.ts --format esm -o ai/data/engine.mjs", f"node ai/tests/compare.mjs {sys.argv[1] if len(sys.argv) > 1 else 1500} ai/data/compare.json"):
-    subprocess.run(c, shell=True, check=True, cwd=AI.parent, stdout=subprocess.DEVNULL)
-games = json.load(open(AI / "data" / "compare.json"))
+count = next((int(a) for a in sys.argv[1:] if a.isdigit()),1500)
+beta = "--beta" in sys.argv
+cmd = ["node", "ai/tests/compare.mjs", str(count), "-"] + (["--beta"] if beta else [])
+worker = subprocess.Popen(cmd,cwd=AI.parent,stdout=subprocess.PIPE,encoding="utf-8")
+version = json.loads(worker.stdout.readline())
+rule = game_rules(version)
+assert bool(version)==beta
+print(version or "v1.3",flush=True)
+games = (json.loads(line) for line in worker.stdout)
 n = ends = 0
 by = {}
 for gi, g in enumerate(games):
-    s = State(g["start"], rules(**NOW))
+    s = State(g["start"], rules(**rule))
     for si, st in enumerate(g["steps"]):
         i = s.info()
         assert s.board() == st[0], (gi, si, "盤面", s.board(), st[0])
@@ -38,4 +44,5 @@ for gi, g in enumerate(games):
             assert abs(s.score() - (sc["W"] - sc["B"])) < 1e-3, (gi, "点数", s.score(), sc)
         by[why] = by.get(why, 0) + 1
         ends += 1
-print(f"{len(games)}局 {n}局面 すべて一致。終局{ends}局 {by}")
+assert worker.wait()==0 and gi+1==count
+print(f"{count}局 {n}局面 すべて一致。終局{ends}局 {by}")

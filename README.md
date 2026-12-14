@@ -4,6 +4,13 @@
 
 基準仕様：[ルールブック v1.3](docs/RULEBOOK.md)（2026-12-14）
 
+## 開発中の試験対局
+
+- [試験版で遊ぶ](https://play.mind-atlas.org/?beta=1) · [遊び方とネットβの検証](docs/FRONTIER_BETA.md)
+- [v1.3 の独立検証](docs/FRONTIER_REVIEW.md) · [測定の定義と合格条件](docs/FRONTIER_EXPERIMENT.md) · [得られた棋譜と結果](docs/FRONTIER_FINDINGS.md)
+
+通常版と同じサイトで試験版を選べる。先手は勝ち1、引分0.5、負け0で測り、各開始47〜53%かつ開始間の最高と最低の差3ポイント以内が目標。試験版は選抜の途中でも体験できる。ネット対局はレーティング対象外。正式リリースには別の独自ドメインを使う予定。
+
 ## リリース方針
 
 1. **Steam と Web** で最初にリリース
@@ -37,6 +44,8 @@ images/           ChatGPTで生成したデザイン参考画像17枚
 npm install
 npm run dev        # http://localhost:5180 で起動
 npm run dev:server # 対局サーバー（オンライン対戦を試すとき、いっしょに動かす）
+npm run beta       # このPCだけで試験版と対局サーバーを起動。ローカルの学習済みAIにも挑戦できる
+npm run test:beta  # Chromiumで王の継承、詰め問題、招待、感想などを検査
 npm test           # ルールエンジン、対局サーバー、CPUのテスト
 npm run typecheck
 npm run build      # apps/web/dist に出力
@@ -46,6 +55,8 @@ python apps/web/scripts/art.py  # 盤・駒・背景の絵を作り直す（nump
 ## 公開
 
 Git Bash で `bash deploy/deploy.sh` を実行する。テスト、ビルド、送信、切り替えまで行い、動かなければ前の版に戻る。対局中の人は、つなぎ直して続きから指せる。
+
+試遊先の更新は区切りのコミットで行う。直前のDBは `/var/backups/frontier/pre-deploy.db` に検算後に保存し、次の更新か1週間後の定時バックアップで入れ替える。従来のビルドを全て残すときは `KEEP_PRIOR=1 bash deploy/deploy.sh`。反映後に `node ops/check-play.mjs` で配信版、対局サーバー、ゲスト接続、スマホ幅の試験対局を確認する。
 
 - 通信の形式かルールを変えたら、`packages/protocol/src/index.ts` の `PROTOCOL_VERSION` を上げる。古い画面を開いたままの人に、読み込み直しを案内するため。
 - 同時に接続できるのは300人まで（`deploy/frontier.service`）。対局サーバーは1,000人でも1コアの4分の1しか使わない（2026-12-04、VPSで測定）が、nginx の `worker_connections` が768で、ほかのサイトの分を残している。増やすときは、先に nginx の上限を上げる。

@@ -15,7 +15,7 @@ import torch.nn.functional as F
 
 from .core import MAXL, MODES, NGL, NPL, NTGT, ROOT, guard, lib, ptr, rules
 from .net import Net, fast, load, save
-from .play import Runner
+from .play import Duty, Runner
 from .space import training_rules
 
 DIR = ROOT / "models"
@@ -109,6 +109,7 @@ class Trainer:
         self.opt = torch.optim.AdamW([dict(params=decay, weight_decay=0.02), dict(params=rest, weight_decay=0)], lr=1e-3, fused=True)
         self.data = Batches(own, book, batch, share)
         self.steps = 0
+        self.duty = Duty()
 
     def train(self, steps, lr, recent=0):
         for g in self.opt.param_groups:
@@ -117,6 +118,7 @@ class Trainer:
         log = []
         pe, pn = list(self.ema.parameters()), list(self.net.parameters())
         for b in self.data.run(steps, recent):
+            self.duty.pace()
             with torch.autocast("cuda", torch.bfloat16):
                 l, parts = losses(self.net, b)
             self.opt.zero_grad(set_to_none=True)

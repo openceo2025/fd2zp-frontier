@@ -8,6 +8,8 @@
     "apps/*"
   ],
   "scripts": {
+    "beta": "node ops/play-beta.mjs",
+    "test:beta": "node ops/test-beta.mjs",
     "dev": "npm run dev -w @three-rules/web",
     "build": "npm run build -w @three-rules/web",
     "test": "npm run test --workspaces --if-present",
@@ -15,6 +17,7 @@
     "dev:server": "npm run start -w @three-rules/server"
   },
   "devDependencies": {
+    "playwright-core": "1.59.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }

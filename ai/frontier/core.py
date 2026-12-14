@@ -10,7 +10,7 @@ import numpy as np
 from .build import build
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NPL, NGL, NPOL, MAXL, NREC, NRULE, NTGT = 24, 64, 79 * 64 + 5, 448, 40, 20, 7
+NPL, NGL, NPOL, MAXL, NREC, NRULE, NTGT = 24, 64, 79 * 64 + 5, 448, 40, 24, 7
 PASS, KEEP, TO = 0xC000, 0xC001, 0xC002
 CHESS, GO, REV = 0, 1, 2
 MODES = ["チェス", "囲碁", "リバーシ"]
@@ -18,7 +18,8 @@ REASONS = ["", "kingCapture", "checkmate", "stalemate", "threefold", "fiftyMove"
 
 # ルールの項目（engine/rules.hpp の enum と同じ順）。値は v1.0 のルール。今のルールは space.py の NOW
 RULES = dict(komi=7.5, komi_to=0, hold1=0, hold2=0, limit1=0, limit2=0, right1=0, right2=1, changes=2,
-             again=0, kingp=8, nocheck=0, cdraw=0, revkomi=0, safe=0, order=0, kpass=0, free2=0, kingback=0)
+             again=0, kingp=8, nocheck=0, cdraw=0, revkomi=0, safe=0, order=0, kpass=0, free2=0, kingback=0, crown=0,
+             spark=0, heirs=0)
 _KEYS = list(RULES)
 
 
@@ -39,11 +40,26 @@ P = C.c_void_p
 for name, res, args in [
     ("fr_new", P, [C.c_int, C.c_int, C.c_int, C.c_uint64]), ("fr_free", None, [P]), ("fr_cfg", None, [P, P]),
     ("fr_jobs", None, [P, C.c_int, P, P, P, P, C.c_int]), ("fr_reset", None, [P]),
+    ("fr_research", None, [P, C.c_uint64]),
+    ("fr_strategy", None, [P, C.c_int]),
+    ("fr_policies", C.c_int, [P, C.c_int, P]),
+    ("fr_full_reads", None, [P, C.c_int]),
+    ("fr_duty", None, [P, P]),
+    ("fr_prefix", C.c_int, [P, C.c_int, P, P, P, P]),
+    ("fr_view", C.c_int, [P,C.c_int,P,C.c_int,C.c_int,C.c_int,P]),
+    ("fr_access", C.c_int, [P,C.c_int,P,C.c_int,P]),
+    ("fr_periods", C.c_int, [P,C.c_int,P,C.c_int,P,P]),
+    ("st_probe", C.c_int, [P,C.c_int,C.c_int,P]),
+    ("st_endings", C.c_int, [P,P]),
+    ("st_mates", C.c_int, [P,P]),
+    ("st_drop", C.c_int, [P,C.c_int]),
     ("fr_step", C.c_int, [P, C.c_int, P, P, C.c_int, P, P, P, P, P]), ("fr_results", C.c_int, [P, P, C.c_int]),
     ("fr_cap", None, [P, C.c_uint64]), ("fr_total", C.c_uint64, [P]), ("fr_size", C.c_uint64, [P]),
     ("fr_sample", C.c_int, [P, C.c_int, C.c_uint64, C.c_uint64, P, P, P, P, P, P]),
     ("fr_move", C.c_uint64, [P, P]), ("fr_line", C.c_int, [P, C.c_int, P]),
     ("fr_save", C.c_int, [P, C.c_char_p]), ("fr_load", C.c_int, [P, C.c_char_p]),
+    ("fr_save_recent", C.c_int, [P, C.c_char_p, C.c_uint64]),
+    ("fr_load_mode", C.c_int, [P, C.c_char_p, C.c_int]),
     ("st_new", P, []), ("st_free", None, [P]), ("st_init", None, [P, P, C.c_int]), ("st_copy", None, [P, P]),
     ("st_moves", C.c_int, [P, P]), ("st_apply", None, [P, C.c_uint16]), ("st_info", None, [P, P]),
     ("st_score", C.c_float, [P]), ("st_board", None, [P, P]), ("st_feat", None, [P, P, P]),
@@ -68,6 +84,8 @@ def guard(f, *a):
     try:
         f(*a)
     except BaseException as e:
+        if isinstance(e,SystemExit) and e.code in (0,None):
+            return  # argparse --help は正常終了
         print(e) if isinstance(e, SystemExit) else traceback.print_exc()
         sys.stdout.flush()
         sys.stderr.flush()
@@ -88,6 +106,10 @@ class State:
         if src is not None:
             lib.st_copy(self.h, src.h)
         else:
+            if rule is not None:
+                rule = np.ascontiguousarray(rule, dtype=np.float32)
+                if rule.shape != (NRULE,):
+                    raise ValueError("ルール配列の長さが不正です")
             lib.st_init(self.h, ptr(rule) if rule is not None else None, start)
 
     def __del__(self):

@@ -5,10 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import type { Mode } from '@three-rules/engine';
-import { parseSquare as S } from '@three-rules/engine';
+import { BETA_ID, parseSquare as S } from '@three-rules/engine';
 import type { ClientMessage, ServerMessage, Turn } from '@three-rules/protocol';
 import { PROTOCOL_VERSION } from '@three-rules/protocol';
 import { WebSocket } from 'ws';
+import { betaSummary } from '../src/beta-summary';
 import { type Options, createGameServer } from '../src/server';
 
 let server: ReturnType<typeof createGameServer>;
@@ -90,6 +91,70 @@ async function play(a: Client, b: Client, moves: string, from = 0) {
     await Promise.all([a.next('turn'), b.next('turn')]);
   }
 }
+
+test('試験版と通常版は別に待ち、試験対局では会員どうしもレート不動。振り返りは対局者だけに一度', async () => {
+  const [a, b, c, d] = [await client('a'), await client('b'), await client('c'), await client('d')];
+  const edition = BETA_ID;
+  const seek = { t: 'seek', time: 1 } as const;
+  a.send({ ...seek, edition });
+  await a.next('waiting');
+  b.send(seek);
+  c.send({ ...seek, edition });
+  const beta = await choose(a, c, 'chess');
+  expect(beta.snap).toMatchObject({ edition, rated: false });
+  d.send(seek);
+  const live = await choose(b, d, 'chess');
+  expect(live.snap.edition).toBeUndefined();
+  expect(live.snap.rated).toBe(true);
+  await play(a, c, 'e2e4 e7e5');
+  c.send({ t: 'resign' });
+  const done = await a.next('end');
+  const at = done.studyAt!;
+  expect(at).toBeGreaterThan(0);
+  expect(done.me?.games).toBe(0);
+  expect((await c.next('end')).studyAt).toBe(at);
+  const reply = { settled: 1, behind: false, enjoyed: 3, options: null, specialty: null, changes: [] };
+  const message = { t: 'betaReply', at, reply } as const;
+  b.send(message);
+  expect((await b.next('betaSaved')).ok).toBe(false);
+  a.send({ ...message, reply: { ...reply, settled: 3 } });
+  expect((await a.next('betaSaved')).ok).toBe(false);
+  a.send({ ...message, reply: { ...reply, changes: [{ ply: 2, surprise: 4, clear: 2 }] } });
+  expect((await a.next('betaSaved')).ok).toBe(false);
+  for (const [p, ok] of [[a, true], [c, true], [a, false]] as const) {
+    p.send(message);
+    expect(await p.next('betaSaved')).toEqual({ t: 'betaSaved', at, ok });
+  }
+  a.send({ t: 'games' });
+  const record = (await a.next('games')).list[0]!;
+  expect(record.edition).toBe(edition);
+  expect(record).not.toHaveProperty('timing');
+  expect(record).not.toHaveProperty('reply');
+  await play(b, d, 'e2e4 e7e5');
+  b.send({ t: 'resign' });
+  expect((await b.next('end')).studyAt).toBeUndefined();
+});
+
+test('試験版への招待は版の一致を必要とし、再戦にも同じ版を引き継ぐ', async () => {
+  const [a, b] = [await client('a', false), await client('b', false)];
+  const edition = BETA_ID;
+  a.send({ t: 'create', time: 0, edition });
+  const { code } = (await a.next('match')).snap;
+  b.send({ t: 'join', code });
+  expect((await b.next('error')).code).toBe('room');
+  b.send({ t: 'join', code, edition });
+  expect((await choose(a, b, 'go')).snap.edition).toBe(edition);
+  for (const [n, p] of [a, b].entries()) {
+    p.send({ t: 'turn', n, move: { type: 'pass' } });
+    await Promise.all([a.next('turn'), b.next('turn')]);
+  }
+  expect((await a.next('end')).studyAt).toBeGreaterThan(0);
+  await b.next('end');
+  a.send({ t: 'again' });
+  b.send({ t: 'again' });
+  expect((await a.next('match')).snap.edition).toBe(edition);
+  expect((await b.next('match')).snap.edition).toBe(edition);
+});
 
 test('同じ持ち時間を選んだ人どうしが組まれ、先手の選んだルールで始まる', async () => {
   const [a, b, c] = [await client('a'), await client('b'), await client('c')];
@@ -228,6 +293,43 @@ test('サーバーを更新しても、途中の対局は続く', async () => {
   server.close();
   for (const end of ['', '-wal', '-shm']) rmSync(db + end, { force: true });
   await start();
+});
+
+test('再起動をまたいでも試験版の手順と計時が一致し、終局後の回答を集計できる', async () => {
+  const db = join(tmpdir(), `frontier-beta-restart-${process.pid}.db`);
+  server.close();
+  await start({ db });
+  try {
+    const [a, b] = [await client('a'), await client('b')];
+    const seek = { t: 'seek', time: 1, edition: BETA_ID } as const;
+    a.send(seek);
+    await a.next('waiting');
+    b.send(seek);
+    await choose(a, b, 'chess');
+    await play(a, b, 'e2e4 e7e5');
+    server.close();
+    await start({ db });
+    const [a2, b2] = [await client('a'), await client('b')];
+    for (const c of [a2, b2]) {
+      expect(c.welcome.game!.snap).toMatchObject({
+        running: true, edition: BETA_ID, rated: false, turns: [step('e2e4'), step('e7e5')],
+      });
+      expect(c.welcome.game!.snap).not.toHaveProperty('timing');
+    }
+    await play(a2, b2, 'g1f3 b8c6', 2);
+    a2.send({ t: 'resign' });
+    const at = (await b2.next('end')).studyAt!;
+    b2.send({ t: 'betaReply', at, reply: {
+      settled: 3, behind: false, enjoyed: 4, options: null, specialty: 'go', changes: [],
+    } });
+    expect((await b2.next('betaSaved')).ok).toBe(true);
+    const summary = betaSummary(db)[BETA_ID];
+    expect(summary).toMatchObject({ all: { n: 1 }, chosen: { n: 1 }, experience: { seats: 2, withReply: 1 } });
+  } finally {
+    server.close();
+    for (const end of ['', '-wal', '-shm']) rmSync(db + end, { force: true });
+    await start();
+  }
 });
 
 test('自動で組まれた対局はレーティングが動き、成績に残る', async () => {

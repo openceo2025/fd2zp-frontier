@@ -8,6 +8,7 @@ import type {
   Account,
   AdminData,
   AdminOp,
+  BetaReply,
   ClientMessage,
   Clocks,
   ContactKind,
@@ -40,6 +41,7 @@ export interface Match extends Pick<Snapshot, 'code' | 'tc' | 'players' | 'rated
   peerAt: number;
   /** 終局後の自分 */
   after: Account | null;
+  studyAt?: number;
 }
 
 type Games = Omit<Extract<ServerMessage, { t: 'games' }>, 't'>;
@@ -86,8 +88,11 @@ async function newKey(): Promise<void> {
 }
 
 /** 招待リンクの最後に付いた合言葉 */
+export const betaLink = new URLSearchParams(location.search).get('beta') === '1';
+export const inviteCode = /^#([A-Z0-9]{5})$/i.exec(location.hash)?.[1]?.toUpperCase() ?? '';
 function invitation(): Wish | null {
-  const code = /^#([A-Z0-9]{5})$/i.exec(location.hash)?.[1];
+  // 試験版は招待された人にも記録の説明を見せ、参加を自分で選んでもらう。
+  const code = betaLink ? '' : inviteCode;
   return ONLINE && code ? { t: 'join', code } : null;
 }
 
@@ -103,7 +108,7 @@ const ending = (s: GameState, e: Snapshot['ended']): GameState =>
 function fromSnapshot(me: Color, s: Snapshot, after: Account | null = null): Match {
   const at = performance.now();
   const { code, tc, players, rated, running, choose, clocks, peer, turns } = s;
-  const state = turns.reduce((x, t) => playTurn(x, t.move, t.change), newGame(s.start));
+  const state = turns.reduce((x, t) => playTurn(x, t.move, t.change), newGame(s.start, s.edition));
   return {
     code,
     tc,
@@ -128,6 +133,8 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
   const [match, setMatch] = useState<Match | null>(null);
   const [games, setGames] = useState<Games | null>(null);
   const [waiting, setWaiting] = useState<number[]>([]);
+  const [betaWaiting, setBetaWaiting] = useState<number[]>([]);
+  const [betaSaved, setBetaSaved] = useState<Extract<ServerMessage, { t: 'betaSaved' }> | null>(null);
   const [error, setError] = useState<ServerError | null>(null);
   /** ログインに使う Google のクライアントID。用意されていなければ null */
   const [googleId, setGoogleId] = useState<string | null>(null);
@@ -165,6 +172,7 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
       case 'welcome':
         setReady(true);
         setWaiting(m.waiting);
+        setBetaWaiting(m.betaWaiting ?? []);
         setGoogleId(m.google);
         latest.current.onAccount(m.me);
         if (m.game) {
@@ -219,7 +227,8 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
         if (!m.me)
           return setWatching((x) => x && { ...x, state: ending(x.state, m.ended), clocks: m.clocks, at, running: false });
         latest.current.onAccount(m.me);
-        return setMatch((x) => x && { ...x, state: ending(x.state, m.ended), clocks: m.clocks, at, running: false, after: m.me });
+        return setMatch((x) => x && { ...x, state: ending(x.state, m.ended), clocks: m.clocks, at,
+          running: false, after: m.me, ...(m.studyAt && { studyAt: m.studyAt }) });
       }
       case 'games':
         // 新しい順。続きを読んだときは後ろにつなぎ、読み直したときは入れ替える
@@ -232,7 +241,10 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
         // サーバーが接続を閉じる。つなぎ直すと、前に登録したアカウントで入る
         return;
       case 'waiting':
+        setBetaWaiting(m.betaWaiting ?? []);
         return setWaiting(m.waiting);
+      case 'betaSaved':
+        return setBetaSaved(m);
       case 'error':
         if (m.code === 'bad') return console.warn(m.message);
         setWish(null);
@@ -334,6 +346,12 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
     games,
     /** 持ち時間ごとの、相手を待っている人の数 */
     waiting,
+    betaWaiting,
+    betaSaved,
+    betaReply: (at: number, reply: BetaReply) => {
+      setBetaSaved(null);
+      send({ t: 'betaReply', at, reply });
+    },
     error,
     closeError: () => setError(null),
     googleId,

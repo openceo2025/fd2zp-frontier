@@ -75,9 +75,10 @@ def again(o):
     for n, r in enumerate(pop):
         f = np.array([e["items"][n]["first"] for e in out["pairs"]])
         fin = np.array([e["items"][n]["finals"] for e in out["pairs"]]).mean(0)
-        ok = all(0.47 <= f[:, m].mean() <= 0.53 for m in range(3)) and fin.min() >= 0.2
+        from .balance import point
+        ok = point(f.mean(0))["point_ok"] and fin.min() >= 0.2
         print("■", "、".join(describe(r)))
-        print(f"   目標（先手の勝率47〜53%、決着するルールどれも20%以上）: {'入っている' if ok else '入っていない'}  決着 " + " ".join(f"{MODES[m]}{fin[m]:.0%}" for m in range(3)))
+        print(f"   目標（先手得点率47〜53%、開始間の差3ポイント以内、決着どれも20%以上）: {'入っている' if ok else '入っていない'}  決着 " + " ".join(f"{MODES[m]}{fin[m]:.0%}" for m in range(3)))
         print("   先手の勝率（組み合わせの平均 ± 組み合わせによる散らばり）: " + "  ".join(f"{MODES[m]}開始 {f[:, m].mean():.1%}±{f[:, m].std():.1%}（{f[:, m].min():.0%}〜{f[:, m].max():.0%}）" for m in range(3)), flush=True)
 
 

@@ -22,7 +22,7 @@ OUT = ROOT / "reports"
 KEYS = list(RULES)
 # 今のルールから変えるところが多い案ほど覚えにくいので、項目ごとに点を引く
 COST = dict(komi=1, komi_to=1, kingp=1, revkomi=2, hold1=2, hold2=2, limit1=2.5, limit2=2.5, nocheck=2, cdraw=2, right1=3, right2=3, changes=3, again=3, safe=1, order=2, kpass=0.5,
-            free2=1.5, kingback=1.5)
+            free2=1.5, kingback=1.5, crown=2)
 
 
 def key(r):

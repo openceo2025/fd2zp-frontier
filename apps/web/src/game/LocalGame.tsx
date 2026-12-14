@@ -10,6 +10,7 @@ import { GameScreen } from './GameScreen';
 import { Opening, TOSS_MS } from './Opening';
 import { FLIP_MS } from './TileFlip';
 import { loadCpuLevel, think } from './cpu';
+import { challengeMove, type Challenge } from './lab';
 import { t } from '../i18n';
 
 /** CPUが指すまでの間。自分の指した手を見る時間をとる */
@@ -20,6 +21,9 @@ const INTRO_MS = 2400;
 const CHOOSE_MS = 1400;
 
 interface Props {
+  edition: GameState['edition'];
+  practice?: boolean;
+  challenge?: Challenge;
   tc: TimeControl;
   /** 相手はCPUか。違えば1台で2人対戦 */
   cpu: boolean;
@@ -37,6 +41,7 @@ export function LocalGame(props: Props) {
   const [nearFirst] = useState(() => Math.random() < 0.5);
   const [start, setStart] = useState<Mode | null>(resume?.game.modes[0] ?? null);
   const far = cpu ? cpuProfile(profiles.me) : profiles.guest;
+  if (cpu && props.challenge) far.name = 'AI ' + props.challenge.id + ' · ' + props.challenge.sims;
   const cpuChooses = cpu && !nearFirst && !start;
   useEffect(() => {
     if (!cpuChooses) return;
@@ -51,6 +56,9 @@ export function LocalGame(props: Props) {
 
 function Play({
   start,
+  edition,
+  practice,
+  challenge,
   near,
   far,
   tc,
@@ -60,13 +68,14 @@ function Play({
   onRestart,
   ...rest
 }: Props & { start: Mode; near: Color; far: Profile }) {
-  const [state, setState] = useState<GameState>(() => resume?.game ?? newGame(start));
+  const [state, setState] = useState<GameState>(() => resume?.game ?? newGame(start, edition));
   const [level] = useState(loadCpuLevel);
   const [clocks, setClocks] = useState<Record<Color, number>>(resume?.clocks ?? { W: tc.base, B: tc.base });
   const over = state.stage === 'over';
+  const [failed,setFailed] = useState(false);
 
   useEffect(() => {
-    if (over) return;
+    if (over || failed) return;
     const color = state.turn;
     let last = performance.now();
     const id = setInterval(() => {
@@ -77,7 +86,7 @@ function Play({
       setClocks((c) => ({ ...c, [color]: c[color] - dt }));
     }, 100);
     return () => clearInterval(id);
-  }, [state.turn, over]);
+  }, [state.turn, over, failed]);
 
   const flagged = !over && outOfTime(tc, clocks[state.turn]);
   useEffect(() => {
@@ -86,35 +95,46 @@ function Play({
 
   // 時計は100ミリ秒ごとに動くので、残すのは手が進んだときと、画面を離れるときだけ
   const latest = useRef<LocalSession>(null!);
-  latest.current = { game: state, tc, near, cpu, clocks };
+  latest.current = { game: state, tc, near, cpu, clocks, challenge };
   useEffect(() => {
+    if (practice) return;
     const save = () => saveSession(latest.current.game.result ? null : latest.current);
     save();
     addEventListener('pagehide', save);
     return () => removeEventListener('pagehide', save);
-  }, [state]);
-  useEffect(() => () => saveSession(null), []);
+  }, [state, practice]);
+  useEffect(() => () => { if (!practice) saveSession(null); }, [practice]);
 
   function play(move: Move, change?: Mode) {
     setState(playTurn(state, move, change));
     setClocks((c) => ({ ...c, [state.turn]: clockAfterTurn(tc, c[state.turn]) }));
   }
   useEffect(() => {
-    if (over || !cpu || state.turn === near) return;
+    if (over || !cpu || state.turn === near || failed) return;
     const last = state.log.at(-1);
+    const ctrl = new AbortController();
     const id = setTimeout(
       () => {
+        if (challenge) {
+          challengeMove(challenge, state, ctrl.signal).then((next) => {
+            if (ctrl.signal.aborted) return;
+            setState((s) => s === state ? next : s);
+            setClocks((c) => ({ ...c, [state.turn]: clockAfterTurn(tc,c[state.turn]) }));
+          }, () => { if (!ctrl.signal.aborted) setFailed(true); });
+          return;
+        }
         const turn = think(state, level);
         play(turn.move, turn.change);
       },
       !last ? INTRO_MS : CPU_MS + (last.change ? FLIP_MS : 0),
     );
-    return () => clearTimeout(id);
-  }, [state]);
+    return () => { ctrl.abort(); clearTimeout(id); };
+  }, [state, failed]);
 
   const players = { [near]: profiles.me, [opposite(near)]: far } as Record<Color, Profile>;
-  useSaveRecord(state, players, near);
+  useSaveRecord(state, players, near, !practice);
   return (
+    <>
     <GameScreen
       state={state}
       me={cpu ? near : null}
@@ -124,11 +144,20 @@ function Play({
       tc={tc}
       onTurn={play}
       onResign={(color) => setState((s) => resign(s, color))}
+      practice={practice}
       {...rest}
     >
       <button className="btn gold" onClick={onRestart}>
         {t('もう一度')}
       </button>
     </GameScreen>
+    {failed && !over && <div className="backdrop top trial-overlay">
+      <div className="panel sheet trial-review" role="alertdialog" aria-modal="true">
+        <p>{t('対局AIの応答がありません。時計を止めました。')}</p>
+        <button className="btn gold" onClick={() => setFailed(false)}>{t('もう一度試す')}</button>
+        <button className="btn" onClick={rest.onExit}>{t('トップに戻る')}</button>
+      </div>
+    </div>}
+    </>
   );
 }

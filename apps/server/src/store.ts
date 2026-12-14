@@ -2,12 +2,13 @@
 
 import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
-import type { Color, Mode } from '@three-rules/engine';
+import type { Color, Edition, Mode } from '@three-rules/engine';
 import { MODES, opposite } from '@three-rules/engine';
 import type {
   Account,
   AdminData,
   AdminPlayer,
+  BetaReply,
   ContactKind,
   GameRecord,
   Outcome,
@@ -15,7 +16,9 @@ import type {
   RankRow,
   ReportReason,
   Tally,
+  TimeControl,
 } from '@three-rules/protocol';
+import type { BetaTiming } from './room';
 import { PLACEMENT_GAMES, STARTER_AVATARS, checkName, nameKey, seasonOf } from '@three-rules/protocol';
 import { FRESH, type Glicko, rate, rest } from './glicko';
 
@@ -62,6 +65,19 @@ const SCHEMA = `
     PRIMARY KEY (player, avatar)
   ) STRICT, WITHOUT ROWID;
   CREATE TABLE IF NOT EXISTS games (at INTEGER PRIMARY KEY, record TEXT NOT NULL) STRICT;
+  -- 研究用のデータは棋譜と別にし、対局者・観戦者に個人の回答を返さない。
+  CREATE TABLE IF NOT EXISTS beta_games (
+    at INTEGER PRIMARY KEY REFERENCES games(at) ON DELETE CASCADE, timing TEXT NOT NULL
+  ) STRICT;
+  CREATE TABLE IF NOT EXISTS beta_replies (
+    at INTEGER NOT NULL REFERENCES beta_games(at) ON DELETE CASCADE,
+    color TEXT NOT NULL CHECK(color IN ('W','B')), reply TEXT NOT NULL, PRIMARY KEY (at,color)
+  ) STRICT, WITHOUT ROWID;
+  -- 両者が指す前に終わった対局は、個人や時刻を持たない件数だけを残す。
+  CREATE TABLE IF NOT EXISTS beta_short (
+    edition TEXT NOT NULL, start TEXT NOT NULL, reason TEXT NOT NULL, n INTEGER NOT NULL,
+    PRIMARY KEY(edition,start,reason)
+  ) STRICT, WITHOUT ROWID;
   CREATE TABLE IF NOT EXISTS results (
     player INTEGER NOT NULL,
     at INTEGER NOT NULL,
@@ -308,7 +324,9 @@ export class Store {
   }
 
   /** 終わった対局を残す。rated ならレーティングも動かす */
-  finish(players: Record<Color, number>, game: Omit<GameRecord, 'at' | 'me'>, rated: boolean): void {
+  finish(players: Record<Color, number>, game: Omit<GameRecord, 'at' | 'me'>, rated: boolean,
+         timing?: BetaTiming & { tc: TimeControl; seek: boolean; abandoned: boolean }): number {
+    if (game.edition && rated) throw new Error('試験対局のレーティングは動かせません');
     const now = this.now();
     this.last = Math.max(now, this.last + 1);
     // 休んでいた分、確からしさを広げてから計算する
@@ -317,6 +335,8 @@ export class Store {
     const season = seasonOf(now);
     this.transaction(() => {
       this.run('INSERT INTO games VALUES (?, ?)', this.last, JSON.stringify({ at: this.last, ...game }));
+      if (game.edition && timing)
+        this.run('INSERT INTO beta_games VALUES (?, ?)', this.last, JSON.stringify(timing));
       for (const color of ['W', 'B'] as const) {
         const outcome: Outcome = winner === null ? 'draw' : winner === color ? 'win' : 'loss';
         this.run('INSERT INTO results VALUES (?, ?, ?, ?, ?)', players[color], this.last, color, mode, outcome);
@@ -341,6 +361,25 @@ export class Store {
         this.run('INSERT INTO pairs VALUES (?, ?, ?)', now, a, b);
       }
     });
+    return this.last;
+  }
+
+  shortBeta(edition: Edition, start: Mode, reason: string) {
+    this.run('INSERT INTO beta_short VALUES (?, ?, ?, 1) ON CONFLICT(edition,start,reason) DO UPDATE SET n=n+1',
+      edition, start, reason);
+  }
+
+  /** 回答は本人のものだけ、1色1回。対局の終了後にのみ呼ぶ。 */
+  saveBetaReply(player: number, at: number, color: Color, reply: BetaReply): boolean {
+    const row = this.db.prepare(
+      'SELECT record FROM beta_games JOIN games USING(at) JOIN results USING(at) WHERE at = ? AND player = ? AND color = ?',
+    ).get(at, player, color);
+    if (!row) return false;
+    const game = JSON.parse(row.record as string) as GameRecord;
+    if (!game.edition || (reply.settled !== null && reply.settled > game.turns.length)) return false;
+    if (reply.changes.some((x) => !game.turns[x.ply - 1]?.change ||
+      (x.understood != null && x.understood + x.ply > game.turns.length))) return false;
+    return this.run('INSERT OR IGNORE INTO beta_replies VALUES (?, ?, ?)', at, color, JSON.stringify(reply)).changes === 1;
   }
 
   /** 終わった対局を新しい順に */
@@ -461,6 +500,7 @@ export class Store {
     this.transaction(() => {
       for (const r of this.all('SELECT at, color FROM results WHERE player = ?', id)) {
         const at = r.at as number;
+        this.run('DELETE FROM beta_replies WHERE at = ? AND color = ?', at, r.color as string);
         const others = Number(this.one('SELECT count(*) AS n FROM results WHERE at = ? AND player != ?', at, id).n);
         if (!others) {
           this.run('DELETE FROM games WHERE at = ?', at);

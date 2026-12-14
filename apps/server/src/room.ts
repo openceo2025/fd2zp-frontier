@@ -1,6 +1,6 @@
 // 1対局分の盤面と時計。通信も実時間も持たず、現在時刻は引数で受け取る（テストできるように）。
 
-import type { Color, GameState, Mode } from '@three-rules/engine';
+import type { Color, Edition, GameState, Mode } from '@three-rules/engine';
 import { RuleError, agreeDraw, loseOnTime, newGame, playTurn, resign } from '@three-rules/engine';
 import type { Clocks, Snapshot, TimeControl, Turn } from '@three-rules/protocol';
 import { clockAfterTurn, outOfTime } from '@three-rules/protocol';
@@ -9,6 +9,13 @@ import { clockAfterTurn, outOfTime } from '@three-rules/protocol';
 export const MAX_LAG_COMPENSATION = 150;
 
 export type TurnOutcome = { ok: true; clocks: Clocks } | { ok: false; reason: 'timeout' | 'illegal'; message: string };
+
+/** β専用。選択画面とサーバー停止時間を含めず、通信・思考・演出を含む累積時間。 */
+export interface BetaTiming {
+  movesMs: number[];
+  elapsedMs: number;
+  autoStart: boolean;
+}
 
 export class Room {
   readonly start: Mode;
@@ -19,14 +26,21 @@ export class Room {
   ended: Snapshot['ended'] = null;
   /** 手番の時計が動き始めた時刻。対局前と終局後は null */
   private since: number | null = null;
+  private origin: number | null = null;
+  private readonly study?: BetaTiming;
 
   /** 途中からの対局は、そこまでの手と時計を渡す */
-  constructor(start: Mode, tc: TimeControl, turns: Turn[] = [], clocks: Clocks = { W: tc.base, B: tc.base }) {
+  constructor(start: Mode, tc: TimeControl, turns: Turn[] = [], clocks: Clocks = { W: tc.base, B: tc.base },
+              edition?: Edition, timing?: BetaTiming) {
     this.start = start;
     this.tc = tc;
     this.turns = turns;
     this.clocks = clocks;
-    this.state = turns.reduce((s, t) => playTurn(s, t.move, t.change), newGame(start));
+    this.state = turns.reduce((s, t) => playTurn(s, t.move, t.change), newGame(start, edition));
+    if (edition) {
+      this.study = timing ?? { movesMs: [], elapsedMs: 0, autoStart: false };
+      if (this.study.movesMs.length !== turns.length) throw new Error('棋譜と計時の長さが違います');
+    }
   }
 
   get running(): boolean {
@@ -36,8 +50,19 @@ export class Room {
     return this.state.stage === 'over';
   }
 
-  begin(now: number): void {
-    if (this.since === null && !this.over) this.since = now;
+  begin(now: number, automatic = false): void {
+    if (this.since !== null || this.over) return;
+    this.since = now;
+    this.origin = now;
+    if (this.study && automatic) this.study.autoStart = true;
+  }
+
+  private elapsed(now: number): number {
+    return (this.study?.elapsedMs ?? 0) + Math.round(Math.max(0, now - (this.origin ?? now)));
+  }
+
+  timing(now: number): BetaTiming | undefined {
+    return this.study && { ...this.study, movesMs: [...this.study.movesMs], elapsedMs: this.elapsed(now) };
   }
 
   /** 手番側の時計の値（秒読み中は負）。lag はその人の通信の往復時間 */
@@ -71,6 +96,7 @@ export class Room {
     // 変える期限の手では、宣言がなくてもルールが変わる。棋譜には変わったことを残す
     const change = this.state.log.at(-1)!.change?.to;
     this.turns.push(change ? { move: turn.move, change } : { move: turn.move });
+    this.study?.movesMs.push(this.elapsed(now));
     this.clocks[color] = this.over ? left : clockAfterTurn(this.tc, left);
     this.since = this.over ? null : now;
     return { ok: true, clocks: { ...this.clocks } };

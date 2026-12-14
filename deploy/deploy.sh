@@ -4,13 +4,21 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 vps() { ssh -i ~/.ssh/mind-atlas-api-key-01.pem -o BatchMode=yes root@160.251.141.158 "$@"; }
-release=$(date +%Y%m%d-%H%M%S)
+release=$(TZ=Asia/Tokyo date +%Y%m%d-%H%M%S)
+revision=$(git rev-parse --short=12 HEAD)
+if [ -n "$(git status --porcelain -- apps/web apps/server packages deploy package.json package-lock.json)" ]; then
+  revision="$revision-worktree"
+fi
+keep=0
+if [ "${KEEP_PRIOR:-0}" = 1 ]; then keep=1; fi
 
 npm run typecheck
 npm test
 npm run build -w @three-rules/web
 npm run build -w @three-rules/server
+printf '{"build":"%s","revision":"%s"}\n' "$release" "$revision" > apps/web/dist/version.json
+echo "試遊版 $release ($revision)"
 
 tar -cz apps/web/dist apps/server/dist/server.mjs deploy |
-  vps "mkdir -p /opt/frontier/$release && tar -xz --no-same-owner -C /opt/frontier/$release"
-vps "bash /opt/frontier/$release/deploy/install.sh $release"
+  vps "mkdir /opt/frontier/$release && tar -xz --no-same-owner -C /opt/frontier/$release"
+vps "KEEP_PRIOR=$keep bash /opt/frontier/$release/deploy/install.sh $release"

@@ -1,30 +1,36 @@
 import { useState } from 'react';
+import { BETA_ID } from '@three-rules/engine';
 import type { TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { NameSheet } from './components/NameSheet';
 import { LocalGame } from './game/LocalGame';
+import type { Challenge } from './game/lab';
 import type { LocalSession } from './hot';
 import { OnlineGame, OnlineOpening, WatchGame } from './online/OnlineGame';
-import { type Wish, useServer } from './online/useServer';
+import { type Wish, betaLink, inviteCode, useServer } from './online/useServer';
+import './trial.css';
 import { WaitingScreen } from './online/WaitingScreen';
 import { useProfiles } from './profile';
 import { BattleScreen } from './screens/BattleScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { RecordScreen } from './screens/RecordScreen';
 import { RulesScreen } from './screens/RulesScreen';
+import { StudyScreen } from './study/StudyScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { AdminScreen } from './screens/AdminScreen';
 import { LiveScreen } from './screens/LiveScreen';
 import { TutorialScreen } from './screens/TutorialScreen';
 import { t } from './i18n';
 
-type Page = 'home' | 'battle' | 'record' | 'settings' | 'admin' | 'live' | 'tutorial';
-type Screen = { name: Page } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null };
+type Page = 'home' | 'battle' | 'record' | 'settings' | 'admin' | 'live' | 'tutorial' | 'study';
+type Screen = { name: Page } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
 
 export function App({ resume }: { resume: LocalSession | null }) {
   const [screen, setScreen] = useState<Screen>(
-    resume ? { name: 'game', tc: resume.tc, cpu: resume.cpu, seq: 0, resume } : { name: 'home' },
+    resume ? { name: 'game', tc: resume.tc, cpu: resume.cpu, seq: 0, resume, challenge: resume.challenge } : { name: betaLink ? 'battle' : 'home' },
   );
+  const [beta, setBeta] = useState(resume ? Boolean(resume.game.edition) : betaLink);
+  const edition = beta ? BETA_ID : undefined;
   const [profiles, setProfile] = useProfiles();
   const server = useServer(profiles.me, (me) => setProfile('me', me));
   /** 最後に相手を探したときの条件 */
@@ -33,7 +39,8 @@ export function App({ resume }: { resume: LocalSession | null }) {
 
   const open = (name: Page) => () => setScreen({ name });
   const openRules = () => setRulesOpen(true);
-  const startGame = (tc: TimeControl, cpu: boolean) => setScreen({ name: 'game', tc, cpu, seq: Date.now(), resume: null });
+  const startGame = (tc: TimeControl, cpu: boolean, challenge?: Challenge) =>
+    setScreen({ name: 'game', tc, cpu, seq: Date.now(), resume: null, challenge });
   const enter = (w: Wish) => {
     if (w.t === 'seek') setSought(w);
     server.enter(w);
@@ -84,13 +91,15 @@ export function App({ resume }: { resume: LocalSession | null }) {
   } else if (screen.name === 'game') {
     page = (
       <LocalGame
+        edition={edition}
         key={screen.seq}
         tc={screen.tc}
         cpu={screen.cpu}
+        challenge={screen.challenge}
         resume={screen.resume}
         profiles={profiles}
         onExit={open('home')}
-        onRestart={() => startGame(screen.tc, screen.cpu)}
+        onRestart={() => startGame(screen.tc, screen.cpu, screen.challenge)}
         onRules={openRules}
       />
     );
@@ -99,13 +108,20 @@ export function App({ resume }: { resume: LocalSession | null }) {
       <BattleScreen
         profiles={profiles}
         onProfile={setProfile}
-        waiting={server.waiting}
+        waiting={beta ? server.betaWaiting : server.waiting}
+        beta={beta}
+        onBeta={setBeta}
+        onRules={openRules}
+        invite={betaLink && beta ? inviteCode : ''}
         onLocal={startGame}
-        onOnline={enter}
+        onOnline={(w) => enter(edition ? { ...w, edition } : w)}
         onLive={open('live')}
+        onStudy={open('study')}
         onBack={open('home')}
       />
     );
+  } else if (screen.name === 'study') {
+    page = <StudyScreen profiles={profiles} onBack={open('battle')} />;
   } else if (screen.name === 'live') {
     page = <LiveScreen server={server} onBack={open('battle')} />;
   } else if (screen.name === 'admin') {
@@ -138,8 +154,8 @@ export function App({ resume }: { resume: LocalSession | null }) {
 
   return (
     <>
-      {page}
-      {rulesOpen && <RulesScreen onClose={() => setRulesOpen(false)} />}
+      <div style={{ display: 'contents' }} inert={rulesOpen} aria-hidden={rulesOpen}>{page}</div>
+      {rulesOpen && <RulesScreen beta={match || watching ? !!(match ?? watching)!.state.edition : screen.name !== 'home' && beta} onClose={() => setRulesOpen(false)} />}
       {/* Googleで登録したら、まずアカウント名を決めてもらう */}
       {server.ready && profiles.me.kind === 'member' && !profiles.me.named && (
         <NameSheet server={server} current={profiles.me.name} />

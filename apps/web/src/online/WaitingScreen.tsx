@@ -54,9 +54,9 @@ function Seeking({ wish }: { wish: Wish }) {
   );
 }
 
-function Room({ match: { code, me, players } }: { match: Match }) {
+function Room({ match: { code, me, players, state } }: { match: Match }) {
   const [copied, setCopied] = useState(false);
-  const url = `${location.origin}${location.pathname}#${code}`;
+  const url = `${location.origin}${location.pathname}${state.edition ? '?beta=1' : ''}#${code}`;
   const invite = () => {
     if (navigator.share) void navigator.share({ title: document.title, url }).catch(() => {});
     else void navigator.clipboard?.writeText(url).then(() => setCopied(true));

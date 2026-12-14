@@ -8,6 +8,10 @@ struct Box {
 };
 
 struct Mgr {
+  const volatile u8* duty = nullptr;
+  void pauseForRendering() const {
+    while (duty && *duty==100) std::this_thread::sleep_for(std::chrono::milliseconds(120));
+  }
   Cfg cf;
   Replay rep;
   Pool pool;
@@ -15,7 +19,11 @@ struct Mgr {
   std::vector<u8> fed;
   int per;
   std::vector<Job> jobs;
+  std::vector<std::vector<u16>> prefixes;
+  std::vector<u64> salts;
+  std::vector<int> drop;
   std::atomic<u64> nextJob{0}, seeds;
+  u64 batchSeed = 0; // 比較試験だけ、対局番号ごとに同じ乱数列を割り当てる
   std::atomic<int> uid{0};
   Desk desk;
   bool loop = true;
@@ -32,8 +40,17 @@ struct Mgr {
   bool take(Game& x) {
     u64 n = nextJob.fetch_add(1);
     if (jobs.empty() || (!loop && n >= jobs.size())) return false;
-    x.begin(jobs[n % jobs.size()], seeds.fetch_add(0x1234567) * 0x9E3779B97F4A7C15ull);
-    x.uid = ++uid;
+    auto i = n % jobs.size();
+    u64 seed = batchSeed ? batchSeed + 0x1234567ull * (salts.empty() ? n : salts[i]) : seeds.fetch_add(0x1234567);
+    x.begin(jobs[i], seed * 0x9E3779B97F4A7C15ull);
+    if (!prefixes.empty()) {
+      for (auto mv : prefixes[i]) x.play(mv);
+      if (drop[i]>=0) {
+        if (x.root.phase == 1) x.ru.v[RIGHT1] = drop[i] == x.root.first ? 0.f : 1.f;
+        x.ru.v[RIGHT2] = -1;
+      }
+    }
+    x.uid = batchSeed && !loop ? (int)n+1 : ++uid;
     return true;
   }
   void emit(Game& x, const State& s, const u16* mv, int n, u64* pl, float* gl, u16* idx, u16* cnt, u8* net) {
@@ -87,9 +104,18 @@ struct Mgr {
 };
 
 #define API extern "C" __declspec(dllexport)
+#include "observer.hpp"
+#include "endings.hpp"
 
 API Mgr* fr_new(int games, int slots, int threads, u64 seed) { return new Mgr(games, slots, threads, seed); }
 API void fr_free(Mgr* m) { delete m; }
+API void fr_duty(Mgr* m, const u8* duty) { m->duty = duty; }
+API void fr_strategy(Mgr* m, int strategy) { m->cf.strategy=strategy; }
+API void fr_full_reads(Mgr* m, int enabled) { m->cf.fullReads=enabled!=0; }
+API void fr_research(Mgr* m, u64 seed) {
+  m->batchSeed = seed;
+  m->cf.deliberate = seed != 0;
+}
 API void fr_cfg(Mgr* m, const float* c) {
   Cfg& f = m->cf;
   f.sims[0] = (int)c[0];
@@ -116,21 +142,57 @@ API void fr_cfg(Mgr* m, const float* c) {
 }
 /** 対局の予約。loop=1 なら繰り返す */
 API void fr_jobs(Mgr* m, int n, const float* rules, const int* id, const int* start, const int* aFirst, int loop) {
+  m->prefixes.clear();
+  m->salts.clear();
+  m->drop.clear();
   m->jobs.resize(n);
   for (int i = 0; i < n; i++) {
     std::memcpy(m->jobs[i].ru.v, rules + i * NRULE, NRULE * 4);
     m->jobs[i].id = id[i];
     m->jobs[i].start = start[i];
     m->jobs[i].aFirst = aFirst[i];
+    m->jobs[i].policy[0]=m->jobs[i].policy[1]=-1;
   }
   m->nextJob = 0;
   m->loop = loop;
+}
+/** 実験用。A と B の両者に作戦を指定できる。既存の学習・対局では使わない。 */
+API int fr_policies(Mgr* m, int n, const int* pairs) {
+  if (m->loop || n!=m->jobs.size() || m->nextJob!=0) return 0;
+  for (int j=0;j<2*n;j++) if (pairs[j]<0 || pairs[j]>10) return 0;
+  for (int j=0;j<n;j++) {
+    m->jobs[j].policy[0]=pairs[j*2];
+    m->jobs[j].policy[1]=pairs[j*2+1];
+  }
+  return 1;
+}
+/** 局面比較用。全棋譜を先に検証し、同じ試行を同じ乱数で再開する。 */
+API int fr_prefix(Mgr* m, int n, const u64* offsets, const u16* line, const u64* salts, const int* drop) {
+  if (n != m->jobs.size() || m->loop || offsets[0]) return -1;
+  m->prefixes.resize(n);
+  m->salts.assign(salts,salts+n);
+  m->drop.assign(drop,drop+n);
+  for (int i=0;i<n;i++) {
+    State s;
+    s.init(&m->jobs[i].ru,m->jobs[i].start);
+    if (offsets[i+1] < offsets[i] || offsets[i+1]-offsets[i]>MAXPLY*2) return i+1;
+    for (u64 k=offsets[i];k<offsets[i+1];k++) {
+      u16 legal[MAXMOVES];
+      int l=s.moves(legal);
+      if (std::find(legal,legal+l,line[k])==legal+l) return i+1;
+      s.apply(line[k]);
+    }
+    if (drop[i]>=0 && (s.stage!=MOVE || drop[i]>1 || !s.mayChange(drop[i],s.phase))) return i+1;
+    m->prefixes[i].assign(line+offsets[i],line+offsets[i+1]);
+  }
+  return 0;
 }
 /** 途中の対局をすべて捨てる（ルールや設定を変えるとき） */
 API void fr_reset(Mgr* m) {
   for (auto& x : m->g) x.live = false;
   std::fill(m->fed.begin(), m->fed.end(), (u8)0);
   m->res.clear();
+  m->lines.clear();
 }
 /** 前回の評価結果を渡して、次に評価する局面を受け取る。戻り値は手の数の最大 */
 API int fr_step(Mgr* m, int slot, const float* val, const float* lg, int stride, u64* pl, float* gl, u16* idx, u16* cnt, u8* net) {
@@ -203,10 +265,15 @@ API u64 fr_move(Mgr* a, Mgr* b) {
   for (auto& s : t) a->rep.add(std::move(s));
   return t.size();
 }
-API int fr_save(Mgr* m, const char* path) {
+static int saveReplay(Mgr* m, const char* path, bool chronological, size_t nSamples) {
   FILE* f = std::fopen(path, "wb");
   if (!f) return 0;
-  for (auto& s : m->rep.buf) {
+  std::lock_guard<std::mutex> l(m->rep.m);
+  size_t count=m->rep.buf.size();
+  size_t take=std::min(nSamples,count);
+  size_t start=chronological ? (m->rep.head + count - take) : 0;
+  for (size_t step=0;step<take;step++) {
+    auto& s=m->rep.buf[(start+step)%count];
     u32 n = (u32)s.pol.size();
     std::fwrite(s.pl, 8, NPL, f);
     std::fwrite(s.own, 8, 2, f);
@@ -216,27 +283,40 @@ API int fr_save(Mgr* m, const char* path) {
     std::fwrite(&n, 4, 1, f);
     std::fwrite(s.pol.data(), 4, n, f);
   }
-  std::fclose(f);
-  return (int)m->rep.buf.size();
+  int fail=std::ferror(f);
+  if (std::fclose(f) || fail) return 0;
+  return (int)take;
 }
-API int fr_load(Mgr* m, const char* path) {
+API int fr_save(Mgr* m,const char* path) { return saveReplay(m,path,false,SIZE_MAX); }
+API int fr_save_recent(Mgr* m,const char* path,u64 n) { return saveReplay(m,path,true,n); }
+static int loadReplay(Mgr* m, const char* path, int mode) {
   FILE* f = std::fopen(path, "rb");
   if (!f) return 0;
   int c = 0;
-  for (Sample s; std::fread(s.pl, 8, NPL, f) == (size_t)NPL; c++) {
+  for (Sample s; std::fread(s.pl, 8, NPL, f) == (size_t)NPL;) {
     u32 n;
-    std::fread(s.own, 8, 2, f);
-    std::fread(s.gl, 4, NGL, f);
-    std::fread(&s.v, 4, 5, f);
-    std::fread(&s.hasOwn, 1, 3, f);
-    std::fread(&n, 4, 1, f);
+    if (std::fread(s.own, 8, 2, f)!=2 || std::fread(s.gl, 4, NGL, f)!=NGL ||
+        std::fread(&s.v, 4, 5, f)!=5 || std::fread(&s.hasOwn, 1, 3, f)!=3 ||
+        std::fread(&n, 4, 1, f)!=1 || n>MAXMOVES) {
+      std::fclose(f);
+      return 0;
+    }
     s.pol.resize(n);
-    std::fread(s.pol.data(), 4, n, f);
+    if (std::fread(s.pol.data(), 4, n, f)!=n) {
+      std::fclose(f);
+      return 0;
+    }
+    if (mode>=0 && s.gl[mode]<.5f) continue;
     Sample t = s;
     m->rep.add(std::move(t));
+    c++;
   }
   std::fclose(f);
   return c;
+}
+API int fr_load(Mgr* m,const char* path) { return loadReplay(m,path,-1); }
+API int fr_load_mode(Mgr* m,const char* path,int mode) {
+  return mode>=0 && mode<3 ? loadReplay(m,path,mode) : 0;
 }
 
 // ------------------------------------------------------------ 1局面を直接あつかう
@@ -253,6 +333,11 @@ API void st_copy(Box* a, const Box* b) {
 }
 API int st_moves(const Box* b, u16* out) { return b->s.moves(out); }
 API void st_apply(Box* b, u16 m) { b->s.apply(m); }
+API int st_drop(Box* b, int c) {
+  if (c<0 || c>1 || b->s.stage!=MOVE || !b->s.mayChange(c,b->s.phase)) return 0;
+  observer::removeOption(b->s,b->ru,c);
+  return 1;
+}
 /** 手番 段階 フェーズ モード 勝者 理由 手数 先手 フェーズ手数 パス数 キャスリング EP 半手数 */
 API void st_info(const Box* b, int* o) {
   const State& s = b->s;
@@ -269,6 +354,48 @@ API void st_board(const Box* b, char* o) {
 }
 API void st_feat(const Box* b, u64* pl, float* gl) { features(b->s, pl, gl); }
 API int st_pol(const Box* b, u16 m) { return polIdx(m, b->s.turn); }
+
+// 手元で人間と対局する1手分。自己対局と同じ Game の探索を使い、固定後も同じネットで指す。
+// 呼び出し側の局面、棋譜には触らない。評価が失敗した場合は代わりの手を勝手に選ばない。
+using LocalEval = int (*)(const u64*, const float*, const int*, int, float*);
+API int st_think(const Box* b, int sims, LocalEval eval) {
+  if (!eval || sims<1 || sims>512 || b->s.stage==OVER) return -1;
+  Cfg cfg;
+  cfg.noisePlies=cfg.record=0;
+  cfg.randP=0;
+  cfg.sims[0]=cfg.sims[1]=sims;
+  Game x;
+  x.cf=&cfg;
+  x.begin({b->ru,0,b->s.order[0],1},73);
+  x.root=b->s;
+  x.root.ru=&x.ru;
+  x.nr=std::min(x.root.moves(x.rm),MAXL);
+  if (x.nr==0) return -1;
+  if (x.nr==1) return x.rm[0];
+  x.newNode(x.root.turn);
+  float pred[MAXL+1];
+  auto ask=[&](const State& t,u16* moves,int n) {
+    u64 pl[NPL];
+    float gl[NGL];
+    int ids[MAXL];
+    features(t,pl,gl);
+    for (int i=0;i<n;i++) ids[i]=polIdx(moves[i],t.turn);
+    if (!eval(pl,gl,ids,n,pred)) return false;
+    for (int i=0;i<=n;i++) if (!std::isfinite(pred[i])) return false;
+    return true;
+  };
+  if (!ask(x.root,x.rm,x.nr)) return -1;
+  x.openRoot(pred+1,pred[0]);
+  for (; x.done<x.sims; x.done++) {
+    if (!x.descend()) continue;
+    int id=x.path.back();
+    if (!ask(x.leaf,x.lm,x.nl)) return -1;
+    x.expand(id,x.lm,x.nl,pred+1,pred[0]);
+    x.backup(x.nodes[id].raw);
+  }
+  int i=x.finalMove();
+  return i>=0 && i<x.nr ? x.rm[i] : -1;
+}
 /** 盤面を文字列から作る（大文字=白）。ほかの項目は今のまま */
 API void st_set(Box* b, const char* board, int turn) {
   State& s = b->s;
@@ -298,7 +425,11 @@ API int st_fen(const Box* b, char* o) {
 // ------------------------------------------------------------ 本物のAI
 static master::Effort effort(const float* e) { return {(int)e[0], (int)e[1], (int)e[2]}; }
 static Pool& crew() { // 本物のAIを動かすスレッド（1つにつきエンジン1つ）
-  static Pool* p = new Pool(20);
+  static Pool* p = [] {
+    char setting[16]{};
+    DWORD n = GetEnvironmentVariableA("FRONTIER_THREADS", setting, sizeof setting);
+    return new Pool(n && n < sizeof setting ? std::clamp(std::atoi(setting), 1, 20) : 20);
+  }();
   return *p;
 }
 /** m の対局中に聞いた答えを、手本として tc に残す */
@@ -356,6 +487,7 @@ API int ma_study(Mgr* m, Mgr* tc, int n, const float* p, u64 seed) {
 }
 /** 決着待ちの対局に本物のAIの判定を付ける（データは rl へ、判定した局面の手本は tc へ）。e は判定の深さ */
 API int ma_settle(Mgr* m, Mgr* rl, Mgr* tc, const float* e) {
+  m->pauseForRendering();
   std::vector<std::unique_ptr<Game>> late;
   {
     std::lock_guard<std::mutex> l(m->desk.m);
@@ -400,6 +532,7 @@ API int ma_playout(Mgr* m, const float* deep, const float* e, float* out, int ca
     if (x.game->root.stage == OVER) x.s.stage = OVER;
   };
   for (int n = -1;;) {
+    m->pauseForRendering();
     crew().run((int)q.size(), [&](int i) {
       u16 mv[MAXMOVES];
       while (q[i]->s.stage == MOVE && q[i]->s.moves(mv) == 1) go(*q[i], mv[0]);

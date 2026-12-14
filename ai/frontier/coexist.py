@@ -1,0 +1,201 @@
+"""同じPCの別のGPU計算を優先して、再開可能な調査を1つだけ実行する（Windows）。
+例: python -m frontier.coexist frontier.arena baseline
+別プロセスからは自分が起動した Windows Job だけを管理。利用中の他アプリの設定やモデルには触らない。
+"""
+import ctypes as C
+import datetime
+import json
+import mmap
+import os
+import pathlib
+import re
+import runpy
+import subprocess as sp
+import sys
+import time
+import uuid
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+STOP = ROOT / "models" / "stop"
+H = C.c_void_p
+if os.name == "nt":
+    k = C.WinDLL("kernel32", use_last_error=True)
+    k.CreateJobObjectW.restype = k.OpenJobObjectW.restype = k.CreateMutexW.restype = H
+
+
+def check(ok):
+    if not ok:
+        raise C.WinError(C.get_last_error())
+    return ok
+
+
+def parse_gpu(s):
+    """WDDM の描画専用 PID を除く。計算兼描画でも計算アプリなら譲る。"""
+    m = re.search(r"(\d+)C\s+P\d+\s+(\d+)W\s*/\s*\d+W\s*\|\s*(\d+)MiB\s*/\s*(\d+)MiB\s*\|\s*(\d+)%", s)
+    if not m or "Processes:" not in s:
+        raise ValueError("GPUの利用状況を読み取れません")
+    temp, watts, used, cap, util = map(int, m.groups())
+    entries = re.findall(r"\|\s+0\s+\S+\s+\S+\s+(\d+)\s+(C(?:\+G)?)\s+([^\n]+)",s)
+    cg = r"(?i)(pythonw?|ollama|llama[-_]server|unrealeditor(?:-cmd)?|blender|katago|koboldcpp|comfyui|llmster)\.exe\b"
+    pids = {int(pid) for pid,typ,name in entries if typ=="C" or re.search(cg,name)}
+    # バッチ描画は C、エディタ内は C+G で載ることがある。ほかの計算（R10など）は即座に解放。
+    render = [int(pid) for pid,typ,name in entries if re.search(r"(?i)(unrealeditor(?:-cmd)?|blender)\.exe\b",name)]
+    return dict(temp=temp, watts=watts, free=cap-used, util=util,render=render), pids
+
+
+def sample():
+    result = sp.run(["nvidia-smi"], capture_output=True, timeout=8, creationflags=sp.CREATE_NO_WINDOW, check=True)
+    return parse_gpu(result.stdout.decode("utf8", errors="replace"))
+
+
+def status(g, foreign, running):
+    if foreign:
+        if foreign.issubset(g.get("render",[])) and g["free"]>=4800 and g["temp"]<84:
+            return "render-pause"
+        return "other-compute"
+    if g["free"] < (3584 if running else 6400):
+        return "memory"
+    if g["temp"] >= (84 if running else 78):
+        return "heat"
+    return ""
+
+
+def members(job):
+    buf = (C.c_size_t * 512)()
+    check(k.QueryInformationJobObject(H(job), 3, C.byref(buf), C.sizeof(buf), None))
+    n = C.cast(buf, C.POINTER(C.c_uint32))[1]
+    return set(buf[1:1+n])
+
+
+def new_worker():
+    # 強制終了した Job には再度参加できない。再開のたびに固有の Job と共有メモリーを作る。
+    name = "Local\\FD2ZP-study-" + uuid.uuid4().hex
+    job = check(k.CreateJobObjectW(None, name))
+    try:
+        # JOBOBJECT_EXTENDED_LIMIT_INFORMATION (x64), JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+        assert C.sizeof(H) == 8
+        limits = C.create_string_buffer(144)
+        C.c_uint32.from_buffer(limits, 16).value = 0x2000
+        check(k.SetInformationJobObject(H(job), 9, limits, C.sizeof(limits)))
+        return name, job, mmap.mmap(-1,1,tagname=name+"-budget")
+    except BaseException:
+        k.CloseHandle(H(job))
+        raise
+
+
+def child(name, args):
+    job = check(k.OpenJobObjectW(1, False, name))
+    check(k.AssignProcessToJobObject(H(job), H(-1)))
+    k.CloseHandle(H(job))
+    check(k.SetPriorityClass(H(-1), 0x4000))
+    os.environ.setdefault("FRONTIER_THREADS", "12")
+    os.environ.setdefault("OMP_NUM_THREADS", "2")
+    os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+    os.environ["FRONTIER_DUTY"] = name + "-budget"
+    sys.argv = args
+    if args[0] in ("test", "test-restart"):
+        print("GPU supervisor child", os.getpid(), flush=True)
+        sample()
+        if args[0]=="test-restart":
+            time.sleep(20)
+        return
+    if not args[0].startswith("frontier."):
+        raise ValueError("frontier 内の再開可能な調査専用です")
+    runpy.run_module(args[0], run_name="__main__")
+
+
+def supervise(args):
+    lock = k.CreateMutexW(None, False, "Local\\FD2ZP-GPU-study-v1")
+    if C.get_last_error() == 183:
+        raise SystemExit("別のフロンティア調査がGPUを使用しています")
+    check(lock)
+    name, job, duty = new_worker()
+    proc = None
+    last = 0
+    reason = None
+    attempts = 0
+    cool = 0
+    paused = None
+    end = time.monotonic() + float(os.getenv("FRONTIER_MAX_MINUTES", 720)) * 60
+    until = os.environ.get("FRONTIER_UNTIL_UTC")
+    if until:
+        end = min(end, time.monotonic() + datetime.datetime.fromisoformat(until).timestamp() - time.time())
+    diag = ROOT / "data" / "gpu-study.jsonl"
+    diag.parent.mkdir(exist_ok=True)
+    try:
+        while True:
+            if proc is not None and proc.poll() is not None:
+                if not proc.returncode:
+                    return 0
+                attempts += 1
+                print("worker exit", proc.returncode, "attempt", attempts, flush=True)
+                if attempts >= 3:
+                    return proc.returncode
+                proc = None
+                cool = time.monotonic()+30
+            now = time.monotonic()
+            if now > end or STOP.exists():
+                print("終了時刻または停止の合図", flush=True)
+                return 75
+            try:
+                g, pids = sample()
+                foreign = pids - members(job)
+                why = status(g, foreign, proc is not None)
+            except (ValueError, OSError, sp.SubprocessError) as e:
+                g, foreign, why = dict(error=str(e)), set(), "no-monitor"
+            # 自分の推論・学習の間にだけ休みを挟む。ドライバーの電力やファンには触らない。
+            if why=="render-pause" and proc is not None:
+                if paused is None:
+                    paused = now
+                # 描画アプリの読み込みだけで空きが 6GB を割ることがある。
+                # 4.8GB 以上あれば小さなモデルを待機させ、推論は全停止のままにする。
+                # ほかの計算プロセス、温度異常、空き不足は status から直ちに解放へ進む。
+                if now-paused>180:
+                    why="render-release"
+            else:
+                paused=None
+            duty[0] = 100 if why=="render-pause" else min(60,max(0,(g.get("temp",84)-76)*9))
+            if proc is not None and args==["test-restart"]:
+                why="test-yield"
+                args=["test"]
+            if why and why!="render-pause" and proc is not None:
+                check(k.TerminateJobObject(H(job), 75))
+                proc.wait(timeout=30)
+                previous,old=job,duty
+                name,job,duty=new_worker()
+                old.close()
+                k.CloseHandle(H(previous))
+                proc = None
+                cool = now + (0 if why=="test-yield" else 25)
+            if not why and now < cool:
+                why = "cooldown"
+            if not why and proc is None:
+                proc = sp.Popen([sys.executable, "-B", "-u", "-m", "frontier.coexist", "--child", name, *args],
+                                creationflags=sp.CREATE_NO_WINDOW, cwd=ROOT, stdin=sp.DEVNULL,
+                                stdout=sys.stdout, stderr=sys.stderr)
+            if why != reason or now - last > 60:
+                row = dict(time=datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+                           task=args, action=why or "run", other=sorted(foreign), **g)
+                with diag.open("a", encoding="utf8") as f:
+                    print(json.dumps(row, ensure_ascii=False), file=f)
+                if why != reason:
+                    print("GPU", row, flush=True)
+                reason, last = why, now
+            if proc is not None:
+                try:
+                    proc.wait(timeout=4)
+                except sp.TimeoutExpired:
+                    pass
+            else:
+                time.sleep(.1 if why=="test-yield" else 8)
+    finally:
+        duty.close()
+        k.CloseHandle(H(job))
+        k.CloseHandle(H(lock))
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "--child":
+        child(sys.argv[2], sys.argv[3:])
+    else:
+        sys.exit(supervise(sys.argv[1:]))

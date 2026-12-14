@@ -24,6 +24,9 @@ SPACE = dict(
     kpass=[0, 1],
     free2=[0, 1],
     kingback=[0, 1],
+    crown=[0], # 王の継承は専用の比較試験だけで選ぶ。従来の探索・学習の乱数列も保つ
+    spark=[0],
+    heirs=[0],
 )
 # おもに動かす項目。ほかの項目はルールが複雑になるので、たまにしか試さない
 # 出口のしくみ（free2、kingback）と、キングを置く時期（kingp）も、ユーザーの決定（2026-12-08）で、おもに動かす項目に入れた
@@ -40,7 +43,7 @@ NOW = dict(RULES, **ONCE, komi=2.5, limit2=35, safe=6, order=1, kpass=1)
 
 
 def ok(r):
-    return all(not r[f"limit{i}"] or r[f"limit{i}"] >= r[f"hold{i}"] for i in (1, 2))
+    return all(not r[f"limit{i}"] or abs(r[f"limit{i}"]) >= r[f"hold{i}"] for i in (1, 2))
 
 
 def mutate(base, rng=random, p=0.3, keys=None):
@@ -48,7 +51,7 @@ def mutate(base, rng=random, p=0.3, keys=None):
     while True:
         r = dict(base)
         for k, v in SPACE.items():
-            if (keys is None or k in keys) and rng.random() < p:
+            if len(v)>1 and (keys is None or k in keys) and rng.random() < p:
                 r[k] = rng.choice(v)
         if ok(r):
             return r
@@ -95,9 +98,9 @@ def describe(r):
         if f"hold{i}" in d:
             out.append(f"{n}のルールは、" + (f"{'変わって' * (i - 1)}{h:.0f}手目から" if h else "いつでも") + "変えられる")
         if f"limit{i}" in d and r["limit1"] != r["limit2"]:
-            out.append(f"{n}のルールは{l:.0f}手目までに必ず変える" if l else f"{n}のルールは変えなくてもよい")
+            out.append(f"{n}のルールは{-l:.0f}手目まで任意" if l < 0 else f"{n}のルールは{l:.0f}手目までに必ず変える" if l else f"{n}のルールは変えなくてもよい")
     if "again" in d:
-        out.append("変えた側が続けて指す")
+        out.append(("1回目だけ、" if r["again"] == 2 else "") + "変えた側が続けて指す")
     if "kingp" in d:
         k = r["kingp"]
         out.append("キングを置く義務なし" if k > 60 else "最初の手でキングを置く" if k == 0 else f"自分のポーンが{k:.0f}個になったらキングを置く")
@@ -118,4 +121,12 @@ def describe(r):
         out.append("2回目のルールチェンジは、向きの決まりなしで、残りのルールへ変えられる" if r["free2"] else "2回目のルールチェンジにも、向きの決まりがある")
     if "kingback" in d:
         out.append("チェスに変えるとき、裏返っていたキングは、置いた人の色に戻る" if r["kingback"] else "チェスに変えるとき、キングの色は戻らない")
+    if "crown" in d:
+        out.append(f"王の継承、チェスへは各色{r['crown']:g}枚以上で移行可" if r["crown"]>=0 else
+                   f"今の王で無理なら盤上合計{-r['crown']:g}枚以上で王の継承")
+    if r.get("heirs"):
+        out.append("盤上の王で入れれば枚数を問わない")
+    if r.get("spark"):
+        out.append(("2回目だけ、" if r["spark"]<0 else "")+
+                   f"駒を取った手、リバーシなら{abs(r['spark']):g}枚以上返した手も変更できる")
     return out or ["今のルール"]

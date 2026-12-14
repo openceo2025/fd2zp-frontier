@@ -2,6 +2,8 @@
 // 座標: square = rank * 8 + file。file 0..7 = a..h、rank 0..7 = 1..8段目。
 // 白はrankが増える方向（8段目）へ、黒は減る方向（1段目）へ進む。
 
+import type { Edition } from './edition';
+
 export type Color = 'W' | 'B';
 export type Kind = 'K' | 'Q' | 'R' | 'B' | 'N' | 'P';
 export type PromotionKind = 'Q' | 'R' | 'B' | 'N';
@@ -87,7 +89,7 @@ export interface LogEntry {
   /** リバーシで反転したマス */
   flipped: Square[];
   /** この手の直後に宣言されたルールチェンジ */
-  change?: { to: Mode; removed: Square[] };
+  change?: { to: Mode; removed: Square[]; crown?: { retired: Square[]; crowned: Square[]; kings: Record<Color, Square> } };
 }
 
 /**
@@ -98,6 +100,8 @@ export interface LogEntry {
 export type Stage = 'move' | 'change' | 'over';
 
 export interface GameState {
+  /** 無指定は従来の公式版。実験版は必ず棋譜にも残す。 */
+  edition?: Edition;
   board: Board;
   nextId: number;
   /** 先手の色。プレイヤーの色は一局を通じて固定なので、プレイヤーは色で識別する。 */

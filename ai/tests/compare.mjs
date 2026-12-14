@@ -1,7 +1,16 @@
 // 公式エンジン（packages/engine）でランダムに対局し、各局面の合法手と結果を書き出す。
 // 使い方: node tests/compare.mjs <局数> <出力>   → そのあと compare.py が C++ 版と照らし合わせる
 import { writeFileSync } from 'node:fs';
-import { applyMove, declareChange, declineChange, legalMoves, mustChange, newGame, nextMode } from '../data/engine.mjs';
+import { registerHooks } from 'node:module';
+registerHooks({ resolve(id, context, next) {
+  if (id.startsWith('./') && !id.endsWith('.ts')) id += '.ts';
+  return next(id,context);
+} });
+const { applyMove, declareChange, declineChange, legalMoves, mustChange, newGame, nextMode, BETA, BETA_ID } =
+  await import('../../packages/engine/src/index.ts');
+const beta = process.argv.includes('--beta');
+const stream = process.argv[3] === '-';
+if (stream) console.log(JSON.stringify(beta ? BETA : null));
 
 const K = 'KQRBNP', MODES = ['chess', 'go', 'reversi'];
 const code = (m) =>
@@ -15,7 +24,7 @@ const board = (b) => b.map((c) => (c ? (c.color === 'W' ? c.kind : c.kind.toLowe
 const games = [];
 let forced = 0; // 期限で変えた回数
 for (let g = 0; g < +process.argv[2]; g++) {
-  let s = newGame(MODES[g % 3]);
+  let s = newGame(MODES[g % 3], beta ? BETA_ID : undefined);
   const rate = [3, 12, 40, 1000][rnd(4)]; // 変更しやすさを対局ごとに変える
   const steps = [];
   while (s.stage !== 'over' && steps.length < 380) {
@@ -34,6 +43,7 @@ for (let g = 0; g < +process.argv[2]; g++) {
     }
   }
   games.push({ start: g % 3, steps, board: board(s.board), end: s.result && [s.result.winner === 'W' ? 0 : s.result.winner === 'B' ? 1 : 2, s.result.reason, s.result.score ?? null] });
+  if (stream) console.log(JSON.stringify(games.pop()));
 }
-writeFileSync(process.argv[3], JSON.stringify(games));
+if (!stream) writeFileSync(process.argv[3], JSON.stringify(games));
 console.error(`期限で変えた ${forced}回`);

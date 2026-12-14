@@ -1,0 +1,127 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { BETA_ID, parseSquare } from '@three-rules/engine';
+import { parseClientMessage, type BetaReply } from '@three-rules/protocol';
+import { betaSummary, matchedStarts, together } from '../src/beta-summary';
+import { Room } from '../src/room';
+import { Store } from '../src/store';
+
+const tc = { base: 300000, inc: 5000, byo: 0 };
+const reply: BetaReply = {
+  settled: 1, behind: true, enjoyed: 5, options: 4, specialty: 'chess', changes: [],
+};
+const move = (a: string, b: string) => ({
+  move: { type: 'move' as const, from: parseSquare(a), to: parseSquare(b) },
+});
+
+test('試験版の通信は未知の版、不正な手数、評点、全項目未回答を受け付けない', () => {
+  const message = { t: 'betaReply', at: 30, reply };
+  const parse = (data: unknown) => parseClientMessage(JSON.stringify(data));
+  expect(parse(message)).toEqual(message);
+  expect(parse({ t: 'seek', time: 0, edition: 'bad' })).toBeNull();
+  expect(parse({ t: 'seek', time: 0, edition: BETA_ID })?.t).toBe('seek');
+  const bad = [{ settled: -1 }, { settled: 1.2 }, { behind: 'no' }, { enjoyed: 0 }, { options: 6 },
+    { specialty: 'unknown' }, { changes: [{ ply: 0, surprise: null, clear: 4 }] },
+    { prediction: 'me' }, { settled: 0, prediction: 'W' }, { changes: [{ ply: 3, surprise: 3, clear: 5, understood: 7 }] },
+    { changes: Array(2).fill({ ply: 1, surprise: 4, clear: 4 }) },
+    { settled: null, behind: null, enjoyed: null, options: null, specialty: null }];
+  for (const patch of bad) expect(parse({ ...message, reply: { ...reply, ...patch } })).toBeNull();
+});
+
+test('再起動と持ち時間加算をまたいで実時間を測る。最後まで不明は未回答と別', () => {
+  expect(new Room('chess', tc).timing(500)).toBeUndefined();
+  const a = new Room('chess', tc, [], undefined, BETA_ID);
+  a.begin(500, true);
+  expect(a.play('W', 0, move('e2','e4'), 1500, 125).ok).toBe(true);
+  expect(a.play('W', 1, move('e4','e5'), 1600, 0).ok).toBe(false);
+  const b = new Room(a.start, tc, [...a.turns], a.clocksAt(2000), BETA_ID, a.timing(2000));
+  b.begin(10000);
+  expect(b.play('B', 1, move('e7','e5'), 11500, 0).ok).toBe(true);
+  b.resign('W', 15500);
+  const clock = b.timing(15500)!;
+  expect(clock).toEqual({ elapsedMs: 7000, movesMs: [1000, 3000], autoStart: true });
+  const row = { game: { modes: b.state.modes, result: b.state.result!, turns: b.turns },
+    time: { ...clock, tc, seek: true, abandoned: false }, replies: { W: reply }, seats: {} };
+  expect(together(row).state).toBe('missing');
+  const both = (settled: number | null) => together({ ...row, replies: { W: reply, B: { ...reply, settled } } });
+  expect(both(0).state).toBe('unsure');
+  expect(both(null).state).toBe('missing');
+  expect(both(2)).toEqual({ state: 'both', seconds: 4, moves: 0 });
+  expect(both(1)).toEqual({ state: 'both', seconds: 6, moves: 1 });
+});
+
+test('常連の反復を抑え、同じ相手に別の開始を選んだ場合と先後を交換した場合を区別', () => {
+  function row(mode: 'chess'|'go'|'reversi', who: number, won: boolean, automatic=false) {
+    const first = mode==='chess' ? 'W' : 'B', second = first==='B' ? 'W' : 'B';
+    const room = new Room(mode,tc,[],undefined,BETA_ID);
+    room.begin(0,automatic);
+    room.resign(won ? second : first,2000);
+    return { game:{ modes:room.state.modes, result:room.state.result!, turns:room.turns }, replies:{},
+      time:{ ...room.timing(2000)!, tc, seek:true, abandoned:false }, seats:{ [first]:who, [second]:3-who } };
+  }
+  const games = [row('go',1,true),row('go',1,true),row('go',2,false),row('chess',1,false),row('reversi',1,true,true)];
+  const a = matchedStarts(games);
+  expect(a.allStarts).toBe(0);
+  expect(a.gapPoints).toBeNull();
+  expect(a.swapped[1]!.first).toMatchObject({ n:1, mean:.5 });
+  const b = matchedStarts([...games,row('reversi',1,false)]);
+  expect(b.sameFirstRates).toEqual([0,1,0]);
+  expect(b.eligibleGames).toBe(5);
+  expect(b.gapPoints).toBe(100);
+  expect(b.pairs[0]!.differencePoints.mean).toBe(-100);
+});
+
+test('集計は試験版だけ。対戦者の名前と生の回答は公開せず、削除も反映', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'fd2zp-feedback-'));
+  const db = join(folder, 'test.db');
+  const store = new Store(db);
+  try {
+    const W = store.login('w'.repeat(32)), B = store.login('b'.repeat(32));
+    const a = new Room('chess', tc, [], undefined, BETA_ID);
+    a.begin(0);
+    a.play('W', 0, { ...move('e2','e4'), change: 'go' }, 1000, 0);
+    a.play('B', 1, { move: { type: 'pass' } }, 2000, 0);
+    a.play('W', 2, { move: { type: 'pass' } }, 5000, 0);
+    expect(a.state.result).toBeTruthy();
+    const game = { edition: BETA_ID, players: { W: store.profile(W), B: store.profile(B) },
+      modes: a.state.modes, result: a.state.result!, turns: a.turns };
+    const timing = { ...a.timing(5000)!, tc, seek: false, abandoned: false };
+    expect(() => store.finish({ W, B }, game, true, timing)).toThrow();
+    store.finish({ W, B }, { ...game, edition: undefined }, false);
+    const at = store.finish({ W, B }, game, false, timing);
+    const changes = [{ ply: 1, surprise: 4, clear: 5, understood: 2 }];
+    expect(store.saveBetaReply(B, at, 'W', reply)).toBe(false);
+    expect(store.saveBetaReply(W, at, 'W', { ...reply, changes: [{ ...changes[0]!, understood: 3 }] })).toBe(false);
+    expect(store.saveBetaReply(W, at, 'W', { ...reply, changes, prediction: 'W' })).toBe(true);
+    expect(store.saveBetaReply(B, at, 'B', { ...reply, specialty: 'go', settled: 2, prediction: 'B' })).toBe(true);
+    const summary = () => betaSummary(db)[BETA_ID]!;
+    const x = summary();
+    expect(x.all.n).toBe(1);
+    expect(x.chosen.gapPoints).toBeNull();
+    expect(x.experience.settled.seconds.mean).toBe(3);
+    expect(x.experience.settled.byPrediction.disagree!.n).toBe(1);
+    expect(x.pace[0]!.watch).toBeNull();
+    expect(x.pace[0]!.seconds.q90).toBe(5);
+    expect(x.experience.changes['chess>go/actor']!.followThrough[0]!.byThen).toBe(1);
+    expect(x.experience.changes['chess>go/actor']!.followThrough[1]!.n).toBe(0);
+    expect(x.experience.changes['chess>go/actor']!.surprise.mean).toBe(4);
+    expect(x.experience.changes['chess>go/opponent']!.surprise.mean).toBeNull();
+    expect(x.reportedSpecialties['chess/go']!.n).toBe(1);
+    expect(x.ownStartByPriorGames['1-5']!.fraction).toBe(1);
+    expect(x.specialtiesByStart['chess/go']!.ownFirst['1-5']!.n).toBe(1);
+    expect(JSON.stringify(x)).not.toContain(game.players.W.name);
+    expect(JSON.stringify(x)).not.toContain(String(at));
+    store.deleteAccount(W);
+    expect(summary().experience.withReply).toBe(1);
+    expect(summary().experience.settled.counts.missing).toBe(1);
+    store.deleteAccount(B);
+    expect(betaSummary(db)).toEqual({});
+    store.shortBeta(BETA_ID, 'chess', 'resign');
+    expect(summary().shorterThanTwoMoves[0]!.n).toBe(1);
+  } finally {
+    store.close();
+    rmSync(folder, { recursive: true });
+  }
+});

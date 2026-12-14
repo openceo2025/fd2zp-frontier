@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { BETA_ID } from '@three-rules/engine';
+import { localAI, warm, type Challenge } from '../game/lab';
 import type { Account, TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
@@ -10,15 +12,20 @@ import { nameOf, t } from '../i18n';
 import { CPU_LEVELS, type CpuLevel, loadCpuLevel, saveCpuLevel } from '../game/cpu';
 
 interface Props {
+  beta: boolean;
+  invite: string;
+  onBeta: (active: boolean) => void;
+  onRules: () => void;
   profiles: Profiles;
   onProfile: (seat: Seat, p: Account) => void;
   /** 持ち時間ごとの、相手を待っている人の数 */
   waiting: number[];
   /** この端末だけで指す。相手はCPUか、いっしょに遊ぶ人 */
-  onLocal: (tc: TimeControl, cpu: boolean) => void;
+  onLocal: (tc: TimeControl, cpu: boolean, challenge?: Challenge) => void;
   onOnline: (w: Wish) => void;
   /** いま行われている対局を観戦する */
   onLive: () => void;
+  onStudy: () => void;
   onBack: () => void;
 }
 
@@ -36,17 +43,31 @@ const SEATS: [Seat, string][] = [
 
 const LEVEL_LABEL: Record<CpuLevel, string> = { easy: t('やさしい'), normal: t('ふつう'), hard: t('つよい') };
 
-export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onBack }: Props) {
-  const [tab, setTab] = useState(TABS[0]![0]);
+export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onStudy, onBack, beta, invite, onBeta, onRules }: Props) {
+  const [tab, setTab] = useState<(typeof ALL_TABS)[number][0]>(ONLINE && invite ? 'create' : TABS[0]![0]);
   const [level, setLevel] = useState(loadCpuLevel);
   /** 1台で2人のときだけ、持ち時間のあとに名前を確かめる */
   const [time, setTime] = useState<number | null>(null);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(invite);
   const [editing, setEditing] = useState<Seat | null>(null);
+  const [learned, setLearned] = useState(false);
+  const [loading, setLoading] = useState<'loading' | 'ready' | 'error'>('loading');
+  const available = tab === 'cpu' && beta ? localAI(level) : undefined;
+  const challenge = learned && available ? available : undefined;
+  const id = challenge?.id;
+  useEffect(() => {
+    if (!id) return;
+    const abort = new AbortController();
+    setLoading('loading');
+    warm({ id, sims: 64 },abort.signal).then(() => {
+      if (!abort.signal.aborted) setLoading('ready');
+    },() => { if (!abort.signal.aborted) setLoading('error'); });
+    return () => abort.abort();
+  },[id]);
 
   const pick = (i: number) => {
     if (tab === 'local') setTime(i);
-    else if (tab === 'cpu') onLocal(TIME_CONTROLS[i]!.tc, true);
+    else if (tab === 'cpu') onLocal(TIME_CONTROLS[i]!.tc, true, challenge);
     else onOnline({ t: tab, time: i });
   };
 
@@ -86,8 +107,40 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
           </div>
         )}
         <div className="times">
+          <section className={'trial-choice' + (beta ? ' selected' : '')}>
+            <div>
+              <label>
+                <input type="checkbox" checked={beta} onChange={(e) => onBeta(e.target.checked)} />
+                <span>{t('試験版で遊ぶ')}</span>
+                <small className="trial-tag">β{BETA_ID.split('-b')[1]}</small>
+              </label>
+              <button className="text-btn" onClick={onRules}>{t('ルール')}</button>
+            </div>
+            {beta && (
+              <p>{tab === 'seek' || tab === 'create'
+                ? t('レート対象外。棋譜と手ごとの経過時間をルール改善に利用します。感想の送信は任意です。')
+                : challenge ? t('このPC内のAIに手順だけを渡します。棋譜は外部へ送りません。')
+                  : t('この端末で試せます。棋譜と感想は送信しません。')}</p>
+            )}
+            {available && <>
+              <label className="local-opponent">
+                <input type="checkbox" checked={learned} onChange={(e) => setLearned(e.target.checked)} />
+                {t('自己対局AIに挑む')}　{available.id}
+              </label>
+              {challenge && <p role="status">{loading === 'ready'
+                ? t('1手あたり最大{n}回探索。最後まで同じAIが指します。', { n: available.sims })
+                : loading === 'loading' ? t('このPCでAIを起動中…') : t('AIを起動できません。チェックを外すと通常のCPUで遊べます。')}</p>}
+            </>}
+          </section>
+          {beta && tab !== 'create' && (
+            <button className="trial-study-link" onClick={onStudy}>
+              <strong>{t('切り札の研究')}</strong>
+              <span>{t('AIの実戦から出題')}</span>
+              <b aria-hidden>›</b>
+            </button>
+          )}
           {TIME_CONTROLS.map((c, i) => (
-            <button key={c.main} className="time" onClick={() => pick(i)}>
+            <button key={c.main} className="time" onClick={() => pick(i)} disabled={!!challenge && loading !== 'ready'}>
               <strong>{t(c.main)}</strong>
               <span>
                 {t(c.sub)}
@@ -95,7 +148,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
               </span>
             </button>
           ))}
-          {tab === 'seek' && profiles.me.kind !== 'member' && (
+          {tab === 'seek' && !beta && profiles.me.kind !== 'member' && (
             <p className="hint">{t('ゲストの対局では、レーティングは動きません。設定からGoogleでログインできます。')}</p>
           )}
           {tab === 'seek' && (

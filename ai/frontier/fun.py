@@ -9,8 +9,10 @@
   python -m frontier.fun hold1=30 --tag a    今のルールと、そこを変えた案を測る（reports/fun-a.json）。「;」で区切ると、いくつもの案を一度に測る
   python -m frontier.fun --first 4           先手の勝率を測る対局を4倍にする
   python -m frontier.fun --scale 0.05        動作確認（対局数を減らす）
+  python -m frontier.fun --arena baseline    保存した棋譜から2,3,5手の発見、選択の余地、決着感、権利の価値を測る
 """
 import argparse, json, math, time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -47,9 +49,9 @@ def shape(x, r):
     turned = np.zeros(len(x), bool)  # 劣勢の側が変えて、その側が勝った対局
     for i in (1, 2):
         who, keep, took = x[:, C[f"who{i}"]], x[:, C[f"keep{i}"]], x[:, C[f"took{i}"]]
-        m, mine = who != 0, res * who
+        m, mine = (who != 0) & np.isfinite(keep) & np.isfinite(took), res * who
         g = [m & (keep < -BEHIND), m & (np.abs(keep) <= BEHIND), m & (keep > BEHIND)]
-        d["changer"].append(dict(n=int(m.sum()), share=[mean(k[m]) for k in g], win=[won(mine[k]) for k in g], all=won(mine[m]), gain=mean((took - keep)[m])))
+        d["changer"].append(dict(n=int(m.sum()), total=int((who != 0).sum()), share=[mean(k[m]) for k in g], win=[won(mine[k]) for k in g], all=won(mine[who != 0]), gain=mean((took - keep)[m])))
         turned |= g[0] & (mine > 0)
     d["turned"] = mean(turned)
     # もうルールを変えられなくなった時点での、本物のAIの判定（先手から見た -1〜1）。そこで勝負がほぼ決まっているか
@@ -176,6 +178,12 @@ def main(o, kw):
         show(e, base)
 
 
+def experience(tag, width=2, threads=5):
+    """同じ対局の棋譜から切り札と終盤の指標を出す。旧版の形勢判定のみの表では代用しない。"""
+    from .scorecard import collect
+    return collect(tag, width, threads)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("rules", nargs="*", help="今のルールから変える項目（space.py の名前）。例: hold1=30 komi=6.5。「;」で区切ると別の案")
@@ -186,8 +194,18 @@ if __name__ == "__main__":
     a.add_argument("--run", default="main")
     a.add_argument("--seed", type=int, default=2026)
     a.add_argument("--show", action="store_true", help="測らずに、前の結果を出すだけ")
+    a.add_argument("--arena", help="保存した対局を読み、切り札、驚き、選択肢、決着後の時間の代理値を出す")
+    a.add_argument("--width",type=int,default=2)
+    a.add_argument("--threads",type=int,default=5)
     o = a.parse_args()
-    if o.show:
+    if o.arena:
+        from .scorecard import show as show_experience
+        d=experience(o.arena, o.width, o.threads)
+        out=ROOT/"data"/"insight"/f"card-{Path(o.arena).name}-w{o.width}.json"
+        out.write_text(json.dumps(d, ensure_ascii=False, allow_nan=False), encoding="utf8")
+        show_experience(d)
+        print(out)
+    elif o.show:
         d = json.load(open(ROOT / "reports" / f"fun{'-' + o.tag if o.tag else ''}.json", encoding="utf-8"))
         for e in d["items"]:
             show(e, d["base"])

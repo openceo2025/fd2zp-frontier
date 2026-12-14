@@ -1,0 +1,116 @@
+"""王の継承と切り札を、同じ席順・三つの開始で比べる。公式版は変更しない。"""
+import json
+import sys
+from .arena import STORE, V12, V13
+from .core import rules
+from .space import ok
+
+
+def plan(name, variants):
+    if not variants:
+        raise ValueError("empty")
+    for r in variants.values():
+        rules(**r)
+        assert ok(r)
+        assert not (r.get("kingback") and r.get("crown"))
+    path = STORE / f"{name}.json"
+    path.parent.mkdir(exist_ok=True, parents=True)
+    data = json.dumps(variants, indent=2, ensure_ascii=False)
+    if path.exists() and path.read_text(encoding="utf8") != data:
+        raise ValueError(f"別の名前を使用してください {path}")
+    if not path.exists():
+        path.write_text(data, encoding="utf8")
+    print(path,len(variants))
+
+
+def rounds():
+    v = dict(V13, limit2=0, crown=4)
+    return dict(v13=V13, v12=V12, spare=dict(V13, limit2=0),
+                fixed35=dict(v,limit2=35), free4=v, free2=dict(v,crown=2), free6=dict(v,crown=6),
+                free8=dict(v,crown=8), free10=dict(v,crown=10),
+                early=dict(v,hold1=10), safe=dict(v,nocheck=1),
+                settle5=dict(v,hold2=5), settle11=dict(v,hold2=11), settle19=dict(v,hold2=19),
+                window11=dict(v,limit2=-11), window19=dict(v,limit2=-19), window35=dict(v,limit2=-35),
+                counter=dict(v,hold2=5,limit2=-23), repeat=dict(v,again=2), both=dict(v,again=1),
+                reverse=dict(v,order=2), reverse9=dict(v,order=2,hold2=9),
+                menu=dict(v,order=0), menu9=dict(v,order=0,hold2=9), skip=dict(v,order=4),
+                skip9=dict(v,order=4,hold2=9), skip35=dict(v,order=4,limit2=-35),
+                bridge=dict(v,order=3), via=dict(v,order=6,free2=1),
+                tight=dict(v,safe=9), loose=dict(v,safe=3), shield=dict(v,nocheck=1,safe=8,hold2=9))
+
+
+def grid():
+    v=dict(V13,limit2=0)
+    items={"v13":V13,"v12":V12,"single":dict(V13,changes=0)}
+    for k in [6,8,10,12,14,16]:
+        for h in [9,15,21,27]:
+            for nc in [0,1]:
+                items[f"c{k}h{h}n{nc}"]=dict(v,crown=k,hold2=h,nocheck=nc)
+    return items
+
+
+def wave():
+    """本来の王で入れればそのまま、無理なときは盤の合計数で継承を解禁する案も比較。"""
+    items = {"v13": V13, "v12": V12, "optional": dict(V13,limit2=0)}
+    v = dict(V13,limit2=0)
+    for k in [8, 10, 11, 12, 13, 14, -20, -21, -26, -27, -32, -33]:
+        for h in [19,23,27]:
+            for n in [0,1]:
+                items[f"{'c' if k>0 else 't'}{abs(k)}h{h}n{n}"] = dict(v, crown=k, hold2=h, nocheck=n)
+    return items
+
+
+def tempo():
+    """最初と2回目の解禁時期を分ける。隣り合う偶奇、同じ手数の組を残す。"""
+    items = {"v13":V13, "v12":V12}
+    for h in (15,19,21,23):
+        for a in (0,8,9,14,15,18,19,20,21,22,23,24,25):
+            for n in (0,1):
+                items[f"a{a}h{h}n{n}"]=dict(V13, limit2=0, hold1=a, hold2=h, crown=12, nocheck=n)
+    return items
+
+
+def spark():
+    """早く仕掛ける一手と温存。固定手数のほかに駒取りと反転による解禁を加える。"""
+    items = {"v13":V13, "v12":V12, "wave":dict(V13,crown=13,hold2=23,limit2=0)}
+    for h in (17,21,23,25):
+        for a in (0, h-1, h):
+            for f in (0,2,3,4):
+                for b in (0,1):
+                    items[f"a{a}h{h}f{f}b{b}"]=dict(V13,limit2=0,hold1=a,hold2=h,
+                                                     spark=f,crown=12,heirs=b)
+    return items
+
+
+def compass():
+    """専用AIなし・短い読みで向きの違いを先に見る。GPUの測定は別標本。"""
+    items={"v13":V13,"v12":V12,"single":dict(V13,changes=0),
+           "wave":dict(V13,crown=13,hold2=23,limit2=0)}
+    for h in (15,19,23):
+        for a,f in [(0,0),(h,0),(h-1,0),(h,3)]:
+            items[f"a{a}h{h}f{f}"]=dict(V13,limit2=0,hold1=a,hold2=h,spark=f,crown=12)
+    return items
+
+
+def school():
+    """次の学習用。比較用の局数とは別。初期手数、必要枚数、反転条件にばらつきを持たせる。"""
+    import random
+    g=random.Random(3561)
+    items={"v13":V13, "v12":V12}
+    for i in range(144):
+        h=g.choice([9,13,15,17,19,21,23,23,25,27])
+        a=g.choice([0,0,10,15,17,18,19,20,21,h-1,h])
+        items[f"train{i}"]=dict(V13,limit2=0,hold1=a,hold2=h,spark=g.choice([0,0,0,2,2,3,3,4]),
+                                 crown=g.choice([6,8,9,10,11,12,13,14]),heirs=g.choice([0,0,1]),
+                                 nocheck=g.randint(0,1),safe=g.choice([4,5,6,6,6,7,8]),
+                                 komi=g.choice([.5,1.5,2.5,2.5,2.5,3.5,4.5,5.5]))
+    return items
+
+
+def main():
+    name = sys.argv[1]
+    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass)}[name]())
+
+
+if __name__ == "__main__":
+    main()

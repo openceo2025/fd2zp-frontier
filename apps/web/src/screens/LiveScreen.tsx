@@ -36,7 +36,7 @@ export function LiveScreen({ server, onBack }: { server: GameServer; onBack: () 
               </span>
               <span className="game-when">
                 <ModeIcon mode={g.mode} />
-                <small>{t('{n}手', { n: g.turns })}</small>
+                <small>{g.edition && 'β '}{t('{n}手', { n: g.turns })}</small>
               </span>
             </button>
           </li>

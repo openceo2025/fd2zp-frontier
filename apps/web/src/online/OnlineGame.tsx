@@ -7,6 +7,7 @@ import { tierLabel } from '../components/Emblem';
 import { GameScreen } from '../game/GameScreen';
 import { Opening } from '../game/Opening';
 import { nameOf, t } from '../i18n';
+import { ReviewButton } from './ReviewButton';
 import type { GameServer, Match } from './useServer';
 
 interface Props {
@@ -177,6 +178,9 @@ export function OnlineGame({ server, match, onNext, onExit, onRules }: Props) {
         )}
         {promoted && <p className="promoted">{promoted}</p>}
         {!match.rated && <p className="muted">{t('この対局では、レーティングは動きません')}</p>}
+        {state.edition && match.studyAt && (
+          <ReviewButton key={match.studyAt} at={match.studyAt} state={state} server={server} />
+        )}
         {match.rated ? (
           <button className="btn gold" onClick={onNext}>
             {t('次の相手を探す')}

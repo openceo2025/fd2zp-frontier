@@ -8,6 +8,7 @@
     "build:load": "rolldown test/load.ts --platform node --format esm --file dist/load.mjs",
     "start": "npm run build && node dist/server.mjs",
     "test": "vitest run",
+    "beta:summary": "node src/beta-summary.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

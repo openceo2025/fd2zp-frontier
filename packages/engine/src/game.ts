@@ -30,6 +30,8 @@ import {
 } from './chess';
 import { goArea, goLegalPoints, goPlace, zeroLibertyStones } from './go';
 import { reversiFlips, reversiLegalPoints } from './reversi';
+import { BETA, BETA_ID, type Edition, type TrialSettings } from './edition';
+import { succession } from './crown';
 
 export const INITIAL_RESERVE: Readonly<Reserve> = Object.freeze({ K: 1, Q: 1, R: 2, B: 2, N: 2 });
 /** 盤上の自分のポーンがこの数になったら、次はキングを置く（第7.1節） */
@@ -70,7 +72,7 @@ const emptyReserve = (): Reserve => ({ K: 0, Q: 0, R: 0, B: 0, N: 0 });
 
 // ---------------------------------------------------------------- 開始
 
-export function newGame(start: Mode): GameState {
+export function newGame(start: Mode, edition?: Edition): GameState {
   const board = emptyBoard();
   let nextId = 1;
   const put = (s: Square, color: Color, kind: Kind) => {
@@ -99,6 +101,7 @@ export function newGame(start: Mode): GameState {
   }
 
   const state: GameState = {
+    ...(edition && { edition }),
     board,
     nextId,
     first: FIRST_COLOR[start],
@@ -167,9 +170,29 @@ export function hasChange(s: GameState, color: Color = s.turn): boolean {
 
 /** 2番目のルールで、変える期限の手まであと何手か。1なら、これから指す手（変えるか決めているときは、いま指した手）が期限の手。期限のないときは null（第8.1節） */
 export function changeDeadline(s: GameState): number | null {
-  if (s.result || s.modes.length !== 2 || nextMode(s) === null) return null;
+  if (s.edition === BETA_ID || s.result || s.modes.length !== 2 || nextMode(s) === null) return null;
   const played = s.log.length - 1 - s.log.findLastIndex((e) => e.change) - (s.stage === 'change' ? 1 : 0);
   return Math.max(1, CHANGE_BY - played);
+}
+
+export const komiFor = (s: Pick<GameState, 'edition'>) => (s.edition === BETA_ID ? BETA.komi : KOMI);
+
+/** 最後の変更からの着手数。宣言自体では進まない。 */
+export const phasePly = (s: GameState) => s.log.length - 1 - s.log.findLastIndex((e) => e.change);
+
+/** 手数の制限だけを見る。早期解禁は今の着手に限る。相手が取った駒の数は持ち越さない。 */
+export function opensIn(s: GameState, settings: Readonly<TrialSettings> = BETA): number {
+  if (s.edition !== BETA_ID || s.result || s.modes.length > 2) return 0;
+  const last = s.log.at(-1);
+  if (s.stage === 'change' && last && settings.earlyFlip > 0 &&
+      (s.mode === 'reversi' ? last.flipped.length >= settings.earlyFlip : last.captured.length > 0)) return 0;
+  const from = s.modes.length === 1 ? settings.firstFrom : settings.secondFrom;
+  return Math.max(0, from - phasePly(s));
+}
+
+/** 0 なら早期解禁なし。正なら必要な反転数または取り数。 */
+export function earlyCount(s: GameState): number {
+  return BETA.earlyFlip && opensIn(s)>1 ? (s.mode === 'reversi' ? BETA.earlyFlip : 1) : 0;
 }
 
 /** 手番の人が、この手といっしょにルールを変えなければならないか。変えられない形なら、そのまま続ける（第8.1節） */
@@ -200,13 +223,22 @@ export function changeOption(s: GameState, by: Color = s.turn): ChangeOption | n
 /** 変えられない理由。変えたとたんに終わる変更はできない（第7.3・8.4節） */
 function blockedChange(s: GameState, mode: Mode, by: Color): string | null {
   const next = opposite(by);
+  if (opensIn(s) > 0) return 'まだルールを変えられる手数に達していません';
   if (mode === 'reversi') {
     const spots = (c: Color) => reversiLegalPoints(s.board, c).length;
-    if (spots(next) < REVERSI_ENTRY || spots(by) < REVERSI_ENTRY) {
-      return `2人とも${REVERSI_ENTRY}か所以上置ける形でないと、リバーシに変えられません`;
+    const entry = s.edition === BETA_ID ? BETA.reversiPoints : REVERSI_ENTRY;
+    if (spots(next) < entry || spots(by) < entry) {
+      return `2人とも${entry}か所以上置ける形でないと、リバーシに変えられません`;
     }
   }
   if (mode === 'chess') {
+    if (s.edition === BETA_ID) {
+      if (succession(s.board, by, BETA.chessMinimum, BETA.bothSafe, next, BETA.natural)) return null;
+      if (countOnBoard(s.board, 'B') < BETA.chessMinimum || countOnBoard(s.board, 'W') < BETA.chessMinimum)
+        return BETA.natural ? `王を継ぐには、白と黒それぞれ${BETA.chessMinimum}個以上の駒が必要です`
+          : `チェスに変えるには、白と黒それぞれ${BETA.chessMinimum}個以上の駒が必要です`;
+      return 'チェスを始められるキングの組み合わせがありません';
+    }
     if (!chessEntryReady(s.board)) return '白と黒のキングが盤に1個ずつないと、チェスに変えられません';
     if (isInCheck(s.board, by)) return 'チェスに変えると、すぐにキングを取られます';
     if (evaluateChess(s.board, next, chessStart(s.board, false))) return 'チェスに変えると、その場で終わってしまいます';
@@ -393,7 +425,7 @@ function playGo(ns: GameState, move: Move, entry: LogEntry): void {
     entry.text = 'パス';
     if (go.passes >= 2) {
       const area = goArea(ns.board);
-      const score = { B: area.B, W: area.W + KOMI };
+      const score = { B: area.B, W: area.W + komiFor(ns) };
       ns.result = { winner: score.B > score.W ? 'B' : 'W', reason: 'goScore', mode: 'go', score };
     }
     return;
@@ -467,6 +499,17 @@ export function switchMode(s: GameState, mode: Mode): GameState {
   ns.modes.push(mode);
 
   let removed: Square[] = [];
+  let crown: NonNullable<LogEntry['change']>['crown'];
+  if (mode === 'chess' && s.edition === BETA_ID) {
+    const pair = succession(ns.board, last.color, BETA.chessMinimum, BETA.bothSafe, opposite(last.color), BETA.natural);
+    if (!pair) throw new RuleError('changeNotAllowed', 'チェスを始められるキングの組み合わせがありません');
+    ns.board = pair.board;
+    for (const color of ['W', 'B'] as const) {
+      ns.kingPlaced[color] = true;
+      ns.reserves[color].K = 0;
+    }
+    crown = { kings: pair.kings, retired: pair.retired, crowned: pair.crowned };
+  }
   if (mode === 'go') {
     // 同一の元盤面から呼吸点0の全集団を抽出し、同時に除去（第9.1節）
     removed = zeroLibertyStones(ns.board);
@@ -478,7 +521,7 @@ export function switchMode(s: GameState, mode: Mode): GameState {
   ns.turn = opposite(last.color);
   ns.stage = 'move';
   initModeState(ns, false);
-  ns.log = [...s.log.slice(0, -1), { ...last, change: { to: mode, removed } }];
+  ns.log = [...s.log.slice(0, -1), { ...last, change: { to: mode, removed, ...(crown && { crown }) } }];
 
   if (mode === 'chess') {
     ns.result = evaluateChess(ns.board, ns.turn, ns.chess!);

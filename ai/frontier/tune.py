@@ -12,6 +12,7 @@ import numpy as np
 import torch
 
 from .core import MODES, ROOT, RULES, guard
+from .balance import GAP
 from .measure import DUEL, FINALS, OPEN, PAIRS, a_side, duels, play, rate, stats
 from .net import fast, load
 from .space import NOW, describe, ok, parse
@@ -26,7 +27,7 @@ HIGH = np.array([FIRST[1]] * 3 + [1] * 3 + [0.5 + DUEL] * 3)
 
 
 def text(r):
-    return " ".join(f"{k}={r[k]:g}" for k in RULES if r[k] != NOW[k])
+    return " ".join(f"{k}={r[k]:g}" for k in RULES if r.get(k,RULES[k]) != NOW[k])
 
 
 def design(base, vary, n, rng):
@@ -107,6 +108,7 @@ def solve(d, top=10):
     v = mu[None, :, :9] + z * sd[None, :, :9]
     out = (np.maximum(0, LOW - v) ** 2 + np.maximum(0, v - HIGH) ** 2).mean(0)
     loss = out.sum(1) + np.maximum(0, mu[:, 10] - 0.35) ** 2 + np.maximum(0, (mu[:, 11] - 90) / 100) ** 2
+    loss += np.mean(np.maximum(0, np.ptp(v[:,:,:3],axis=2)-GAP)**2,axis=0)
     order = np.argsort(loss)
     at = {text(r): i for i, r in enumerate(pool)}
     best = [dict(rule=pool[i], text=text(pool[i]), loss=float(1e4 * loss[i]), mu=mu[i].tolist(), sd=sd[i].tolist()) for i in order[:top]]

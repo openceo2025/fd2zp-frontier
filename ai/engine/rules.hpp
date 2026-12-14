@@ -26,11 +26,11 @@ enum {
   HOLD1,     // 第1フェーズで何手目から変更できるか（0=いつでも）
   HOLD2,     // 第2フェーズ
   LIMIT1,    // 第1フェーズは何手目までに必ず変更するか（0=なし）
-  LIMIT2,    // 第2フェーズ
+  LIMIT2,    // 第2フェーズ。負ならその手まで任意、過ぎると権利消滅
   RIGHT1,    // 第1フェーズの変更権 0=後手 1=先手 2=両方
   RIGHT2,    // 第2フェーズの変更権 0=後手 1=先手 2=両方 3=第1フェーズで変えなかった側
   CHANGES,   // 変更できる回数（0なら普通の単体ゲーム）
-  AGAIN,     // 変更後の最初の手番 0=相手 1=変更した側
+  AGAIN,     // 変更後の最初の手番 0=相手 1=変更した側 2=最初の変更だけ変更側
   KINGP,     // 自色ポーンが何個でキング配置義務が生じるか
   NOCHECK,   // 1=相手の王に利いている間はチェスに変えられない
   CDRAW,     // チェスの引き分け 0=引き分け 1=駒が多い方の勝ち 2=後手の勝ち
@@ -41,7 +41,10 @@ enum {
   KPASS,     // 1=リバーシでは、キングを置けるあいだはパスできない
   FREE2,     // 1=2回目の変更は向きの決まりを受けない（残りのルールへ、どの向きからでも変えられる）
   KINGBACK,  // 1=チェスに変えるとき、裏返っていたキングは置いた人の色に戻る
-  NRULE = 20 // 予備を含む（ネットの入力の形を変えずに足せる）
+  CROWN,     // 0=従来。1〜63=継承あり、各色の最低駒数。負=今の王で入れない時だけ、総数が絶対値以上なら継承
+  SPARK,     // 0=従来。捕獲、リバーシでは絶対値以上の反転で、その手だけ解禁を早める。負なら2回目だけ
+  HEIRS,     // 正のCROWNの最低数を、本来の王で入れるときは問わない
+  NRULE = 24 // 予備を含む（ネットの入力の形を変えずに足せる）
 };
 
 struct Rules {
@@ -203,7 +206,7 @@ struct State {
   u8 first, turn, stage, phase, mode, used, order[3];
   u8 res[2][6], kingPlaced;
   u8 native, castle, ep, passes, last, by; // by: 最後にルールを変えた側
-  u8 reason;
+  u8 reason, taken; // 直前の手で取った駒・裏返した石の数
   int8_t winner; // -1=未決着 0=白 1=黒 2=引き分け
   u64 hist[HMAX];
 
@@ -475,9 +478,10 @@ struct State {
   /** これからチェスになる可能性があるか。なければ駒種は勝敗に関係しない */
   bool chessAhead() const {
     int left = ru->i(CHANGES) + 1 - phase;
-    if (used & 1 || left <= 0) return false;
+    if (used & 1 || left <= 0 || expired() || (!mayChange(0,phase) && !mayChange(1,phase))) return false;
     int m = 3 - mode; // もう1つの未使用ルール
-    return follows(mode, CHESS, phase) || (left > 1 && !(used >> m & 1) && follows(mode, m, phase) && follows(m, CHESS, phase + 1));
+    return follows(mode, CHESS, phase) || (left > 1 && (mayChange(0,phase+1) || mayChange(1,phase+1)) &&
+      !(used >> m & 1) && follows(mode, m, phase) && follows(m, CHESS, phase + 1));
   }
   /** フェーズ ph のルール a から b へ変えてよい向きか */
   bool follows(int a, int b, int ph) const {
@@ -493,6 +497,7 @@ struct State {
   }
   /** もうルールが変わることはないか（残りは普通のチェス・囲碁・リバーシ） */
   bool fixed() const {
+    if (expired()) return true;
     if (!mayChange(0, phase) && !mayChange(1, phase)) return true;
     for (int m = 0; m < 3; m++)
       if (!(used >> m & 1) && follows(mode, m, phase)) return false;
@@ -620,15 +625,69 @@ struct State {
   }
 
   // ---------------------------------------------------------- ルールチェンジ
+  bool expired() const {
+    int l = ru->i(LIMIT2);
+    return phase == 2 && l < 0 && (phasePly > -l || (phasePly == -l && stage == MOVE));
+  }
   bool mayChange(int c, int ph) const {
     if (ph > 2 || ph > ru->i(CHANGES)) return false;
     int r = ru->i(ph == 1 ? RIGHT1 : RIGHT2);
+    if (r < 0) return false; // 比較実験で、温存した側の将来の権利を取り除く
     if (r == 3) return ph != phase || c != by;
     return r == 2 || (r == 1) == (c == first);
+  }
+  bool again() const { return ru->i(AGAIN) == 1 || (ru->i(AGAIN) == 2 && phase == 1); }
+  /** 王の継承。今の王、次に自陣の奥、同じ段なら e,d,f,c,g,b,h,a。
+   * 宣言した側を優先し、チェスが続けられる最初の組を採る。両者の色は変えない。
+   * 使い方は必ず盤のコピー上か、移行が確定したあとに限る。 */
+  bool crown(int c) {
+    const int min = ru->i(CROWN);
+    bool shortfall=popc(occ[0]) < min || popc(occ[1]) < min;
+    if (shortfall && !ru->i(HEIRS)) return false;
+    if (chessOk(c)) {
+      for (int p = 0; p < 2; p++) kingOf[p] = occ[p] & kind[pK];
+      return true;
+    }
+    if (shortfall || (min < 0 && popc(all()) < -min)) return false;
+    int orderK[2][64], n[2] = {};
+    for (int p = 0; p < 2; p++) {
+      for (u64 b : {occ[p] & kind[pK], occ[p] & ~kind[pK]}) {
+        while (b) {
+          int base = (p ? msb(b) : lsb(b)) & 56;
+          for (int f : {4,3,5,2,6,1,7,0})
+            if (b & bit(base+f)) orderK[p][n[p]++] = base+f;
+          b &= ~(255ull << base);
+        }
+      }
+    }
+    kind[pP] |= kind[pK];
+    kind[pK] = 0;
+    u64 before[6];
+    std::memcpy(before,kind,sizeof before);
+    for (int i = 0; i < n[c]; i++) {
+      int a = orderK[c][i];
+      for (int j = 0; j < n[c^1]; j++) {
+        int b = orderK[c^1][j];
+        if (T.king[a] & bit(b)) continue;
+        u64 both = bit(a) | bit(b);
+        kind[pK] = both;
+        for (int k = 1; k < 6; k++) kind[k] = before[k] & ~both;
+        if (!chessOk(c)) continue;
+        kingOf[c] = bit(a);
+        kingOf[c^1] = bit(b);
+        kingPlaced = 3;
+        return true;
+      }
+    }
+    return false;
   }
   bool canEnter(int m, int c) const {
     if (used >> m & 1 || !follows(mode, m, phase)) return false;
     if (m == CHESS) {
+      if (ru->i(CROWN)) {
+        State t = *this;
+        return t.crown(c);
+      }
       if (ru->i(KINGBACK) && ((kingOf[0] & occ[1]) | (kingOf[1] & occ[0]))) {
         State t = *this; // 裏返っていたキングを戻した盤で確かめる
         t.kingsBack();
@@ -638,7 +697,7 @@ struct State {
     }
     int safe = ru->i(SAFE);
     if (!safe || m == GO) return true;
-    int n = ru->i(AGAIN) ? c : c ^ 1; // 次に指す側
+    int n = again() ? c : c ^ 1; // 次に指す側
     auto spots = [&](int p) { // 駒を使い切っていれば、どこにも置けない
       int left = 0;
       for (int k = 0; k < 6; k++) left += res[p][k];
@@ -649,9 +708,9 @@ struct State {
   /** いまの盤のまま、c がチェスに変えてよいか */
   bool chessOk(int c) const {
     if (popc(occ[0] & kind[pK]) != 1 || popc(occ[1] & kind[pK]) != 1) return false;
-    if (ru->i(NOCHECK) && attackedBy(occ, kind, kingSq(c ^ 1), c)) return false;
+    if (ru->i(NOCHECK) && (inCheck(0) || inCheck(1))) return false;
     if (!ru->i(SAFE)) return true;
-    int n = ru->i(AGAIN) ? c : c ^ 1; // 次に指す側
+    int n = again() ? c : c ^ 1; // 次に指す側
     if (attackedBy(occ, kind, kingSq(n ^ 1), n)) return false;
     State t = *this;
     t.native = t.castle = 0;
@@ -659,8 +718,18 @@ struct State {
     u16 tmp[MAXMOVES];
     return t.genChess(n, tmp, true) > 0 && !t.noMaterial();
   }
+  int captureThreshold() const {
+    int k = ru->i(SPARK);
+    if (!k || (k < 0 && phase == 1)) return 0;
+    return mode == REV ? std::abs(k) : 1;
+  }
   int options(int c) const {
-    if (!mayChange(c, phase) || phasePly < ru->i(phase == 1 ? HOLD1 : HOLD2)) return 0;
+    if (!mayChange(c, phase)) return 0;
+    if (phasePly < ru->i(phase == 1 ? HOLD1 : HOLD2)) {
+      int k=captureThreshold();
+      if (!k || taken<k) return 0;
+    }
+    if (phase == 2 && ru->i(LIMIT2)<0 && phasePly > -ru->i(LIMIT2)) return 0;
     int o = 0;
     for (int m = 0; m < 3; m++)
       if (canEnter(m, c)) o |= 1 << m;
@@ -668,6 +737,12 @@ struct State {
   }
   void doChange(int m, bool full) {
     int c = turn;
+    bool same = again();
+    if (m == CHESS && ru->i(CROWN)) {
+      crown(c);
+      kingPlaced = 3;
+      res[0][pK] = res[1][pK] = 0;
+    }
     len[phase - 1] = phasePly;
     by = (u8)c;
     phase++;
@@ -675,7 +750,7 @@ struct State {
     order[phase - 1] = (u8)m;
     used |= (u8)(1 << m);
     phasePly = 0;
-    native = castle = passes = 0;
+    native = castle = passes = taken = 0;
     half = 0;
     ep = 64;
     if (m == GO) { // 同じ盤面から、呼吸点のない石をいっせいに取り除く
@@ -688,8 +763,8 @@ struct State {
         }
       if (dead) remove(dead);
     }
-    if (m == CHESS && ru->i(KINGBACK)) kingsBack();
-    turn = (u8)(ru->i(AGAIN) ? c : c ^ 1);
+    if (m == CHESS && !ru->i(CROWN) && ru->i(KINGBACK)) kingsBack();
+    turn = (u8)(same ? c : c ^ 1);
     stage = MOVE;
     startPhase();
     if (m == CHESS) endChess(turn, full, false);
@@ -701,7 +776,7 @@ struct State {
     if (stage == OVER) return 0;
     if (stage == CHANGE) {
       int n = 0, o = options(turn), lim = ru->i(phase == 1 ? LIMIT1 : LIMIT2);
-      if (!lim || phasePly < lim) out[n++] = KEEP;
+      if (lim<=0 || phasePly < lim) out[n++] = KEEP;
       for (int m = 0; m < 3; m++)
         if (o >> m & 1) out[n++] = (u16)(TO + m);
       return n;
@@ -717,8 +792,10 @@ struct State {
         doChange(m - TO, full);
       return;
     }
+    const u64 before=occ[turn^1];
     if (mode == CHESS) doChess(m, full);
     else doPlace(m);
+    taken=(u8)popc(before & ~occ[turn^1]);
     ply++;
     phasePly++;
     len[phase - 1] = phasePly;

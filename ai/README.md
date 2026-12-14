@@ -3,6 +3,23 @@
 AIどうしを何万局も戦わせて、ルールの良し悪しを数字で比べます。
 公式ルールは変えません。良さそうな案を出すところまでが仕事で、採用するかどうかは人が決めます。
 
+## 試験版の研究
+
+[合格条件と面白さの仮説](../docs/FRONTIER_EXPERIMENT.md)、[実測](../docs/FRONTIER_FINDINGS.md)、[ネットβの集計](../docs/FRONTIER_BETA.md)。通常版と版を分ける。開始3種類の実得点率は各47〜53%、開始同士は全て3ポイント差以内。AIの形勢値は別集計。保存した小分け対局の条件が違えば続行せず、別名で試験する。
+
+```powershell
+Set-Location ai
+.venv\Scripts\python.exe -B tests/study.py
+.venv\Scripts\python.exe -B tests/compare.py 900 --beta
+.venv\Scripts\python.exe -B -m frontier.design wave
+.venv\Scripts\python.exe -B -m frontier.coexist frontier.arena study1 --variants data/arena/wave.json --nets main/check5 --n 24 --sims 16
+.venv\Scripts\python.exe -B -m frontier.access study1
+.venv\Scripts\python.exe -B -m frontier.scorecard study1 --width 2
+.venv\Scripts\python.exe -B -m frontier.selection study1 --width 2
+```
+
+これは手元の教師と重みがそろった環境での小さな動作確認例。実際の学習量、試験条件、版ごとの集計は [frontier-next](reports/frontier-next) に置く。`ai/models` と `ai/data` は配布物にもGitにも入れない。共有GPUを使う試験は `frontier.coexist` 経由で1件ずつ行う。競合したときに止めるのはこのプロセスが起動した専用ジョブだけ。
+
 ## しくみ
 
 - **ルールがまだ変わるあいだ**は、3つのルールを1つで指せる「統合AI」が指します。自己対局で育てました。

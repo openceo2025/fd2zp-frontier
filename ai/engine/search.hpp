@@ -113,14 +113,20 @@ inline void features(const State& s, u64* p, float* g) {
   int hold = r.i(s.phase == 1 ? HOLD1 : HOLD2), lim = r.i(s.phase == 1 ? LIMIT1 : LIMIT2);
   if (s.phase > 2) hold = lim = 0;
   g[37] = std::max(0, hold - s.phasePly) / 20.f;
-  g[38] = lim > 0;
-  g[39] = lim ? std::max(0, lim - s.phasePly) / 40.f : 0;
+  g[38] = (lim > 0) - (lim < 0);
+  g[39] = lim ? std::max(0, std::abs(lim) - s.phasePly) / 40.f : 0;
+  if (!lim && s.phasePly < hold && s.captureThreshold()) {
+    g[38] = -.125f * s.captureThreshold();
+    if (s.stage == CHANGE) g[37] = 0;
+  }
   if (s.phase == 1) {
     g[40] = r.v[HOLD2] / 20;
-    g[41] = r.v[LIMIT2] > 0;
-    g[42] = r.v[LIMIT2] / 40;
+    g[41] = (r.v[LIMIT2] > 0) - (r.v[LIMIT2] < 0);
+    g[42] = std::abs(r.v[LIMIT2]) / 40;
+    if (!r.i(LIMIT2) && r.i(HOLD2) && r.i(SPARK))
+      g[41] = -.125f * std::abs(r.v[SPARK]);
   }
-  g[43] = r.v[AGAIN];
+  g[43] = s.again() ? (r.i(AGAIN) == 2 ? .75f : 1.f) : 0.f;
   g[44] = r.v[KINGP] / 8;
   g[45] = r.v[NOCHECK];
   g[46] = r.v[CDRAW] == 1 ? 1.f : r.v[CDRAW] == 2 ? (fst ? -.5f : .5f) : 0.f; // 探す範囲に入れていないので1つにまとめた（47 は KINGBACK に使う）
@@ -143,6 +149,18 @@ inline void features(const State& s, u64* p, float* g) {
     g[6] = 1;
   } else {
     g[59] = r.v[KPASS], g[60] = ord == 4, g[61] = ord == 5, g[62] = ord == 6, g[63] = r.v[FREE2];
+    if (r.i(CROWN) && s.chessAhead()) {
+      g[46] = -.5f - std::abs(r.v[CROWN]) / (r.v[CROWN] < 0 ? 24.f : 12.f);
+      if (r.v[CROWN] < 0) g[47] = -1.f;
+      else if (r.i(HEIRS)) g[47] = -.5f;
+      State t = s;
+      if (t.crown(s.stage == CHANGE ? c : o)) {
+        p[22] = c ? flipv(t.kingOf[c]) : t.kingOf[c];
+        p[23] = c ? flipv(t.kingOf[o]) : t.kingOf[o];
+        chessSense(t, g + 56);
+      }
+      return;
+    }
     if (r.i(KINGBACK)) p[22] = s.kingOf[c], p[23] = s.kingOf[o]; // だれが置いたキングか（チェスに変えると、その色に戻る）
     if (c && r.i(KINGBACK)) p[22] = flipv(p[22]), p[23] = flipv(p[23]);
   }
@@ -297,6 +315,10 @@ struct Cfg {
   float cvisit = 50, cscale = .5f;
   int noisePlies = 999;   // 何手目まで手にばらつきを入れるか
   float noise = 1;
+  bool deliberate = false; // 測定用。ルールを変えるかどうかは毎回読む
+  // 研究専用。1〜4はA側の宣言のみ。5〜7はA側の着手候補も絞る。相手の方策は共通。
+  int strategy = 0; // 1=即使用 2=初回を見送る 3=31手まで待つ 4=常に見送る 5=隣接K 6=変更を作り即使用 7=期限回避
+  bool fullReads = false;
   int record = 1;         // 学習データを残すか
   float randP = .2f;      // 序盤をでたらめに進める対局の割合
   int randMax = 12;
@@ -315,10 +337,13 @@ struct Cfg {
 inline u16 masterMove(const State& s, const Trail& t, const int* effort);
 /** 本物のAIから見た形勢（白から見た値）。答えは手本として book にも残す */
 inline float masterView(const State& s, const int* effort, struct Replay* book);
+// 研究対局だけで使う。候補2本の静的な読みで、切るかどうかを選ぶ。
+namespace observer { inline int decide(const State&, const u16*, int, int); }
 
 struct Job {
   Rules ru;
   int id, start, aFirst;
+  int policy[2] = {-1,-1};
 };
 
 struct Edge {
@@ -424,6 +449,8 @@ struct Game {
   std::vector<std::pair<int, float>> trace; // 手数と、先手から見た形勢
   double sumLeg = 0, sumEff = 0;
   int decisions = 0, modePly[3];
+  int visits[2][3]{}; // 研究用。双方が各ルールで実際に割り当てた探索回数。宣言の判断を含む。
+  int offers[2][2]{};
   std::vector<u16> line; // 棋譜（ルールチェンジの判断も1手として入る）
   Trail trail;           // 本物のAIに伝える、ここまでの手順
   int uid = 0;
@@ -498,15 +525,15 @@ struct Game {
     float mx = -1e9f, z = 0;
     for (int i = 0; i < nr; i++) mx = std::max(mx, rl[i] = lg[i]);
     for (int i = 0; i < nr; i++) z += rp[i] = std::exp(rl[i] -= mx);
-    float ns = root.ply < cf->noisePlies ? cf->noise : 0;
+    float ns = root.ply < cf->noisePlies && !(cf->deliberate && root.stage == CHANGE) ? cf->noise : 0;
     for (int i = 0; i < nr; i++) {
       rp[i] /= z;
       rch[i] = -1;
       rg[i] = ns ? -std::log(-std::log(rng.f() + 1e-8f) + 1e-8f) * ns : 0;
     }
     int s = cf->focus[side][root.mode] ? cf->focus[side][root.mode] : cf->sims[side];
-    if (root.stage == CHANGE) s = (s + 1) / 2;      // 選択肢が2つか3つしかない
-    else if (calm >= 4) s = std::max(8, s / 4);     // 決まった勝負は軽く読んで早く終わらせる
+    if (!cf->fullReads && root.stage == CHANGE) s = (s + 1) / 2;
+    else if (!cf->fullReads && calm >= 4) s = std::min(s, std::max(8, s / 4));
     if (seen && cf->judge == 2) s = std::min(s, 6); // 勝敗は本物のAIが判定するので、残りは手数を知るためだけに指す
     nc = std::min({cf->m, nr, 63});
     int ord[MAXMOVES];
@@ -514,6 +541,7 @@ struct Game {
     std::partial_sort(ord, ord + nc, ord + nr, [&](int a, int b) { return rg[a] + rl[a] > rg[b] + rl[b]; });
     std::copy(ord, ord + nc, cons);
     sims = s;
+    visits[side][root.mode]+=sims;
     done = 0;
     seq = Schedule::make(nc, s);
   }
@@ -570,12 +598,22 @@ struct Game {
     line.clear();
     sumLeg = sumEff = 0;
     decisions = calm = 0;
+    std::memset(visits,0,sizeof visits);
+    std::memset(offers,0,sizeof offers);
     modePly[0] = modePly[1] = modePly[2] = 0;
     std::memset(chg, 0, sizeof chg);
     randLeft = cf->randP > 0 && rng.f() < cf->randP ? 1 + rng.n(cf->randMax) : 0;
   }
   void play(u16 m) {
     if (root.stage == MOVE) modePly[root.mode]++;
+    // 序盤の確率選択・期限の自動変更でも宣言者を落とさない。読んでいない比較値は欠測。
+    if (root.stage == CHANGE && m >= TO && root.phase <= 2) {
+      float* rec = chg[root.phase - 1];
+      if (!rec[0]) {
+        rec[0] = root.turn == root.first ? 1.f : -1.f;
+        rec[1] = rec[2] = NAN;
+      }
+    }
     if (cf->keep) line.push_back(m);
     int c = root.turn;
     root.apply(m);
@@ -682,6 +720,7 @@ struct Game {
     v[24] = (float)std::min(open + 1, (int)root.ply);
     v[25] = (float)uid;
     v[26] = (float)seen;
+    for (int a=0;a<2;a++) for (int k=0;k<3;k++) v[34+a*3+k]=(float)visits[a][k];
     std::memcpy(v + 28, chg, sizeof chg); // v[27] は本物のAIの判定（Python 側で入れる）
     std::lock_guard<std::mutex> l(*mu);
     out->push_back(x);
@@ -718,6 +757,40 @@ struct Game {
       }
       nr = std::min(root.moves(rm), MAXL);
       side = (root.turn == root.first) == (job.aFirst != 0) ? 0 : 1;
+      const int strategy=job.policy[side]>=0 ? job.policy[side] : side==0 ? cf->strategy : 0;
+      if (strategy>=5 && strategy<=7 && root.stage==MOVE && nr>1 && !root.fixed()) {
+        int used=0;
+        if (strategy==5 && root.mode==REV && root.chessAhead() && popc(root.kind[pK])==1) {
+          u64 adjacent=T.king[lsb(root.kind[pK])];
+          for (int i=0;i<nr;i++) {
+            if (rm[i]!=PASS && (rm[i]>>6&7)==pK && (adjacent & bit(rm[i]&63))) rm[used++]=rm[i];
+          }
+        }
+        int lim=root.ru->i(root.phase==1?LIMIT1:LIMIT2);
+        bool avoid=strategy==7 && lim>0 && root.phasePly+1>=lim;
+        if ((avoid || strategy==6) && root.mayChange(root.turn,root.phase)) {
+          for (int i=0;i<nr;i++) {
+            State t=root;
+            t.apply(rm[i]);
+            bool ok=avoid ? t.stage!=CHANGE : (t.stage==CHANGE || (t.stage==OVER && t.winner==root.turn));
+            if (ok) rm[used++]=rm[i];
+          }
+        }
+        if (used) nr=used;
+      }
+      if (strategy && root.stage==CHANGE && nr>1 && rm[0]==KEEP && root.phase<=2) {
+        int k=++offers[side][root.phase-1];
+        if (strategy>=8 && strategy<=10) {
+          rm[0]=rm[observer::decide(root,rm,nr,strategy==8?2:strategy==9?3:5)];
+          nr=1;
+        } else if (strategy==1 || strategy==6) {
+          // 変更先が複数なら、見送りだけを選択肢から外す。
+          std::move(rm+1,rm+nr,rm);
+          nr--;
+        } else if ((strategy==2 && k==1) || (strategy==3 && root.phasePly<31) || strategy==4) {
+          nr=1;
+        }
+      }
       bool pro = root.stage == MOVE && (cf->pro == 1 ? side == 1 : cf->pro == 2 && seen);
       if (nr == 1) play(rm[0]);
       else if (pro && randLeft > 0) randLeft--, play(rm[rng.n(nr)]);
@@ -815,7 +888,7 @@ struct Game {
     }
     trace.push_back({root.ply, root.turn == root.first ? val : -val});
     if (root.stage == CHANGE && rm[a] >= TO && root.phase <= 2) {
-      float keep = val;
+      float keep = NAN;
       for (int i = 0; i < nr; i++)
         if (rm[i] == KEEP) keep = rootQ(i, vm);
       float c[3] = {root.turn == root.first ? 1.f : -1.f, keep, rootQ(a, vm)};
@@ -840,7 +913,7 @@ struct Game {
       Sample& s = r.s;
       features(root, s.pl, s.gl);
       s.v = val;
-      s.turnable = root.castle ? 0 : root.mode != CHESS && !root.chessAhead() ? 2 : 1;
+      s.turnable = root.castle || (root.ru->i(CROWN) && root.chessAhead()) ? 0 : root.mode != CHESS && !root.chessAhead() ? 2 : 1;
       for (int i = 0; i < nr; i++)
         s.pol.push_back((u32)polIdx(rm[i], root.turn) << 16 | (u32)(x[i] * 65535 + .5f));
     }

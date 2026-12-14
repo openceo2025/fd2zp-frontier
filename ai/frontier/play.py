@@ -1,5 +1,7 @@
 """自己対局をGPUでまとめて回す。学習にも、ルール案の測定にも同じものを使う。"""
 import time
+import mmap
+import os
 
 import numpy as np
 import torch
@@ -10,6 +12,31 @@ from .net import evaluate, fast
 COLS = ("job start a_first result reason final order phases plies len1 len2 len3 chess go reversi "
         "log_legal entropy decisions swings last_bad worst score v0 tension decided uid seen judged "
         "who1 keep1 took1 who2 keep2 took2").split()  # who: 変えた側（先手=1 後手=-1）、keep/took: 変えなかった場合と変えた場合の形勢（変えた側から見た値）
+
+
+# 旧棋譜の末尾6列は未使用。探索回数は新しい計測のときだけ参照する。
+COLS.extend("search_ac search_ag search_ar search_bc search_bg search_br".split())
+
+
+class Duty:
+    """調査専用。監視元から温度が高いときだけ休み時間の指定を受ける。"""
+    def __init__(self):
+        name=os.getenv("FRONTIER_DUTY")
+        self.mem=mmap.mmap(-1,1,tagname=name) if name and os.name=="nt" else None
+        self.t=time.monotonic()
+
+    def pace(self):
+        if self.mem is None:
+            return
+        while self.mem[0]==100:
+            time.sleep(.15)
+        elapsed=time.monotonic()-self.t
+        if elapsed<.12:
+            return
+        rest=min(self.mem[0],60)
+        if rest:
+            time.sleep(min(.5,elapsed)*rest/(100-rest))
+        self.t=time.monotonic()
 
 
 class Runner:
@@ -24,6 +51,10 @@ class Runner:
             lib.fr_cap(self.h, cap)
         self.turn = 0
         self.evals = 0
+        self.duty = Duty()
+        if self.duty.mem is not None:
+            self.shared_load = np.frombuffer(self.duty.mem, np.uint8)
+            lib.fr_duty(self.h, ptr(self.shared_load))
 
     def __del__(self):
         lib.fr_free(self.h)
@@ -41,11 +72,26 @@ class Runner:
             for b in self.b:
                 b["m"] = 0
         r = np.stack([j[0] for j in jobs]).astype(np.float32)
+        if r.shape != (len(jobs),NRULE):
+            raise ValueError("ルール配列の長さが不正です")
         i = np.array([j[1:] for j in jobs], np.int32).T.copy()
         lib.fr_jobs(self.h, len(jobs), ptr(r), ptr(i[0]), ptr(i[1]), ptr(i[2]), int(loop))
 
+    def prefixes(self, lines, salts, drop):
+        """指し手の順に再現し、同じ局面から別々の続きを指す。drop=-1 は元の権利を保つ。"""
+        if len(lines) != len(salts) or len(lines) != len(drop) or not len(lines):
+            raise ValueError("比較の件数不一致")
+        offsets = np.cumsum([0] + list(map(len, lines)), dtype=np.uint64)
+        moves = np.concatenate(lines).astype(np.uint16)
+        salts = np.ascontiguousarray(salts, np.uint64)
+        drop = np.ascontiguousarray(drop, np.int32)
+        fail = lib.fr_prefix(self.h, len(lines), ptr(offsets), ptr(moves), ptr(salts), ptr(drop))
+        if fail:
+            raise ValueError(f"再開できない棋譜 {fail}")
+
     def step(self, nets):
         """1回分: 前の評価を探索に返し、次の評価をGPUに投げる。評価中の対局がなければ 0"""
+        self.duty.pace()
         b = self.b[self.turn]
         self.turn = (self.turn + 1) % self.slots
         if b["m"]:
@@ -75,11 +121,11 @@ class Runner:
             out = evaluate(nets[0], pl, g, idx)
         else:
             out = torch.empty(len(pl), m + 1, device="cuda")
-            w = torch.from_numpy(who.astype(np.int64)).cuda()
             for k, net in enumerate(nets):
-                q = (w == k).nonzero()[:, 0]
-                if len(q):
-                    q = q.repeat(-(-(1 << max(6, (len(q) - 1).bit_length())) // len(q)))[: 1 << max(6, (len(q) - 1).bit_length())]  # 大きさを2の累乗にそろえる（大きさが変わるたびに cudnn が調べ直して遅くなる）
+                ids = np.flatnonzero(who==k)
+                if len(ids):
+                    # 既にCPU上にある番号を使い、GPUでのnonzeroと同期を避ける。
+                    q = torch.from_numpy(np.resize(ids,1 << max(6,(len(ids)-1).bit_length()))).cuda()
                     out[q] = evaluate(net, pl[q], g[q], idx[q])
         if sel is not None:
             full = torch.zeros(self.per, m + 1, device="cuda")
@@ -99,6 +145,7 @@ class Runner:
     def verdicts(self, x, effort=(20000, 10, 16), play=None):
         """もうルールが変わらなくなった局面を本物のAIに見てもらい、その判定を結果の表に書き足す（config で judge=2 のとき）。
         judge=3 のときは、残りを本物のAIどうしが最後まで指す。play はその1手ごとの深さ"""
+        self.duty.pace()
         e, p = (np.array(a or (0, 0, 0), np.float32) for a in (effort, play))
         v = np.zeros((1 << 18, 4), np.float32)
         if play:

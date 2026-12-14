@@ -8,14 +8,18 @@ import {
   changeOption,
   chessMoves,
   countOnBoard,
+  earlyCount,
   findKing,
   hasChange,
   inCheck,
   mustChange,
   nextMode,
+  opensIn,
   opposite,
   placementTargets,
+  playTurn,
   previewMove,
+  squareName,
 } from '@three-rules/engine';
 import type { Profile, TimeControl } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
@@ -56,6 +60,7 @@ interface Props {
   children: ReactNode;
   /** 観戦。盤に触れず、投了もできない */
   watch?: boolean;
+  practice?: boolean;
   /** メニューに足す項目 */
   menu?: ReactNode;
   /** 盤の下に出す知らせ（相手からの引き分けの申し込みなど） */
@@ -65,12 +70,16 @@ interface Props {
 }
 
 export function GameScreen(props: Props) {
-  const { state, me, near, players, clocks, tc, notice, onTurn, onResign, onExit, onRules, children, watch, menu, dock, said } =
+  const { state, me, near, players, clocks, tc, notice, onTurn, onResign, onExit, onRules, children, watch, practice, menu, dock, said } =
     props;
   const [selected, setSelected] = useState<Square | null>(null);
   const [kindPref, setKindPref] = useState<Kind>('P');
   const [promoting, setPromoting] = useState<{ from: Square; to: Square } | null>(null);
   const [reservation, setReservation] = useState<Mode | null>(null);
+  const [crown, setCrown] = useState<{
+    move: Move; kings: string; board: GameState['board']; squares: number[];
+    swaps: { at: string; from: Kind; to: Kind; color: Color }[];
+  } | null>(null);
   const [ask, setAsk] = useState<'change' | 'end' | null>(null);
   const [passed, setPassed] = useState<{ color: Color; ply: number } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -88,6 +97,7 @@ export function GameScreen(props: Props) {
     setSelected(null);
     setPromoting(null);
     setAsk(null);
+    setCrown(null);
     setKindPref('P');
     // 相手の手番のあいだに押した予約は、自分の手番まで残す
     if (state.mode !== shown.mode || state.result || me === null || last?.color === me) setReservation(null);
@@ -159,12 +169,14 @@ export function GameScreen(props: Props) {
   /** 次のルールに変えられる手があるか。囲碁とリバーシでは、置く駒を k として調べる */
   function works(k?: Kind): boolean {
     const list = forcedPass ? [PASS] : moves.map((m) => (m.type === 'place' && k ? { ...m, kind: k } : m));
-    return list.some((m) => changeAfter(m)?.available);
+    return list.some((m) => changeAfter(m)?.available) || (state.mode === 'go' && !!changeAfter(PASS)?.available);
   }
   const option: ChangeOption | null = useMemo(() => {
     const o = canReserve ? changeOption(state, viewer) : null;
     // 相手の手番のあいだは、相手が指すまで分からない
-    if (!o || !myTurn || works(kinds.at(-1)) || (kinds.includes('K') && works('K'))) return o && { mode: o.mode, available: true };
+    if (!o || (opensIn(state) > 1 && !earlyCount(state))) return o;
+    if (!myTurn || works(kinds.at(-1)) || kinds.some((k) => k !== kinds.at(-1) && works(k)))
+      return { mode: o.mode, available: true };
     return { mode: o.mode, available: false, reason: o.reason ?? '次の一手では、どう指しても変えられません' };
   }, [state, myTurn, canReserve]);
   /** 印を付ける手。予約したときと期限の手番では、ルールが変わる手だけ。期限の手番で変わる手がなければ、全部の手 */
@@ -178,8 +190,10 @@ export function GameScreen(props: Props) {
 
   function reserve(o: ChangeOption) {
     if (!o.available) return setToast(t(o.reason!));
-    // 自分のキングを置けばチェスに変えられるときは、キングを選んでおく
-    if (kinds.includes('K') && !works()) setKindPref('K');
+    if (myTurn && !works()) {
+      const possible = kinds.find((k) => works(k));
+      if (possible) setKindPref(possible);
+    }
     setReservation(o.mode);
   }
   // 相手の番のあいだにした予約は、自分の番になったときに確かめる
@@ -190,9 +204,28 @@ export function GameScreen(props: Props) {
   }, [state]);
 
   // ------------------------------------------------ 着手
+  function commitChange(move: Move, to: Mode) {
+    if (!state.edition || to !== 'chess') return onTurn(move, to);
+    const after = previewMove(state, move)!;
+    const into = playTurn(state, move, to);
+    const pair = into.log.at(-1)!.change!.crown!;
+    const swaps = [
+      ...pair.crowned.map((s) => ({ at: squareName(s), from: after.board[s]!.kind, to: 'K' as const, color: after.board[s]!.color })),
+      ...pair.retired.map((s) => ({ at: squareName(s), from: 'K' as const, to: 'P' as const, color: after.board[s]!.color })),
+    ];
+    setAsk(null);
+    setCrown({
+      move,
+      board: into.board,
+      squares: [pair.kings.W,pair.kings.B],
+      kings: t('白王 {white}　黒王 {black}', { white: squareName(pair.kings.W), black: squareName(pair.kings.B) }),
+      swaps,
+    });
+  }
+
   function play(move: Move) {
     const to = reservation || due ? changeAfter(move) : null;
-    if (to?.available) return onTurn(move, to.mode);
+    if (to?.available) return commitChange(move, to.mode);
     // 予約したルールに変えられない手は、指さずに理由を見せる
     if (to && reservation) return setToast(t(to.reason!));
     onTurn(move);
@@ -205,7 +238,8 @@ export function GameScreen(props: Props) {
     const wish = reservation || due ? changeAfter(PASS) : null;
     // リバーシのパスの直後だけは、ルールを変えるかどうかを聞く
     if (after.stage === 'change' && !wish?.available) return setAsk('change');
-    onTurn(PASS, wish?.available ? wish.mode : undefined);
+    if (wish?.available) return commitChange(PASS, wish.mode);
+    onTurn(PASS);
   }
 
   const autoPass = useRef(pass);
@@ -269,6 +303,7 @@ export function GameScreen(props: Props) {
         <div>
           <ModeTrail state={state} />
           <strong className="ply-now">
+            {state.edition && <small className="trial-tag">β{state.edition.split('-b')[1]}</small>}
             {state.log.length + (state.result ? 0 : 1)}
             <small>{t('手目')}</small>
           </strong>
@@ -298,6 +333,8 @@ export function GameScreen(props: Props) {
             forced={forced}
             some={fit.length < moves.length}
             deadline={deadline}
+            opens={opensIn(state)}
+            early={earlyCount(state)}
             onToggle={() => (reservation ? setReservation(null) : reserve(option!))}
           />
         ) : (
@@ -361,6 +398,32 @@ export function GameScreen(props: Props) {
         )}
       </div>
 
+      {crown && (
+        <div className="backdrop top">
+          <div className="panel sheet trial-confirm" role="dialog" aria-modal="true" aria-label={t('チェスに変える')}>
+            <h2>{t('チェスに変える')}</h2>
+            <div className="trial-king-board" inert>
+              <Board board={crown.board} mode="chess" flip={near === 'B'} onTap={() => {}}
+                marks={{ selected: null, targets: new Set(), showTargets: false, last: crown.squares, check: null }} />
+            </div>
+            <p>{crown.kings}</p>
+            {crown.swaps.length ? <div className="trial-heirs">
+              {crown.swaps.map((v) => (
+                <span key={v.at}><i aria-label={COLOR_LABEL[v.color]} className={`dot dot-${v.color}`} />{v.at} {v.from} → {v.to}</span>
+              ))}
+            </div> : <p className="muted">{t('今のキングが残ります')}</p>}
+            <Clock left={clocks[state.turn]} byo={tc.byo} />
+            <div className="btn-row">
+              <button className="btn" onClick={() => { setCrown(null); if (crown.move.type === 'pass') setAsk('change'); }}>
+                {t('戻る')}
+              </button>
+              <button className="btn gold" onClick={() => { setCrown(null); onTurn(crown.move, 'chess'); }}>
+                {t('確定する')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {ask && (
         <div className="dock">
           <div className="panel" role="dialog" aria-label={t('パス')}>
@@ -372,7 +435,7 @@ export function GameScreen(props: Props) {
             <div className="btn-row">
               {ask === 'change' ? (
                 <>
-                  <button className="gem" onClick={() => onTurn(PASS, option!.mode)}>
+                  <button className="gem" onClick={() => commitChange(PASS, option!.mode)}>
                     <ModeIcon mode={option!.mode} />
                     {MODE_LABEL[option!.mode]}
                   </button>
@@ -430,7 +493,7 @@ export function GameScreen(props: Props) {
                 {t('盤面を見る')}
               </button>
               <button className="btn" onClick={onExit}>
-                {t('トップへ')}
+                {practice ? t('研究に戻る') : t('トップへ')}
               </button>
             </div>
           </div>
@@ -464,7 +527,7 @@ export function GameScreen(props: Props) {
                 </button>
                 {onExit && (
                   <button className="item" onClick={onExit}>
-                    {watch ? t('観戦をやめる') : t('トップに戻る')}
+                    {practice ? t('研究に戻る') : watch ? t('観戦をやめる') : t('トップに戻る')}
                   </button>
                 )}
               </>
@@ -498,6 +561,9 @@ export function GameScreen(props: Props) {
                         <em>
                           {t('{mode}へ', { mode: MODE_LABEL[e.change.to] })}
                           {e.change.removed.length > 0 ? t('（{n}個除去）', { n: e.change.removed.length }) : ''}
+                          {e.change.crown && ' ' + t('白王 {white}　黒王 {black}', {
+                            white: squareName(e.change.crown.kings.W), black: squareName(e.change.crown.kings.B),
+                          })}
                         </em>
                       )}
                     </li>

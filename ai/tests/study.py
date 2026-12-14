@@ -1,0 +1,266 @@
+"""CPU だけで再現できる均衡、切り札、王の継承、再開処理の検査。"""
+import sys
+import json
+from pathlib import Path
+import unittest
+import numpy as np
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from frontier.core import State, lib, ptr, rules, NGL, NPL, MAXL, TO, KEEP, PASS
+from frontier.endings import squares
+from frontier.tactics import mates,check as prove_mate
+from frontier.arena import V13,portions
+from frontier.balance import gates,point,clustered_moments,opening_sensitivity
+from frontier.branches import check,compare
+from frontier.insight import probe, trailing, V
+from frontier.measure import C
+from frontier.play import Runner
+from frontier.scorecard import calibration
+from frontier.selection import AXES, dominates
+from frontier.calibrate import evaluate, classify
+
+def sequence(crown):
+    s=State(2,rules(**dict(V13,crown=crown,nocheck=1,limit2=0,hold2=21)))
+    line=[]
+    for m in "Kd3 Kc3 Pb3 Pb2 Pb1 Pa1 Pc4 Pc1 Pc2 Pd2 Pd1 Pe1 Pa2 Pa3 Pf5 Pe2 Pf1".split():
+        v=0x8000+64*"KQRBNP".index(m[0])+ord(m[1])-97+8*(int(m[2])-1)
+        assert v in s.moves(),(m,s.moves(),s.info())
+        s.apply(v)
+        line.append(v)
+        if s.info()["stage"]==1:
+            break
+    return s,line
+
+class Study(unittest.TestCase):
+    def test_archived_mate(self):
+        file=Path(__file__).resolve().parents[1]/"reports"/"frontier-next"/"mate-wave-c8h19n0.json"
+        data=json.loads(file.read_text(encoding="utf8"))
+        sample=data["cases"][0]
+        s=State(1,rules(**data["rule"]))
+        for token in sample["before"]:
+            self.assertIn(token,s.moves())
+            s.apply(token)
+        self.assertEqual(s.info()["ply"],60)
+        self.assertEqual(s.info()["phasePly"],40)
+        self.assertEqual(s.info()["turn"],1)
+        self.assertEqual(s.board().count("k"),2)
+        self.assertEqual(s.board().count("K"),0)
+        self.assertEqual(mates(s),{33101:2})
+        result=prove_mate(s,33101,2)
+        self.assertEqual(json.loads(json.dumps(result)),sample["answers"]["33101"])
+        self.assertNotIn(sample["recorded"],mates(s))
+        self.assertEqual(sample["recorded"],sample["continuation"][0])
+        for token in sample["continuation"]:
+            self.assertIn(token,s.moves())
+            s.apply(token)
+        self.assertEqual((s.info()["ply"],s.info()["winner"],s.info()["reason"]),(94,0,2))
+
+    def test_portions(self):
+        for n,k,budget in [(18,106,3200),(120,99,2100),(18,106,0),(8,2,1)]:
+            parts=list(portions(n,k,budget))
+            ids=[i for off,num in parts for i in range(off,off+3*k*num)]
+            self.assertEqual(ids,list(range(n*k*3)))
+            self.assertTrue(all(num>0 and not num%2 for _,num in parts))
+        def jobs(count,offset):
+            r=Runner.__new__(Runner)
+            r.h=lib.fr_new(count,1,1,645)
+            r.b=[]
+            lib.fr_research(r.h,8321)
+            r.config(sims=3,keep=1,noise_plies=16)
+            r.jobs([(rules(**V13),i,2,i%2) for i in range(count)],loop=False)
+            if offset:
+                r.prefixes([()]*count,range(offset,offset+count),[-1]*count)
+            arrays=[np.zeros(shape,dtype) for shape,dtype in [((count,NPL),np.uint64),((count,NGL),np.float32),
+                    ((count,MAXL),np.uint16),(count,np.uint16),(count,np.uint8)]]
+            val=np.zeros(count,np.float32)
+            logit=np.zeros((count,MAXL),np.float32)
+            for step in range(6000):
+                if not lib.fr_step(r.h,0,ptr(val),ptr(logit),MAXL,*map(ptr,arrays)):
+                    break
+            x=r.results()
+            self.assertEqual(len(x),count)
+            return [r.line(int(i)).tolist() for i in np.argsort(x[:,C["uid"]])]
+        self.assertEqual(jobs(6,0),jobs(4,0)+jobs(2,4))
+
+    def test_discs(self):
+        # 短い盤は通常のゲーム状態をコピーして全合法手をたどった値とも突き合わせる。
+        def walk(state,root):
+            if state.info()["stage"]==2:
+                d=sum(c.isupper()-c.islower() for c in state.board())
+                return d if root==0 else -d
+            values=[]
+            for move in state.moves():
+                nxt=state.copy()
+                nxt.apply(move)
+                values.append(walk(nxt,root))
+            return (max if state.info()["turn"]==root else min)(values)
+        rng=np.random.default_rng(7102)
+        with self.assertRaises(ValueError):
+            squares(State(2,rules(**V13)))
+        num=passes=0
+        for _ in range(12):
+            s=State(2,rules(**dict(V13,changes=0)))
+            while s.info()["stage"]!=2:
+                if s.board().count('.')<=5:
+                    data=squares(s)
+                    root=s.info()["turn"]
+                    for move in s.moves():
+                        t=s.copy()
+                        t.apply(move)
+                        key=64 if move==PASS else int(move&63)
+                        num+=1
+                        passes+=int(key==64)
+                        replies=[]
+                        for reply in t.moves():
+                            if reply!=PASS:
+                                u=t.copy()
+                                u.apply(reply)
+                                replies.append(walk(u,root))
+                        self.assertEqual(data[key],(walk(t,root),len(replies),
+                            sum(x>=0 for x in replies),sum(x>0 for x in replies)))
+                s.apply(rng.choice(s.moves()))
+        self.assertGreater(num,100)
+        self.assertGreater(passes,0)
+
+    def test_survey(self):
+        # 合成データ。回答の有無と、そこまで手が進んだかの区別。
+        ver=dict(id="test",chessMinimum=10,secondFrom=21,komi=2.5,bothSafe=True,reversiPoints=5)
+        turns=[{"move":{"type":"move","from":12,"to":28},"change":"go"},
+               {"move":{"type":"pass"}},{"move":{"type":"pass"}}]
+        time=dict(movesMs=[1000,2000,5000],elapsedMs=5000)
+        replies={"W":dict(settled=1,enjoyed=5,behind=False,changes=[dict(ply=1,understood=2,surprise=4,clear=3)]),
+                 "B":dict(settled=2,behind=True,options=2)}
+        row=(["chess","go"],turns,"goScore",time,replies)
+        x=evaluate(ver,[row,row[:4]+({"W":{},"B":{}},)])
+        self.assertEqual(x["count"],{"games":2,"analyzed":1,"no_reply":1})
+        self.assertEqual(sum(p["n"] for p in x["tailSeconds"].values()),1)
+        self.assertEqual(next(iter(x["tailSeconds"].values()))["mean"],3.)
+        actor=next(v for k,v in x["switches"].items() if k.startswith("actor"))
+        self.assertEqual((actor["surprise"]["mean"],actor["2"]["mean"],actor["3"]["n"]),(4.,1.,0))
+        cut=evaluate(ver,[(row[0],turns[:2],"resign",dict(time,movesMs=[1000,2000]),replies)])
+        self.assertEqual(cut["count"]["analyzed"],1)
+        q=np.zeros(10)
+        q[4:6]=[.11,.14]
+        self.assertEqual(classify(q),"3")
+        q[5]=.02
+        self.assertEqual(classify(q),"faded")
+
+    def test_screen(self):
+        a=dict.fromkeys(AXES,0.1)
+        self.assertTrue(dominates(a,dict(a,dead=.2)))
+        self.assertFalse(dominates(a,dict(a,dead=.2,thin=.09)))
+        self.assertFalse(dominates(a,dict(a,miss=None)))
+        self.assertFalse(dominates(a,a))
+
+    def test_early_capture(self):
+        # e4 d5 exd5。駒を取った本人だけ、この手に限り待ち時間を省略。
+        for spark in (0,3,-3):
+            rule=rules(**dict(V13,limit2=0,hold1=25,hold2=25,spark=spark))
+            s=State(0,rule)
+            for f,t in [(12,28),(51,35),(28,35)]:
+                self.assertEqual(s.info()["stage"],0)
+                self.assertIn(f+64*t,s.moves())
+                s.apply(f+64*t)
+            self.assertEqual(s.info()["stage"],int(spark>0))
+            if spark>0:
+                self.assertIn(TO+1,s.moves())
+                self.assertIn(KEEP,s.moves())
+                s.apply(KEEP)
+                s.apply(52+64*44)   # e7 e6
+                self.assertEqual(s.info()["stage"],0)
+
+    def test_natural_before_threshold(self):
+        for spark,heirs in ((1,1),(1,0),(2,1)):
+            s=State(2,rules(**dict(V13,limit2=0,hold1=12,crown=15,heirs=heirs,spark=spark)))
+            for m in (0x8000+19,0x8000+34):   # Kd3 Kc5
+                self.assertIn(m,s.moves())
+                s.apply(m)
+            self.assertEqual(s.info()["stage"],int(heirs and spark==1))
+
+    def test_gates(self):
+        self.assertTrue(point([.47,.50,.48])["point_ok"])
+        self.assertFalse(point([.47,.530,.5])["point_ok"])
+        self.assertFalse(point([.529,.499,.4989])["point_ok"])
+        with self.assertRaises(ValueError): point([.5,.5,np.nan])
+        z=np.zeros((9000,len(C)))
+        z[:,C["start"]]=np.arange(len(z))%3
+        z[:,C["final"]]=np.arange(len(z))%3
+        z[:,C["result"]]=np.arange(len(z))%2*2-1
+        self.assertTrue(gates(z,C)["conditional_balance"])
+        z[0,C["reason"]]=9
+        self.assertFalse(gates(z,C)["conditional_balance"])
+        self.assertEqual(gates(z,C)["first"][0]["cut"],1)
+        self.assertFalse(gates(z[:60],C)["conditional_balance"])
+        self.assertIsNone(opening_sensitivity(z,C,[np.array([1,KEEP])]*len(z))["gap_bound"])
+        z[:,C["judged"]]=np.nan
+        self.assertIsNone(calibration(z)["all"]["bias"])
+
+    def test_clusters(self):
+        a=clustered_moments([1,1,0,0],[0,0,1,1])
+        self.assertAlmostEqual(a["se"],.5)
+        self.assertEqual(a["effective_n"],2)
+        self.assertIsNone(clustered_moments([1,1],[0,0])["se"])
+        d=compare(np.array([[1,0,0],[0,.5,1]]),np.arange(2))
+        self.assertAlmostEqual(d["now"]["value"],.25)
+        self.assertAlmostEqual(d["later"]["value"],-.25)
+        self.assertAlmostEqual(d["total"]["value"],0)
+
+    def test_tail(self):
+        v=np.zeros((7,len(V)))
+        for name in ("material","positional"):
+            v[:,V[name]]=[.9,.9,.9,.6,.91,.91,.91]
+        self.assertEqual(trailing(v),(3,1))
+        self.assertEqual(trailing(v[:-1]),(0,0))
+        v[-1,V["material"]]=.01
+        self.assertEqual(trailing(v),(0,0))
+
+    def test_crown_and_offer(self):
+        locked,_=sequence(0)
+        self.assertEqual(locked.info()["stage"],0)
+        for k in [10,-21]:
+            s,line=sequence(k)
+            self.assertEqual(len(line),17)
+            self.assertEqual(s.info()["stage"],1)
+            initial=s.board()
+            x=probe(s,TO,2)
+            self.assertTrue(np.isfinite(x).all())
+            self.assertEqual(initial,s.board())
+            s.apply(TO)
+            self.assertEqual(s.info()["mode"],0)
+            self.assertEqual(s.board().count('k'),1)
+            self.assertEqual(s.board().count('K'),1)
+            self.assertEqual([x.isupper() for x in initial],[x.isupper() for x in s.board()])
+            self.assertEqual([x=='.' for x in initial],[x=='.' for x in s.board()])
+
+    def test_three_prefixes(self):
+        # 乱数を使わない同一のダミー評価で、3枝の起点と権利の違いを検査。
+        state,line=sequence(10)
+        r=Runner.__new__(Runner)
+        r.h=lib.fr_new(3,1,1,34)
+        r.b=[]
+        lib.fr_research(r.h,90210)
+        r.config(sims=3,keep=1,noise_plies=0)
+        cfg=dict(V13,crown=10,nocheck=1,limit2=0,hold2=21)
+        r.jobs([(rules(**cfg),i,2,1) for i in range(3)],loop=False)
+        paths=[line+[TO],line+[KEEP],line+[KEEP]]
+        side=state.info()["turn"]
+        drop=[-1,-1,side]
+        with self.assertRaises(ValueError): r.prefixes([[TO],[],[]],[1]*3,drop)
+        r.prefixes(paths,[1]*3,drop)
+        arrays=[np.zeros(shape,dtype) for shape,dtype in
+                [((3,NPL),np.uint64),((3,NGL),np.float32),((3,MAXL),np.uint16),(3,np.uint16),(3,np.uint8)]]
+        val=np.zeros(3,np.float32)
+        logit=np.zeros((3,MAXL),np.float32)
+        for step in range(6000):
+            n=lib.fr_step(r.h,0,ptr(val),ptr(logit),MAXL,*map(ptr,arrays))
+            if not n: break
+        x=r.results()
+        self.assertEqual(len(x),3)
+        for i,row in enumerate(x):
+            k=int(row[0])
+            played=r.line(i)
+            self.assertEqual(played[:len(paths[k])].tolist(),paths[k])
+            check(cfg,played,row,len(paths[k]),drop[k])
+
+if __name__=="__main__":
+    unittest.main()

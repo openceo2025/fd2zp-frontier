@@ -173,7 +173,7 @@ function GameRow({ record: r, onOpen }: { record: GameRecord; onOpen: () => void
         <span className="game-who">
           <strong>{nameOf(rival.name)}</strong>
           <small>
-            {REASON_LABEL[r.result.reason]}・{t('{n}手', { n: r.turns.length })}
+            {r.edition && 'β '}{REASON_LABEL[r.result.reason]}・{t('{n}手', { n: r.turns.length })}
           </small>
         </span>
         <span className="game-when">

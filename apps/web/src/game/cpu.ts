@@ -3,7 +3,7 @@
 
 import type { GameState, Kind, Mode, Move, Square } from '@three-rules/engine';
 import {
-  KOMI,
+  komiFor,
   MODES,
   allowedKinds,
   applyMove,
@@ -124,7 +124,8 @@ function reversiScore({ board }: GameState): number {
 /** 石の影響は、1マス離れるごとに弱まる */
 const PULL = squares.map((a) => squares.map((b) => 0.4 ** (Math.abs(fileOf(a) - fileOf(b)) + Math.abs(rankOf(a) - rankOf(b)))));
 
-function goScore({ board, turn }: GameState): number {
+function goScore(state: GameState): number {
+  const { board, turn } = state;
   const stones: Square[] = [];
   const empty: Square[] = [];
   for (const s of squares) (board[s] ? stones : empty).push(s);
@@ -157,7 +158,7 @@ function goScore({ board, turn }: GameState): number {
     const danger = free.size > 1 ? 0.5 / free.size : turn === color ? 0.6 : 2;
     sum += (color === 'W' ? 1 : -1) * group.length * (1 - danger);
   }
-  return (sum / 2 + KOMI) / 14;
+  return (sum / 2 + komiFor(state)) / 14;
 }
 
 const SCORE = { chess: chessScore, go: goScore, reversi: reversiScore };

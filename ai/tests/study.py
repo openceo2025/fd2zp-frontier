@@ -11,6 +11,7 @@ from frontier.endings import squares
 from frontier.tactics import mates,check as prove_mate
 from frontier.arena import V13,portions,feature_version,FEATURES,VERSIONS
 from frontier.balance import gates,point,clustered_moments,opening_sensitivity
+from frontier.sizing import equivalent,needed
 from frontier.branches import check,compare
 from frontier.insight import probe, trailing, V
 from frontier.measure import C
@@ -26,6 +27,20 @@ from frontier.sightline import evidence,accuracy
 from frontier.searchplan import features as trial_features,kernel,left_out
 from frontier.debut import enumerate_jobs,notation
 from frontier.debut_report import candidates,played
+
+
+class Power(unittest.TestCase):
+    def test_range_and_bands(self):
+        self.assertEqual(equivalent(600),0)
+        self.assertAlmostEqual(equivalent(4000),.4449,places=4)
+        self.assertGreater(equivalent(8000),equivalent(8000,.01))
+        self.assertLess(equivalent(8000,.01),equivalent(8000,.01,draw=.25))
+        self.assertAlmostEqual(equivalent(6000,.01,center=.49),equivalent(6000,.01,center=.51))
+        n=needed(.8,.01)
+        self.assertLess(equivalent(n-1,.01),.8)
+        self.assertGreaterEqual(equivalent(n,.01),.8)
+        with self.assertRaises(ValueError):
+            needed(.8,.03)
 
 
 class InitialChoice(unittest.TestCase):

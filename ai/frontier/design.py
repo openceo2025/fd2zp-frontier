@@ -119,6 +119,19 @@ def reply():
     return items
 
 
+def openhand():
+    """手数条件をなくす、または2番目の5手目だけにする。王の最低枚数による実質的封鎖も確認。"""
+    items={"v13":V13,"wave":dict(V13,limit2=0,crown=13,hold2=23)}
+    for k in (10,12,13,14,16,18):
+        base=dict(V13,crown=k,limit2=0)
+        for n in (0,1):
+            for h in (0,5):
+                items[f"k{k}n{n}h{h}"]=dict(base,nocheck=n,hold2=h)
+        for s in (4,8):
+            items[f"k{k}s{s-1}"]=dict(base,safe=s)
+    return items
+
+
 def college():
     # 再学習の分布。対局試験とは種も記録も分ける。
     import random
@@ -148,7 +161,7 @@ def school():
 
 def main():
     name = sys.argv[1]
-    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college)}[name]())
+    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand)}[name]())
 
 
 if __name__ == "__main__":

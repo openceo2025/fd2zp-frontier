@@ -1,0 +1,3665 @@
+{
+  "source": "spark",
+  "files": {
+    "0-0-000-00.npz": "c9e7583c853a1c7034cebc718c2e38edc549a3f2f46dee77cf0d511247f6b517",
+    "0-0-000-01.npz": "8c64351b6b8df916b77cb24ed2583a529479e8c599556130c5c860ba8a7b9fc0",
+    "0-0-000-02.npz": "a87c93d01089532c9391ba8be95b6de7ee0c9df7be6dd383ecfd3d52fbe6b8d3",
+    "0-0-000-03.npz": "17a77ae163c6a093701bcec1d1a5af600393b18b44ef1513ca75d7cf1dc769af",
+    "0-0-000-04.npz": "037a4fe8744d1b479d8ba311fe11baa8998731b3cde89455ef15bdea19b5c78c",
+    "0-0-000-05.npz": "e1899f40b92abc667f7c54a90010188da0cf46b850c56585607d48cf311906d2",
+    "1-1-000-00.npz": "d4abfb984c4a90da3a790cc1e2bb451f14388a28a3fa8b878b9976e9dae8b2cd",
+    "1-1-000-01.npz": "756801954e4168421d09c1c69dd46cc6ed985ac0ce6fa01d9384eae807a00685",
+    "1-1-000-02.npz": "b2b3c09d10404d8d00294daba8afcd19c9f9a3c3ea3179b407006a8249d1318e",
+    "1-1-000-03.npz": "5c5c6796b3e1849bf941b81f47a0105b061e4635a7fa07b9f41ab78e9473fc2b",
+    "1-1-000-04.npz": "ae4215ba3aba0f733a5316f3f7ba031af5b14577b879c4d1fe160ba549cf1a86",
+    "1-1-000-05.npz": "1d5746621fa0c17500fbe486ce7b1acd4475a434d7872bc1df127621098baa91"
+  },
+  "settings": {
+    "0-0": {
+      "settings": {
+        "sims": 16,
+        "noise_plies": 16,
+        "noise": 1.0,
+        "consult": 3,
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "checksums": [
+          "f9f0b5acffa415dd90f535921ad562fa6b24660a627b19c424ab42b220a856b2"
+        ],
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "judge": [
+          12000,
+          8,
+          8
+        ],
+        "focus": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "blocks": [
+        [
+          529120,
+          20
+        ],
+        [
+          10619120,
+          20
+        ],
+        [
+          20709120,
+          20
+        ],
+        [
+          30799120,
+          20
+        ],
+        [
+          40889120,
+          20
+        ],
+        [
+          50979120,
+          20
+        ]
+      ],
+      "libraries": [
+        "engine-94ee5b4f.dll"
+      ]
+    },
+    "1-1": {
+      "settings": {
+        "sims": 16,
+        "noise_plies": 16,
+        "noise": 1.0,
+        "consult": 3,
+        "nets": [
+          "lab/seed-b/s040"
+        ],
+        "checksums": [
+          "8a4d9260e53071b9308b23de0ec32fa090f1c2deb250b0c63ed9f22b8e2d5e6f"
+        ],
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "judge": [
+          12000,
+          8,
+          8
+        ],
+        "focus": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "blocks": [
+        [
+          629123,
+          20
+        ],
+        [
+          10719123,
+          20
+        ],
+        [
+          20809123,
+          20
+        ],
+        [
+          30899123,
+          20
+        ],
+        [
+          40989123,
+          20
+        ],
+        [
+          51079123,
+          20
+        ]
+      ],
+      "libraries": [
+        "engine-94ee5b4f.dll"
+      ]
+    }
+  },
+  "rules": {
+    "v13": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 0,
+      "limit1": 0,
+      "limit2": 35,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 0,
+      "spark": 0,
+      "heirs": 0
+    },
+    "v12": {
+      "komi": 7.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 0,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 4,
+      "order": 4,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 0,
+      "spark": 0,
+      "heirs": 0
+    },
+    "wave": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 13,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a0h17f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a0h17f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a0h17f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a0h17f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a0h17f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a0h17f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a0h17f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a0h17f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a16h17f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 16,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a16h17f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 16,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a16h17f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 16,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a16h17f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 16,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a16h17f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 16,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a16h17f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 16,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a16h17f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 16,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a16h17f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 16,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a17h17f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 17,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a17h17f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 17,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a17h17f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 17,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a17h17f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 17,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a17h17f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 17,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a17h17f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 17,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a17h17f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 17,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a17h17f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 17,
+      "hold2": 17,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a0h21f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a0h21f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a0h21f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a0h21f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a0h21f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a0h21f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a0h21f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a0h21f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a20h21f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a20h21f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a20h21f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a20h21f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a20h21f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a20h21f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a20h21f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a20h21f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 20,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a21h21f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 21,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a21h21f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 21,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a21h21f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 21,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a21h21f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 21,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a21h21f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 21,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a21h21f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 21,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a21h21f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 21,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a21h21f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 21,
+      "hold2": 21,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a0h23f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a0h23f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a0h23f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a0h23f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a0h23f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a0h23f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a0h23f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a0h23f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a22h23f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 22,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a22h23f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 22,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a22h23f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 22,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a22h23f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 22,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a22h23f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 22,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a22h23f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 22,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a22h23f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 22,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a22h23f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 22,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a23h23f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 23,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a23h23f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 23,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a23h23f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 23,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a23h23f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 23,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a23h23f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 23,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a23h23f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 23,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a23h23f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 23,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a23h23f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 23,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a0h25f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a0h25f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a0h25f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a0h25f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a0h25f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a0h25f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a0h25f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a0h25f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a24h25f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 24,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a24h25f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 24,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a24h25f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 24,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a24h25f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 24,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a24h25f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 24,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a24h25f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 24,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a24h25f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 24,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a24h25f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 24,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    },
+    "a25h25f0b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 25,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 0
+    },
+    "a25h25f0b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 25,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 0,
+      "heirs": 1
+    },
+    "a25h25f2b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 25,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 0
+    },
+    "a25h25f2b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 25,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 2,
+      "heirs": 1
+    },
+    "a25h25f3b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 25,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 0
+    },
+    "a25h25f3b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 25,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 3,
+      "heirs": 1
+    },
+    "a25h25f4b0": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 25,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 0
+    },
+    "a25h25f4b1": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 25,
+      "hold2": 25,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 12,
+      "spark": 4,
+      "heirs": 1
+    }
+  },
+  "assessment": [
+    {
+      "max_numbers": 1,
+      "candidates": 97,
+      "distinct_level": 97,
+      "apparent_passes": 0,
+      "choice": {
+        "arms": [
+          "a0h17f4b1",
+          "a0h17f4b1",
+          "a0h17f4b1"
+        ],
+        "when": {
+          "chess": 17,
+          "go": 17,
+          "reversi": 17
+        }
+      },
+      "training": {
+        "0-0": {
+          "first": [
+            0.4625,
+            0.55,
+            0.5541666666666667
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.09166666666666667,
+          "finals": [
+            0.49444444444444446,
+            0.20555555555555555,
+            0.3
+          ],
+          "excess": 0.061666666666666675
+        },
+        "1-1": {
+          "first": [
+            0.55,
+            0.475,
+            0.525
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.07500000000000007,
+          "finals": [
+            0.6305555555555555,
+            0.20833333333333334,
+            0.16111111111111112
+          ],
+          "excess": 0.04500000000000007
+        }
+      },
+      "by_fold": [
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h17f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 17,
+            "reversi": 17
+          }
+        },
+        {
+          "arms": [
+            "wave",
+            "wave",
+            "wave"
+          ],
+          "when": {
+            "chess": 23,
+            "go": 23,
+            "reversi": 23
+          }
+        },
+        {
+          "arms": [
+            "wave",
+            "wave",
+            "wave"
+          ],
+          "when": {
+            "chess": 23,
+            "go": 23,
+            "reversi": 23
+          }
+        },
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h17f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 17,
+            "reversi": 17
+          }
+        }
+      ],
+      "out_of_fold": {
+        "0-0": {
+          "first": [
+            0.4125,
+            0.5583333333333333,
+            0.6041666666666666
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.19166666666666665,
+          "finals": [
+            0.4166666666666667,
+            0.20833333333333334,
+            0.375
+          ],
+          "excess": 0.16166666666666665
+        },
+        "1-1": {
+          "first": [
+            0.5333333333333333,
+            0.4708333333333333,
+            0.5416666666666666
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.0708333333333333,
+          "finals": [
+            0.5777777777777777,
+            0.19722222222222222,
+            0.225
+          ],
+          "excess": 0.040833333333333305
+        }
+      },
+      "transfer": {
+        "0-0": {
+          "choice": {
+            "arms": [
+              "wave",
+              "wave",
+              "wave"
+            ],
+            "when": {
+              "chess": 23,
+              "go": 23,
+              "reversi": 23
+            }
+          },
+          "score": {
+            "first": [
+              0.42916666666666664,
+              0.5,
+              0.525
+            ],
+            "n": [
+              120.0,
+              120.0,
+              120.0
+            ],
+            "cut": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "gap": 0.09583333333333338,
+            "finals": [
+              0.3277777777777778,
+              0.24166666666666667,
+              0.4305555555555556
+            ],
+            "excess": 0.06583333333333338
+          }
+        },
+        "1-1": {
+          "choice": {
+            "arms": [
+              "a21h21f3b0",
+              "a21h21f3b0",
+              "a21h21f3b0"
+            ],
+            "when": {
+              "chess": 21,
+              "go": 21,
+              "reversi": 21
+            }
+          },
+          "score": {
+            "first": [
+              0.55,
+              0.5166666666666667,
+              0.4875
+            ],
+            "n": [
+              120.0,
+              120.0,
+              120.0
+            ],
+            "cut": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "gap": 0.06250000000000006,
+            "finals": [
+              0.7583333333333333,
+              0.16666666666666666,
+              0.075
+            ],
+            "excess": 0.125
+          }
+        }
+      },
+      "alternatives": [
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h17f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 17,
+            "reversi": 17
+          },
+          "worst": 0.061666666666666675
+        },
+        {
+          "arms": [
+            "wave",
+            "wave",
+            "wave"
+          ],
+          "when": {
+            "chess": 23,
+            "go": 23,
+            "reversi": 23
+          },
+          "worst": 0.06583333333333338
+        },
+        {
+          "arms": [
+            "a22h23f4b1",
+            "a22h23f4b1",
+            "a22h23f4b1"
+          ],
+          "when": {
+            "chess": 23,
+            "go": 23,
+            "reversi": 23
+          },
+          "worst": 0.06583333333333338
+        },
+        {
+          "arms": [
+            "a20h21f3b1",
+            "a20h21f3b1",
+            "a20h21f3b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 21,
+            "reversi": 21
+          },
+          "worst": 0.07500000000000001
+        },
+        {
+          "arms": [
+            "a17h17f4b1",
+            "a17h17f4b1",
+            "a17h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 17,
+            "reversi": 17
+          },
+          "worst": 0.07777777777777779
+        },
+        {
+          "arms": [
+            "a21h21f4b1",
+            "a21h21f4b1",
+            "a21h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 21,
+            "reversi": 21
+          },
+          "worst": 0.08055555555555556
+        },
+        {
+          "arms": [
+            "a20h21f4b1",
+            "a20h21f4b1",
+            "a20h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 21,
+            "reversi": 21
+          },
+          "worst": 0.08055555555555556
+        },
+        {
+          "arms": [
+            "a0h21f4b0",
+            "a0h21f4b0",
+            "a0h21f4b0"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 21,
+            "reversi": 21
+          },
+          "worst": 0.08249999999999999
+        },
+        {
+          "arms": [
+            "a0h21f4b1",
+            "a0h21f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 21,
+            "reversi": 21
+          },
+          "worst": 0.0866666666666667
+        },
+        {
+          "arms": [
+            "a25h25f4b1",
+            "a25h25f4b1",
+            "a25h25f4b1"
+          ],
+          "when": {
+            "chess": 25,
+            "go": 25,
+            "reversi": 25
+          },
+          "worst": 0.08666666666666667
+        }
+      ]
+    },
+    {
+      "max_numbers": 2,
+      "candidates": 385,
+      "distinct_level": 288,
+      "apparent_passes": 0,
+      "choice": {
+        "arms": [
+          "a0h23f4b1",
+          "a0h21f4b1",
+          "a0h21f4b1"
+        ],
+        "when": {
+          "chess": 21,
+          "go": 23,
+          "reversi": 21
+        }
+      },
+      "training": {
+        "0-0": {
+          "first": [
+            0.48333333333333334,
+            0.49583333333333335,
+            0.55
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.06666666666666671,
+          "finals": [
+            0.3333333333333333,
+            0.3527777777777778,
+            0.3138888888888889
+          ],
+          "excess": 0.03666666666666671
+        },
+        "1-1": {
+          "first": [
+            0.5166666666666667,
+            0.4495798319327731,
+            0.48333333333333334
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "gap": 0.0670868347338936,
+          "finals": [
+            0.6305555555555555,
+            0.19444444444444445,
+            0.17222222222222222
+          ],
+          "excess": 0.04083333333333336
+        }
+      },
+      "by_fold": [
+        {
+          "arms": [
+            "a0h23f0b1",
+            "a0h23f0b1",
+            "a0h17f0b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 23,
+            "reversi": 23
+          }
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h21f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 23,
+            "reversi": 21
+          }
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h17f4b1",
+            "a0h23f4b1"
+          ],
+          "when": {
+            "chess": 23,
+            "go": 23,
+            "reversi": 17
+          }
+        },
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h17f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 17,
+            "reversi": 17
+          }
+        }
+      ],
+      "out_of_fold": {
+        "0-0": {
+          "first": [
+            0.38333333333333336,
+            0.5458333333333333,
+            0.7041666666666667
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.32083333333333336,
+          "finals": [
+            0.38333333333333336,
+            0.22777777777777777,
+            0.3888888888888889
+          ],
+          "excess": 0.2908333333333334
+        },
+        "1-1": {
+          "first": [
+            0.5583333333333333,
+            0.45416666666666666,
+            0.4375
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.12083333333333335,
+          "finals": [
+            0.5888888888888889,
+            0.21388888888888888,
+            0.19722222222222222
+          ],
+          "excess": 0.09083333333333335
+        }
+      },
+      "transfer": {
+        "0-0": {
+          "choice": {
+            "arms": [
+              "wave",
+              "wave",
+              "wave"
+            ],
+            "when": {
+              "chess": 23,
+              "go": 23,
+              "reversi": 23
+            }
+          },
+          "score": {
+            "first": [
+              0.42916666666666664,
+              0.5,
+              0.525
+            ],
+            "n": [
+              120.0,
+              120.0,
+              120.0
+            ],
+            "cut": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "gap": 0.09583333333333338,
+            "finals": [
+              0.3277777777777778,
+              0.24166666666666667,
+              0.4305555555555556
+            ],
+            "excess": 0.06583333333333338
+          }
+        },
+        "1-1": {
+          "choice": {
+            "arms": [
+              "a21h21f3b0",
+              "a21h21f3b0",
+              "a21h21f3b0"
+            ],
+            "when": {
+              "chess": 21,
+              "go": 21,
+              "reversi": 21
+            }
+          },
+          "score": {
+            "first": [
+              0.55,
+              0.5166666666666667,
+              0.4875
+            ],
+            "n": [
+              120.0,
+              120.0,
+              120.0
+            ],
+            "cut": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "gap": 0.06250000000000006,
+            "finals": [
+              0.7583333333333333,
+              0.16666666666666666,
+              0.075
+            ],
+            "excess": 0.125
+          }
+        }
+      },
+      "alternatives": [
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h21f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 23,
+            "reversi": 21
+          },
+          "worst": 0.04083333333333336
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h17f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 23,
+            "reversi": 17
+          },
+          "worst": 0.04083333333333336
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h25f4b1",
+            "a0h25f4b1"
+          ],
+          "when": {
+            "chess": 25,
+            "go": 23,
+            "reversi": 25
+          },
+          "worst": 0.05750000000000002
+        },
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h17f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 17,
+            "reversi": 17
+          },
+          "worst": 0.05750000000000002
+        },
+        {
+          "arms": [
+            "a0h23f3b1",
+            "a0h23f3b1",
+            "a0h21f3b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 23,
+            "reversi": 23
+          },
+          "worst": 0.05749999999999997
+        },
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h17f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 17,
+            "reversi": 17
+          },
+          "worst": 0.061666666666666675
+        },
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h25f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 17,
+            "reversi": 25
+          },
+          "worst": 0.061666666666666675
+        },
+        {
+          "arms": [
+            "a0h23f3b1",
+            "a0h21f3b1",
+            "a0h21f3b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 23,
+            "reversi": 21
+          },
+          "worst": 0.06388888888888891
+        },
+        {
+          "arms": [
+            "wave",
+            "wave",
+            "wave"
+          ],
+          "when": {
+            "chess": 23,
+            "go": 23,
+            "reversi": 23
+          },
+          "worst": 0.06583333333333338
+        },
+        {
+          "arms": [
+            "a22h23f4b1",
+            "a22h23f4b1",
+            "a22h23f4b1"
+          ],
+          "when": {
+            "chess": 23,
+            "go": 23,
+            "reversi": 23
+          },
+          "worst": 0.06583333333333338
+        }
+      ]
+    },
+    {
+      "max_numbers": 3,
+      "candidates": 577,
+      "distinct_level": 192,
+      "apparent_passes": 0,
+      "choice": {
+        "arms": [
+          "a0h23f4b1",
+          "a0h17f4b1",
+          "a0h21f4b1"
+        ],
+        "when": {
+          "chess": 21,
+          "go": 23,
+          "reversi": 17
+        }
+      },
+      "training": {
+        "0-0": {
+          "first": [
+            0.48333333333333334,
+            0.55,
+            0.55
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.06666666666666671,
+          "finals": [
+            0.32222222222222224,
+            0.325,
+            0.3527777777777778
+          ],
+          "excess": 0.03666666666666671
+        },
+        "1-1": {
+          "first": [
+            0.5166666666666667,
+            0.475,
+            0.48333333333333334
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.04166666666666674,
+          "finals": [
+            0.6,
+            0.19722222222222222,
+            0.20277777777777778
+          ],
+          "excess": 0.011666666666666742
+        }
+      },
+      "by_fold": [
+        {
+          "arms": [
+            "a0h23f0b1",
+            "a0h23f0b1",
+            "a0h17f0b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 23,
+            "reversi": 23
+          }
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h21f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 23,
+            "reversi": 21
+          }
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h17f4b1",
+            "a0h23f4b1"
+          ],
+          "when": {
+            "chess": 23,
+            "go": 23,
+            "reversi": 17
+          }
+        },
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h17f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 17,
+            "reversi": 17
+          }
+        }
+      ],
+      "out_of_fold": {
+        "0-0": {
+          "first": [
+            0.38333333333333336,
+            0.5458333333333333,
+            0.7041666666666667
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.32083333333333336,
+          "finals": [
+            0.38333333333333336,
+            0.22777777777777777,
+            0.3888888888888889
+          ],
+          "excess": 0.2908333333333334
+        },
+        "1-1": {
+          "first": [
+            0.5583333333333333,
+            0.45416666666666666,
+            0.4375
+          ],
+          "n": [
+            120.0,
+            120.0,
+            120.0
+          ],
+          "cut": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gap": 0.12083333333333335,
+          "finals": [
+            0.5888888888888889,
+            0.21388888888888888,
+            0.19722222222222222
+          ],
+          "excess": 0.09083333333333335
+        }
+      },
+      "transfer": {
+        "0-0": {
+          "choice": {
+            "arms": [
+              "wave",
+              "wave",
+              "wave"
+            ],
+            "when": {
+              "chess": 23,
+              "go": 23,
+              "reversi": 23
+            }
+          },
+          "score": {
+            "first": [
+              0.42916666666666664,
+              0.5,
+              0.525
+            ],
+            "n": [
+              120.0,
+              120.0,
+              120.0
+            ],
+            "cut": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "gap": 0.09583333333333338,
+            "finals": [
+              0.3277777777777778,
+              0.24166666666666667,
+              0.4305555555555556
+            ],
+            "excess": 0.06583333333333338
+          }
+        },
+        "1-1": {
+          "choice": {
+            "arms": [
+              "a21h21f3b0",
+              "a21h21f3b0",
+              "a21h21f3b0"
+            ],
+            "when": {
+              "chess": 21,
+              "go": 21,
+              "reversi": 21
+            }
+          },
+          "score": {
+            "first": [
+              0.55,
+              0.5166666666666667,
+              0.4875
+            ],
+            "n": [
+              120.0,
+              120.0,
+              120.0
+            ],
+            "cut": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "gap": 0.06250000000000006,
+            "finals": [
+              0.7583333333333333,
+              0.16666666666666666,
+              0.075
+            ],
+            "excess": 0.125
+          }
+        }
+      },
+      "alternatives": [
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h17f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 23,
+            "reversi": 17
+          },
+          "worst": 0.03666666666666671
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h21f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 23,
+            "reversi": 21
+          },
+          "worst": 0.04083333333333336
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h17f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 23,
+            "reversi": 17
+          },
+          "worst": 0.04083333333333336
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h25f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 23,
+            "reversi": 25
+          },
+          "worst": 0.04083333333333336
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h21f4b1",
+            "a0h17f4b1"
+          ],
+          "when": {
+            "chess": 17,
+            "go": 23,
+            "reversi": 21
+          },
+          "worst": 0.049166666666666664
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h25f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 23,
+            "reversi": 25
+          },
+          "worst": 0.049166666666666664
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h21f4b1",
+            "a0h25f4b1"
+          ],
+          "when": {
+            "chess": 25,
+            "go": 23,
+            "reversi": 21
+          },
+          "worst": 0.049166666666666664
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h17f4b1",
+            "a0h25f4b1"
+          ],
+          "when": {
+            "chess": 25,
+            "go": 23,
+            "reversi": 17
+          },
+          "worst": 0.049166666666666664
+        },
+        {
+          "arms": [
+            "a0h23f4b1",
+            "a0h25f4b1",
+            "a0h25f4b1"
+          ],
+          "when": {
+            "chess": 25,
+            "go": 23,
+            "reversi": 25
+          },
+          "worst": 0.05750000000000002
+        },
+        {
+          "arms": [
+            "a0h17f4b1",
+            "a0h17f4b1",
+            "a0h21f4b1"
+          ],
+          "when": {
+            "chess": 21,
+            "go": 17,
+            "reversi": 17
+          },
+          "worst": 0.05750000000000002
+        }
+      ]
+    }
+  ],
+  "units": "fraction",
+  "games": 71280
+}

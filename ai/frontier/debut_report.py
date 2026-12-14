@@ -149,7 +149,8 @@ def main():
         for m,sets in modes.items():
             for r in sets:
                 if r["first"]:
-                    print(k,m,notation(r["first"]),r["n"],r["unanimous_no_win"],"prevent",r["answer"]["name"],r["worst"])
+                    print(k,m,notation(r["first"]),r["n"],r["unanimous_no_win"],"reply",r["answer"]["name"],
+                          r["answer"]["score"],"separate minima",r["worst"])
                 else:
                     print(k,m,r["n"],"wins",r["unanimous_wins"],"disagree",r["disagreement"],
                           [s["name"] for s in r["shortlist"]])

@@ -26,6 +26,7 @@ from frontier.depth import delta,before_fixed,normalized_settings
 from frontier.pawns import enumerate_pawns,counts as pawn_counts
 from frontier.komi import rescore
 from frontier.force import scan as scan_proof,K as FORCE
+from frontier import paths
 from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
@@ -759,6 +760,30 @@ class Study(unittest.TestCase):
                 self.assertEqual(f["escape"],4)
                 self.assertEqual(f["escape_squares"],4)
                 self.assertEqual(f["preempt"],0)
+
+    def test_second_rule(self):
+        q=dict(V13,crown=13,limit2=0)
+        plans={"a":dict(q,hold2=3),"b":dict(q,hold2=11),"c":dict(q,hold2=21),
+               "d":dict(q,hold2=3,crown=12),"old":V13}
+        combos,discount=paths.sets(plans)
+        self.assertEqual(len(combos),28)
+        self.assertEqual((discount==1).sum(),4)
+        self.assertTrue(all(3 not in t or (t==3).all() for t in combos))
+        # 3つ目の値は、リバーシからの2番目のルールであるチェスでの待ち時間。
+        z=np.zeros((1,4,5,3,6))
+        z[:,:,:,:,0]=10
+        z[:,:,:,:,2]=3
+        for i in range(3):
+            z[:,:,i,i,2]=5
+            z[:,:,:,i,3+i]=10
+        stats=paths.report(plans,{"a":None},z)
+        self.assertEqual(stats[2]["choice"]["when"],{"chess":21,"go":3,"reversi":11})
+        self.assertEqual(stats[0]["apparent_passes"],0)
+        self.assertEqual(stats[2]["apparent_passes"],1)
+        self.assertLess(stats[2]["out_of_fold"]["a"]["excess"],0)
+        z[:,:,1,1,1]=1
+        z[:,:,1,1,4]=9
+        self.assertEqual(paths.report(plans,{"a":None},z)[2]["apparent_passes"],0)
 
     def test_final_komi(self):
         x=np.zeros((5,len(C)))

@@ -13,7 +13,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from .core import MAXL, MODES, NGL, NPL, NTGT, ROOT, lib, ptr, rules
+from .core import MAXL, MODES, NGL, NPL, NTGT, ROOT, guard, lib, ptr, rules
 from .net import Net, fast, load, save
 from .play import Runner
 from .space import training_rules
@@ -22,6 +22,12 @@ DIR = ROOT / "models"
 STOP = DIR / "stop"
 LESSONS = ROOT / "data" / "lessons"
 KEEPS = [ROOT / "data" / f"{k}.bin" for k in ("games", "book")]  # 止めたときの学習データ（自己対局、手本）
+
+
+def check_stop():
+    """止める合図（ai/models/stop）があれば、ここで終わる。採点のように、区切りで保存するものがないときに使う"""
+    if STOP.exists():
+        raise SystemExit("止める合図があったので、ここで終わります")
 
 
 def low_priority():
@@ -59,7 +65,7 @@ class Batches:
                 b = free.get()
                 full.put((b, self.fill(b, recent)))
 
-        th = threading.Thread(target=work)
+        th = threading.Thread(target=work, daemon=True)
         th.start()
         for _ in range(steps):
             b, m = full.get()
@@ -279,4 +285,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    guard(main)

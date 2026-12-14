@@ -2,7 +2,7 @@
 // 画面の文のほか、サーバーとルールエンジンから届く文も入れる。訳がない文は、英語の画面でも日本語で出る。
 // 訳のもれは test/i18n.test.ts が見つける。
 
-import { KING_AFTER, REVERSI_ENTRY } from '@three-rules/engine';
+import { CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engine';
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
@@ -98,7 +98,6 @@ export const EN: Record<string, string> = {
   // 対局の画面
   ルールチェンジ: 'Rule change',
   '{list}。いま{n}つ目': '{list}. Now on #{n}',
-  未定: 'Not yet chosen',
   '残り{n}': '{n} left',
   残り無限: 'Unlimited',
   'あと{n}個でキング。そのあとは無限': 'King after {n} more. Unlimited after that',
@@ -110,13 +109,15 @@ export const EN: Record<string, string> = {
   結果を見る: 'See result',
   最後のルール: 'Last rule',
   '{mode}で決着': 'Decided by {mode}',
-  '{n}手目から': 'From move {n}',
-  '{from}手目から（あと{n}手）': 'From move {from} ({n} to go)',
-  '{name}が使えます': '{name} can use it',
+  '2人とも使えます': 'Available to both',
+  '相手があと{n}手までに変える': 'Opponent must, within {n}',
+  '期限です。この手で変わります': 'Due: changes with this move',
+  '期限です。印の所で変わります': 'Due: changes on marked spots',
+  '変えられる形になったら変わります': 'Due: changes once allowed',
+  'あと{n}手までに変える': 'Change within {n}',
   あなたが先手: 'You move first',
   あなたは後手: 'You move second',
   '{n}手目': 'Move {n}',
-  ルールチェンジ解禁: 'Rule change unlocked',
   棋譜を開く: 'Open moves',
   '{color}から始めます': '{color} moves first',
   'パスです。ルールを変えますか？': 'You pass. Change the rule?',
@@ -281,12 +282,15 @@ export const EN: Record<string, string> = {
     'A coin toss decides who moves first, and that player chooses the first rule.',
   'チェスなら白が先手、囲碁とリバーシなら黒が先手です。': 'White moves first in chess; Black moves first in go and reversi.',
   '1人1回ずつ、どちらが先でも使えます。': 'Each player gets one, and either may use theirs first.',
-  '1回目は{n}手目から、2回目はいつでも使えます。': 'The first can be used from move {n}; the second at any time.',
+  '最初のルールは、いつでも変えられます。変えずに終わってもかまいません。':
+    'The first rule can be changed at any time, or never.',
+  '2番目のルールは、{n}手目までに必ず変えます。変えるのは、まだ使っていない人です。':
+    'The second rule must be changed by its move {n}, by the player who still has their change.',
   '指す前にボタンを押すと、着手と同時に変わります。': 'Press the button before your move; the rule changes as you move.',
   '名前の下の矢印は、まだ使える印です。': 'The arrow under a name means that player can still use it.',
   変えられる順番: 'Allowed changes',
   '一度使ったルールには戻れません。': "You can't return to a rule already played.",
-  'リバーシから囲碁へは変えられません。': "You can't change from reversi to go.",
+  '次のルールは、いまのルールで決まります。': 'The current rule decides which rule comes next.',
   置く駒を選ぶ: 'Choosing what to place',
   '囲碁とリバーシでは、どの駒を置くかを選べます。': 'In go and reversi, you choose which piece to place.',
   'チェスに変わると、その駒として動きます。裏返っても種類は同じです。':
@@ -311,10 +315,12 @@ export const EN: Record<string, string> = {
   勝ち負け: 'Winning',
   '終局したときのルールで決まります。終局した後にルールは変えられません。':
     'The rule in play at the end decides the winner. No changes after the game ends.',
-  'チェスはチェックメイト。囲碁は石と地の合計（白に7.5を足す）。リバーシは石の数です。':
-    'Chess: checkmate. Go: stones plus territory (White gets 7.5). Reversi: disc count.',
-  'ルールチェンジの「{n}手目」は、2人の手を合わせて数えます。パスも1手です。':
-    '"Move {n}" for rule changes counts both players\' moves together. A pass is a move.',
+  'チェスはチェックメイト。囲碁は石と地の合計（白に{n}を足す）。リバーシは石の数です。':
+    'Chess: checkmate. Go: stones plus territory (White gets {n}). Reversi: disc count.',
+  '2番目のルールの「{n}手目」は、そのルールに変わってから、2人の手を合わせて数えます。パスも1手です。':
+    '"Move {n}" of the second rule counts both players\' moves since that rule began. A pass is a move.',
+  '{n}手目に変えられない形なら、そのまま続けます。次の自分の手から、変えられる形になったら必ず変えます。':
+    'If the change is not allowed at move {n}, play goes on, and the rule changes on your first move that allows it.',
   '囲碁に変わる瞬間、呼吸点のない石は白黒同時に取り除かれます。':
     'When the rule changes to go, stones with no liberties are removed for both colors at once.',
   '囲碁の終局では、盤の上の石をすべて生きていると数えます。': 'At the end of go, every stone on the board counts as alive.',
@@ -388,13 +394,15 @@ export const EN: Record<string, string> = {
   '黒の番です。置いてみましょう。': 'Black to play. Place a piece.',
   '裏返りました。終局したとき、盤の上の駒が多いほうが勝ちです。':
     'Flipped! At the end, the player with more pieces on the board wins.',
-  '対局の途中で、ルールを別のものに変えられます。1人1回ずつ使えます。':
-    'During the game you can change to another rule. Each player gets one.',
-  '1回目は{n}手目から使えます。指す前にボタンを押して予約すると、着手と同時にルールが変わります。':
-    'The first can be used from move {n}. Reserve it with the button before you move, and the rule changes as you move.',
+  '対局の途中で、チェス→囲碁→リバーシ→チェスの順に、ルールを1つ進められます。1人1回ずつ使えます。':
+    'During the game you can move on to the next rule: chess → go → reversi → chess. Each player gets one change.',
+  '指す前にボタンを押して予約すると、着手と同時にルールが変わります。':
+    'Reserve it with the button before you move, and the rule changes as you move.',
+  '最初のルールは、いつ変えてもかまいません。2番目のルールは、{n}手目までに必ず変えます。':
+    'The first rule can be changed at any time. The second must be changed by its move {n}.',
   '名前の下の矢印は、まだ使える印です。使うと「済」になります。':
     'The arrow under a name means it is still available. It shows "Used" afterwards.',
-  '有利なルールに変えて、相手の得意を外しましょう。': "Switch to a rule that favors you and dodge your opponent's strengths.",
+  'いつ変えるかが、勝負の分かれ目です。': 'When you change is what decides the game.',
   準備ができました: "You're ready",
   '先手はコイントスで決まり、先手が最初のルールを選びます。':
     'A coin toss decides who moves first, and that player chooses the first rule.',
@@ -426,7 +434,8 @@ export const EN: Record<string, string> = {
   終局後はルールチェンジできません: "You can't change the rule after the game ends",
   'ルールチェンジは、使えるときに自分の合法手（パス含む）の直後にだけ宣言できます':
     'A rule change can only be declared right after your own legal move (including a pass), when available',
-  '使ったルールと、リバーシからの囲碁には変えられません': "You can't change to a rule already played, or from reversi to go",
+  '変えられるのは、チェス→囲碁→リバーシ→チェスの順だけです': 'Rules only change in the order chess → go → reversi → chess',
+  [`2番目のルールは、${CHANGE_BY}手目までに変えなければなりません`]: `The second rule must be changed by its move ${CHANGE_BY}`,
   ルールチェンジの判断待ちではありません: 'No rule change decision is pending',
 
   // アカウント名の決まり（protocol/name.ts）

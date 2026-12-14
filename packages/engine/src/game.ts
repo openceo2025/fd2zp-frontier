@@ -15,7 +15,7 @@ import type {
   Reserve,
   Square,
 } from './types';
-import { KINDS, MODES } from './types';
+import { KINDS } from './types';
 import { colorKey, countOnBoard, emptyBoard, opposite, parseSquare, sq, squareName } from './board';
 import {
   type ChessMove,
@@ -34,13 +34,16 @@ import { reversiFlips, reversiLegalPoints } from './reversi';
 export const INITIAL_RESERVE: Readonly<Reserve> = Object.freeze({ K: 1, Q: 1, R: 2, B: 2, N: 2 });
 /** 盤上の自分のポーンがこの数になったら、次はキングを置く（第7.1節） */
 export const KING_AFTER = 8;
-export const KOMI = 7.5;
+/** 囲碁で白に足す目（第4章） */
+export const KOMI = 2.5;
 /** 開始モードごとの先手の色（第3章） */
 export const FIRST_COLOR: Readonly<Record<Mode, Color>> = Object.freeze({ chess: 'W', go: 'B', reversi: 'B' });
-/** 最初のルールを変えられるようになる手数。2人の手（パスも）を合わせて数える（第8.1節） */
-export const CHANGE_FROM = 20;
+/** 変えられる向き（第8.3節） */
+export const NEXT_MODE: Readonly<Record<Mode, Mode>> = Object.freeze({ chess: 'go', go: 'reversi', reversi: 'chess' });
+/** 2番目のルールは、この手数までに変える。そのルールになってからの、2人の手（パスも）を合わせて数える（第8.1節） */
+export const CHANGE_BY = 35;
 /** リバーシに変えるとき、変えたあとに両者が置けなければならない場所の数（第8.4節） */
-export const REVERSI_ENTRY = 3;
+export const REVERSI_ENTRY = 5;
 
 export type RuleErrorCode =
   | 'gameOver'
@@ -51,7 +54,8 @@ export type RuleErrorCode =
   | 'kingRequired'
   | 'passNotAllowed'
   | 'repetition'
-  | 'changeNotAllowed';
+  | 'changeNotAllowed'
+  | 'changeRequired';
 
 export class RuleError extends Error {
   readonly code: RuleErrorCode;
@@ -150,21 +154,28 @@ function cloneState(s: GameState): GameState {
 
 // ---------------------------------------------------------------- 照会
 
-/** いまのルールから変えられるルール。使ったルールには戻れず、リバーシから囲碁へは変えられない（第8.3節） */
-export function nextModes(s: Pick<GameState, 'mode' | 'modes'>): Mode[] {
-  return MODES.filter((m) => !s.modes.includes(m) && !(s.mode === 'reversi' && m === 'go'));
+/** 次のルール。使ったルールには戻れないので、3つめのルールでは null（第8.3節） */
+export function nextMode(s: Pick<GameState, 'mode' | 'modes'>): Mode | null {
+  const next = NEXT_MODE[s.mode];
+  return s.modes.includes(next) ? null : next;
 }
 
-/** color がルールチェンジをまだ使えるか。1人1回で、変えられるルールが残っていること（第8.1節） */
-export function hasChange(s: GameState, color: Color): boolean {
-  return !s.result && nextModes(s).length > 0 && !s.log.some((e) => e.change && e.color === color);
+/** color がルールチェンジをまだ使えるか。1人1回で、次のルールが残っていること（第8.1節） */
+export function hasChange(s: GameState, color: Color = s.turn): boolean {
+  return !s.result && nextMode(s) !== null && !s.log.some((e) => e.change && e.color === color);
 }
 
-/** color が次に指す手といっしょに、ルールを変えられるか（盤の条件は changeOptions で見る） */
-export function canChange(s: GameState, color: Color = s.turn): boolean {
-  if (!hasChange(s, color)) return false;
-  const ply = s.log.length + (s.stage === 'change' ? 0 : color === s.turn ? 1 : 2);
-  return s.modes.length > 1 || ply >= CHANGE_FROM;
+/** 2番目のルールで、変える期限の手まであと何手か。1なら、これから指す手（変えるか決めているときは、いま指した手）が期限の手。期限のないときは null（第8.1節） */
+export function changeDeadline(s: GameState): number | null {
+  if (s.result || s.modes.length !== 2 || nextMode(s) === null) return null;
+  const played = s.log.length - 1 - s.log.findLastIndex((e) => e.change) - (s.stage === 'change' ? 1 : 0);
+  return Math.max(1, CHANGE_BY - played);
+}
+
+/** 手番の人が、この手といっしょにルールを変えなければならないか。変えられない形なら、そのまま続ける（第8.1節） */
+export function mustChange(s: GameState): boolean {
+  const left = changeDeadline(s);
+  return left !== null && left <= 1 && hasChange(s);
 }
 
 /** チェス移行条件: 盤上に白キングちょうど1個・黒キングちょうど1個（元の所有者は問わない） */
@@ -178,12 +189,12 @@ export interface ChangeOption {
   reason?: string;
 }
 
-/** by がこの盤のままルールを変えるとしたら、どれに変えられるか（盤の条件のみ。権利と手数は canChange で見る） */
-export function changeOptions(s: GameState, by: Color = s.turn): ChangeOption[] {
-  return nextModes(s).map((mode) => {
-    const reason = blockedChange(s, mode, by);
-    return reason === null ? { mode, available: true } : { mode, available: false, reason };
-  });
+/** by がこの盤のまま、次のルールに変えられるか（盤の条件のみ。権利は hasChange で見る）。次のルールがなければ null */
+export function changeOption(s: GameState, by: Color = s.turn): ChangeOption | null {
+  const mode = nextMode(s);
+  if (!mode) return null;
+  const reason = blockedChange(s, mode, by);
+  return reason === null ? { mode, available: true } : { mode, available: false, reason };
 }
 
 /** 変えられない理由。変えたとたんに終わる変更はできない（第7.3・8.4節） */
@@ -289,7 +300,7 @@ export function applyMove(s: GameState, move: Move): GameState {
     return ns;
   }
   ns.stage = 'change';
-  if (!canChange(ns) || !changeOptions(ns).some((o) => o.available)) {
+  if (!hasChange(ns) || !changeOption(ns)?.available) {
     ns.turn = opposite(mover);
     ns.stage = 'move';
   }
@@ -442,8 +453,8 @@ export function declareChange(s: GameState, mode: Mode): GameState {
   if (s.stage !== 'change') {
     throw new RuleError('wrongStage', 'ルールチェンジは、使えるときに自分の合法手（パス含む）の直後にだけ宣言できます');
   }
-  const option = changeOptions(s).find((o) => o.mode === mode);
-  if (!option) throw new RuleError('changeNotAllowed', '使ったルールと、リバーシからの囲碁には変えられません');
+  const option = changeOption(s);
+  if (option?.mode !== mode) throw new RuleError('changeNotAllowed', '変えられるのは、チェス→囲碁→リバーシ→チェスの順だけです');
   if (!option.available) throw new RuleError('changeNotAllowed', option.reason!);
   return switchMode(s, mode);
 }
@@ -479,14 +490,16 @@ export function switchMode(s: GameState, mode: Mode): GameState {
 /** ルールを変えずに、相手に手番を渡す */
 export function declineChange(s: GameState): GameState {
   if (s.stage !== 'change') throw new RuleError('wrongStage', 'ルールチェンジの判断待ちではありません');
+  if (mustChange(s)) throw new RuleError('changeRequired', `2番目のルールは、${CHANGE_BY}手目までに変えなければなりません`);
   return { ...s, turn: opposite(s.turn), stage: 'move' };
 }
 
-/** 一手 + 任意のルールチェンジをまとめて処理する。 */
+/** 一手と、その直後のルールチェンジをまとめて処理する。変える期限の手では、change がなくても変える。 */
 export function playTurn(s: GameState, move: Move, change?: Mode): GameState {
   const ns = applyMove(s, move);
   if (change !== undefined) return declareChange(ns, change);
-  return ns.stage === 'change' ? declineChange(ns) : ns;
+  if (ns.stage !== 'change') return ns;
+  return mustChange(ns) ? declareChange(ns, nextMode(ns)!) : declineChange(ns);
 }
 
 export function resign(s: GameState, color: Color): GameState {

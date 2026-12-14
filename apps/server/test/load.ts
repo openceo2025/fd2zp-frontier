@@ -2,7 +2,7 @@
 // 使い方: node dist/load.mjs ws://127.0.0.1:8790/ws 500,1000,2000 10 1000
 //          （接続先、同時接続数の段階、各段階の秒数、1対局あたりの着手間隔ミリ秒）
 
-import { type Mode, MODES, changeOptions, legalMoves, newGame, playTurn, applyMove } from '@three-rules/engine';
+import { type Mode, MODES, nextMode, legalMoves, newGame, playTurn, applyMove } from '@three-rules/engine';
 import type { ClientMessage, ServerMessage, Turn } from '@three-rules/protocol';
 import { PROTOCOL_VERSION } from '@three-rules/protocol';
 import { WebSocket } from 'ws';
@@ -17,8 +17,7 @@ function script(start: Mode): { start: Mode; turns: Turn[] } {
     const ms = legalMoves(s);
     const move = pick(ms.filter((m) => m.type !== 'pass').length ? ms.filter((m) => m.type !== 'pass') : ms);
     const n = applyMove(s, move);
-    const opts = n.stage === 'change' ? changeOptions(n).filter((o) => o.available) : [];
-    const change = opts.length && Math.random() < 0.04 ? pick(opts).mode : undefined;
+    const change = n.stage === 'change' && Math.random() < 0.04 ? nextMode(n)! : undefined;
     s = playTurn(s, move, change);
     turns.push(change ? { move, change } : { move });
   }

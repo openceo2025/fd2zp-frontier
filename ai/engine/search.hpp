@@ -12,7 +12,7 @@
 
 const int NPL = 24, NGL = 64;             // 盤面の面の数、盤面以外の数値の数
 const int NPOL = 79 * 64 + 5, MAXL = 448; // 手の番号の総数、1局面で扱う手の上限
-const int NREC = 32;                      // 1局の記録の項目数
+const int NREC = 40;                      // 1局の記録の項目数
 
 #ifdef _MSC_VER
 inline u64 flipv(u64 x) { return _byteswap_uint64(x); }
@@ -85,7 +85,7 @@ inline void features(const State& s, u64* p, float* g) {
   g[3] = s.stage == CHANGE;
   g[3 + s.phase] = 1;
   if (s.phase <= r.i(CHANGES))
-    for (int m = 0; m < 3; m++) g[7 + m] = !(s.used >> m & 1) && s.follows(s.mode, m);
+    for (int m = 0; m < 3; m++) g[7 + m] = !(s.used >> m & 1) && s.follows(s.mode, m, s.phase);
   g[10] = s.mayChange(c, s.phase);
   g[11] = s.mayChange(o, s.phase);
   g[12] = s.phase == 1 && s.mayChange(c, 2);
@@ -123,14 +123,15 @@ inline void features(const State& s, u64* p, float* g) {
   g[43] = r.v[AGAIN];
   g[44] = r.v[KINGP] / 8;
   g[45] = r.v[NOCHECK];
-  g[46] = r.v[CDRAW] == 1;
-  g[47] = r.v[CDRAW] == 2 ? (fst ? -1.f : 1.f) : 0;
+  g[46] = r.v[CDRAW] == 1 ? 1.f : r.v[CDRAW] == 2 ? (fst ? -.5f : .5f) : 0.f; // 探す範囲に入れていないので1つにまとめた（47 は KINGBACK に使う）
+  g[47] = r.v[KINGBACK];
   g[48] = s.phasePly / 40.f;
   g[49] = s.ply / 100.f;
   g[50] = r.v[RIGHT2] == 3;
   g[51] = r.v[SAFE] > 0;
   g[52] = std::max(0.f, r.v[SAFE] - 1) / 2;
-  if (r.i(ORDER) % 4) g[52 + r.i(ORDER)] = 1;
+  int ord = r.i(ORDER);
+  if (ord >= 1 && ord <= 3) g[52 + ord] = 1;
   if (s.fixed()) { // もうルールが変わらないなら、変え方の決まりは関係ない。どのルール案でも同じ入力にする
     int left[2] = {0, 0};
     for (int k = 0; k < 6; k++) left[0] += s.res[c][k], left[1] += s.res[o][k];
@@ -138,9 +139,13 @@ inline void features(const State& s, u64* p, float* g) {
     if (left[0] > 24 && left[1] > 24) std::memset(g + 23, 0, 12 * 4);
     std::memset(g + 37, 0, 9 * 4);
     std::memset(g + 48, 0, 8 * 4);
+    g[47] = 0;
     g[6] = 1;
-  } else
-    g[59] = r.v[KPASS], g[60] = r.i(ORDER) == 4;
+  } else {
+    g[59] = r.v[KPASS], g[60] = ord == 4, g[61] = ord == 5, g[62] = ord == 6, g[63] = r.v[FREE2];
+    if (r.i(KINGBACK)) p[22] = s.kingOf[c], p[23] = s.kingOf[o]; // だれが置いたキングか（チェスに変えると、その色に戻る）
+    if (c && r.i(KINGBACK)) p[22] = flipv(p[22]), p[23] = flipv(p[23]);
+  }
   chessSense(s, g + 56); // 56〜58
 }
 
@@ -303,6 +308,7 @@ struct Cfg {
   int pro = 0;            // 本物のAIが指すところ 1=B側のすべて 2=もうルールが変わらなくなってから
   int effort[3] = {5000, 8, 1}; // そのときの考える深さ（チェスの読む数、リバーシの読む手数、囲碁の読む数）
   int consult = 0;        // 「今ルールを変えたらどうなるか」を本物のAIに聞いてから決める側 1=A 2=B 3=両方
+  int focus[2][3] = {{0, 0, 0}, {0, 0, 0}}; // 得意なルール: そのルールの局面では、この回数だけ読む（A側, B側。0 なら sims のまま）
 };
 
 /** 本物のAIに1手選んでもらう（masters.hpp） */
@@ -421,6 +427,7 @@ struct Game {
   std::vector<u16> line; // 棋譜（ルールチェンジの判断も1手として入る）
   Trail trail;           // 本物のAIに伝える、ここまでの手順
   int uid = 0;
+  float chg[2][3];       // ルールチェンジごとの記録: 変えた側（先手=1 後手=-1）、変えなかった場合の形勢、変えた場合の形勢（どちらも変えた側から見た値）
   bool seen = false;     // もうルールが変わらない局面に入った
   bool yields = false;   // 勝負が決まったら投了する（学習用の対局だけ。少しは最後まで指す）
 
@@ -497,7 +504,7 @@ struct Game {
       rch[i] = -1;
       rg[i] = ns ? -std::log(-std::log(rng.f() + 1e-8f) + 1e-8f) * ns : 0;
     }
-    int s = cf->sims[side];
+    int s = cf->focus[side][root.mode] ? cf->focus[side][root.mode] : cf->sims[side];
     if (root.stage == CHANGE) s = (s + 1) / 2;      // 選択肢が2つか3つしかない
     else if (calm >= 4) s = std::max(8, s / 4);     // 決まった勝負は軽く読んで早く終わらせる
     if (seen && cf->judge == 2) s = std::min(s, 6); // 勝敗は本物のAIが判定するので、残りは手数を知るためだけに指す
@@ -564,6 +571,7 @@ struct Game {
     sumLeg = sumEff = 0;
     decisions = calm = 0;
     modePly[0] = modePly[1] = modePly[2] = 0;
+    std::memset(chg, 0, sizeof chg);
     randLeft = cf->randP > 0 && rng.f() < cf->randP ? 1 + rng.n(cf->randMax) : 0;
   }
   void play(u16 m) {
@@ -590,6 +598,8 @@ struct Game {
     g->sumEff = sumEff;
     g->decisions = decisions;
     std::copy(modePly, modePly + 3, g->modePly);
+    std::memcpy(g->chg, chg, sizeof chg);
+    g->seen = true;
     live = false;
     std::lock_guard<std::mutex> l(desk->m);
     desk->late.push_back(std::move(g));
@@ -672,6 +682,7 @@ struct Game {
     v[24] = (float)std::min(open + 1, (int)root.ply);
     v[25] = (float)uid;
     v[26] = (float)seen;
+    std::memcpy(v + 28, chg, sizeof chg); // v[27] は本物のAIの判定（Python 側で入れる）
     std::lock_guard<std::mutex> l(*mu);
     out->push_back(x);
     if (cf->keep) lines->push_back(line);
@@ -803,6 +814,13 @@ struct Game {
       decisions++;
     }
     trace.push_back({root.ply, root.turn == root.first ? val : -val});
+    if (root.stage == CHANGE && rm[a] >= TO && root.phase <= 2) {
+      float keep = val;
+      for (int i = 0; i < nr; i++)
+        if (rm[i] == KEEP) keep = rootQ(i, vm);
+      float c[3] = {root.turn == root.first ? 1.f : -1.f, keep, rootQ(a, vm)};
+      std::memcpy(chg[root.phase - 1], c, sizeof c);
+    }
     bool skip = calm >= 4 && rng.f() > .25f;
     calm = std::abs(val) > .95f ? calm + 1 : 0;
     if (root.stage == CHANGE && cf->what > 0)

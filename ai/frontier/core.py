@@ -2,13 +2,15 @@
 import ctypes as C
 import os
 import pathlib
+import sys
+import traceback
 
 import numpy as np
 
 from .build import build
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NPL, NGL, NPOL, MAXL, NREC, NRULE, NTGT = 24, 64, 79 * 64 + 5, 448, 32, 20, 7
+NPL, NGL, NPOL, MAXL, NREC, NRULE, NTGT = 24, 64, 79 * 64 + 5, 448, 40, 20, 7
 PASS, KEEP, TO = 0xC000, 0xC001, 0xC002
 CHESS, GO, REV = 0, 1, 2
 MODES = ["チェス", "囲碁", "リバーシ"]
@@ -16,7 +18,7 @@ REASONS = ["", "kingCapture", "checkmate", "stalemate", "threefold", "fiftyMove"
 
 # ルールの項目（engine/rules.hpp の enum と同じ順）。値は v1.0 のルール。今のルールは space.py の NOW
 RULES = dict(komi=7.5, komi_to=0, hold1=0, hold2=0, limit1=0, limit2=0, right1=0, right2=1, changes=2,
-             again=0, kingp=8, nocheck=0, cdraw=0, revkomi=0, safe=0, order=0, kpass=0)
+             again=0, kingp=8, nocheck=0, cdraw=0, revkomi=0, safe=0, order=0, kpass=0, free2=0, kingback=0)
 _KEYS = list(RULES)
 
 
@@ -58,6 +60,18 @@ for name, res, args in [
 
 def ptr(a):
     return a.ctypes.data
+
+
+def guard(f, *a):
+    """f を動かす。途中で落ちたら、ほかのスレッドを待たずにすぐ終わる。
+    待つと固まったまま終わらず、次の段ややり直しに進めない（2026-12-08、GPUのエラーのあと17時間止まっていた）"""
+    try:
+        f(*a)
+    except BaseException as e:
+        print(e) if isinstance(e, SystemExit) else traceback.print_exc()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(1)
 
 
 # 本物のAI（teachers/）の置き場所。KataGo は PyTorch に入っているGPU用の部品を借りる

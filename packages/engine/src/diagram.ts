@@ -3,7 +3,7 @@
 
 import type { Color, GameState, Kind, Mode, Reserve } from './types';
 import { countOnBoard, emptyBoard, opposite, sq } from './board';
-import { CHANGE_FROM, FIRST_COLOR, INITIAL_RESERVE, initModeState } from './game';
+import { FIRST_COLOR, INITIAL_RESERVE, initModeState } from './game';
 
 export interface DiagramOptions {
   mode: Mode;
@@ -12,7 +12,7 @@ export interface DiagramOptions {
   modes?: Mode[];
   /** これまでにルールを変えた側（変えた順）。省略時は後手、先手の順。 */
   changedBy?: Color[];
-  /** これまでの手数。省略時は、どちらもルールを変えられる手数。 */
+  /** これまでの手数。省略時は20手。 */
   ply?: number;
   /** 先手の色。省略時は modes[0] の開始規則から決まる。 */
   first?: Color;
@@ -63,7 +63,7 @@ export function fromDiagram(rows: readonly string[], o: DiagramOptions): GameSta
     chess: null,
     go: null,
     // 手数と、だれがルールを変えたかだけを表す仮の棋譜
-    log: Array.from({ length: o.ply ?? CHANGE_FROM }, (_, i) => ({
+    log: Array.from({ length: o.ply ?? 20 }, (_, i) => ({
       ply: i + 1,
       color: changedBy[i] ?? first,
       mode: modes[i] ?? o.mode,

@@ -1,18 +1,18 @@
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeOption, Color, GameState, Kind, Mode, Move, PromotionKind, Square } from '@three-rules/engine';
 import {
-  CHANGE_FROM,
   PROMOTION_KINDS,
   allowedKinds,
-  canChange,
   canPass,
-  changeOptions,
+  changeDeadline,
+  changeOption,
   chessMoves,
   countOnBoard,
   findKing,
   hasChange,
   inCheck,
-  nextModes,
+  mustChange,
+  nextMode,
   opposite,
   placementTargets,
   previewMove,
@@ -24,7 +24,7 @@ import { Disc } from '../components/Disc';
 import { ModeIcon } from '../components/ModeIcon';
 import { nameOf, t } from '../i18n';
 import { COLOR_LABEL, KIND_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
-import { playFor, playStart, playUnlock, setSound, soundOn } from '../sound';
+import { playFor, playStart, setSound, soundOn } from '../sound';
 import { useWakeLock } from '../wakeLock';
 import { Board, type BoardMarks } from './Board';
 import { ModeTrail, PieceTray, RuleChange } from './Controls';
@@ -106,8 +106,6 @@ export function GameScreen(props: Props) {
   const far = opposite(near);
   const isChess = state.mode === 'chess';
   useWakeLock(!state.result);
-  /** 次の手から、ルールチェンジが使える */
-  const unlocked = !state.result && state.log.length === CHANGE_FROM - 1;
 
   const kinds = useMemo(() => (myTurn ? allowedKinds(state) : []), [state, myTurn]);
   const kind = kinds.includes(kindPref) ? kindPref : kinds.includes('P') ? 'P' : (kinds[0] ?? null);
@@ -142,68 +140,69 @@ export function GameScreen(props: Props) {
     if (heard.current === state) return;
     heard.current = state;
     playFor(state);
-    if (unlocked) playUnlock();
   }, [state]);
 
   // ------------------------------------------------ ルールチェンジ
   /** ボタンを使う色。1台で2人のときは手番の人、オンラインでは相手の手番中でも自分（先に予約できる） */
   const viewer = me ?? mover;
-  const canReserve = !watch && canChange(state, viewer);
+  const canReserve = !watch && hasChange(state, viewer);
+  /** 変える期限の手まで、あと何手か */
+  const deadline = changeDeadline(state);
+  /** 変える期限の手番。予約しなくても、変えられる手ならルールが変わる */
+  const due = myTurn && mustChange(state);
 
-  /** この手のあとで to に変えられるか。この手で終局するなら null */
-  function changeAfter(move: Move, to: Mode): ChangeOption | null {
+  /** この手のあとで、次のルールに変えられるか。この手で終局するなら null */
+  function changeAfter(move: Move): ChangeOption | null {
     const after = previewMove(state, move);
-    return after && !after.result ? changeOptions(after, mover).find((o) => o.mode === to)! : null;
+    return after && !after.result ? changeOption(after, mover) : null;
   }
-  /** to に変えられる手があるか。囲碁とリバーシでは、置く駒を k として調べる */
-  function works(to: Mode, k?: Kind): boolean {
+  /** 次のルールに変えられる手があるか。囲碁とリバーシでは、置く駒を k として調べる */
+  function works(k?: Kind): boolean {
     const list = forcedPass ? [PASS] : moves.map((m) => (m.type === 'place' && k ? { ...m, kind: k } : m));
-    return list.some((m) => changeAfter(m, to)?.available);
+    return list.some((m) => changeAfter(m)?.available);
   }
-  const options: ChangeOption[] = useMemo(() => {
-    if (!canReserve) return [];
-    return changeOptions(state, viewer).map((o) => {
-      // 相手の手番のあいだは、相手が指すまで分からない
-      if (!myTurn || works(o.mode, kinds.at(-1)) || (kinds.includes('K') && works(o.mode, 'K'))) {
-        return { mode: o.mode, available: true };
-      }
-      return { mode: o.mode, available: false, reason: o.reason ?? '次の一手では、どう指しても変えられません' };
-    });
+  const option: ChangeOption | null = useMemo(() => {
+    const o = canReserve ? changeOption(state, viewer) : null;
+    // 相手の手番のあいだは、相手が指すまで分からない
+    if (!o || !myTurn || works(kinds.at(-1)) || (kinds.includes('K') && works('K'))) return o && { mode: o.mode, available: true };
+    return { mode: o.mode, available: false, reason: o.reason ?? '次の一手では、どう指しても変えられません' };
   }, [state, myTurn, canReserve]);
-  /** 予約したルールチェンジといっしょに指せる手 */
-  const fit = useMemo(
-    () => moves.filter((m) => !reservation || changeAfter(m, reservation)?.available !== false),
-    [moves, reservation],
-  );
+  /** 印を付ける手。予約したときと期限の手番では、ルールが変わる手だけ。期限の手番で変わる手がなければ、全部の手 */
+  const fit = useMemo(() => {
+    if (reservation) return moves.filter((m) => changeAfter(m)?.available !== false);
+    const changing = due ? moves.filter((m) => changeAfter(m)?.available) : [];
+    return changing.length ? changing : moves;
+  }, [moves, reservation, due]);
+  /** 期限の手番で、選んでいる駒のまま変えられる手がある */
+  const forced = due && (forcedPass ? option!.available : fit.some((m) => changeAfter(m)?.available));
 
   function reserve(o: ChangeOption) {
     if (!o.available) return setToast(t(o.reason!));
     // 自分のキングを置けばチェスに変えられるときは、キングを選んでおく
-    if (kinds.includes('K') && !works(o.mode)) setKindPref('K');
+    if (kinds.includes('K') && !works()) setKindPref('K');
     setReservation(o.mode);
   }
   // 相手の番のあいだにした予約は、自分の番になったときに確かめる
   useLayoutEffect(() => {
-    const o = myTurn && options.find((o) => o.mode === reservation);
-    if (!o) return;
-    if (!o.available) setReservation(null);
-    reserve(o);
+    if (!myTurn || !reservation || !option) return;
+    if (!option.available) setReservation(null);
+    reserve(option);
   }, [state]);
 
   // ------------------------------------------------ 着手
   function play(move: Move) {
-    const option = reservation && changeAfter(move, reservation);
-    if (!option) return onTurn(move);
+    const to = reservation || due ? changeAfter(move) : null;
+    if (to?.available) return onTurn(move, to.mode);
     // 予約したルールに変えられない手は、指さずに理由を見せる
-    if (!option.available) return setToast(t(option.reason!));
-    onTurn(move, option.mode);
+    if (to && reservation) return setToast(t(to.reason!));
+    onTurn(move);
   }
 
   function pass() {
     const after = previewMove(state, PASS);
     if (!after) return;
     if (state.mode === 'go') return after.result ? setAsk('end') : play(PASS);
-    const wish = reservation && changeAfter(PASS, reservation);
+    const wish = reservation || due ? changeAfter(PASS) : null;
     // リバーシのパスの直後だけは、ルールを変えるかどうかを聞く
     if (after.stage === 'change' && !wish?.available) return setAsk('change');
     onTurn(PASS, wish?.available ? wish.mode : undefined);
@@ -220,7 +219,7 @@ export function GameScreen(props: Props) {
 
   const marks: BoardMarks = useMemo(() => {
     const king = isChess && !state.result && inCheck(state) ? findKing(state.board, mover) : -1;
-    // 予約したルールに変えられない手もあるときは、チェスなら動かす駒に、囲碁でも置けるマスに印を付ける
+    // ルールを変えられない手もあるときは、チェスなら動かす駒に、囲碁でも置けるマスに印を付ける
     const limited = fit.length < moves.length;
     const targets = fit.flatMap((m) => {
       if (m.type !== 'move') return m.type === 'place' ? m.at : [];
@@ -293,25 +292,26 @@ export function GameScreen(props: Props) {
           </button>
         ) : canReserve ? (
           <RuleChange
-            options={options}
-            reserved={reservation}
-            fresh={unlocked}
-            onToggle={(o) => (reservation === o.mode ? setReservation(null) : reserve(o))}
+            option={option!}
+            reserved={reservation !== null}
+            due={due}
+            forced={forced}
+            some={fit.length < moves.length}
+            deadline={deadline}
+            onToggle={() => (reservation ? setReservation(null) : reserve(option!))}
           />
         ) : (
           <div className="rc-off">
             <span className="rc-head">
-              {nextModes(state).length > 0 && <ChangeIcon />}
-              {nextModes(state).length ? t('ルールチェンジ') : t('最後のルール')}
+              {nextMode(state) && <ChangeIcon />}
+              {nextMode(state) ? t('ルールチェンジ') : t('最後のルール')}
             </span>
             <small>
-              {!nextModes(state).length
+              {!nextMode(state)
                 ? t('{mode}で決着', { mode: MODE_LABEL[state.mode] })
-                : watch
-                  ? t('{n}手目から', { n: CHANGE_FROM })
-                  : hasChange(state, viewer)
-                    ? t('{from}手目から（あと{n}手）', { from: CHANGE_FROM, n: CHANGE_FROM - 1 - state.log.length })
-                    : t('{name}が使えます', { name: nameOf(players[opposite(viewer)].name) })}
+                : deadline === null
+                  ? t('2人とも使えます')
+                  : t(watch ? 'あと{n}手までに変える' : '相手があと{n}手までに変える', { n: deadline })}
             </small>
           </div>
         )}
@@ -323,12 +323,6 @@ export function GameScreen(props: Props) {
           <div className="reveal intro" role="status">
             <small>{me === state.first ? t('あなたが先手') : t('あなたは後手')}</small>
             <strong>{MODE_LABEL[state.mode]}</strong>
-          </div>
-        )}
-        {unlocked && (
-          <div className="reveal unlock" role="status">
-            <small>{t('{n}手目', { n: CHANGE_FROM })}</small>
-            <strong>{t('ルールチェンジ解禁')}</strong>
           </div>
         )}
         {passed && (
@@ -378,14 +372,10 @@ export function GameScreen(props: Props) {
             <div className="btn-row">
               {ask === 'change' ? (
                 <>
-                  {changeOptions(state)
-                    .filter((o) => o.available)
-                    .map((o) => (
-                      <button key={o.mode} className="gem" onClick={() => onTurn(PASS, o.mode)}>
-                        <ModeIcon mode={o.mode} />
-                        {MODE_LABEL[o.mode]}
-                      </button>
-                    ))}
+                  <button className="gem" onClick={() => onTurn(PASS, option!.mode)}>
+                    <ModeIcon mode={option!.mode} />
+                    {MODE_LABEL[option!.mode]}
+                  </button>
                   <button className="btn" onClick={() => onTurn(PASS)}>
                     {t('変えない')}
                   </button>

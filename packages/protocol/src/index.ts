@@ -8,7 +8,7 @@ export * from './name';
 export * from './tier';
 
 /** 通信形式かルールを変えたら増やす。古い画面を開いている人には、読み込み直してもらう */
-export const PROTOCOL_VERSION = 6;
+export const PROTOCOL_VERSION = 7;
 
 /** 持ち時間（ミリ秒） */
 export interface TimeControl {

@@ -1,7 +1,7 @@
 """ルール改善システム。「AIの学習」と「ルール案の採点・入れ替え」を交互にくり返す。
 
   python -m frontier.improve --hours 3          案を探す（つづきから）
-  python -m frontier.improve --final 40         残った案を40分かけて学び直し、本番の採点をする
+  python -m frontier.improve --final 40         残った案を40分かけて学び直し、本番の採点をする（採点の途中で落ちたら、--net models/main/final.pt を足すと採点から）
   止めるとき: ai/models/stop という空のファイルを作る
 結果は ai/reports/ の archive.json と final.json
 """
@@ -10,16 +10,19 @@ import argparse, json, math, random, time
 import numpy as np
 import torch
 
-from .core import RULES, ROOT, rules
-from .measure import baseline, peek, play, report, score, skill, stats
+from .core import RULES, ROOT, guard, rules
+from .fun import shape
+from .measure import OPEN, WEIGHT, a_side, baseline, duels, peek, play, rate, report, score, skill, stats
+from .net import fast, load
 from .show import replays
 from .space import MAIN, NOW, SPACE, describe, mutate, ok, parse, training_rules
-from .train import STOP, Loop, low_priority
+from .train import STOP, Loop, check_stop, low_priority
 
 OUT = ROOT / "reports"
 KEYS = list(RULES)
 # 今のルールから変えるところが多い案ほど覚えにくいので、項目ごとに点を引く
-COST = dict(komi=1, komi_to=1, kingp=2, revkomi=2, hold1=2, hold2=2, limit1=2.5, limit2=2.5, nocheck=2, cdraw=2, right1=3, right2=3, changes=3, again=3, safe=1, order=2, kpass=0.5)
+COST = dict(komi=1, komi_to=1, kingp=1, revkomi=2, hold1=2, hold2=2, limit1=2.5, limit2=2.5, nocheck=2, cdraw=2, right1=3, right2=3, changes=3, again=3, safe=1, order=2, kpass=0.5,
+            free2=1.5, kingback=1.5)
 
 
 def key(r):
@@ -48,9 +51,22 @@ class Archive:
         old = e.get("rows")
         # AIは強くなっていくので、前の世代の記録は直近の1回分だけ混ぜる
         e["rows"] = x if old is None else np.concatenate([old[-len(x) :], x])
-        e["gen"], e["s"] = gen, stats(e["rows"])
+        e["gen"] = gen
+        return self.rescore(e, base)
+
+    def versus(self, r, xs, base):
+        """得意な人どうしの記録（PAIRS の順）を足す。前の世代の分は、半分の重みで残す"""
+        e = self.d[key(r)]
+        e["duel"] = [[w / 2 + float(a_side(x).sum()), n / 2 + len(x)] for (w, n), x in zip(e.get("duel", [[0, 0]] * 3), xs)]
+        return self.rescore(e, base)
+
+    def rescore(self, e, base):
+        if "rows" in e:
+            e["s"] = stats(e["rows"], e["rule"])
+        if e.get("duel"):
+            e["s"]["duel"] = [[w / n, 0.5 / math.sqrt(n)] for w, n in e["duel"]]
         e["q"] = score(e["s"], base)
-        e["rank"] = e["q"]["total"] - cost(r)
+        e["rank"] = e["q"]["total"] - cost(e["rule"])
         return e
 
     def top(self, n, gen=0):
@@ -72,21 +88,22 @@ def guess(net, cands, base):
     """対局せずに、AIの予想（先手の勝率と手数）だけで付けた仮の点"""
     out = []
     for c, p in zip(cands, peek(net, cands)):
-        s = dict(first=p[:, 0].tolist(), err=[0] * 3, plies=float(p[:, 1].mean()), decided=float(p[:, 1].mean()) * 0.75, short=0, abrupt=0, mix=0.5,
-                 choices=20, tension=0.5)
+        s = dict(first=p[:, 0].tolist(), err=[0] * 3, plies=float(p[:, 1].mean()), decided=float(p[:, 1].mean()) * 0.75, short=0, abrupt=0,
+                 choices=20, tension=0.5, finals=p[:, 2:].mean(0).tolist(), by_start=[dict(finals=v.tolist()) for v in p[:, 2:]])
         q = score(s, base)
-        out.append(q["fair"] * 30 + q["even"] * 25 + q["length"] * 13 - cost(c))
+        out.append(100 * sum(WEIGHT[k] * q[k] for k in ("fair", "even", "length", "finals")) - cost(c))
     return np.array(out)
 
 
 def simple(ar, net, n, base):
-    """今のルールの数字を少し変えるだけの単純な案を総当たりで並べ、AIの予想が良いものを、
-    リバーシから囲碁だけ変えられない、変える順番が固定、固定で2番目のルールは必ず変える、の3つの型から n 個ずつ選ぶ
-    （順番がまったく自由だと、リバーシ開始で先に囲碁へ変えた側が勝ちやすいので、探さない）"""
+    """今のルールの数字を少し変えるだけの単純な案を総当たりで並べ、AIの予想が良いものを、型ごとに n 個ずつ選ぶ。
+    型は、変えられる向き（今のまま、順番が固定、チェスからリバーシも不可、囲碁とリバーシのあいだが不可）と、
+    その4つに出口のしくみ（2回目は向きの決まりなし、チェスに変えるときキングが置いた人の色に戻る）を足したもの
+    （向きがまったく自由だと、リバーシ開始で先に囲碁へ変えた側が勝ちやすいので、ここでは並べない。propose では出る）"""
     out = []
-    for o, lim in ((4, 0), (1, 0), (1, 1)):
-        pool = [dict(NOW, safe=s, hold1=h * (not lim), limit2=h * lim, komi_to=t, komi=k, order=o)
-                for s in (2, 4, 6) for h in SPACE["limit2" if lim else "hold1"][lim:] for t in (0, 1) for k in SPACE["komi"][1::2]]
+    for o, lim, ex in ((4, 0, 0), (1, 0, 0), (5, 0, 0), (6, 0, 0), (4, 0, 1), (1, 0, 1), (5, 0, 1), (6, 0, 1)):
+        pool = [dict(NOW, safe=s, hold1=h * (not lim), limit2=h * lim, komi_to=t, komi=k, order=o, free2=ex, kingback=ex, kingp=kp)
+                for s in (2, 4, 6) for h in SPACE["limit2" if lim else "hold1"][lim:] for t in (0, 1) for k in SPACE["komi"][1::2] for kp in (4, 8)]
         pool = [r for r in pool if key(r) not in ar.d]
         out += [pool[i] for i in np.argsort(-guess(net, pool, base))[:n]]
     return out
@@ -134,47 +151,51 @@ def search(o):
     t0 = time.time()
     base = ar.base or baseline([lp.f], n(400), o.sims, (2 * o.sims, o.sims))
     for e in ar.d.values():  # 採点方法を変えたときのために、前の記録も採点し直す
-        e["q"] = score(e["s"], base)
-        e["rank"] = e["q"]["total"] - cost(e["rule"])
+        ar.rescore(e, base)
+    old = []
+    if o.old and not ar.d:  # 前の探索（別の記録）で良かった案を、いまの採点で並べ直して、最初の世代に混ぜる
+        old = Archive(OUT / o.old)
+        old = [e["rule"] for e in sorted(old.d.values(), key=lambda e: cost(e["rule"]) - score(e["s"], base)["total"])[:24]]
     while (time.time() - t0) / 3600 < o.hours and not STOP.exists():
         gen += 1
-        pop = [r for r in seeds() if key(r) not in ar.d]
+        pop = [r for r in seeds() + old if key(r) not in ar.d]
         if gen > 1:
-            pop += [NOW] + [e["rule"] for e in ar.top(10, gen - 1)] + simple(ar, lp.f, 9, base) + propose(ar, lp.f, rng, 8, base, gen)
-            pop = list({key(r): dict(r) for r in pop}.values())
+            pop += [NOW] + [e["rule"] for e in ar.top(10, gen - 1)] + simple(ar, lp.f, 3, base) + propose(ar, lp.f, rng, 16, base, gen)
+        pop = list({key(r): dict(r) for r in pop}.values())
         l = learn(lp, pop, o.learn, o.lr, rng) if o.learn else None
         # まず全員を少しだけ、次に良さそうな案だけを詳しく採点する
-        for r, x in zip(pop, play([lp.f], pop, n(60), o.sims, seed=seed + gen)):
+        for r, x in zip(pop, play([lp.f], pop, n(60), o.sims, seed=seed + gen, opening=OPEN)):
             ar.add(r, x, gen, base)
         best = ar.top(12, gen)
-        for e, x in zip(best, play([lp.f], [e["rule"] for e in best], n(240), o.sims, seed=seed + gen + 5000)):
+        for e, x in zip(best, play([lp.f], [e["rule"] for e in best], n(240), o.sims, seed=seed + gen + 5000, opening=OPEN)):
             ar.add(e["rule"], x, gen, base)
+        # 上位の案と今のルールは、得意な人どうしも戦わせる
+        best = list({key(r): r for r in [NOW] + [e["rule"] for e in ar.top(10, gen)]}.values())
+        for r, xs in zip(best, duels([lp.f], best, n(60), seed + gen + 9000, opening=OPEN)):
+            ar.versus(r, xs, base)
         ar.save(base, gen)
-        lp.save()
+        lp.save(f"search{o.tag}-{gen}")  # 世代ごとのAIを残す（決勝のあと、いくつものAIで確かめるのに使う）
         v = ar.d[key(NOW)]
-        lp.note(gen=gen, tried=len(ar.d), speed=lp.speed, samples=lp.late, lessons=lp.lessons, loss=l and [round(q, 3) for q in l], now=round(v["q"]["total"], 1), first=[round(p, 2) for p in v["s"]["first"]])
+        lp.note(gen=gen, tried=len(ar.d), speed=lp.speed, samples=lp.late, lessons=lp.lessons, loss=l and [round(q, 3) for q in l], now=round(v["q"]["total"], 1), first=[round(p, 2) for p in v["s"]["first"]],
+                best=[round(e["rank"], 1) for e in ar.top(3, gen)])
         for e in ar.top(4, gen):
             report("、".join(describe(e["rule"])), e["s"], e["q"])
     lp.close()
 
 
-def pick(ar):
-    """決勝に残す案: 変える順番が固定の案を3つ、自由な案を2つ。似た案ばかりにはしない"""
+def pick(ar, n=5):
+    """決勝に残す案: 点の高い順に n 個。得意な人どうしも測ってある案から選び、変えられる向きが同じ案は2つまで、似た案ばかりにはしない"""
     out, g = [], max(e["gen"] for e in ar.d.values())
-    for fixed, n in ((True, 3), (False, 2)):
-        new = []
-        for e in ar.top(10**6, g - 2):
-            r = e["rule"]
-            if len(new) < n and (r["order"] in (1, 2)) == fixed and r != NOW and all(sum(r[k] != q[k] for k in KEYS) >= 2 for q in new):
-                new.append(r)
-        out += new
+    for e in ar.top(10**6, g - 2):
+        r = e["rule"]
+        if len(out) < n and e.get("duel") and r != NOW and sum(q["order"] == r["order"] for q in out) < 2 and all(sum(r[k] != q[k] for k in KEYS) >= 2 for q in out):
+            out.append(r)
     return out
 
 
 def final(o):
     seed = int(time.time())
     rng = random.Random(seed)
-    lp = Loop(o.run, seed)
     ar = Archive(OUT / f"archive{o.tag}.json")
     n = lambda k: max(4, round(k * o.scale))
     m = lambda k: max(2, round(k * o.sims / 24))
@@ -183,39 +204,49 @@ def final(o):
     pop = [NOW] + sum(groups, [])
     for r in pop:
         print("決勝:", "、".join(describe(r)), flush=True)
-    learn(lp, pop, o.final, o.lr / 2, rng)
-    lp.save("final")
-    lp.close()
-    net = [lp.f]
+    if o.net:  # 学び直しは済んでいるので、採点だけ
+        net = [fast(load(o.net)[0])]
+    else:
+        lp = Loop(o.run, seed)
+        learn(lp, pop, o.final, o.lr / 2, rng)
+        lp.save(f"final{o.tag}")  # 決勝ごとに残す（final3.pt など）
+        lp.close()
+        net = [lp.f]
+    check_stop()
     base = baseline(net, n(300), m(64), (m(96), m(48)))
     if any(len(g) > 1 for g in groups):
         rs = sum(groups, [])
         rank = {}
-        for r, x in zip(rs, play(net, rs, n(450), m(32), seed=seed)):
-            s = stats(x)
+        for r, x, xs in zip(rs, play(net, rs, n(450), m(32), seed=seed, opening=OPEN), duels(net, rs, n(200), seed + 50, opening=OPEN)):
+            s = stats(x, r)
+            s["duel"] = [rate(a_side(y)) for y in xs]
             q = score(s, base)
             rank[key(r)] = q["total"] - cost(r)
             report("予選 " + "、".join(describe(r)), s, q)
         groups = [[max(g, key=lambda r: rank[key(r)])] for g in groups]
     pop = [NOW] + sum(groups, [])
+    check_stop()
 
     def save():
         json.dump(dict(base=base, items=out), open(OUT / f"final{o.tag}.json", "w", encoding="utf-8"), ensure_ascii=False)
+        check_stop()
 
     # 本番: ルールが変わらなくなったあとは、本物のAIどうしが最後まで指す
-    out = [dict(rule=r, text=describe(r), s=stats(x)) for r, x in zip(pop, play(net, pop, n(1000), m(64), pro=(5000, 8, 4)))]
-    for e, x in zip(out, play(net, pop, n(300), (m(96), m(48)), judge=False)):
+    out = [dict(rule=r, text=describe(r), s=stats(x, r), shape=shape(x, r)) for r, x in zip(pop, play(net, pop, n(1000), m(64), pro=(5000, 8, 4), opening=OPEN))]
+    for e, x in zip(out, play(net, pop, n(300), (m(96), m(48)), judge=False, opening=OPEN)):
         e["s"]["skill"] = skill(x)
+    for e, xs in zip(out, duels(net, pop, n(400), seed, opening=OPEN)):
+        e["s"]["duel"] = [rate(a_side(x)) for x in xs]
         e["q"] = score(e["s"], base)
         report("、".join(e["text"]), e["s"], e["q"])
     save()
     for name, sims, games in (("weak", 3, n(1000)), ("strong", m(256), n(150))):
-        for e, x in zip(out, play(net, pop, games, sims, 999 if name == "weak" else 16, seed=seed)):
+        for e, x in zip(out, play(net, pop, games, sims, 999 if name == "weak" else 16, seed=seed, opening=OPEN)):
             e[name] = stats(x)["first"]
             print(name, "、".join(e["text"]), [round(p, 2) for p in e[name]], flush=True)
         save()
     for e, r in zip(out, pop):
-        e["replays"] = replays(lp.f, rules(**r), m(128), n(24))
+        e["replays"] = replays(net[0], rules(**r), m(128), n(24))
         save()
     print("決勝おわり", flush=True)
 
@@ -226,13 +257,15 @@ if __name__ == "__main__":
     a.add_argument("--learn", type=float, default=8, help="1世代ごとの学習（分）")
     a.add_argument("--final", type=float, default=0, help="決勝の前の学習（分）。指定すると決勝だけ行う")
     a.add_argument("--rules", default="", help="決勝に出す案（今のルールは必ず出る）。「safe=6, safe=8; hold1=30」のように、数字だけ違う案はカンマ、別の型は ; で区切る")
+    a.add_argument("--net", default="", help="決勝の学び直しを飛ばし、保存してあるこのAI（.pt）で採点だけする。採点の途中で落ちたときの続きに使う")
     a.add_argument("--sims", type=int, default=24)
     a.add_argument("--scale", type=float, default=1, help="対局数の倍率（動作確認は小さく）")
     a.add_argument("--tag", default="", help="結果ファイルの名前に足す文字")
+    a.add_argument("--old", default="", help="新しく探し始めるとき、前の探索の記録（例: archive.json）で良かった案を最初に混ぜる")
     a.add_argument("--run", default="main")
     a.add_argument("--lr", type=float, default=2.5e-4)
     o = a.parse_args()
     low_priority()
     torch.backends.cudnn.benchmark = True
     STOP.unlink(missing_ok=True)
-    final(o) if o.final else search(o)
+    guard(final if o.final else search, o)

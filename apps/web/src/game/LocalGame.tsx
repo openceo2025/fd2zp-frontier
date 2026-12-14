@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Color, GameState, Mode, Move } from '@three-rules/engine';
-import { CHANGE_FROM, FIRST_COLOR, MODES, loseOnTime, newGame, opposite, playTurn, resign } from '@three-rules/engine';
+import { FIRST_COLOR, MODES, loseOnTime, newGame, opposite, playTurn, resign } from '@three-rules/engine';
 import type { Profile, TimeControl } from '@three-rules/protocol';
 import { clockAfterTurn, outOfTime } from '@three-rules/protocol';
 import { type LocalSession, saveSession } from '../hot';
@@ -16,8 +16,6 @@ import { t } from '../i18n';
 const CPU_MS = 800;
 /** 対局の始まりに、先手か後手かの知らせが消えるまで */
 const INTRO_MS = 2400;
-/** 「ルールチェンジ解禁」の知らせを読む間 */
-const UNLOCK_MS = 1400;
 /** 先手のCPUが最初のルールを選ぶまでの間 */
 const CHOOSE_MS = 1400;
 
@@ -109,7 +107,7 @@ function Play({
         const turn = think(state, level);
         play(turn.move, turn.change);
       },
-      !last ? INTRO_MS : CPU_MS + (last.change ? FLIP_MS : 0) + (state.log.length === CHANGE_FROM - 1 ? UNLOCK_MS : 0),
+      !last ? INTRO_MS : CPU_MS + (last.change ? FLIP_MS : 0),
     );
     return () => clearTimeout(id);
   }, [state]);

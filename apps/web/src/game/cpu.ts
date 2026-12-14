@@ -3,17 +3,18 @@
 
 import type { GameState, Kind, Mode, Move, Square } from '@three-rules/engine';
 import {
+  KOMI,
   MODES,
   allowedKinds,
   applyMove,
-  canChange,
   canPass,
-  changeOptions,
   chessMoves,
   fileOf,
   goArea,
+  hasChange,
+  mustChange,
   neighbors4,
-  nextModes,
+  nextMode,
   placementTargets,
   rankOf,
   switchMode,
@@ -156,7 +157,7 @@ function goScore({ board, turn }: GameState): number {
     const danger = free.size > 1 ? 0.5 / free.size : turn === color ? 0.6 : 2;
     sum += (color === 'W' ? 1 : -1) * group.length * (1 - danger);
   }
-  return (sum / 2 + 7.5) / 14;
+  return (sum / 2 + KOMI) / 14;
 }
 
 const SCORE = { chess: chessScore, go: goScore, reversi: reversiScore };
@@ -228,7 +229,7 @@ export function think(s: GameState, level: CpuLevel = 'normal'): Turn {
   if (canPass(s) && applyMove(s, { type: 'pass' }).result?.winner === s.turn) return { move: { type: 'pass' } };
   // あとでチェスになるかもしれないうちは、いろいろな駒を置く
   const kinds = allowedKinds(s);
-  const kind = kinds.length && nextModes(s).includes('chess') ? pick(kinds) : kinds.at(-1);
+  const kind = kinds.length && !s.modes.includes('chess') ? pick(kinds) : kinds.at(-1);
   const list = moves(s, kind)
     .map((move) => {
       const next = applyMove(settle(s), move);
@@ -243,23 +244,27 @@ export function think(s: GameState, level: CpuLevel = 'normal'): Turn {
     turn = t;
     best = value;
   };
+  // 変える期限の手では、変えられる手を指すと必ず変わる
+  const due = mustChange(s);
   for (const { move, next } of list) {
+    if (due && applyMove(s, move).stage === 'change') continue;
     // 囲碁では、打っても良くならなければパスする
     consider({ move }, reply(next, s, depth[s.mode] - 1, best, 2) + (move.type === 'pass' ? 0.01 : 0) + Math.random() * noise);
   }
-  if (!canChange(s)) return turn;
-  const now = applyMove(s, turn.move);
-  if (now.result) best = judge(now);
-  best += worth();
+  if (!hasChange(s)) return turn;
+  if (!due) {
+    const now = applyMove(s, turn.move);
+    if (now.result) best = judge(now);
+    best += worth();
+  }
   for (const { move } of list) {
     const after = applyMove(s, move);
-    if (after.result) continue;
-    for (const { mode, available } of changeOptions(after, s.turn)) {
-      if (available)
-        consider(
-          { move, change: mode },
-          reply(settle(switchMode(after, mode)), s, depth[mode] - 1, best, 2) + Math.random() * noise,
-        );
+    const mode = nextMode(s)!;
+    if (after.stage === 'change') {
+      consider(
+        { move, change: mode },
+        reply(settle(switchMode(after, mode)), s, depth[mode] - 1, best, 2) + Math.random() * noise,
+      );
     }
   }
   return turn;

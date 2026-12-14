@@ -1,31 +1,25 @@
-import type { ChangeOption, Color, GameState, Kind, Mode } from '@three-rules/engine';
-import { KINDS, KING_AFTER, countOnBoard, nextModes } from '@three-rules/engine';
+import type { ChangeOption, Color, GameState, Kind } from '@three-rules/engine';
+import { KINDS, KING_AFTER, countOnBoard, nextMode } from '@three-rules/engine';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
 import { ModeIcon } from '../components/ModeIcon';
 import { t } from '../i18n';
 import { KIND_LABEL, MODE_LABEL } from '../labels';
 
-/** これまでのルールと、この先に変えられるルール。次が決まっていないところは「?」 */
+/** これまでのルールと、この先のルール。変える順番は決まっている */
 export function ModeTrail({ state }: { state: GameState }) {
   const modes = [...state.modes];
-  let next = nextModes(state);
-  while (next.length === 1) {
-    const mode = next[0]!;
-    modes.push(mode);
-    next = nextModes({ mode, modes });
-  }
-  const slots = next.length ? [...modes, null, null] : modes;
+  for (let next = nextMode(state); next; next = nextMode({ mode: next, modes })) modes.push(next);
   const now = state.modes.length - 1;
   return (
     <div
       className="trail"
       role="img"
-      aria-label={t('{list}。いま{n}つ目', { list: slots.map((m) => (m ? MODE_LABEL[m] : t('未定'))).join(t('、')), n: now + 1 })}
+      aria-label={t('{list}。いま{n}つ目', { list: modes.map((m) => MODE_LABEL[m]).join(t('、')), n: now + 1 })}
     >
-      {slots.map((m, i) => (
-        <span key={i} className={i < now ? 'done' : i === now ? 'now' : 'next'}>
-          {m ? <ModeIcon mode={m} /> : '?'}
+      {modes.map((m, i) => (
+        <span key={m} className={i < now ? 'done' : i === now ? 'now' : 'next'}>
+          <ModeIcon mode={m} />
         </span>
       ))}
     </div>
@@ -73,33 +67,51 @@ export function PieceTray({ state, color, allowed, selected, onSelect }: TrayPro
 }
 
 interface ChangeProps {
-  options: readonly ChangeOption[];
-  reserved: Mode | null;
-  /** いま使えるようになったところ */
-  fresh: boolean;
-  onToggle: (o: ChangeOption) => void;
+  /** 次のルールと、次の一手で変えられるか */
+  option: ChangeOption;
+  reserved: boolean;
+  /** 変える期限の手番 */
+  due: boolean;
+  /** 期限の手番で、変えられる手がある。その手を指せば、予約しなくても変わる */
+  forced: boolean;
+  /** 次の一手に、変えられない手もあるか */
+  some: boolean;
+  /** 変える期限の手まで、あと何手か。期限がなければ null */
+  deadline: number | null;
+  onToggle: () => void;
 }
 
 /** ルールチェンジの予約。押しておくと、次の着手と同時にルールが変わる */
-export function RuleChange({ options, reserved, fresh, onToggle }: ChangeProps) {
+export function RuleChange({ option, reserved, due, forced, some, deadline, onToggle }: ChangeProps) {
+  const { mode, available } = option;
+  const on = reserved || forced;
   return (
-    <div className={`rc${reserved ? ' armed' : ''}${fresh ? ' fresh' : ''}`}>
+    <div className={`rc${on ? ' armed' : ''}`}>
       <span className="rc-head">
         <ChangeIcon />
-        {reserved ? t('次の一手で変化') : t('ルールチェンジ')}
+        {forced
+          ? some
+            ? t('期限です。印の所で変わります')
+            : t('期限です。この手で変わります')
+          : due
+            ? t('変えられる形になったら変わります')
+            : deadline
+              ? t('あと{n}手までに変える', { n: deadline })
+              : on
+                ? t('次の一手で変化')
+                : t('ルールチェンジ')}
       </span>
       <div className="rc-row">
-        {options.map((o) => (
-          <button
-            key={o.mode}
-            className={`gem${reserved === o.mode ? ' on' : ''}${o.available ? '' : ' hard'}`}
-            onClick={() => onToggle(o)}
-            aria-pressed={reserved === o.mode}
-          >
-            <ModeIcon mode={o.mode} />
-            {reserved === o.mode ? t('予約中') : MODE_LABEL[o.mode]}
-          </button>
-        ))}
+        <button
+          className={`gem${on ? ' on' : ''}${available ? '' : ' hard'}`}
+          disabled={forced}
+          onClick={onToggle}
+          aria-pressed={on}
+        >
+          <ModeIcon mode={mode} />
+          {t('{mode}へ', { mode: MODE_LABEL[mode] })}
+          {reserved && !forced && <small>{t('予約中')}</small>}
+        </button>
       </div>
     </div>
   );

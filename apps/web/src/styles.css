@@ -651,18 +651,6 @@ button.cell:active {
   animation-delay: 0.4s;
 }
 
-/* ルールチェンジが使えるようになった知らせ。指すじゃまにならないよう、盤の上のほうに出す */
-.unlock {
-  inset: 11% 0 64%;
-  animation: reveal 2.4s 0.35s linear both;
-}
-.unlock strong {
-  font-size: clamp(26px, 8cqw, 46px);
-  letter-spacing: 0.04em;
-  text-indent: 0.04em;
-  animation: none;
-}
-
 .pass-flash {
   position: absolute;
   inset: 38% 0;
@@ -914,15 +902,6 @@ button.cell:active {
   display: flex;
   gap: 8px;
 }
-.fresh .gem {
-  animation: fresh 0.6s 1s 4 alternate ease-in-out both;
-}
-@keyframes fresh {
-  to {
-    filter: brightness(1.7);
-    scale: 1.04;
-  }
-}
 .rc-head {
   display: flex;
   align-items: center;
@@ -939,6 +918,7 @@ button.cell:active {
   fill: currentcolor;
 }
 .rc-off .rc-head {
+  flex: none;
   font-size: 14px;
   color: inherit;
 }
@@ -1708,8 +1688,8 @@ button.cell:active {
 }
 .art-reversi {
   gap: 0;
-  aspect-ratio: 1;
-  background: 40% 40% / 266.7%;
+  aspect-ratio: 3 / 5;
+  background: 40% 33.3% / 266.7%;
 }
 .art-reversi i {
   place-self: center;

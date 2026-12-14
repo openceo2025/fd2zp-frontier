@@ -3,7 +3,7 @@
 
 import { type ReactNode, useMemo, useState } from 'react';
 import type { GameState, Move, Square } from '@three-rules/engine';
-import { CHANGE_FROM, MODES, chessMoves, newGame, parseSquare as S, placementTargets, playTurn } from '@three-rules/engine';
+import { CHANGE_BY, MODES, chessMoves, newGame, parseSquare as S, placementTargets, playTurn } from '@three-rules/engine';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { ModeIcon } from '../components/ModeIcon';
 import { PageHead } from '../components/PageHead';
@@ -81,10 +81,11 @@ const LESSONS: Lesson[] = [
   {
     title: 'ルールチェンジ',
     text: [
-      '対局の途中で、ルールを別のものに変えられます。1人1回ずつ使えます。',
-      '1回目は{n}手目から使えます。指す前にボタンを押して予約すると、着手と同時にルールが変わります。',
+      '対局の途中で、チェス→囲碁→リバーシ→チェスの順に、ルールを1つ進められます。1人1回ずつ使えます。',
+      '指す前にボタンを押して予約すると、着手と同時にルールが変わります。',
+      '最初のルールは、いつ変えてもかまいません。2番目のルールは、{n}手目までに必ず変えます。',
       '名前の下の矢印は、まだ使える印です。使うと「済」になります。',
-      '有利なルールに変えて、相手の得意を外しましょう。',
+      'いつ変えるかが、勝負の分かれ目です。',
     ],
     art: <ChangeIcon className="symbol" />,
   },
@@ -117,7 +118,7 @@ export function TutorialScreen({ onDone, onPlay }: Props) {
         <h2 className="rule-line">{t(lesson.title)}</h2>
         {lesson.art}
         {lesson.text.map((line) => (
-          <p key={line}>{t(line, { n: CHANGE_FROM })}</p>
+          <p key={line}>{t(line, { n: CHANGE_BY })}</p>
         ))}
       </section>
       {lesson.setup && <Practice key={i} lesson={lesson} />}

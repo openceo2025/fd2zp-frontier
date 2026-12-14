@@ -84,11 +84,6 @@ export function playToss(): void {
   tone(1950, 1.5, 0.6, 0.1, 'triangle');
 }
 
-/** ルールチェンジが使えるようになった */
-export function playUnlock(): void {
-  if (enabled) [523.3, 784, 1046.5].forEach((f, i) => tone(f, 0.25 + i * 0.1, 0.8, 0.13, 'triangle'));
-}
-
 /** 相手が見つかって対局が始まる音 */
 export function playStart(): void {
   if (enabled) [392, 587.3, 784].forEach((f, i) => tone(f, i * 0.13, 0.7, 0.16, 'triangle'));

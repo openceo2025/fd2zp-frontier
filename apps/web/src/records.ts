@@ -1,7 +1,7 @@
 // 終わった対局。オンライン対戦はサーバーに、この端末だけで指したものはこの端末に残る。
 import { useEffect, useRef } from 'react';
 import type { Color, GameState } from '@three-rules/engine';
-import { applyMove, declineChange, newGame, switchMode } from '@three-rules/engine';
+import { applyMove, newGame, opposite, switchMode } from '@three-rules/engine';
 import type { GameRecord, Outcome, Profile } from '@three-rules/protocol';
 
 const KEY = 'three-rules.records';
@@ -54,7 +54,8 @@ export function replay(r: GameRecord): GameState[] {
     for (const t of r.turns) {
       const s = applyMove(states.at(-1)!, t.move);
       // ルールチェンジの条件は版によって違うので、記録のとおりに変える
-      states.push(t.change ? switchMode(s, t.change) : s.stage === 'change' ? declineChange(s) : s);
+      if (t.change) states.push(switchMode(s, t.change));
+      else states.push(s.stage === 'change' ? { ...s, turn: opposite(s.turn), stage: 'move' } : s);
     }
   } catch {
     // 途中までの棋譜を見せる

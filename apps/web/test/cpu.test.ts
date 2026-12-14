@@ -11,6 +11,7 @@ describe('CPU', () => {
     while (!s.result) {
       const t = think(s);
       s = playTurn(s, t.move, t.change);
+      expect(s.log.at(-1)!.change?.to).toBe(t.change); // 期限の手でも、変えることを自分で宣言する
     }
     expect(s.stage).toBe('over');
   });

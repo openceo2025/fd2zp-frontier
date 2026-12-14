@@ -11,7 +11,7 @@ SPACE = dict(
     hold1=[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 20, 21, 24, 25, 30, 31],
     hold2=[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 20, 21, 24, 25, 30, 31],
     limit1=[0, 12, 13, 16, 17, 20, 21, 24, 25, 30, 31, 40, 41],
-    limit2=[0, 12, 13, 16, 17, 20, 21, 24, 25, 30, 31, 40, 41],
+    limit2=[0, 12, 13, 16, 17, 20, 21, 24, 25, 30, 31, 35, 40, 41],
     right1=[0, 1, 2],
     right2=[0, 1, 2, 3],
     changes=[2, 1],
@@ -20,15 +20,23 @@ SPACE = dict(
     nocheck=[0, 1],
     revkomi=[0, 0.5, 1.5, 2.5, 3.5, 4.5, 6.5],
     safe=[0, 1, 2, 4, 6, 8],
-    order=[0, 1, 2, 3, 4],
+    order=[0, 1, 2, 3, 4, 5, 6],
     kpass=[0, 1],
+    free2=[0, 1],
+    kingback=[0, 1],
 )
 # おもに動かす項目。ほかの項目はルールが複雑になるので、たまにしか試さない
-MAIN = ["komi", "komi_to", "hold1", "hold2", "safe", "order"]
+# 出口のしくみ（free2、kingback）と、キングを置く時期（kingp）も、ユーザーの決定（2026-12-08）で、おもに動かす項目に入れた
+MAIN = ["komi", "komi_to", "hold1", "hold2", "safe", "order", "free2", "kingback", "kingp"]
 WHO = ["後手", "先手", "どちらでも", "まだ変えていない側"]
+# 変えられる向き（order の値の順）
+ORDERS = ["どのルールへも変えられる", "変える順番を チェス→囲碁→リバーシ→チェス に固定", "変える順番を チェス→リバーシ→囲碁→チェス に固定",
+          "変えられないのは、チェスからリバーシだけ（リバーシから囲碁へは変えられる）", "変えられないのは、リバーシから囲碁だけ",
+          "チェスからリバーシへも、リバーシから囲碁へも変えられない", "囲碁とリバーシのあいだは、どちら向きにも変えられない（チェスをはさむ）"]
 ONCE = dict(right1=2, right2=3)  # ルールチェンジは1人1回ずつ、どちらから使ってもよい
-# いまの公式ルール v1.1（2026-12-04 にユーザーが採用した「案C改」）。packages/engine と同じ結果になること（tests/compare.py）
-NOW = dict(RULES, **ONCE, hold1=20, safe=4, order=4, kpass=1)
+# いまの公式ルール v1.3（2026-12-14 にユーザーが採用）。packages/engine と同じ結果になること（tests/compare.py）
+# v1.2 は komi=7.5 hold1=20 limit2=0 safe=4 order=4。2026-12-14 より前の reports/ と記録にある「今のルール」は v1.2 のこと
+NOW = dict(RULES, **ONCE, komi=2.5, limit2=35, safe=6, order=1, kpass=1)
 
 
 def ok(r):
@@ -55,8 +63,9 @@ def training_rules(rng=random):
     """学習に使うルール: 今のルールと、その数字を少し変えた案。変わった案も少し混ぜる。戻り値は (種類, ルール)"""
     if rng.random() < 0.3:
         return 0, rules(**NOW)
-    base = dict(NOW, safe=rng.choice([1, 2, 4, 8]), order=rng.choice([0, 1, 1, 4]), kpass=int(rng.random() < 0.8))
-    r = mutate(base, rng, rng.choice([0, 0.2, 0.4, 0.6]), [k for k in MAIN if k not in ("safe", "order")])
+    base = dict(NOW, safe=rng.choice([1, 2, 4, 8]), order=rng.choice([0, 1, 1, 4, 5, 6]), kpass=int(rng.random() < 0.8),
+                free2=int(rng.random() < 0.5), kingback=int(rng.random() < 0.5), kingp=rng.choice([2, 4, 8, 8]))
+    r = mutate(base, rng, rng.choice([0, 0.2, 0.4, 0.6]), [k for k in MAIN if k not in ("safe", "order", "free2", "kingback", "kingp")])
     if rng.random() < 0.4:  # 2番目のルール（たまに最初のルールも）を、決まった手数までに必ず変える案
         n = rng.choice(SPACE["limit1"][1:])
         r.update(limit1=n * (rng.random() < 0.2), limit2=n)
@@ -86,7 +95,7 @@ def describe(r):
         if f"hold{i}" in d:
             out.append(f"{n}のルールは、" + (f"{'変わって' * (i - 1)}{h:.0f}手目から" if h else "いつでも") + "変えられる")
         if f"limit{i}" in d and r["limit1"] != r["limit2"]:
-            out.append(f"{n}のルールは{l:.0f}手目までに必ず変える")
+            out.append(f"{n}のルールは{l:.0f}手目までに必ず変える" if l else f"{n}のルールは変えなくてもよい")
     if "again" in d:
         out.append("変えた側が続けて指す")
     if "kingp" in d:
@@ -104,5 +113,9 @@ def describe(r):
     if "kpass" in d:
         out.append("リバーシでも、キングを置く番ならパスできる")
     if "order" in d:
-        out.append(["変える順番は自由", "変える順番を チェス→囲碁→リバーシ→チェス に固定", "変える順番を チェス→リバーシ→囲碁→チェス に固定", "チェスからリバーシへは変えられない"][int(r["order"])])
+        out.append(ORDERS[int(r["order"])])
+    if "free2" in d:
+        out.append("2回目のルールチェンジは、向きの決まりなしで、残りのルールへ変えられる" if r["free2"] else "2回目のルールチェンジにも、向きの決まりがある")
+    if "kingback" in d:
+        out.append("チェスに変えるとき、裏返っていたキングは、置いた人の色に戻る" if r["kingback"] else "チェスに変えるとき、キングの色は戻らない")
     return out or ["今のルール"]

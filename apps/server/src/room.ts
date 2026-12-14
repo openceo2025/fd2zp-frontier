@@ -68,7 +68,9 @@ export class Room {
       if (e instanceof RuleError) return { ok: false, reason: 'illegal', message: e.message };
       throw e;
     }
-    this.turns.push(turn);
+    // 変える期限の手では、宣言がなくてもルールが変わる。棋譜には変わったことを残す
+    const change = this.state.log.at(-1)!.change?.to;
+    this.turns.push(change ? { move: turn.move, change } : { move: turn.move });
     this.clocks[color] = this.over ? left : clockAfterTurn(this.tc, left);
     this.since = this.over ? null : now;
     return { ok: true, clocks: { ...this.clocks } };

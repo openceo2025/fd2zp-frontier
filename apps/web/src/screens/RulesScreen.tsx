@@ -1,6 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import type { Mode } from '@three-rules/engine';
-import { CHANGE_FROM, KINDS, KING_AFTER, MODES, REVERSI_ENTRY } from '@three-rules/engine';
+import { CHANGE_BY, KINDS, KING_AFTER, KOMI, MODES, REVERSI_ENTRY } from '@three-rules/engine';
 import { BOARD_ART } from '../art';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
@@ -14,15 +13,6 @@ const Symbol = ({ d }: { d: string }) => (
     <path d={d} />
   </svg>
 );
-
-const ONE_WAY = 'M2 12h28M23 5l7 7-7 7';
-const BOTH_WAYS = `${ONE_WAY}M9 5l-7 7 7 7`;
-/** 変えられる向き。リバーシから囲碁へだけは変えられない */
-const ORDER: [Mode, string, Mode][] = [
-  ['chess', BOTH_WAYS, 'go'],
-  ['chess', BOTH_WAYS, 'reversi'],
-  ['go', ONE_WAY, 'reversi'],
-];
 
 const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
   {
@@ -51,7 +41,8 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
     art: <ChangeIcon className="symbol" />,
     text: [
       t('1人1回ずつ、どちらが先でも使えます。'),
-      t('1回目は{n}手目から、2回目はいつでも使えます。', { n: CHANGE_FROM }),
+      t('最初のルールは、いつでも変えられます。変えずに終わってもかまいません。'),
+      t('2番目のルールは、{n}手目までに必ず変えます。変えるのは、まだ使っていない人です。', { n: CHANGE_BY }),
       t('指す前にボタンを押すと、着手と同時に変わります。'),
       t('名前の下の矢印は、まだ使える印です。'),
     ],
@@ -60,18 +51,18 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
     title: t('変えられる順番'),
     art: (
       <div className="art-order">
-        {ORDER.map(([from, arrow, to]) => (
-          <span key={from + to}>
+        {MODES.map((from, i) => (
+          <span key={from}>
             <ModeIcon mode={from} />
             <svg viewBox="0 0 32 24" aria-hidden>
-              <path d={arrow} />
+              <path d="M2 12h28M23 5l7 7-7 7" />
             </svg>
-            <ModeIcon mode={to} />
+            <ModeIcon mode={MODES[(i + 1) % MODES.length]!} />
           </span>
         ))}
       </div>
     ),
-    text: [t('一度使ったルールには戻れません。'), t('リバーシから囲碁へは変えられません。')],
+    text: [t('次のルールは、いまのルールで決まります。'), t('一度使ったルールには戻れません。')],
   },
   {
     title: t('置く駒を選ぶ'),
@@ -144,13 +135,14 @@ const CARDS: { title: string; art: ReactNode; text: string[] }[] = [
     art: <Symbol d="M22 8h7v84h-7zM33 14c16-9 27 7 49-2v42c-22 9-33-7-49 2z" />,
     text: [
       t('終局したときのルールで決まります。終局した後にルールは変えられません。'),
-      t('チェスはチェックメイト。囲碁は石と地の合計（白に7.5を足す）。リバーシは石の数です。'),
+      t('チェスはチェックメイト。囲碁は石と地の合計（白に{n}を足す）。リバーシは石の数です。', { n: KOMI }),
     ],
   },
 ];
 
 const DETAILS: string[] = [
-  t('ルールチェンジの「{n}手目」は、2人の手を合わせて数えます。パスも1手です。', { n: CHANGE_FROM }),
+  t('2番目のルールの「{n}手目」は、そのルールに変わってから、2人の手を合わせて数えます。パスも1手です。', { n: CHANGE_BY }),
+  t('{n}手目に変えられない形なら、そのまま続けます。次の自分の手から、変えられる形になったら必ず変えます。', { n: CHANGE_BY }),
   t('囲碁に変わる瞬間、呼吸点のない石は白黒同時に取り除かれます。'),
   t('囲碁の終局では、盤の上の石をすべて生きていると数えます。'),
   t('リバーシに変わるとき、石が勝手に裏返ったり増えたりはしません。'),

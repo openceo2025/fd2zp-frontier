@@ -112,6 +112,7 @@ API void fr_cfg(Mgr* m, const float* c) {
   f.pro = (int)c[17];
   for (int i = 0; i < 3; i++) f.effort[i] = (int)c[18 + i];
   f.consult = (int)c[21];
+  for (int i = 0; i < 6; i++) f.focus[i / 3][i % 3] = (int)c[22 + i];
 }
 /** 対局の予約。loop=1 なら繰り返す */
 API void fr_jobs(Mgr* m, int n, const float* rules, const int* id, const int* start, const int* aFirst, int loop) {

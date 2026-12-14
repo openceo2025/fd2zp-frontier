@@ -1,7 +1,7 @@
 // 公式エンジン（packages/engine）でランダムに対局し、各局面の合法手と結果を書き出す。
 // 使い方: node tests/compare.mjs <局数> <出力>   → そのあと compare.py が C++ 版と照らし合わせる
 import { writeFileSync } from 'node:fs';
-import { applyMove, changeOptions, declareChange, declineChange, legalMoves, newGame } from '../data/engine.mjs';
+import { applyMove, declareChange, declineChange, legalMoves, mustChange, newGame, nextMode } from '../data/engine.mjs';
 
 const K = 'KQRBNP', MODES = ['chess', 'go', 'reversi'];
 const code = (m) =>
@@ -13,16 +13,19 @@ const rnd = (n) => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) >>> 8) % n;
 const board = (b) => b.map((c) => (c ? (c.color === 'W' ? c.kind : c.kind.toLowerCase()) : '.')).join('');
 
 const games = [];
+let forced = 0; // 期限で変えた回数
 for (let g = 0; g < +process.argv[2]; g++) {
   let s = newGame(MODES[g % 3]);
   const rate = [3, 12, 40, 1000][rnd(4)]; // 変更しやすさを対局ごとに変える
   const steps = [];
   while (s.stage !== 'over' && steps.length < 380) {
     if (s.stage === 'change') {
-      const opts = changeOptions(s).filter((o) => o.available).map((o) => MODES.indexOf(o.mode));
-      const pick = rnd(rate) === 0 ? opts[rnd(opts.length)] : -1;
-      steps.push([board(s.board), 1, [0xc001, ...opts.map((o) => 0xc002 + o)], pick < 0 ? 0xc001 : 0xc002 + pick]);
-      s = pick < 0 ? declineChange(s) : declareChange(s, MODES[pick]);
+      const to = 0xc002 + MODES.indexOf(nextMode(s));
+      const must = mustChange(s); // 変える期限の手では、変えないことは選べない
+      const change = must || rnd(rate) === 0;
+      steps.push([board(s.board), 1, must ? [to] : [0xc001, to], change ? to : 0xc001]);
+      if (must) forced++;
+      s = change ? declareChange(s, nextMode(s)) : declineChange(s);
     } else {
       const ms = legalMoves(s);
       const m = ms[rnd(ms.length)];
@@ -33,3 +36,4 @@ for (let g = 0; g < +process.argv[2]; g++) {
   games.push({ start: g % 3, steps, board: board(s.board), end: s.result && [s.result.winner === 'W' ? 0 : s.result.winner === 'B' ? 1 : 2, s.result.reason, s.result.score ?? null] });
 }
 writeFileSync(process.argv[3], JSON.stringify(games));
+console.error(`期限で変えた ${forced}回`);

@@ -96,6 +96,8 @@ interface Table {
 }
 /** サーバーを更新するあいだ預けておく対局 */
 interface SavedTable {
+  /** 保存したときの版。ルールが変わった対局は続けない */
+  v: number;
   code: string;
   start: Mode;
   tc: TimeControl;
@@ -764,11 +766,12 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   const forget = setInterval(() => errorsFrom.clear(), 3_600_000);
 
   for (const s of store.takeTables() as SavedTable[]) {
+    if (s.v !== PROTOCOL_VERSION) continue;
     let room;
     try {
       room = new Room(s.start, s.tc, s.turns, s.clocks);
     } catch (e) {
-      // ルールが変わって、続けられなくなった対局
+      // 壊れていて、続けられない対局
       console.error(e);
       continue;
     }
@@ -791,7 +794,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
         open.map(({ code, room, rated, seek, seats }): SavedTable => {
           const { start, tc, turns, running } = room;
           const players = { W: seats.W?.player ?? null, B: seats.B?.player ?? null };
-          return { code, start, tc, turns, clocks: room.clocksAt(now()), running, rated, seek, players };
+          return { v: PROTOCOL_VERSION, code, start, tc, turns, clocks: room.clocksAt(now()), running, rated, seek, players };
         }),
       );
       store.close();

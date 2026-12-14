@@ -8,7 +8,8 @@ from .core import MAXL, NGL, NPL, NREC, NRULE, lib, ptr
 from .net import evaluate, fast
 
 COLS = ("job start a_first result reason final order phases plies len1 len2 len3 chess go reversi "
-        "log_legal entropy decisions swings last_bad worst score v0 tension decided uid seen judged").split()
+        "log_legal entropy decisions swings last_bad worst score v0 tension decided uid seen judged "
+        "who1 keep1 took1 who2 keep2 took2").split()  # who: 変えた側（先手=1 後手=-1）、keep/took: 変えなかった場合と変えた場合の形勢（変えた側から見た値）
 
 
 class Runner:
@@ -27,9 +28,10 @@ class Runner:
     def __del__(self):
         lib.fr_free(self.h)
 
-    def config(self, sims=32, m=16, cvisit=50, cscale=0.5, noise_plies=999, noise=1.0, record=0, rand_p=0.0, rand_max=12, wild=0.25, nets=(0, 0), keep=0, max_ply=0, judge=0, what=0.0, pro=0, effort=(5000, 8, 1), consult=0):
+    def config(self, sims=32, m=16, cvisit=50, cscale=0.5, noise_plies=999, noise=1.0, record=0, rand_p=0.0, rand_max=12, wild=0.25, nets=(0, 0), keep=0, max_ply=0, judge=0, what=0.0, pro=0, effort=(5000, 8, 1), consult=0, focus=((0, 0, 0), (0, 0, 0))):
+        """focus: 得意なルール。(A側, B側) それぞれ、チェス・囲碁・リバーシの局面で読む回数（0 なら sims のまま）"""
         a, b = sims if isinstance(sims, tuple) else (sims, sims)
-        c = np.array([a, b, *nets, m, cvisit, cscale, noise_plies, noise, record, rand_p, rand_max, wild, keep, max_ply, judge, what, pro, *effort, consult], np.float32)
+        c = np.array([a, b, *nets, m, cvisit, cscale, noise_plies, noise, record, rand_p, rand_max, wild, keep, max_ply, judge, what, pro, *effort, consult, *focus[0], *focus[1]], np.float32)
         lib.fr_cfg(self.h, ptr(c))
 
     def jobs(self, jobs, loop=True, reset=True):
@@ -77,6 +79,7 @@ class Runner:
             for k, net in enumerate(nets):
                 q = (w == k).nonzero()[:, 0]
                 if len(q):
+                    q = q.repeat(-(-(1 << max(6, (len(q) - 1).bit_length())) // len(q)))[: 1 << max(6, (len(q) - 1).bit_length())]  # 大きさを2の累乗にそろえる（大きさが変わるたびに cudnn が調べ直して遅くなる）
                     out[q] = evaluate(net, pl[q], g[q], idx[q])
         if sel is not None:
             full = torch.zeros(self.per, m + 1, device="cuda")

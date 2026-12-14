@@ -24,6 +24,29 @@ from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
 from frontier.searchplan import features as trial_features,kernel,left_out
+from frontier.debut import enumerate_jobs,notation
+from frontier.debut_report import candidates,played
+
+
+class InitialChoice(unittest.TestCase):
+    def test_all_openings(self):
+        r=dict(v13=V13)
+        series=enumerate_jobs(r)
+        self.assertEqual([sum(bool(a) and mode==m for _,mode,_,a in series) for m in range(3)],[40,385,24])
+        e4=next(z for _,m,p,z in series if m==0 and z and notation(z)=="e2e4→go")
+        d3=next(z for _,m,p,z in series if m==2 and z and notation(z)=="K@d3")
+        second=enumerate_jobs(r,{"v13":{"chess":[e4],"go":[[PASS]],"reversi":[d3]}})
+        self.assertTrue(any(m==1 and p==[PASS] and z==[PASS] for _,m,p,z in second))
+        self.assertTrue(any(m==2 and p==d3 and z and notation(z)=="K@c3" for _,m,p,z in second))
+        self.assertEqual(played(e4+d3,0),e4)
+        self.assertEqual(played(e4+d3,len(e4)),d3)
+        self.assertEqual(played(d3+e4,0),d3)
+
+    def test_counter_selection(self):
+        rows=[dict(action=[0x8000+k],score=s,ply=[n,n]) for k,s,n in (
+            (1,[1,0],41),(2,[1,1],42),(3,[1,1],30),(65,[1,.5],14),(90,[None,1],1))]
+        self.assertEqual([r["action"][0]&63 for r in candidates(rows,3)],[3,2,1])
+        self.assertNotIn(rows[0],candidates(rows,3))
 
 
 class ShortReading(unittest.TestCase):

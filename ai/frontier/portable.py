@@ -15,8 +15,8 @@ from .net import Net,fast
 
 def read(path):
     raw=torch.load(path,weights_only=True,map_location="cpu")
-    if raw["cfg"]!={"blocks":5,"c":96}:
-        raise ValueError("5段96ch専用です")
+    if raw["cfg"] not in ({"blocks":5,"c":96},{"blocks":8,"c":128}):
+        raise ValueError("5段96chまたは8段128ch専用です")
     model=Net(**raw["cfg"])
     model.load_state_dict(raw["net"])
     return fast(model,False),raw["progress"]
@@ -42,7 +42,7 @@ def convert(net):
     bn=net.n0
     gain=bn.weight/(bn.running_var+bn.eps).sqrt()
     emit(net.g2.weight*gain[:,None],(net.g2.bias-bn.running_mean)*gain+bn.bias)
-    emit(net.inp.weight*gain[:,None,None,None],torch.zeros(96))
+    emit(net.inp.weight*gain[:,None,None,None],torch.zeros_like(gain))
     for block in net.body:
         for layer in (block.c1,block.c2,block.se.a,block.se.b):
             emit(layer.weight,layer.bias)

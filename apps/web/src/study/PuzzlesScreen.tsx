@@ -9,7 +9,7 @@ import { t } from '../i18n';
 import { COLOR_LABEL } from '../labels';
 import type { Profiles } from '../profile';
 import { chess, notation } from './mate';
-import { depths, problemIndex, problems, startPosition, tryPlacement, winningSquares, type Puzzle } from './problems';
+import { depths, missed, problemIndex, problems, startPosition, tryPlacement, winningSquares, type Puzzle } from './problems';
 import { RetryScreen } from './RetryScreen';
 
 interface Props {
@@ -25,6 +25,7 @@ export function PuzzlesScreen({ profiles, onBack, problem }: Props) {
   const [play, setPlay] = useState(false);
   const start = useMemo(() => startPosition(problems[index]!),[index]);
   const total = problems.length;
+  const nextMiss = missed.find(i=>i>index) ?? missed[0];
   return <><div className="page trial-study trial-puzzles" hidden={play}>
     <PageHead title={t('実戦の3手詰め')} onBack={onBack} />
     <div className="study-nav">
@@ -39,6 +40,10 @@ export function PuzzlesScreen({ profiles, onBack, problem }: Props) {
     </div>
     <Exercise key={index} q={problems[index]!} start={start} onPlay={()=>setPlay(true)}
       onSolve={() => setSolved(new Set([...solved,index]))} onNext={() => setIndex((index+1)%total)} />
+    {nextMiss!==undefined && nextMiss!==index &&
+      <button className="btn" onClick={()=>setIndex(nextMiss)}>
+        {t('両AIが256回で逃した3手詰めへ')}
+      </button>}
   </div>
   {play && <RetryScreen Game={LocalGame} profiles={profiles} frame={start} near={start.turn} onBack={()=>setPlay(false)} />}
   </>;
@@ -155,17 +160,18 @@ function Exercise({ q, start, onPlay, onSolve, onNext }: {
         {winningSquares(q).map(sq=><button key={sq} aria-pressed={line.at===sq} onClick={()=>reveal(sq)}>
           P {squareName(sq)}</button>)}
       </div>
-      <section className="puzzles-scores">
-        <strong>{t('同じ局面でB40が選んだ手')}</strong>
-        {q.attempts.map((a,i)=><p key={i}>
+      {([['B40',q.attempts],['A50',q.large]] as const).map(([model,attempts])=>
+        <section className="puzzles-scores" key={model} aria-label={model}>
+        <strong>{t('同じ局面で{model}が選んだ手',{model})}</strong>
+        {attempts.map((a,i)=><p key={i}>
           <span>{t('{n}回',{n:depths[i]!})}</span>
-          <span>{squareName(a.move & 63)}　{a.to===0?t('変更'):t('温存')}</span>
+          <span>{'KQRBNP'[(a.move>>6)&7]} {squareName(a.move & 63)}　{a.to===0?t('変更'):t('温存')}</span>
           <b>{a.complete ? t('全て詰み') : a.choice==='found' ? t('一部見逃し') : t('別の選択')}</b>
         </p>)}
-      </section>
-      <p className="hint">{t('B40には詰みがあることを知らせていません。別の選択でも、もっと長い手順で勝てる可能性があります。')}</p>
+      </section>)}
+      <p className="hint">{t('どちらのAIにも詰みがあることを知らせていません。別の選択でも、もっと長い手順で勝てる可能性があります。')}</p>
     </>}
-    <button className="btn" onClick={onPlay}>{t('出題図からB40と対局')}</button>
+    <button className="btn" onClick={onPlay}>{t('出題図からAIと対局')}</button>
     <p className="hint">{t('β1の実戦から。初手はポーンで解けます。対局では好きな駒を使えます。')}</p>
   </>;
 }

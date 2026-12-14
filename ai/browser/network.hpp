@@ -1,4 +1,4 @@
-// 端末で1局だけ指す、5段96チャンネルの推論。自己対局のネットから教師・学習用の枝を除いたもの。
+// 端末で1局だけ指す推論。自己対局のネットから教師・学習用の枝を除いたもの。
 // 3x3 は Winograd F(2x2,3x3)。入出力はマスごとに連続。重みは出力8本ずつを並べる。
 #pragma once
 #include <wasm_simd128.h>
@@ -6,7 +6,11 @@
 #include <cstring>
 
 namespace mobile {
+#ifdef FRONTIER_LARGE
+constexpr int C=128, BLOCKS=8, POOL=C+128;
+#else
 constexpr int C=96, BLOCKS=5, POOL=C+128;
+#endif
 using V=v128_t;
 inline V load(const float* p) { return wasm_v128_load(p); }
 inline void put(float* p,V v) { wasm_v128_store(p,v); }

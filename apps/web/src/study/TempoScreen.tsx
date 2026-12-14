@@ -123,7 +123,7 @@ export function TempoScreen({ profiles, problem, onBack }: Props) {
           <p className="hint">{t('勝敗は全応手を検算済み。表示した手順と点差は一例です。「使わず進む」はこの先も一度も変えない場合です。')}</p>
         </div>
         <div className="study-notes">
-          {path!==2 && <button className="btn gold" onClick={()=>setRetry(true)}>{t('この選択の直後からB40と指す')}</button>}
+          {path!==2 && <button className="btn gold" onClick={()=>setRetry(true)}>{t('この選択の直後からAIと指す')}</button>}
           <button className="btn" onClick={()=>go(index+1)}>{t('次の問題へ')}</button>
         </div>
       </>}

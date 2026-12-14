@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { BETA_ID } from '@three-rules/engine';
 import { localAI, warm, type Challenge } from '../game/lab';
-import { WEB_OPPONENT } from '../game/portable';
+import { isLocalModel, WEB_LARGE, WEB_OPPONENT, type LocalModel } from '../game/portable';
+import { ModelPicker } from '../components/ModelPicker';
 import type { Account, TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
@@ -45,7 +46,9 @@ const SEATS: [Seat, string][] = [
 const LEVEL_LABEL: Record<CpuLevel, string> = { easy: t('やさしい'), normal: t('ふつう'), hard: t('つよい') };
 
 export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onStudy, onBack, beta, invite, onBeta, onRules }: Props) {
-  const directAI = beta && new URLSearchParams(location.search).get('ai') === '1';
+  const aiLink = beta && new URLSearchParams(location.search).get('ai');
+  const directAI = aiLink === '1' || aiLink === '2';
+  const [model, setModel] = useState<LocalModel>(aiLink === '2' ? WEB_LARGE : WEB_OPPONENT);
   const [tab, setTab] = useState<(typeof ALL_TABS)[number][0]>(ONLINE && invite ? 'create' : directAI ? 'cpu' : TABS[0]![0]);
   const [level, setLevel] = useState(loadCpuLevel);
   /** 1台で2人のときだけ、持ち時間のあとに名前を確かめる */
@@ -54,7 +57,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
   const [editing, setEditing] = useState<Seat | null>(null);
   const [learned, setLearned] = useState(false);
   const [loading, setLoading] = useState<'loading' | 'ready' | 'error'>('loading');
-  const available = tab === 'cpu' && beta ? localAI(level) : undefined;
+  const available = tab === 'cpu' && beta ? localAI(level, model) : undefined;
   const challenge = learned && available ? available : undefined;
   const id = challenge?.id;
   useEffect(() => {
@@ -122,10 +125,17 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
               <p>{tab === 'seek' || tab === 'create'
                 ? t('レート対象外。棋譜と手ごとの経過時間をルール改善に利用します。感想の送信は任意です。')
                 : available?.id === WEB_OPPONENT ? t('自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は送信しません。')
+                : available?.id === WEB_LARGE ? t('大型AIは初回に約6.1MBを読み込み、この端末で考えます。棋譜は送信しません。')
                 : challenge ? t('このPC内のAIに手順だけを渡します。棋譜は外部へ送りません。')
                   : t('この端末で試せます。棋譜と感想は送信しません。')}</p>
             )}
             {available && <>
+              {isLocalModel(available.id) && <ModelPicker model={model} onChange={value => {
+                if (value !== model) {
+                  setLoading('loading');
+                  setModel(value);
+                }
+              }} />}
               <label className="local-opponent">
                 <input type="checkbox" checked={learned} onChange={(e) => setLearned(e.target.checked)} />
                 {t('自己対局AIに挑む')}　{available.id}

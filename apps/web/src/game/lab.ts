@@ -1,15 +1,15 @@
 import { trialSettings, legalMoves, MODES, playTurn, type GameState, type Move } from '@three-rules/engine';
 import type { CpuLevel } from './cpu';
-import { compute, ready, WEB_OPPONENT } from './portable';
+import { compute, ready, WEB_OPPONENT, isLocalModel, type LocalModel } from './portable';
 
 export interface Challenge { id: string; sims: 8 | 64 | 256 }
 const depth: Record<CpuLevel, Challenge['sims']> = { easy: 8, normal: 64, hard: 256 };
 
-export function localAI(level: CpuLevel): Challenge | undefined {
+export function localAI(level: CpuLevel, model: LocalModel = WEB_OPPONENT): Challenge | undefined {
   if (typeof window === 'undefined') return;
   const id = (window.location.hostname === '127.0.0.1' &&
     document.querySelector<HTMLMetaElement>('meta[name="frontier-lab"]')?.content)
-    || (typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined' && WEB_OPPONENT);
+    || (typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined' && model);
   return id ? { id, sims: depth[level] } : undefined;
 }
 
@@ -23,8 +23,8 @@ async function ask(challenge: Challenge, args: object, signal: AbortSignal) {
 }
 
 export async function warm(challenge: Challenge, signal: AbortSignal) {
-  if (challenge.id === WEB_OPPONENT) {
-    await ready(signal);
+  if (isLocalModel(challenge.id)) {
+    await ready(challenge.id,signal);
     return;
   }
   if (!(await ask(challenge, { hello: true }, signal)).ready) throw Error('No model');
@@ -42,8 +42,8 @@ export async function challengeMove(challenge: Challenge, s: GameState, signal: 
   if (!rule) throw Error('Trial only');
   const start = MODES.indexOf(s.modes[0]!);
   const turns = s.log.map((x): [number,number|null] => [encode(x.move), x.change ? MODES.indexOf(x.change.to) : null]);
-  const { move, to } = challenge.id === WEB_OPPONENT
-    ? await compute(rule, start, turns, challenge.sims, signal)
+  const { move, to } = isLocalModel(challenge.id)
+    ? await compute(challenge.id, rule, start, turns, challenge.sims, signal)
     : await ask(challenge, { edition:s.edition, start, turns }, signal);
   const m = legalMoves(s).find((x) => encode(x) === move);
   if (!m || ![0,1,2,null].includes(to)) throw Error('Invalid reply');

@@ -23,6 +23,9 @@ EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first
   trial.v[ORDER]=1; trial.v[KPASS]=1; trial.v[CROWN]=least;
   trial.v[SPARK]=flips; trial.v[NOCHECK]=!!safe; trial.v[HEIRS]=!!natural;
   trial.v[RESPONSE]=response;
+#ifdef FRONTIER_LARGE
+  trial.v[LEGACY_INPUT]=2; // cycle-2。従来のB40はcycle-1のまま再現できるようにする。
+#endif
   state.init(&trial,start);
   return 1;
 }

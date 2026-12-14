@@ -3,10 +3,11 @@ import { nextMode } from '@three-rules/engine';
 import { PageHead } from '../components/PageHead';
 import { Board } from '../game/Board';
 import { challengeMove } from '../game/lab';
-import { WEB_OPPONENT } from '../game/portable';
+import { WEB_OPPONENT, WEB_LARGE, type LocalModel } from '../game/portable';
+import { ModelPicker } from '../components/ModelPicker';
 import { t } from '../i18n';
 import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
-import { alternatives, compareLines, nearest, LIMIT, type Review, type Lines } from './review';
+import { alternatives, compareLines, firstDifference, nearest, LIMIT, type Review, type Lines } from './review';
 import { RetryScreen, type Practice } from './RetryScreen';
 
 const none = new Set<number>();
@@ -22,10 +23,15 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
   const [error,setError] = useState(false);
   const [complete,setComplete] = useState(false);
   const [retry,setRetry] = useState(false);
-  const cache = useRef(new Map<number, Lines>());
+  const [model,setModel] = useState<LocalModel>(WEB_OPPONENT);
+  const cache = useRef(new Map<string, Lines>());
   const job = useRef<AbortController | null>(null);
   useEffect(() => () => job.current?.abort(), []);
   const fork = data.forks[index]!;
+  const other = model===WEB_OPPONENT ? WEB_LARGE : WEB_OPPONENT;
+  const comparison = cache.current.get(other+index);
+  const paired = complete && comparison && choice!=='actual';
+  const difference = choice!=='actual' && paired ? firstDifference(lines[choice],comparison[choice]) : null;
   const line = choice === 'actual' ? data.actual.slice(fork.ply, fork.ply + LIMIT + 1) : lines[choice];
   const n = Math.min(depth, line.length - 1);
   const frame = line[n]!;
@@ -37,15 +43,17 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
     return t('{n}手目', { n:f.ply }) + '　' + COLOR_LABEL[f.actor] + ' ' +
       t(f.position.log.at(-1)!.text) + '　' + (f.changed ? t('変更') : t('温存'));
   };
-  function select(at: number) {
+  function select(at: number, selected = model) {
     job.current?.abort();
+    setModel(selected);
     setIndex(at);
     setBusy(false);
     setError(false);
-    setComplete(cache.current.has(at));
-    setChoice('actual');
-    setDepth(0);
-    setLines(cache.current.get(at) ?? alternatives(data.forks[at]!));
+    const stored = cache.current.get(selected+at);
+    setComplete(!!stored);
+    if (index!==at) setChoice('actual');
+    if (!stored || index!==at) setDepth(0);
+    setLines(stored ?? alternatives(data.forks[at]!));
   }
   async function start() {
     job.current?.abort();
@@ -57,9 +65,9 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
     setDepth(0);
     try {
       const result = await compareLines(fork, ctrl.signal,
-        (s, signal) => challengeMove({ id: WEB_OPPONENT, sims:64 }, s, signal), setLines);
+        (s, signal) => challengeMove({ id: model, sims:64 }, s, signal), setLines);
       if (ctrl.signal.aborted) return;
-      cache.current.set(index,result);
+      cache.current.set(model+index,result);
       setComplete(true);
       setDepth(2);
     } catch {
@@ -69,7 +77,7 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
     }
   }
   if (retry) return <RetryScreen Game={Game} profiles={profiles} frame={frame} before={data.actual[fork.ply-1]!}
-    near={data.near} onBack={() => setRetry(false)} />;
+    near={data.near} initialModel={model} onBack={() => setRetry(false)} />;
   return <div className="page trial-study trial-fork">
     <PageHead title={t('切り札を振り返る')} onBack={onBack} />
     <nav className="study-nav">
@@ -101,13 +109,18 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
         : choice==='actual' && fork.ply+n===data.actual.length-1 ? <p>{t('本譜はここまで')}</p>
         : <p>{t('次は{side}', {side: COLOR_LABEL[frame.turn]})}</p>}
     </div>
+    {possible && <ModelPicker model={model} disabled={busy} onChange={value=>select(index,value)} />}
+    {paired && (difference!==null ? <button className="btn" onClick={()=>setDepth(difference)}>
+      {t('2つのAIが初めて違う手を選んだ{n}手後へ',{n:difference})}
+    </button> : <p className="hint">{t('ここまで2つのAIは同じ手順です。')}</p>)}
     {!complete && possible && <button className="btn gold" disabled={busy} onClick={start}>
-      {busy ? t('両方の続きを読んでいます') : t('B40で両方の続きを5手読む')}
+      {busy ? t('両方の続きを読んでいます') : t('{model}で両方の続きを5手読む',{model})}
     </button>}
     {possible && <button className={'btn' + (complete ? ' gold' : '')} disabled={busy}
-      onClick={() => setRetry(true)}>{t('B40と指し直す')}</button>}
+      onClick={() => setRetry(true)}>{t('{model}と指し直す',{model})}</button>}
     {error && <p role="alert" className="hint">{t('続きを読めませんでした。本譜と直後の盤面は比較できます。')}</p>}
-    {possible && <p className="hint">{complete ? t('本譜は実際の対局です。変更と温存の続きは両側ともB40が指した一例です。') :
-      t('AIは初回に約2.8MBを読み込みます。棋譜は送信しません。')}</p>}
+    {possible && <p className="hint">{complete ? t('本譜は実際の対局です。変更と温存の続きは両側とも{model}が指した一例です。',{model}) :
+      model===WEB_LARGE ? t('大型AIは初回に約6.1MBを読み込み、この端末で考えます。棋譜は送信しません。')
+        : t('AIは初回に約2.8MBを読み込みます。棋譜は送信しません。')}</p>}
   </div>;
 }

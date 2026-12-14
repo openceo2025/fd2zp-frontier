@@ -58,13 +58,27 @@ Set-Location ai
 
 ### Webの挑戦用AI
 
-研究用のチェックポイントのうち、B40から推論用の係数だけを取り出し、端末で動く [対局エンジン](browser/player.cpp) と一緒に配信する。学習、評価用教師、GPU、別プロセス、運営用の鍵、棋譜データは含めない。Webサイトで任意に読み込むのは `apps/web/src/game/portable/` の2ファイル。
+研究用のチェックポイントのうち、B40とA50から推論用の係数だけを取り出し、端末で動く [対局エンジン](browser/player.cpp) と一緒に配信する。学習、評価用教師、GPU、別プロセス、運営用の鍵、棋譜データは含めない。Webサイトで任意に読み込むのは `apps/web/src/game/portable/` の各2ファイル（Wasmと係数）。
 
 - [Zig 0.14.1](https://pypi.org/project/ziglang/0.14.1/) で `ai` を作業ディレクトリとして `./browser/build.ps1 -Zig <zig.exe>` を実行すると比較用ビルドを作る。公開版は Windows x64 wheel のSHA-256が `e4f7e089a44d5ce34181853a90cdb8456e63c6640f5d44b844a117055326c375` のものを使用。C++の入力、局面遷移、探索は実験版と共通。重みは半精度、展開後の演算は単精度。3×3の畳み込みには Winograd F(2×2, 3×3) を使う。
-- 同じモデルの書き出しを2回行ってエンジンと重みがそれぞれ同じハッシュになることを確認した。配信物を入れ替えるときは署名の代わりに使わず、ファイルの取り違えを避けるため `portable.ts` の SHA-256 と配布用表示 `public/ai-notices.txt` をそろえる。
+- B40の書き出しを2回行ってエンジンと重みがそれぞれ同じハッシュになることを確認した。配信物を入れ替えるときは署名の代わりに使わず、ファイルの取り違えを避けるため `portable.ts` の SHA-256 と配布用表示 `public/ai-notices.txt` をそろえる。
 - `node browser/duel.mjs` で、配信バイナリが実戦問題で選ぶ手を再測定する。結果が変わったら局面問題の解説も見直す。20回は調査用で、対戦画面の強さは8・64・256回。
 - `node browser/games.mjs 8 64 256` で端末AI同士の9局を TypeScript 版の合法手で照合。`.venv/Scripts/python.exe -B -m frontier.transfer wave c13h23n0` はβ1用。別の版では同条件の案名を指定する。開始ごと着手50局面、宣言50局面、各元対局から種類ごとに最大1局面を採る。推論値には勝ちの予測から負けの予測を引いた値、方策の比較には合法手のロジットを使う。観測した差の小ささを未知の局面に対する上限にしない。
-- モデルを読み込むのは「自己対局AIに挑む」を選んだ人だけ。Workerのみに [WebAssembly 用の CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src) を設定し、Worker では通信を許可しない。[専用ワーカーの CSP](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers#content_security_policy) を参照。端末内の手順をWebの対局サーバーには送らない。
+- モデルを読み込むのは「自己対局AIに挑む」を選ぶか、AIを使う練習・検討を選んだ人だけ。Workerのみに [WebAssembly 用の CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src) を設定し、Worker では通信を許可しない。[専用ワーカーの CSP](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers#content_security_policy) を参照。端末内の手順をWebの対局サーバーには送らない。
+
+A50はA24からさらに72,843局で更新した8段128チャンネル。チェックポイントはこの作業環境に置き、公開するのは推論に必要なものだけ。学習元の教師や実行環境、重みがない別のPCでは再学習やフル精度との照合まではできない。追加の測定手順は次のとおり。
+
+```powershell
+./browser/build.ps1 -Zig <zig.exe> -A50
+.venv/Scripts/python.exe -B -m frontier.transfer pure wave --n 50 --large --edition frontier-b1
+node browser/games.mjs --large
+node proof/check-sight.mjs --large
+.venv/Scripts/python.exe -B -m frontier.web_openings
+node browser/match.mjs --save
+node browser/match.mjs --verify
+```
+
+`--verify` では、配布物のハッシュ、初期図と事前登録した序盤からの全手の合法性、実得点、最終ルール、集計を確認。研究用の元棋譜を持たない人も、これらの項目は配布バイナリ、序盤ファイル、集計後の結果から確認できる。AIを再実行するには未使用の作業環境で `--verify` を外す。各ペアをチェックポイントとして再開する。
 
 ## しくみ
 

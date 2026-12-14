@@ -24,7 +24,8 @@ const get = (s,m) => {
   return move;
 };
 const bytes = name => Uint8Array.from(readFileSync(new URL('../../apps/web/src/game/portable/'+name,import.meta.url))).buffer;
-const wasm=bytes('player.wasm'), weights=bytes('b40.bin');
+const large=process.argv.includes('--large');
+const wasm=bytes(large?'a50.wasm':'player.wasm'), weights=bytes(large?'a50.bin':'b40.bin');
 const hash = v => createHash('sha256').update(Buffer.from(v)).digest('hex');
 const json = url => JSON.parse(readFileSync(url, 'utf8'));
 const save=process.argv.includes('--save'), quick=process.argv.includes('--trees');
@@ -32,7 +33,8 @@ const smoke=process.argv.includes('--smoke');
 const [tag='pure',key='wave',edition='frontier-b1']=process.argv.slice(2).filter(k=>!k.startsWith('--'));
 assert.ok([tag,key,edition].every(k=>/^[a-z0-9-]+$/i.test(k)));
 const study=json(new URL('../reports/frontier-next/sight-'+tag+'.json',import.meta.url))[key];
-const url=new URL('../reports/frontier-next/puzzles-'+edition+'.json',import.meta.url);
+const base=new URL('../reports/frontier-next/puzzles-'+edition+'.json',import.meta.url);
+const url=large ? new URL('../reports/frontier-next/a50-'+edition+'.json',import.meta.url) : base;
 const trial=TRIALS[edition];
 const rule=study.rule;
 assert.equal(rule.order,1);
@@ -43,7 +45,7 @@ assert.deepEqual(trial,{id:edition,firstFrom:rule.hold1,secondFrom:rule.hold2,ch
   bothSafe:!!rule.nocheck,natural:!!rule.heirs,earlyFlip:rule.spark??0,earlyResponse:rule.response??0,
   reversiPoints:rule.safe-1,komi:rule.komi});
 const previous=existsSync(url)?json(url):null;
-const source=previous??(()=>{
+const source=(large?json(base):previous)??(()=>{
   const data=readFileSync(new URL('../data/sight/'+tag+'/'+key+'.json',import.meta.url));
   assert.equal(hash(data),study.trees);
   return JSON.parse(data.toString('utf8'));
@@ -137,7 +139,8 @@ for (const [index,row] of source.cases.entries()) {
   assert.ok(Object.keys(answers).length);
   const {file,uid,prefix,history,side,ply,recorded,changed,choice,result,model}=row;
   const attempts=quick?null:depths.map(n=>solve(s,turns,n,answers));
-  report.cases.push({file,uid,prefix,history,side,ply,recorded,changed,choice,result,model,answers,attempts});
+  report.cases.push(large ? {history,attempts} :
+    {file,uid,prefix,history,side,ply,recorded,changed,choice,result,model,answers,attempts});
   if ((index+1)%10===0) console.log(index+1,'trees');
   if (smoke && index>=1) break;
 }
@@ -150,6 +153,16 @@ if (!quick) {
   });
   report.never=report.cases.filter(v=>v.attempts.every(a=>a.choice!=='found')).length;
   report.always=report.cases.filter(v=>v.attempts.every(a=>a.complete)).length;
+  if(large) {
+    assert.equal(source.trees,report.trees);
+    assert.deepEqual(source.depths,report.depths);
+    report.paired=depths.map((sims,i)=>{
+      const match=(old,fresh)=>report.cases.filter((v,j)=>
+        !!source.cases[j].attempts[i].complete===old && !!v.attempts[i].complete===fresh).length;
+      return {sims,both:match(true,true),neither:match(false,false),onlyA:match(false,true),onlyB:match(true,false)};
+    });
+    console.log(report.paired);
+  }
   console.log(JSON.stringify(report.scores),{never:report.never,always:report.always});
   if (!smoke && previous) assert.deepEqual(report,previous);
   if (!smoke && save && !previous) writeFileSync(url,JSON.stringify(report)+'\n',{flag:'wx'});

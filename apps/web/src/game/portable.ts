@@ -2,16 +2,28 @@
 import type { TrialSettings } from '@three-rules/engine';
 import modelUrl from './portable/b40.bin?url';
 import engineUrl from './portable/player.wasm?url';
+import largeModel from './portable/a50.bin?url';
+import largeEngine from './portable/a50.wasm?url';
 
 export const WEB_OPPONENT = 'B40';
+export const WEB_LARGE = 'A50';
+export type LocalModel = typeof WEB_OPPONENT | typeof WEB_LARGE;
+export function isLocalModel(id: string): id is LocalModel {
+  return id === WEB_OPPONENT || id === WEB_LARGE;
+}
 
 type Answer = { move: number; to: number | null };
+let selected: LocalModel | undefined;
 let current: Worker | undefined;
 let loading: Promise<Worker> | undefined;
+let controller: AbortController | undefined;
 let serial = 0;
 let releaseTimer: ReturnType<typeof setTimeout> | undefined;
 
 function release() {
+  controller?.abort();
+  controller = undefined;
+  selected = undefined;
   current?.terminate();
   current = undefined;
   loading = undefined;
@@ -56,8 +68,8 @@ function message<T>(worker: Worker, job: object, buffers: ArrayBuffer[], signal?
   });
 }
 
-async function asset(url: string, checksum: string) {
-  const response = await fetch(url,{ credentials:'omit',mode:'same-origin',signal:AbortSignal.timeout(45000) });
+async function asset(url: string, checksum: string, signal: AbortSignal) {
+  const response = await fetch(url,{ credentials:'omit',mode:'same-origin',signal });
   if (!response.ok) throw Error('Missing asset');
   const bytes = await response.arrayBuffer();
   if (globalThis.crypto?.subtle) {
@@ -67,28 +79,44 @@ async function asset(url: string, checksum: string) {
   }
   return bytes;
 }
-async function create() {
-  const [binary,model] = await Promise.all([
-    asset(engineUrl,'18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4'),
-    asset(modelUrl,'0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972'),
-  ]);
+async function create(id: LocalModel, slot: AbortController) {
+  const { signal } = slot;
+  const timer = setTimeout(() => slot.abort(),45000);
+  const [binary,model] = await Promise.all(id === WEB_LARGE ? [
+    asset(largeEngine,'b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d',signal),
+    asset(largeModel,'8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae',signal),
+  ] : [
+    asset(engineUrl,'18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4',signal),
+    asset(modelUrl,'0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972',signal),
+  ]).finally(() => clearTimeout(timer));
+  if (signal.aborted) throw Error('Cancelled');
   const worker = new Worker(new URL('./portable-worker.ts',import.meta.url),{ type:'module' });
   current = worker;
-  const {ready} = await message<{ready:true}>(worker,{binary,model},[binary,model]);
+  const {ready} = await message<{ready:true}>(worker,{binary,model},[binary,model],signal);
   if (!ready) throw Error('Cannot start');
   return worker;
 }
 
-export async function ready(signal: AbortSignal) {
+export async function ready(id: LocalModel, signal: AbortSignal) {
   if (signal.aborted) throw Error('Cancelled');
+  // 同時に残す重みは1組。前の読み込みの失敗で、後から選んだAIを終了させない。
+  if (selected !== id || !loading) {
+    release();
+    const slot = controller = new AbortController();
+    selected = id;
+    loading = create(id, slot).catch((error) => {
+      if (slot === controller) release();
+      throw error;
+    });
+  }
   resetTimer();
-  loading ??= create().catch((e) => { release(); throw e; });
   const worker = await loading;
-  if (signal.aborted) throw Error('Cancelled');
+  if (signal.aborted || worker !== current) throw Error('Cancelled');
   return worker;
 }
 
-export async function compute(rule: Readonly<TrialSettings>, start: number, turns: [number,number|null][], sims: number, signal: AbortSignal) {
-  const worker = await ready(signal);
+export async function compute(id: LocalModel, rule: Readonly<TrialSettings>, start: number, turns: [number,number|null][], sims: number, signal: AbortSignal) {
+  const worker = await ready(id,signal);
+  if (worker !== current) throw Error('Cancelled');
   return message<Answer>(worker,{game:{ rule, start, turns, sims }},[],signal);
 }

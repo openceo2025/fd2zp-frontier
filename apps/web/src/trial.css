@@ -7,6 +7,30 @@
 .trial-choice.selected {
   border-color: var(--gold);
 }
+.trial-model {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0 1px;
+}
+.trial-model button {
+  flex: 1;
+  padding: 9px 4px;
+  min-height: 40px;
+  border: 1px solid #adbbc65c;
+  border-radius: 6px;
+  color: #d3dbe3;
+  background: #132133;
+  font-size: 13px;
+}
+.trial-model b {
+  font-size: 15px;
+  padding-inline-end: 4px;
+}
+.trial-model [aria-checked="true"] {
+  border-color: var(--gold);
+  background: #342c22;
+  color: #f1d195;
+}
 .trial-choice > div,
 .trial-choice label {
   display: flex;

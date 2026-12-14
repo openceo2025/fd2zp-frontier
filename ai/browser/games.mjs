@@ -7,7 +7,8 @@ const hook=registerHooks({resolve(s,c,next){if(s.startsWith('./')&&!s.endsWith('
 const { newGame,playTurn,legalMoves,BETA,BETA_ID,MODES }=await import('../../packages/engine/src/index.ts');
 hook.deregister();
 const data = name=>Uint8Array.from(readFileSync(new URL('../../apps/web/src/game/portable/'+name,import.meta.url))).buffer;
-const ai=await mobilePlayer(data('player.wasm'),data('b40.bin'));
+const large=process.argv.includes('--large');
+const ai=await mobilePlayer(data(large?'a50.wasm':'player.wasm'),data(large?'a50.bin':'b40.bin'));
 function code(m) {
   if (m.type==='pass') return 0xc000;
   const kind=x=>'KQRBNP'.indexOf(x);
@@ -15,7 +16,8 @@ function code(m) {
   return m.from|(m.to<<6)|(m.promotion?kind(m.promotion)<<12:0);
 }
 const counts=[0,0,0];
-for (const n of (process.argv.slice(2).map(Number).length?process.argv.slice(2).map(Number):[8,64,256])) {
+const depths=process.argv.slice(2).filter(k=>k!=='--large').map(Number);
+for (const n of (depths.length?depths:[8,64,256])) {
   for(const [i,mode] of MODES.entries()) {
     let game=newGame(mode,BETA_ID);
     const turns=[];

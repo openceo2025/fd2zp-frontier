@@ -1,0 +1,106 @@
+{
+  "settings": {
+    "tag": "pure",
+    "variant": "wave",
+    "n": 50,
+    "seed": 801234,
+    "model": "lab/school-a/s050",
+    "large": true,
+    "bin_dir": null
+  },
+  "trial": {
+    "id": "frontier-b1",
+    "chessMinimum": 13,
+    "bothSafe": false,
+    "natural": false,
+    "firstFrom": 0,
+    "secondFrom": 23,
+    "earlyFlip": 0,
+    "earlyResponse": 0,
+    "reversiPoints": 5,
+    "komi": 2.5
+  },
+  "model": "0498b4ad096234776665c5a162e86cf87b6b1da516f96203bb9ab11d16751062",
+  "artifact": {
+    "a50.wasm": "b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d",
+    "a50.bin": "8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae"
+  },
+  "all": {
+    "n": 300,
+    "equal": 299,
+    "value_mae": 0.00026935909409075975,
+    "value_max": 0.001906275749206543,
+    "logit_mae": 0.0015906302724033594,
+    "logit_max": 0.010556697845458984
+  },
+  "by_mode": [
+    {
+      "n": 100,
+      "equal": 99,
+      "value_mae": 0.00032229721546173096,
+      "value_max": 0.001906275749206543,
+      "logit_mae": 0.0014571243664249778,
+      "logit_max": 0.010556697845458984
+    },
+    {
+      "n": 100,
+      "equal": 100,
+      "value_mae": 0.00022527579858433455,
+      "value_max": 0.0011421144008636475,
+      "logit_mae": 0.001488845213316381,
+      "logit_max": 0.009946584701538086
+    },
+    {
+      "n": 100,
+      "equal": 100,
+      "value_mae": 0.00026050431188195944,
+      "value_max": 0.001268230378627777,
+      "logit_mae": 0.001969804521650076,
+      "logit_max": 0.01052999496459961
+    }
+  ],
+  "by_depth": {
+    "8": {
+      "n": 120,
+      "equal": 119,
+      "value_mae": 0.0002612270473036915,
+      "value_max": 0.001906275749206543,
+      "logit_mae": 0.0016224548453465104,
+      "logit_max": 0.010334968566894531
+    },
+    "64": {
+      "n": 120,
+      "equal": 120,
+      "value_mae": 0.00026420698850415647,
+      "value_max": 0.0013098716735839844,
+      "logit_mae": 0.0015640462515875697,
+      "logit_max": 0.01052999496459961
+    },
+    "256": {
+      "n": 60,
+      "equal": 60,
+      "value_mae": 0.00029592745704576373,
+      "value_max": 0.0009384434670209885,
+      "logit_mae": 0.0015686345286667347,
+      "logit_max": 0.010556697845458984
+    }
+  },
+  "by_kind": {
+    "move": {
+      "n": 150,
+      "equal": 149,
+      "value_mae": 0.0002643029729370028,
+      "value_max": 0.0013098716735839844,
+      "logit_mae": 0.0016252901405096054,
+      "logit_max": 0.010556697845458984
+    },
+    "choice": {
+      "n": 150,
+      "equal": 150,
+      "value_mae": 0.00027441527345217764,
+      "value_max": 0.001906275749206543,
+      "logit_mae": 0.0008000384550541639,
+      "logit_max": 0.003853321075439453
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BETA1_ID, parseSquare } from '@three-rules/engine';
-import { problems, problemIndex, startPosition, tryPlacement, winningSquares } from '../src/study/problems';
+import { BETA1_ID, legalMoves, parseSquare } from '@three-rules/engine';
+import { depths, missed, problems, problemIndex, startPosition, tryPlacement, winningSquares } from '../src/study/problems';
 import { notation } from '../src/study/mate';
 
 describe('β1で詰む全100局面', () => {
@@ -31,5 +31,23 @@ describe('β1で詰む全100局面', () => {
     expect(line.replies.map(r=>notation(r.move)).sort()).toEqual(['d2–e3','f2–e3']);
     expect(line.replies.map(r=>r.mates.map(notation))).toEqual([['g2–f1=N'],['g2–f1=N']]);
     expect(q.attempts.some(a=>a.choice==='found')).toBe(false);
+  });
+
+  it('両AIの実測が同じ出題図の合法手で、見逃しは256回の初手から判定する', () => {
+    expect(depths).toEqual([8,64,256]);
+    for (const [i,q] of problems.entries()) {
+      const options=legalMoves(startPosition(q));
+      for (const attempts of [q.large,q.attempts]) {
+        expect(attempts).toHaveLength(3);
+        for (const a of attempts) {
+          expect(options).toContainEqual({type:'place',at:a.move&63,kind:'KQRBNP'[(a.move>>6)&7]});
+          expect(q.first.includes(a.move) && a.to===0).toBe(a.choice==='found');
+        }
+      }
+      expect(missed.includes(i)).toBe([q.large,q.attempts].every(group => {
+        const a=group[2]!;
+        return a.to!==0 || !q.first.includes(a.move);
+      }));
+    }
   });
 });

@@ -1,6 +1,6 @@
 # Zig 0.14.1 を使って自己対局AIの配布候補を作る。既存の配布物には上書きしない。
 [CmdletBinding()]
-param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate')
+param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 try {
@@ -8,18 +8,22 @@ try {
   if ((& $compiler version) -ne '0.14.1') { throw 'Expected Zig 0.14.1' }
   $root = Split-Path -Parent $compiler
   $build = (New-Item -ItemType Directory -Path $OutputFolder -Force).FullName
+  $shape, $model, $name, $player = @(), 'lab/seed-b/s040', 'b40', 'player'
+  if ($A50) {
+    $shape, $model, $name, $player = @('-DFRONTIER_LARGE'), 'lab/school-a/s050', 'a50', 'a50'
+  }
   $oldGlobal = $env:ZIG_GLOBAL_CACHE_DIR
   $oldLocal = $env:ZIG_LOCAL_CACHE_DIR
   try {
     $env:ZIG_GLOBAL_CACHE_DIR = Join-Path $build 'zig-cache'
     $env:ZIG_LOCAL_CACHE_DIR = Join-Path $build 'zig-local'
-    & $compiler c++ -O3 -std=c++20 -target wasm32-wasi -fno-exceptions -fno-rtti -ffp-contract=off -msimd128 -mexec-model=reactor '-Wl,--strip-all' '-Wl,-z,stack-size=2097152' -Iengine browser/player.cpp -o "$build/player.wasm"
+    & $compiler c++ @shape -O3 -std=c++20 -target wasm32-wasi -fno-exceptions -fno-rtti -ffp-contract=off -msimd128 -mexec-model=reactor '-Wl,--strip-all' '-Wl,-z,stack-size=2097152' -Iengine browser/player.cpp -o "$build/$player.wasm"
     if ($LASTEXITCODE) { throw 'Wasm build failed' }
   } finally {
     $env:ZIG_GLOBAL_CACHE_DIR = $oldGlobal
     $env:ZIG_LOCAL_CACHE_DIR = $oldLocal
   }
-  & .venv/Scripts/python.exe -B -m frontier.portable lab/seed-b/s040 "$build/b40.bin"
+  & .venv/Scripts/python.exe -B -m frontier.portable $model "$build/$name.bin"
   if ($LASTEXITCODE) { throw 'Model export failed' }
   $files = @('LICENSE', 'lib/libcxx/LICENSE.TXT','lib/libcxxabi/LICENSE.TXT','lib/libunwind/LICENSE.TXT',
     'lib/libc/wasi/LICENSE','lib/libc/wasi/LICENSE-APACHE','lib/libc/wasi/LICENSE-APACHE-LLVM',
@@ -32,5 +36,5 @@ try {
   }
   $text=($notices -join "`n") -replace "(?m)[ \t]+$",""
   [IO.File]::WriteAllText("$build/ai-notices.txt",$text,[Text.UTF8Encoding]::new($false))
-  Get-FileHash -Algorithm SHA256 "$build/player.wasm","$build/b40.bin","$build/ai-notices.txt"
+  Get-FileHash -Algorithm SHA256 "$build/$player.wasm","$build/$name.bin","$build/ai-notices.txt"
 } finally { Pop-Location }

@@ -61,6 +61,19 @@ export type Lines = ReturnType<typeof alternatives>;
 export const LIMIT = 5;
 type Think = (s: GameState, signal: AbortSignal) => Promise<GameState>;
 
+/** 同じ宣言をした直後を0として数える。駒種や宣言だけ違う場合も見落とさない。 */
+export function firstDifference(a: GameState[], b: GameState[]) {
+  for (let i = 1; i < Math.min(a.length,b.length); i++) {
+    const x = a[i]!.log.at(-1)!, y = b[i]!.log.at(-1)!;
+    const m = x.move, n = y.move;
+    if (x.change?.to !== y.change?.to || m.type !== n.type) return i;
+    if (m.type === 'place' && n.type === 'place' && (m.at !== n.at || m.kind !== n.kind)) return i;
+    if (m.type === 'move' && n.type === 'move' &&
+        (m.from !== n.from || m.to !== n.to || m.promotion !== n.promotion)) return i;
+  }
+  return null;
+}
+
 /** 同じ読みの強さで交互に1手ずつ進める。終局後の局面を水増ししない。 */
 export async function compareLines(fork: Fork, signal: AbortSignal, think: Think,
   notify: (lines: Lines) => void) {

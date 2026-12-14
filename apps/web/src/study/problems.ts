@@ -3,6 +3,7 @@ import {
   type GameState, type Square,
 } from '@three-rules/engine';
 import report from '../../../../ai/reports/frontier-next/puzzles-frontier-b1.json';
+import comparison from '../../../../ai/reports/frontier-next/a50-frontier-b1.json';
 import { perform } from './read';
 import { chess } from './mate';
 
@@ -14,16 +15,23 @@ export interface Puzzle {
   first: number[];
   minReplies: number;
   attempts: { move: number; to: number | null; choice: string; complete?: boolean }[];
+  large: Puzzle['attempts'];
 }
 
 export const depths = report.depths;
+if (comparison.trees !== report.trees || comparison.depths.join(',') !== depths.join(','))
+  throw Error('Unmatched exercises');
+const attemptsByHistory=new Map(comparison.cases.map(c=>[c.history,c.attempts]));
 // 読む必要のある応手の少ない順。同じ番号を配信後も使えるよう同数時の順を固定。
 export const problems = report.cases.map(({history,ply,side,prefix,answers,attempts}):Puzzle => ({
-  history,ply,side,prefix,attempts, first:Object.keys(answers).map(Number),
+  history,ply,side,prefix,attempts,large:attemptsByHistory.get(history)!,first:Object.keys(answers).map(Number),
   minReplies:Math.min(...Object.values(answers).map(r=>Object.keys(r!).length)),
 })).sort((a,b) =>
   a.minReplies - b.minReplies || a.first.length - b.first.length ||
   a.ply - b.ply || (a.history < b.history ? -1 : a.history > b.history ? 1 : 0));
+
+export const missed = problems.flatMap((q,i) =>
+  q.attempts.at(-1)!.choice !== 'found' && q.large.at(-1)!.choice !== 'found' ? [i] : []);
 
 export function problemIndex(raw: string|null) {
   const i=Number(raw);

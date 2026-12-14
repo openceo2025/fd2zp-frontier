@@ -6,6 +6,7 @@ from collections import defaultdict
 import json
 import subprocess
 import tempfile
+from pathlib import Path
 import numpy as np
 import torch
 
@@ -63,13 +64,22 @@ def main():
     p.add_argument("variant")
     p.add_argument("--n",type=int,default=50)
     p.add_argument("--seed",type=int,default=801234)
-    p.add_argument("--model",default="lab/seed-b/s040")
+    p.add_argument("--model")
+    p.add_argument("--large",action="store_true")
+    p.add_argument("--bin-dir")
+    p.add_argument("--edition",help="検証する試験版。省略時は現行版")
     o=p.parse_args()
+    if not o.model:
+        o.model="lab/school-a/s050" if o.large else "lab/seed-b/s040"
+    mod,coeff=("a50.wasm","a50.bin") if o.large else ("player.wasm","b40.bin")
+    bin_dir=Path(o.bin_dir).resolve() if o.bin_dir else ROOT.parent/"apps"/"web"/"src"/"game"/"portable"
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
-    trial=edition()
+    trial=edition(o.edition)
     ru=rules(**game_rules(trial))
     cases=select(o,ru)
+    if o.large:
+        ru[23]=2
     file=ROOT/"models"/(o.model+".pt")
     net,_=model_from(file)
     checker=predict(file)
@@ -78,7 +88,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=ROOT/"data") as folder:
         job,output=(os.path.join(folder,k) for k in ("job.json","output.bin"))
         with open(job,"w",encoding="utf8") as f:
-            json.dump(dict(trial=trial,cases=[c for c,_ in cases]),f)
+            json.dump(dict(trial=trial,cases=[c for c,_ in cases],assets=str(bin_dir),module=mod,weights=coeff),f)
         subprocess.run(["node",ROOT/"browser"/"verify.mjs",job,output],check=True)
         values=np.fromfile(output,"<f4").reshape(scores.shape)
     for i,(case,line) in enumerate(cases):
@@ -108,14 +118,15 @@ def main():
         b=diff[ids,1:-1][masks[ids]]
         return dict(n=len(a),equal=int(same[ids].sum()),value_mae=float(a.mean()),value_max=float(a.max()),
                     logit_mae=float(b.mean()),logit_max=float(b.max()))
-    bin_dir=ROOT.parent/"apps"/"web"/"src"/"game"/"portable"
     report=dict(settings=vars(o),trial=trial,model=sha(file),
-                artifact={x:sha(bin_dir/x) for x in ("player.wasm","b40.bin")},
+                artifact={x:sha(bin_dir/x) for x in (mod,coeff)},
                 all=measure([True]*len(cases)),by_mode=[measure([c["start"]==m for c,_ in cases]) for m in range(3)],
                 by_depth={str(j):measure([c["sims"]==j for c,_ in cases]) for j in (8,64,256)},
                 by_kind={k:measure([("last" in c)==b for c,_ in cases]) for k,b in (("move",False),("choice",True))})
     print(report["all"],report["by_kind"])
-    path=ROOT/"data"/"insight"/f"transfer-{trial['id']}.json"
+    prefix="a50-" if o.large else ""
+    path=ROOT/"data"/"insight"/f"transfer-{prefix}{trial['id']}.json"
+    path.parent.mkdir(exist_ok=True,parents=True)
     path.write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf8")
 
 if __name__=="__main__":

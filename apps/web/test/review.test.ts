@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { BETA_ID, legalMoves, newGame, parseSquare as at, playTurn, resign, type GameState } from '@three-rules/engine';
-import { alternatives, compareLines, nearest, review } from '../src/study/review';
+import { alternatives, compareLines, firstDifference, nearest, review } from '../src/study/review';
 
 function match() {
   const initial = newGame('chess', BETA_ID);
@@ -46,4 +46,18 @@ test('局面を移ったら前の局面の応答は捨てる', async () => {
     async s => { ctrl.abort(); return s; }, () => notify++);
   await expect(task).rejects.toThrow();
   expect(notify).toBe(0);
+});
+test('AIの比較は宣言、駒種、同じ手順を区別する', () => {
+  const {first,second,played}=match();
+  const keep=playTurn(first,{type:'move',from:at('g7'),to:at('g6')});
+  expect(firstDifference([first,second],[first,keep])).toBe(1);
+  const pawn=playTurn(played,{type:'place',at:at('e3'),kind:'P'});
+  const twin=structuredClone(pawn);
+  expect(firstDifference([second,played,pawn],[second,played,twin])).toBeNull();
+  const other=playTurn(played,{type:'place',at:at('d4'),kind:'P'});
+  expect(firstDifference([second,played,pawn],[second,played,other])).toBe(2);
+  const empty=newGame('go',BETA_ID);
+  const a=playTurn(empty,{type:'place',at:at('d4'),kind:'P'});
+  const b=playTurn(empty,{type:'place',at:at('d4'),kind:'B'});
+  expect(firstDifference([empty,a],[empty,b])).toBe(1);
 });

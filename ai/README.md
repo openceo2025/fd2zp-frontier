@@ -41,6 +41,20 @@ Set-Location ai
 - `frontier.design reply` で作る8つの基本設定のそれぞれで、特例なしと6種の特例を試す。`--paired-variants` を使った対局の後に `frontier.reply reply --n 120 --report` で比較。同じ乱数を使った8条件を独立な反復としない。
 - `frontier.searchplan 試験名 tempo wave spark reply --reply --broad` は探索済みの案から、2系列のAIで成績が大きく崩れにくいと予想した案と、手触りの異なる案を選ぶ。予測の誤差は1案ずつ除いた検算で記録する。実際に別の対局で測るまで、合格や採用の根拠に使わない。
 
+### 相手の一手と好みの開始
+
+```powershell
+.venv\Scripts\python.exe -B -m frontier.precompare due-a due-b --transfer
+.venv\Scripts\python.exe -B -m frontier.coexist frontier.leverage prior-1 --legacy
+.venv\Scripts\python.exe -B -m frontier.preference baseline 240 0-0,0-1,1-1 --mix-only
+.venv\Scripts\python.exe -B -m frontier.sight baseline v13 optional --n 720
+```
+
+- `--transfer` は片方の系列で今切るかを選び、もう一方の同局面の続きで採点する。得点が両系列で一致するとは限らない。
+- `leverage` は `branches` が作った3枝のうち、温存・権利なしで選ばれた相手の応手だけを残す2通りを指し直す。旧入力の prior-1 だけ `--legacy`。同じ応手で結果が変わる場合と、元の権利なしの棋譜の結果を再現できない場合を区別する。
+- `preference` で開始比率を変えた場合を計算。旧形式の対局番号なら `--mix-only` を指定する。新しい形式では前半で決めた開始の得点を後半の局と比較できる。
+- `sight` は各案の囲碁開始全局を対象に、リバーシからチェスへ切り替える3手詰めを検算する。全応手を含む木を `data/sight` に保存する。
+
 ### Webの挑戦用AI
 
 研究用のチェックポイントのうち、B40から推論用の係数だけを取り出し、端末で動く [対局エンジン](browser/player.cpp) と一緒に配信する。学習、評価用教師、GPU、別プロセス、運営用の鍵、棋譜データは含めない。Webサイトで任意に読み込むのは `apps/web/src/game/portable/` の2ファイル。

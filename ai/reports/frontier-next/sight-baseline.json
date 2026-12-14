@@ -1,0 +1,603 @@
+{
+  "v13": {
+    "tag": "baseline",
+    "key": "v13",
+    "rule": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 0,
+      "limit1": 0,
+      "limit2": 35,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0
+    },
+    "files": [
+      {
+        "file": "0-0-000.npz",
+        "n": 240,
+        "sha256": "13e7c84b4808fb5895df8a28ff665205d35ed2ec0f325ca2ca13d0f21f742708",
+        "nets": [
+          "main/check5"
+        ],
+        "sims": 32,
+        "pro": [
+          5000,
+          8,
+          4
+        ],
+        "consult": 3
+      },
+      {
+        "file": "0-1-000.npz",
+        "n": 240,
+        "sha256": "65d6fed6275a6b70c842adde9f66c2cdda352914102f10e7d375c0bb61e8c4dc",
+        "nets": [
+          "main/check5",
+          "main/final3"
+        ],
+        "sims": 32,
+        "pro": [
+          5000,
+          8,
+          4
+        ],
+        "consult": 3
+      },
+      {
+        "file": "1-1-000.npz",
+        "n": 240,
+        "sha256": "f17b98a661da40b9fa747f0a3d99bf3389416e83ed6607b13ab4cc46f89eaef1",
+        "nets": [
+          "main/final3"
+        ],
+        "sims": 32,
+        "pro": [
+          5000,
+          8,
+          4
+        ],
+        "consult": 3
+      }
+    ],
+    "trees": "4fb543253ee062414fe75ca5003dee8376b4bfd8c63646c22b0971cf8a56cc6e",
+    "total": {
+      "games": 720,
+      "cuts": 0,
+      "reached": 695,
+      "turns": 18450,
+      "winning_turns": 12,
+      "found_turns": 9,
+      "games_with_mate": 12,
+      "unique": 12,
+      "rate": {
+        "n": 720,
+        "value": 0.016666666666666666,
+        "se": 0.0047743066531095515,
+        "lo": 0.00881363105212088,
+        "hi": 0.024519702281212453
+      },
+      "if_reached": {
+        "n": 695,
+        "value": 0.017266187050359712,
+        "se": 0.004944660007179651,
+        "lo": 0.009132945103508374,
+        "hi": 0.02539942899721105
+      },
+      "hits": {
+        "n": 12,
+        "value": 0.75,
+        "se": 0.1305582419667734,
+        "lo": 0.535250802172545,
+        "hi": 0.964749197827455
+      },
+      "finished": {
+        "n": 12,
+        "value": 0.75,
+        "se": 0.1305582419667734,
+        "lo": 0.535250802172545,
+        "hi": 0.964749197827455
+      },
+      "choices": {
+        "square": 3,
+        "found": 9
+      },
+      "forced": 0,
+      "only_one": 7,
+      "max_min_replies": 3,
+      "after_miss": {
+        "1": 3
+      },
+      "missed_lost": 0,
+      "missed_lost_per_game": {
+        "n": 720,
+        "value": 0.0,
+        "se": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    "groups": {
+      "main/check5": {
+        "games": 240,
+        "cuts": 0,
+        "reached": 234,
+        "turns": 5924,
+        "winning_turns": 4,
+        "found_turns": 3,
+        "games_with_mate": 4,
+        "unique": 4,
+        "rate": {
+          "n": 240,
+          "value": 0.016666666666666666,
+          "se": 0.00828086691459751,
+          "lo": 0.00304585268788851,
+          "hi": 0.03028748064544482
+        },
+        "if_reached": {
+          "n": 234,
+          "value": 0.017094017094017096,
+          "se": 0.008491806622565632,
+          "lo": 0.0031262381715194895,
+          "hi": 0.031061796016514702
+        },
+        "hits": {
+          "n": 4,
+          "value": 0.75,
+          "se": 0.25,
+          "lo": 0.3387865932621321,
+          "hi": 1.1612134067378679
+        },
+        "finished": {
+          "n": 4,
+          "value": 0.75,
+          "se": 0.25,
+          "lo": 0.3387865932621321,
+          "hi": 1.1612134067378679
+        },
+        "choices": {
+          "square": 1,
+          "found": 3
+        },
+        "forced": 0,
+        "only_one": 2,
+        "max_min_replies": 3,
+        "after_miss": {
+          "1": 1
+        },
+        "missed_lost": 0,
+        "missed_lost_per_game": {
+          "n": 240,
+          "value": 0.0,
+          "se": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "main/check5,main/final3": {
+        "games": 240,
+        "cuts": 0,
+        "reached": 229,
+        "turns": 6247,
+        "winning_turns": 5,
+        "found_turns": 4,
+        "games_with_mate": 5,
+        "unique": 5,
+        "rate": {
+          "n": 240,
+          "value": 0.020833333333333332,
+          "se": 0.009238654821470184,
+          "lo": 0.0056370984420854,
+          "hi": 0.03602956822458127
+        },
+        "if_reached": {
+          "n": 229,
+          "value": 0.021834061135371178,
+          "se": 0.009678456567749181,
+          "lo": 0.005914416746616646,
+          "hi": 0.037753705524125714
+        },
+        "hits": {
+          "n": 5,
+          "value": 0.8,
+          "se": 0.19999999999999998,
+          "lo": 0.4710292746097058,
+          "hi": 1.1289707253902943
+        },
+        "finished": {
+          "n": 5,
+          "value": 0.8,
+          "se": 0.19999999999999998,
+          "lo": 0.4710292746097058,
+          "hi": 1.1289707253902943
+        },
+        "choices": {
+          "found": 4,
+          "square": 1
+        },
+        "forced": 0,
+        "only_one": 2,
+        "max_min_replies": 1,
+        "after_miss": {
+          "1": 1
+        },
+        "missed_lost": 0,
+        "missed_lost_per_game": {
+          "n": 240,
+          "value": 0.0,
+          "se": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "main/final3": {
+        "games": 240,
+        "cuts": 0,
+        "reached": 232,
+        "turns": 6279,
+        "winning_turns": 3,
+        "found_turns": 2,
+        "games_with_mate": 3,
+        "unique": 3,
+        "rate": {
+          "n": 240,
+          "value": 0.0125,
+          "se": 0.007186618783527407,
+          "lo": 0.000679064028397373,
+          "hi": 0.024320935971602627
+        },
+        "if_reached": {
+          "n": 232,
+          "value": 0.01293103448275862,
+          "se": 0.007433346775548673,
+          "lo": 0.0007042670786093583,
+          "hi": 0.02515780188690788
+        },
+        "hits": {
+          "n": 3,
+          "value": 0.6666666666666666,
+          "se": 0.33333333333333337,
+          "lo": 0.11838212434950934,
+          "hi": 1.214951208983824
+        },
+        "finished": {
+          "n": 3,
+          "value": 0.6666666666666666,
+          "se": 0.33333333333333337,
+          "lo": 0.11838212434950934,
+          "hi": 1.214951208983824
+        },
+        "choices": {
+          "found": 2,
+          "square": 1
+        },
+        "forced": 0,
+        "only_one": 3,
+        "max_min_replies": 2,
+        "after_miss": {
+          "1": 1
+        },
+        "missed_lost": 0,
+        "missed_lost_per_game": {
+          "n": 240,
+          "value": 0.0,
+          "se": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      }
+    }
+  },
+  "optional": {
+    "tag": "baseline",
+    "key": "optional",
+    "rule": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 0,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0
+    },
+    "files": [
+      {
+        "file": "0-0-000.npz",
+        "n": 240,
+        "sha256": "13e7c84b4808fb5895df8a28ff665205d35ed2ec0f325ca2ca13d0f21f742708",
+        "nets": [
+          "main/check5"
+        ],
+        "sims": 32,
+        "pro": [
+          5000,
+          8,
+          4
+        ],
+        "consult": 3
+      },
+      {
+        "file": "0-1-000.npz",
+        "n": 240,
+        "sha256": "65d6fed6275a6b70c842adde9f66c2cdda352914102f10e7d375c0bb61e8c4dc",
+        "nets": [
+          "main/check5",
+          "main/final3"
+        ],
+        "sims": 32,
+        "pro": [
+          5000,
+          8,
+          4
+        ],
+        "consult": 3
+      },
+      {
+        "file": "1-1-000.npz",
+        "n": 240,
+        "sha256": "f17b98a661da40b9fa747f0a3d99bf3389416e83ed6607b13ab4cc46f89eaef1",
+        "nets": [
+          "main/final3"
+        ],
+        "sims": 32,
+        "pro": [
+          5000,
+          8,
+          4
+        ],
+        "consult": 3
+      }
+    ],
+    "trees": "be5a6e1a3b637946d9633dbfb489baec39e0315187d58224390b53b23fce87ec",
+    "total": {
+      "games": 720,
+      "cuts": 0,
+      "reached": 697,
+      "turns": 17851,
+      "winning_turns": 18,
+      "found_turns": 15,
+      "games_with_mate": 17,
+      "unique": 17,
+      "rate": {
+        "n": 720,
+        "value": 0.02361111111111111,
+        "se": 0.005662460448910849,
+        "lo": 0.014297192504250843,
+        "hi": 0.03292502971797138
+      },
+      "if_reached": {
+        "n": 697,
+        "value": 0.024390243902439025,
+        "se": 0.005847113432748586,
+        "lo": 0.014772598165385844,
+        "hi": 0.03400788963949221
+      },
+      "hits": {
+        "n": 17,
+        "value": 0.8235294117647058,
+        "se": 0.09530501027070383,
+        "lo": 0.6667666199542914,
+        "hi": 0.9802922035751203
+      },
+      "finished": {
+        "n": 17,
+        "value": 0.8235294117647058,
+        "se": 0.09530501027070383,
+        "lo": 0.6667666199542914,
+        "hi": 0.9802922035751203
+      },
+      "choices": {
+        "found": 14,
+        "square": 2,
+        "held": 1
+      },
+      "forced": 0,
+      "only_one": 9,
+      "max_min_replies": 2,
+      "after_miss": {
+        "1": 3
+      },
+      "missed_lost": 0,
+      "missed_lost_per_game": {
+        "n": 720,
+        "value": 0.0,
+        "se": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    "groups": {
+      "main/check5": {
+        "games": 240,
+        "cuts": 0,
+        "reached": 233,
+        "turns": 5659,
+        "winning_turns": 7,
+        "found_turns": 6,
+        "games_with_mate": 7,
+        "unique": 7,
+        "rate": {
+          "n": 240,
+          "value": 0.029166666666666667,
+          "se": 0.01088470813677092,
+          "lo": 0.011262915009590823,
+          "hi": 0.04707041832374251
+        },
+        "if_reached": {
+          "n": 233,
+          "value": 0.030042918454935622,
+          "se": 0.011207360094284273,
+          "lo": 0.01160845155530095,
+          "hi": 0.048477385354570295
+        },
+        "hits": {
+          "n": 7,
+          "value": 0.8571428571428571,
+          "se": 0.14285714285714285,
+          "lo": 0.6221637675783611,
+          "hi": 1.092121946707353
+        },
+        "finished": {
+          "n": 7,
+          "value": 0.8571428571428571,
+          "se": 0.14285714285714285,
+          "lo": 0.6221637675783611,
+          "hi": 1.092121946707353
+        },
+        "choices": {
+          "found": 6,
+          "square": 1
+        },
+        "forced": 0,
+        "only_one": 3,
+        "max_min_replies": 1,
+        "after_miss": {
+          "1": 1
+        },
+        "missed_lost": 0,
+        "missed_lost_per_game": {
+          "n": 240,
+          "value": 0.0,
+          "se": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "main/check5,main/final3": {
+        "games": 240,
+        "cuts": 0,
+        "reached": 232,
+        "turns": 5952,
+        "winning_turns": 7,
+        "found_turns": 6,
+        "games_with_mate": 7,
+        "unique": 7,
+        "rate": {
+          "n": 240,
+          "value": 0.029166666666666667,
+          "se": 0.01088470813677092,
+          "lo": 0.011262915009590823,
+          "hi": 0.04707041832374251
+        },
+        "if_reached": {
+          "n": 232,
+          "value": 0.03017241379310345,
+          "se": 0.011255020859204603,
+          "lo": 0.011659551911426293,
+          "hi": 0.048685275674780606
+        },
+        "hits": {
+          "n": 7,
+          "value": 0.8571428571428571,
+          "se": 0.14285714285714285,
+          "lo": 0.6221637675783611,
+          "hi": 1.092121946707353
+        },
+        "finished": {
+          "n": 7,
+          "value": 0.8571428571428571,
+          "se": 0.14285714285714285,
+          "lo": 0.6221637675783611,
+          "hi": 1.092121946707353
+        },
+        "choices": {
+          "found": 6,
+          "square": 1
+        },
+        "forced": 0,
+        "only_one": 4,
+        "max_min_replies": 2,
+        "after_miss": {
+          "1": 1
+        },
+        "missed_lost": 0,
+        "missed_lost_per_game": {
+          "n": 240,
+          "value": 0.0,
+          "se": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "main/final3": {
+        "games": 240,
+        "cuts": 0,
+        "reached": 232,
+        "turns": 6240,
+        "winning_turns": 4,
+        "found_turns": 3,
+        "games_with_mate": 3,
+        "unique": 3,
+        "rate": {
+          "n": 240,
+          "value": 0.0125,
+          "se": 0.007186618783527407,
+          "lo": 0.000679064028397373,
+          "hi": 0.024320935971602627
+        },
+        "if_reached": {
+          "n": 232,
+          "value": 0.01293103448275862,
+          "se": 0.007433346775548673,
+          "lo": 0.0007042670786093583,
+          "hi": 0.02515780188690788
+        },
+        "hits": {
+          "n": 3,
+          "value": 0.6666666666666666,
+          "se": 0.33333333333333337,
+          "lo": 0.11838212434950934,
+          "hi": 1.214951208983824
+        },
+        "finished": {
+          "n": 3,
+          "value": 0.6666666666666666,
+          "se": 0.33333333333333337,
+          "lo": 0.11838212434950934,
+          "hi": 1.214951208983824
+        },
+        "choices": {
+          "found": 2,
+          "held": 1
+        },
+        "forced": 0,
+        "only_one": 2,
+        "max_min_replies": 1,
+        "after_miss": {
+          "1": 1
+        },
+        "missed_lost": 0,
+        "missed_lost_per_game": {
+          "n": 240,
+          "value": 0.0,
+          "se": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "c13h23n0": {
+    "tag": "wave",
+    "key": "c13h23n0",
+    "rule": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 23,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 13
+    },
+    "files": [
+      {
+        "file": "0-0-000-00.npz",
+        "n": 36,
+        "sha256": "2f20b1e2403254d6dc68f0065945ec030765ac927a0d933e4ecb5c89a3147872",
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "sims": 20,
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "consult": 3
+      },
+      {
+        "file": "0-0-000-01.npz",
+        "n": 36,
+        "sha256": "3bc881dae75b866537ee171b6ca4a9721a2ec5018d1568919062313788ae9de9",
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "sims": 20,
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "consult": 3
+      },
+      {
+        "file": "0-0-000-02.npz",
+        "n": 34,
+        "sha256": "b8c198e9895d64a625e0a7f028479b88ac7c2e3e18904ae64e39d5b333634bf7",
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "sims": 20,
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "consult": 3
+      },
+      {
+        "file": "0-0-000-03.npz",
+        "n": 34,
+        "sha256": "f2b66f759fc2bae73a30925c16503ebd99b5922c22c1de5b1b420b440afa43a3",
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "sims": 20,
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "consult": 3
+      }
+    ],
+    "trees": "159c4a6d529b48280256b8a61ae60b148bd6a8fb45e668901da4c7bbea201bbd",
+    "total": {
+      "games": 140,
+      "cuts": 0,
+      "reached": 136,
+      "turns": 3457,
+      "winning_turns": 7,
+      "found_turns": 3,
+      "games_with_mate": 4,
+      "unique": 4,
+      "rate": {
+        "n": 140,
+        "value": 0.02857142857142857,
+        "se": 0.014130710990583526,
+        "lo": 0.0053284773471642365,
+        "hi": 0.05181437979569291
+      },
+      "if_reached": {
+        "n": 136,
+        "value": 0.029411764705882353,
+        "se": 0.014541565660971886,
+        "lo": 0.005493017686879775,
+        "hi": 0.05333051172488493
+      },
+      "hits": {
+        "n": 4,
+        "value": 0.75,
+        "se": 0.25,
+        "lo": 0.3387865932621321,
+        "hi": 1.1612134067378679
+      },
+      "finished": {
+        "n": 4,
+        "value": 0.75,
+        "se": 0.25,
+        "lo": 0.3387865932621321,
+        "hi": 1.1612134067378679
+      },
+      "choices": {
+        "found": 3,
+        "square": 1
+      },
+      "forced": 0,
+      "only_one": 3,
+      "max_min_replies": 1,
+      "after_miss": {
+        "1": 1
+      },
+      "missed_lost": 0,
+      "missed_lost_per_game": {
+        "n": 140,
+        "value": 0.0,
+        "se": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    "groups": {
+      "lab/succession-a/s024": {
+        "games": 140,
+        "cuts": 0,
+        "reached": 136,
+        "turns": 3457,
+        "winning_turns": 7,
+        "found_turns": 3,
+        "games_with_mate": 4,
+        "unique": 4,
+        "rate": {
+          "n": 140,
+          "value": 0.02857142857142857,
+          "se": 0.014130710990583526,
+          "lo": 0.0053284773471642365,
+          "hi": 0.05181437979569291
+        },
+        "if_reached": {
+          "n": 136,
+          "value": 0.029411764705882353,
+          "se": 0.014541565660971886,
+          "lo": 0.005493017686879775,
+          "hi": 0.05333051172488493
+        },
+        "hits": {
+          "n": 4,
+          "value": 0.75,
+          "se": 0.25,
+          "lo": 0.3387865932621321,
+          "hi": 1.1612134067378679
+        },
+        "finished": {
+          "n": 4,
+          "value": 0.75,
+          "se": 0.25,
+          "lo": 0.3387865932621321,
+          "hi": 1.1612134067378679
+        },
+        "choices": {
+          "found": 3,
+          "square": 1
+        },
+        "forced": 0,
+        "only_one": 3,
+        "max_min_replies": 1,
+        "after_miss": {
+          "1": 1
+        },
+        "missed_lost": 0,
+        "missed_lost_per_game": {
+          "n": 140,
+          "value": 0.0,
+          "se": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      }
+    }
+  },
+  "c8h19n0": {
+    "tag": "wave",
+    "key": "c8h19n0",
+    "rule": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 19,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 8
+    },
+    "files": [
+      {
+        "file": "0-0-000-00.npz",
+        "n": 36,
+        "sha256": "2f20b1e2403254d6dc68f0065945ec030765ac927a0d933e4ecb5c89a3147872",
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "sims": 20,
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "consult": 3
+      },
+      {
+        "file": "0-0-000-01.npz",
+        "n": 36,
+        "sha256": "3bc881dae75b866537ee171b6ca4a9721a2ec5018d1568919062313788ae9de9",
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "sims": 20,
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "consult": 3
+      },
+      {
+        "file": "0-0-000-02.npz",
+        "n": 34,
+        "sha256": "b8c198e9895d64a625e0a7f028479b88ac7c2e3e18904ae64e39d5b333634bf7",
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "sims": 20,
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "consult": 3
+      },
+      {
+        "file": "0-0-000-03.npz",
+        "n": 34,
+        "sha256": "f2b66f759fc2bae73a30925c16503ebd99b5922c22c1de5b1b420b440afa43a3",
+        "nets": [
+          "lab/succession-a/s024"
+        ],
+        "sims": 20,
+        "pro": [
+          4000,
+          7,
+          3
+        ],
+        "consult": 3
+      }
+    ],
+    "trees": "f9652df7def5e9db243f25531da7658055c82f03a1646dd7dc3066403235338a",
+    "total": {
+      "games": 140,
+      "cuts": 0,
+      "reached": 121,
+      "turns": 3353,
+      "winning_turns": 11,
+      "found_turns": 2,
+      "games_with_mate": 5,
+      "unique": 5,
+      "rate": {
+        "n": 140,
+        "value": 0.03571428571428571,
+        "se": 0.015740424863819737,
+        "lo": 0.009823590787274693,
+        "hi": 0.06160498064129673
+      },
+      "if_reached": {
+        "n": 121,
+        "value": 0.04132231404958678,
+        "se": 0.018169291953543967,
+        "lo": 0.011436488280659796,
+        "hi": 0.07120813981851376
+      },
+      "hits": {
+        "n": 5,
+        "value": 0.2,
+        "se": 0.20000000000000004,
+        "lo": -0.12897072539029436,
+        "hi": 0.5289707253902944
+      },
+      "finished": {
+        "n": 5,
+        "value": 0.2,
+        "se": 0.20000000000000004,
+        "lo": -0.12897072539029436,
+        "hi": 0.5289707253902944
+      },
+      "choices": {
+        "found": 1,
+        "square": 4
+      },
+      "forced": 0,
+      "only_one": 4,
+      "max_min_replies": 2,
+      "after_miss": {
+        "1": 3,
+        "-1": 1
+      },
+      "missed_lost": 1,
+      "missed_lost_per_game": {
+        "n": 140,
+        "value": 0.007142857142857143,
+        "se": 0.0071428571428571435,
+        "lo": -0.004606097335367655,
+        "hi": 0.01889181162108194
+      }
+    },
+    "groups": {
+      "lab/succession-a/s024": {
+        "games": 140,
+        "cuts": 0,
+        "reached": 121,
+        "turns": 3353,
+        "winning_turns": 11,
+        "found_turns": 2,
+        "games_with_mate": 5,
+        "unique": 5,
+        "rate": {
+          "n": 140,
+          "value": 0.03571428571428571,
+          "se": 0.015740424863819737,
+          "lo": 0.009823590787274693,
+          "hi": 0.06160498064129673
+        },
+        "if_reached": {
+          "n": 121,
+          "value": 0.04132231404958678,
+          "se": 0.018169291953543967,
+          "lo": 0.011436488280659796,
+          "hi": 0.07120813981851376
+        },
+        "hits": {
+          "n": 5,
+          "value": 0.2,
+          "se": 0.20000000000000004,
+          "lo": -0.12897072539029436,
+          "hi": 0.5289707253902944
+        },
+        "finished": {
+          "n": 5,
+          "value": 0.2,
+          "se": 0.20000000000000004,
+          "lo": -0.12897072539029436,
+          "hi": 0.5289707253902944
+        },
+        "choices": {
+          "found": 1,
+          "square": 4
+        },
+        "forced": 0,
+        "only_one": 4,
+        "max_min_replies": 2,
+        "after_miss": {
+          "1": 3,
+          "-1": 1
+        },
+        "missed_lost": 1,
+        "missed_lost_per_game": {
+          "n": 140,
+          "value": 0.007142857142857143,
+          "se": 0.0071428571428571435,
+          "lo": -0.004606097335367655,
+          "hi": 0.01889181162108194
+        }
+      }
+    }
+  }
+}

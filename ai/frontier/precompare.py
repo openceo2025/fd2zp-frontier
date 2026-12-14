@@ -76,7 +76,35 @@ def paired(p,groups):
     return out
 
 
-def analyze(tags):
+def transfer(p,groups):
+    """他の系列が選んだ方の手を評価。予測と採点で同じ系列を使わない。"""
+    if p.ndim!=3 or p.shape[1]<2 or p.shape[2]!=4 or len(p)!=len(groups):
+        raise ValueError("2系列以上の4枝の対が必要")
+    valid=np.isfinite(p).all(axis=(1,2))
+    x=p[valid]
+    out=dict(n=len(x),omitted=int((~valid).sum()))
+    if not len(x):
+        return out
+    a,b,c,d=x.transpose(2,0,1)
+    prefer=(1+np.sign(a-b))/2
+    # 採点側を全て除外した残りの系列で選ぶ（同点は等確率）。
+    weight=(prefer.sum(1,keepdims=True)-prefer)/(p.shape[1]-1)
+    score=weight*a+(1-weight)*b
+    def mean(y):
+        return game_means(y,groups[valid]).mean(1)
+    over_a=moments(mean(score-a))
+    over_b=moments(mean(score-b))
+    out.update(games=over_a["n"],score=moments(mean(score)),switch=moments(mean(weight)),
+               ties=moments(mean(a==b)),over_switch=over_a,over_wait=over_b,
+               over_drop=moments(mean(score-c)),over_normal=moments(mean(score-d)),
+               over_best=min(over_a["value"],over_b["value"]),
+               both_positive=over_a["n"]>=2 and min(over_a["lo"],over_b["lo"])>0,
+               by_evaluator=[dict(over_switch=moments(y[:,0]),over_wait=moments(y[:,1]))
+                   for y in game_means(np.stack((score-a,score-b),2),groups[valid]).transpose(1,0,2)])
+    return out
+
+
+def analyze(tags,with_transfer=False):
     rows=[load(k) for k in tags]
     configs,e,verified,_=rows[0]
     setting=configs["config"]
@@ -97,6 +125,8 @@ def analyze(tags):
         phase,window,risk=map(int,key.split("/"))
         m=(e[:,I["phase"]]==phase)&(e[:,I["window"]]==window)&(e[:,I["risk"]]==risk)
         a=paired(p[m],group[m])
+        if with_transfer:
+            a["transfer"]=transfer(p[m],group[m])
         eligible=m & np.isfinite(p).all(axis=(1,2))
         a["history"]=clustered_moments((p[eligible,:,0]-p[eligible,:,1]).mean(1),ids[eligible])
         if a["sampled"]!=totals["possible"]:
@@ -110,6 +140,8 @@ def analyze(tags):
         if not all_covered:
             raise ValueError("期限後は全局の各形勢帯から1手ずつ必要です")
         data["deadline"]=paired(p,group)
+        if with_transfer:
+            data["deadline"]["transfer"]=transfer(p,group)
         data["deadline"]["distinct_histories"]=len(np.unique(ids))
         data["by_start"]=[]
         for k in range(3):
@@ -124,16 +156,21 @@ def show(k,d):
         print("delay/hold/free pp",*[[round(v[f]["value"]*100,1) for f in ("delay","holding","freedom")]
                                               for v in d["models"]],"early/late/opposite",d["switch_better"],d["wait_better"],d["opposite"])
     else: print()
+    if d.get("transfer",{}).get("n"):
+        z=d["transfer"]
+        print("  transfer over switch/wait/normal pp",*[round(z[t]["value"]*100,1) for t in
+            ("over_switch","over_wait","over_normal")],"both lower bounds >0",z["both_positive"])
 
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("tags",nargs="+")
     p.add_argument("--report")
+    p.add_argument("--transfer",action="store_true")
     o=p.parse_args()
     if len(o.tags)<2:
         p.error("異なる2系列以上を指定してください")
-    out=analyze(o.tags)
+    out=analyze(o.tags,o.transfer)
     for k,z in out["cells"].items():
         show(k,z)
     if "deadline" in out:

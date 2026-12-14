@@ -132,6 +132,44 @@ class Study(unittest.TestCase):
             s.apply(token)
         self.assertEqual((s.info()["ply"],s.info()["winner"],s.info()["reason"]),(94,0,2))
 
+    def test_many_pawns(self):
+        rng=np.random.default_rng(0)
+        s=State(1,rules(**V13))
+        placed=[0,0]
+        for i in range(144):
+            self.assertEqual(s.info()["stage"],0)
+            side=s.info()["turn"]
+            kind=0 if i<2 else 5
+            moves=s.moves()
+            legal=moves[(moves<PASS)&((moves>>6&7)==kind)]
+            move=int(rng.choice(legal)) if len(legal) else PASS
+            self.assertIn(move,moves)
+            placed[side]+=int(move!=PASS and kind==5)
+            s.apply(move)
+            if s.info()["stage"]==1:
+                self.assertIn(KEEP,s.moves())
+                s.apply(KEEP)
+        self.assertGreater(min(placed),56)
+
+    def test_sight(self):
+        from frontier.sight import scan, classify, summarize
+        file=Path(__file__).resolve().parents[1]/"reports"/"frontier-next"/"mate-wave-c8h19n0.json"
+        data=json.loads(file.read_text(encoding="utf8"))
+        case=data["cases"][0]
+        row=np.zeros(len(C))
+        row[C["start"]]=1
+        row[C["result"]]=-1
+        row[C["reason"]]=2
+        turns,won,found,first=scan(data["rule"],row,np.asarray(case["before"]+case["continuation"],np.uint16))
+        self.assertGreaterEqual(won,1)
+        self.assertEqual(first["result"],-1)
+        self.assertNotEqual(first["choice"],"found")
+        self.assertEqual(classify(33101,False,{33101:2}),"held")
+        self.assertEqual(classify(33101-64,True,{33101:2}),"kind")
+        d=summarize([dict(turns=turns,won=won,found=found,first=first,cut=False),
+                     dict(turns=0,won=0,found=0,first=None,cut=False)])
+        self.assertEqual([d["games"],d["reached"],d["missed_lost"],d["rate"]["value"]],[2,1,1,.5])
+
     def test_portions(self):
         for n,k,budget in [(18,106,3200),(120,99,2100),(18,106,0),(8,2,1)]:
             parts=list(portions(n,k,budget))
@@ -366,6 +404,43 @@ class Study(unittest.TestCase):
         self.assertEqual(s["models"][0]["now"]["value"],0)
         self.assertEqual(s["models"][1]["now"]["value"],1)
         self.assertEqual(s["pooled"]["delay"]["value"],-.5)
+
+    def test_preferences(self):
+        from frontier.preference import holdout, region, fixed_mean
+        identity=region(np.eye(3))
+        self.assertAlmostEqual(identity["area"],.16)
+        self.assertTrue(np.allclose(identity["spans"],[[.2,.6]]*3))
+        self.assertEqual(region([[.5,.5,0]]*3)["spans"],[None]*3)
+        self.assertEqual(region([[.2,.2,.6]]*3)["area"],1)
+        # 前半の1位が同率なら半分ずつ。後半では選ばなかった開始だけが勝ち。
+        d,g=holdout([[.5,.5,0],[1,1,1],[0,0,1],[0,0,1]])
+        self.assertEqual(d["p"],[.5,.5,0])
+        self.assertAlmostEqual(d["over_equal"]["value"],-1/3)
+        self.assertEqual(fixed_mean([g,-g])["se"],0)
+        with self.assertRaises(ValueError):
+            holdout([[1,0,1]])
+
+    def test_crossing(self):
+        from frontier.precompare import transfer
+        # 1局で最善を選択、もう1局では2系列が反対の手を選ぶ。後知恵なら全て勝ちになる例。
+        x=np.array([[[1,0,.5,1]]*2]*2+[[[0,1,1,0],[1,0,0,1]],[[1,0,0,0],[1,np.nan,1,1]]])
+        s=transfer(x,np.array([1,1,2,3]))
+        self.assertEqual((s["games"],s["omitted"],s["score"]["value"]),(2,1,.5))
+        self.assertEqual(s["over_best"],-.25)
+        self.assertFalse(s["both_positive"])
+        tie=transfer(np.array([[[1,0,0,0],[.5,.5,0,0]]]),np.array([12]))
+        self.assertEqual(tie["switch"]["value"],.75)
+        self.assertEqual(tie["score"]["value"],.5)
+
+    def test_leverage(self):
+        from frontier.leverage import through_reply
+        prefix=[100,KEEP]
+        for move in ([PASS],[300,TO+2],[450,KEEP]):
+            self.assertEqual(through_reply(prefix+move+[499,KEEP],2),prefix+move)
+        with self.assertRaises(ValueError):
+            through_reply(prefix+[TO],2)
+        with self.assertRaises(ValueError):
+            through_reply(prefix,2)
 
     def test_premove(self):
         from frontier.initiative import scan, I

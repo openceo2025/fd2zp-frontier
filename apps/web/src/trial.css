@@ -384,3 +384,11 @@
 }
 .trial-duel .initial-record button[aria-pressed=true] { color: var(--ink); background: var(--gold); }
 .trial-duel > .study-title p { font-size: clamp(14px, 4.15cqw, 18px); }
+.trial-guard .tray {
+  --tray: clamp(40px, 13cqw, 68px);
+  flex: 0 0 var(--tray);
+  height: var(--tray);
+}
+.trial-guard .guard-result { display: grid; gap: 10px; color: var(--teal); }
+.trial-guard .guard-result .study-stops { flex-wrap: wrap; }
+.trial-guard .guard-result .study-stops button { flex: 1 0 60px; }

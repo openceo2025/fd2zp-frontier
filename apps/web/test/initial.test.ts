@@ -54,6 +54,9 @@ test('A50への実戦譜。白の全応手とその後の黒の全即詰みをWe
   const firstNine=records.slice(0,9).flatMap((_,i)=>openingLine(i).tree);
   expect(firstNine).toHaveLength(51);
   expect(firstNine.flatMap(r=>r.mates)).toHaveLength(200);
+  const all=records.flatMap((_,i)=>openingLine(i).tree);
+  expect(all).toHaveLength(54);
+  expect(all.flatMap(r=>r.mates)).toHaveLength(209);
 });
 
 test('変えて詰む着手は42通りでただ1つ。初手の必勝とは区別する',()=>{

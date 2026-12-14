@@ -25,6 +25,7 @@ from frontier.matrix import solve,detail
 from frontier.depth import delta,before_fixed,normalized_settings
 from frontier.pawns import enumerate_pawns,counts as pawn_counts
 from frontier.komi import rescore
+from frontier.force import scan as scan_proof,K as FORCE
 from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
@@ -731,6 +732,33 @@ class Study(unittest.TestCase):
             normalized_settings(dict(cfg,judge=[20000,10,16]),limits)
         with self.assertRaises(ValueError):
             normalized_settings(dict(cfg,pro=[5000,8,4]),limits)
+
+    def test_guard_and_counter(self):
+        evidence=Path(__file__).resolve().parents[1]/"reports/frontier-next/line-frontier-b1-b64.json"
+        win=json.loads(evidence.read_text(encoding="utf8"))["wins"][4]
+        ru=dict(V13,crown=13,hold2=23,limit2=0)
+        s=State(2,rules(**ru))
+        prefix=[]
+        for move,change in win["turns"][:win["where"]]:
+            s.apply(move)
+            prefix.append(move)
+            if s.info()["stage"]==1:
+                m=TO+change if change is not None else KEEP
+                s.apply(m)
+                prefix.append(m)
+        for h in [0,1,3,5,23]:
+            last=scan_proof(rules(**dict(ru,hold2=h)),2,prefix)[-1]
+            f=dict(zip(FORCE,last.tolist()))
+            self.assertEqual(f["ply"],31)
+            self.assertEqual(f["static"],1)
+            self.assertEqual(f["force"],int(h>1))
+            if h>1:
+                self.assertEqual(f["quiet"],1)
+                self.assertEqual(f["answers"],42)
+                self.assertEqual(f["options"],9)
+                self.assertEqual(f["escape"],4)
+                self.assertEqual(f["escape_squares"],4)
+                self.assertEqual(f["preempt"],0)
 
     def test_final_komi(self):
         x=np.zeros((5,len(C)))

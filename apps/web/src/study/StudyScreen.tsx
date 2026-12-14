@@ -21,7 +21,7 @@ const InitialScreen = lazy(() => import('./InitialScreen').then(m => ({default:m
 const FiveScreen = lazy(() => import('./FiveScreen').then(m => ({default:m.FiveScreen})));
 
 // 公開した番号と問題番号の組は配信後も固定する。
-const exercises=['duel','deadline','puzzles','tempo','branches','initial','five'] as const;
+const exercises=['duel','deadline','puzzles','tempo','branches','initial','five','guard'] as const;
 export type StudyExercise=(typeof exercises)[number];
 export function studyExercise(raw:string|null) {
   return raw && /^[1-9]\d*$/.test(raw) ? exercises[Number(raw)-1] : undefined;
@@ -91,10 +91,10 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
     setSeen(0);
   }
   if (section==='deadline') return <DeadlineScreen onBack={backToStudy} />;
-  if (section==='initial' || section==='five' || section==='puzzles' || section==='tempo') {
-    const Component={initial:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen}[section];
+  if (section==='initial' || section==='guard' || section==='five' || section==='puzzles' || section==='tempo') {
+    const Component={initial:InitialScreen,guard:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen}[section];
     return <Suspense fallback={<div className="page"><PageHead title={t('切り札の研究')} onBack={backToStudy} /></div>}>
-      <Component profiles={profiles} onBack={backToStudy} problem={number} />
+      <Component profiles={profiles} onBack={backToStudy} problem={number} defend={section==='guard'} />
     </Suspense>;
   }
   if (mate) return <MateScreen onBack={() => setMate(false)} />;

@@ -10,6 +10,7 @@ import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import type { Profiles } from '../profile';
 import { RulesScreen } from '../screens/RulesScreen';
 import { followsLine, openingLine, records } from './initial';
+import { GuardScreen } from './GuardScreen';
 import { useDuel } from './useDuel';
 
 const challenge = { id: WEB_LARGE, sims: 256 } as const;
@@ -26,6 +27,9 @@ function lesson(index:number) {
     case 6: return t('王手はかかっていません。白の42通りのどの手にも詰みがあり、うち3通りには詰ませる手が1つしかありません。');
     case 7: return t('白王はd2からe1に逃げるしかありません。3段目から1段目に届く黒の駒を探しましょう。');
     case 8: return t('白王がa4へ逃げた場合と、ポーンでc6を取った場合。どちらも詰みは1通りですが、使う駒が違います。');
+    case 9: return t('白王はf2からe3へ。d2のナイトで、白王が逃げられない王手を探しましょう。');
+    case 10: return t('d6から6枚を反転。白がd5を取ると詰みが7通り。最後の手を選び直して比べられます。');
+    case 11: return t('e3からd4とc5を反転。白がナイトでd4を取り返したら、黒になったもう一方の駒を使います。');
     default: return t('白の応手のあと、次の一手で詰ませてみましょう。');
   }
 }
@@ -44,17 +48,19 @@ function explanation(index:number, ply:number, pawn:boolean, record:ReturnType<t
   return t('白はA50の256回探索。黒は初手を指定し、3〜{n}手目を{player}の{sims}回探索で指しました。',{n:pivot-2,player,sims});
 }
 
-interface Props { profiles:Profiles; onBack:()=>void; problem?:string|null }
+interface Props { profiles:Profiles; onBack:()=>void; problem?:string|null; defend?:boolean }
 
-export function InitialScreen({problem,profiles,onBack}:Props) {
+export function InitialScreen({problem,profiles,onBack,defend=false}:Props) {
+  const [white,setWhite]=useState(defend);
   const [index,setIndex]=useState(()=>{
     const n=Number(problem);
     return Number.isInteger(n) && n>0 && n<=records.length ? n-1 : 0;
   });
-  return <RecordScreen key={index} index={index} setIndex={setIndex} profiles={profiles} onBack={onBack}/>;
+  if (white) return <GuardScreen key={index} index={index} setIndex={setIndex} profiles={profiles} onBack={()=>setWhite(false)}/>;
+  return <RecordScreen key={index} index={index} setIndex={setIndex} guard={()=>setWhite(true)} profiles={profiles} onBack={onBack}/>;
 }
 
-function RecordScreen({profiles,onBack,index,setIndex}:Props & {index:number;setIndex:(n:number)=>void}) {
+function RecordScreen({profiles,onBack,index,setIndex,guard}:Props & {index:number;setIndex:(n:number)=>void;guard:()=>void}) {
   const record=useMemo(()=>openingLine(index),[index]);
   const {frames,pawn,pivot,end,tree,black,white}=record;
   const before=pivot-1;
@@ -179,6 +185,7 @@ function RecordScreen({profiles,onBack,index,setIndex}:Props & {index:number;set
         <button className="btn" disabled={waiting} onClick={()=>run(0)}>
           {waiting && start===0 ? t('AIを準備しています') : t('初手からA50に挑む')}
         </button>
+        <button className="btn" disabled={waiting} onClick={guard}>{t('一手前を白で守る')}</button>
         <div className="study-stops">
           <button onClick={()=>setHelp(true)}>{t('ルール')}</button>
           <button disabled={waiting} onClick={()=>review(true)}>{t('棋譜をたどる')}</button>

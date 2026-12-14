@@ -1,0 +1,135 @@
+{
+  "source": "pure",
+  "mapping": {
+    "v13": null,
+    "wave": "frontier-b1"
+  },
+  "controls": 30,
+  "seed": 889143,
+  "scanned": 1566,
+  "totals": {
+    "v13": {
+      "positions": 739,
+      "mate": 69,
+      "defense": 22,
+      "defenseMoves": 211,
+      "legal": 3636
+    },
+    "wave": {
+      "positions": 827,
+      "mate": 1578,
+      "defense": 647,
+      "defenseMoves": 7857,
+      "legal": 7535
+    }
+  },
+  "counts": {
+    "0-0-000-00.npz": {
+      "v13": {
+        "positions": 117,
+        "mate": 15,
+        "defense": 3,
+        "defenseMoves": 36,
+        "legal": 584
+      },
+      "wave": {
+        "positions": 126,
+        "mate": 286,
+        "defense": 96,
+        "defenseMoves": 1701,
+        "legal": 1578
+      }
+    },
+    "0-0-000-01.npz": {
+      "v13": {
+        "positions": 115,
+        "mate": 10,
+        "defense": 2,
+        "defenseMoves": 3,
+        "legal": 592
+      },
+      "wave": {
+        "positions": 135,
+        "mate": 356,
+        "defense": 105,
+        "defenseMoves": 1988,
+        "legal": 1754
+      }
+    },
+    "0-1-000-00.npz": {
+      "v13": {
+        "positions": 147,
+        "mate": 0,
+        "defense": 0,
+        "defenseMoves": 0,
+        "legal": 768
+      },
+      "wave": {
+        "positions": 130,
+        "mate": 231,
+        "defense": 100,
+        "defenseMoves": 1011,
+        "legal": 1292
+      }
+    },
+    "0-1-000-01.npz": {
+      "v13": {
+        "positions": 153,
+        "mate": 0,
+        "defense": 0,
+        "defenseMoves": 0,
+        "legal": 775
+      },
+      "wave": {
+        "positions": 138,
+        "mate": 279,
+        "defense": 108,
+        "defenseMoves": 1203,
+        "legal": 1274
+      }
+    },
+    "1-1-000-00.npz": {
+      "v13": {
+        "positions": 122,
+        "mate": 27,
+        "defense": 12,
+        "defenseMoves": 124,
+        "legal": 556
+      },
+      "wave": {
+        "positions": 150,
+        "mate": 214,
+        "defense": 120,
+        "defenseMoves": 982,
+        "legal": 808
+      }
+    },
+    "1-1-000-01.npz": {
+      "v13": {
+        "positions": 85,
+        "mate": 17,
+        "defense": 5,
+        "defenseMoves": 48,
+        "legal": 361
+      },
+      "wave": {
+        "positions": 148,
+        "mate": 212,
+        "defense": 118,
+        "defenseMoves": 972,
+        "legal": 829
+      }
+    }
+  },
+  "files": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "scanner": "103caccec227bd4528c23370220144cc11874c337043f356366a0bcdbe300c74",
+  "web": "4b4f4e705879ba297b34d214db8c8083549f051049186f0440f0a4bc1645abd6",
+  "verifier": "c44c473a7376ff02444e00c4f40713c511e8a54b7a347e589e3200fda21b21ab"
+}

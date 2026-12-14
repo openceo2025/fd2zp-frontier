@@ -5,9 +5,11 @@ import a8 from '../../../../ai/reports/frontier-next/line-frontier-b1-a8.json';
 import b8 from '../../../../ai/reports/frontier-next/line-frontier-b1-b8.json';
 import b64 from '../../../../ai/reports/frontier-next/line-frontier-b1-b64.json';
 import a64 from '../../../../ai/reports/frontier-next/line-frontier-b1-a64.json';
+import b256 from '../../../../ai/reports/frontier-next/line-frontier-b1-b256.json';
+import a256 from '../../../../ai/reports/frontier-next/line-frontier-b1-a256.json';
 import { perform } from './read';
 
-// ai/browser/line.mjs frontier-b1 {a8,b8,b64,a64} --verify で初手から終局まで元のAIを再現。
+// ai/browser/line.mjs frontier-b1 {a8,b8,b64,a64,b256,a256} --verify で初手から終局まで元のAIを再現。
 // 指定初手と途中の黒手を区別し、A50が実際に指した応手を常に分岐の先頭に置く。
 interface RecordLine {
   where: number;
@@ -15,7 +17,7 @@ interface RecordLine {
   proof: {lines: Partial<Record<string,number[]>>};
 }
 
-export const records = [a8,b8,b64,a64].flatMap(file=>file.wins.map((line:RecordLine)=>({
+export const records = [a8,b8,b64,a64,b256,a256].flatMap(file=>file.wins.map((line:RecordLine)=>({
   line, player: file.spec.method[0]==='a' ? 'A50' : 'B40', sims: Number(file.spec.method.slice(1)),
 })));
 

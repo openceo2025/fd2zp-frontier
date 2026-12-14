@@ -1,0 +1,504 @@
+{
+ "spec": {
+  "edition": "frontier-b1",
+  "trial": {
+   "id": "frontier-b1",
+   "chessMinimum": 13,
+   "bothSafe": false,
+   "natural": false,
+   "firstFrom": 0,
+   "secondFrom": 23,
+   "earlyFlip": 0,
+   "earlyResponse": 0,
+   "reversiPoints": 5,
+   "komi": 2.5
+  },
+  "method": "a256",
+  "white": "A50",
+  "sims": 256,
+  "assets": {
+   "a50.wasm": "b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d",
+   "a50.bin": "8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae"
+  }
+ },
+ "tested": [
+  {
+   "first": 32787,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "B@g5→chess"
+  },
+  {
+   "first": 32851,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "R@a2→chess"
+  },
+  {
+   "first": 32915,
+   "n": 23,
+   "proof": false,
+   "ending": null,
+   "last": "K@g3→chess"
+  },
+  {
+   "first": 32979,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "P@c1→chess"
+  },
+  {
+   "first": 33043,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "K@d8→chess"
+  },
+  {
+   "first": 33107,
+   "n": 23,
+   "proof": false,
+   "ending": null,
+   "last": "N@c8→chess"
+  },
+  {
+   "first": 32794,
+   "n": 23,
+   "proof": false,
+   "ending": null,
+   "last": "R@a6→chess"
+  },
+  {
+   "first": 32858,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "K@b7→chess"
+  },
+  {
+   "first": 32922,
+   "n": 26,
+   "proof": false,
+   "ending": null,
+   "last": "B@e7→chess"
+  },
+  {
+   "first": 32986,
+   "n": 27,
+   "proof": false,
+   "ending": null,
+   "last": "P@d8→chess"
+  },
+  {
+   "first": 33050,
+   "n": 27,
+   "proof": true,
+   "ending": "checkmate",
+   "last": "Nf1-d2"
+  },
+  {
+   "first": 33114,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "N@b6→chess"
+  },
+  {
+   "first": 32805,
+   "n": 23,
+   "proof": false,
+   "ending": null,
+   "last": "B@g4→chess"
+  },
+  {
+   "first": 32869,
+   "n": 27,
+   "proof": false,
+   "ending": null,
+   "last": "B@g3→chess"
+  },
+  {
+   "first": 32933,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "P@b7→chess"
+  },
+  {
+   "first": 32997,
+   "n": 27,
+   "proof": false,
+   "ending": null,
+   "last": "P@a8→chess"
+  },
+  {
+   "first": 33061,
+   "n": 25,
+   "proof": true,
+   "ending": "checkmate",
+   "last": "Bc5xb4"
+  },
+  {
+   "first": 33125,
+   "n": 23,
+   "proof": false,
+   "ending": null,
+   "last": "K@g5→chess"
+  },
+  {
+   "first": 32812,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "R@h5→chess"
+  },
+  {
+   "first": 32876,
+   "n": 23,
+   "proof": false,
+   "ending": null,
+   "last": "B@b3→chess"
+  },
+  {
+   "first": 32940,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "K@h7→chess"
+  },
+  {
+   "first": 33004,
+   "n": 24,
+   "proof": false,
+   "ending": null,
+   "last": "P@g7→chess"
+  },
+  {
+   "first": 33068,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "K@g7→chess"
+  },
+  {
+   "first": 33132,
+   "n": 22,
+   "proof": false,
+   "ending": null,
+   "last": "P@b3→chess"
+  }
+ ],
+ "wins": [
+  {
+   "first": 33050,
+   "turns": [
+    [
+     33050,
+     null
+    ],
+    [
+     33106,
+     null
+    ],
+    [
+     33107,
+     null
+    ],
+    [
+     33122,
+     null
+    ],
+    [
+     33130,
+     null
+    ],
+    [
+     32940,
+     null
+    ],
+    [
+     32778,
+     null
+    ],
+    [
+     33105,
+     null
+    ],
+    [
+     32848,
+     null
+    ],
+    [
+     32898,
+     null
+    ],
+    [
+     33121,
+     null
+    ],
+    [
+     32992,
+     null
+    ],
+    [
+     33129,
+     null
+    ],
+    [
+     32818,
+     null
+    ],
+    [
+     33013,
+     null
+    ],
+    [
+     32972,
+     null
+    ],
+    [
+     33113,
+     null
+    ],
+    [
+     33109,
+     null
+    ],
+    [
+     33029,
+     null
+    ],
+    [
+     33096,
+     null
+    ],
+    [
+     33000,
+     null
+    ],
+    [
+     33112,
+     null
+    ],
+    [
+     33088,
+     null
+    ],
+    [
+     32894,
+     null
+    ],
+    [
+     32939,
+     0
+    ],
+    [
+     2268,
+     null
+    ],
+    [
+     709,
+     null
+    ]
+   ],
+   "where": 25,
+   "proof": {
+    "move": 32939,
+    "lines": {
+     "2268": [
+      709,
+      1285,
+      723,
+      659,
+      2152,
+      2154,
+      2282
+     ]
+    }
+   },
+   "notation": [
+    "N@c4",
+    "P@c3",
+    "P@d3",
+    "P@c5",
+    "P@c6",
+    "R@e6",
+    "K@c2",
+    "P@b3",
+    "Q@a3",
+    "R@c1",
+    "P@b5",
+    "B@a5",
+    "P@b6",
+    "K@c7",
+    "B@f7",
+    "B@e2",
+    "P@b4",
+    "P@f3",
+    "N@f1",
+    "P@a2",
+    "B@a6",
+    "P@a4",
+    "P@a1",
+    "Q@g8",
+    "R@d6→chess",
+    "e4xd5",
+    "Nf1-d2"
+   ],
+   "result": {
+    "winner": "B",
+    "reason": "checkmate",
+    "mode": "chess"
+   }
+  },
+  {
+   "first": 33061,
+   "turns": [
+    [
+     33061,
+     null
+    ],
+    [
+     33133,
+     null
+    ],
+    [
+     33132,
+     null
+    ],
+    [
+     33117,
+     null
+    ],
+    [
+     33109,
+     null
+    ],
+    [
+     32947,
+     null
+    ],
+    [
+     32914,
+     null
+    ],
+    [
+     33131,
+     null
+    ],
+    [
+     32955,
+     null
+    ],
+    [
+     33138,
+     null
+    ],
+    [
+     33054,
+     null
+    ],
+    [
+     32994,
+     null
+    ],
+    [
+     32986,
+     null
+    ],
+    [
+     32970,
+     null
+    ],
+    [
+     33130,
+     null
+    ],
+    [
+     32937,
+     null
+    ],
+    [
+     33008,
+     null
+    ],
+    [
+     32855,
+     null
+    ],
+    [
+     32770,
+     null
+    ],
+    [
+     33049,
+     null
+    ],
+    [
+     33127,
+     null
+    ],
+    [
+     32777,
+     null
+    ],
+    [
+     33108,
+     0
+    ],
+    [
+     1765,
+     null
+    ],
+    [
+     1634,
+     null
+    ]
+   ],
+   "where": 23,
+   "proof": {
+    "move": 33108,
+    "lines": {
+     "1765": [
+      1634
+     ]
+    }
+   },
+   "notation": [
+    "N@f5",
+    "P@f6",
+    "P@e6",
+    "P@f4",
+    "P@f3",
+    "R@d7",
+    "R@c3",
+    "P@d6",
+    "R@d8",
+    "P@c7",
+    "N@g4",
+    "B@c5",
+    "B@c4",
+    "B@c2",
+    "P@c6",
+    "R@b6",
+    "B@a7",
+    "Q@h3",
+    "K@c1",
+    "N@b4",
+    "P@h5",
+    "K@b2",
+    "P@e3→chess",
+    "Nf5xd4",
+    "Bc5xb4"
+   ],
+   "result": {
+    "winner": "B",
+    "reason": "checkmate",
+    "mode": "chess"
+   }
+  }
+ ]
+}

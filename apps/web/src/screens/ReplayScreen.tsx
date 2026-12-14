@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { countOnBoard, opposite } from '@three-rules/engine';
-import type { GameRecord } from '@three-rules/protocol';
+import type { Account, GameRecord } from '@three-rules/protocol';
+import { LocalGame } from '../game/LocalGame';
+import { DEFAULT_PROFILES } from '../profile';
 import { Board } from '../game/Board';
 import { ModeTrail } from '../game/Controls';
 import { PlayerBar, changeState } from '../game/PlayerBar';
@@ -13,13 +15,14 @@ import { ReviewScreen } from '../study/ReviewScreen';
 const NONE: ReadonlySet<number> = new Set();
 
 /** 終わった対局を1手ずつ見る */
-export function ReplayScreen({ record, onBack }: { record: GameRecord; onBack: () => void }) {
+export function ReplayScreen({ record, profile, onBack }: { record: GameRecord; profile: Account; onBack: () => void }) {
   const states = useMemo(() => replay(record), [record]);
   const last = states.length - 1;
   const [n, setN] = useState(last);
   const [studying, setStudying] = useState(false);
   const data = useMemo(() => review(record,record.me,record.turns), [record]);
-  if (studying && data) return <ReviewScreen data={data} cursor={n} onBack={() => setStudying(false)} />;
+  if (studying && data) return <ReviewScreen data={data} cursor={n} Game={LocalGame}
+    profiles={{ ...DEFAULT_PROFILES, me:profile }} onBack={() => setStudying(false)} />;
   const state = states[n]!;
   const move = state.log.at(-1);
   const { result, players } = record;

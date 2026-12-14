@@ -6,6 +6,15 @@ import { TRIALS, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engin
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "B40と指し直す": "Play it out against B40",
+  "見ていた局面から": "From this position",
+  "{n}手目を指し直す": "Retry turn {n}",
+  "あなたの色": "Your color",
+  "AIの読み": "AI search",
+  "B40を準備中": "Preparing B40",
+  "{side}で始める": "Play as {side}",
+  "B40を読み込めませんでした。接続を確認してもう一度お試しください。": "Could not load B40. Check your connection and try again.",
+  "各5分＋1手5秒。練習中の棋譜は保存せず、成績も変わりません。": "Each side gets 5 min plus 5 s per move. Practice games are unsaved and do not affect your stats.",
   "35手目の罠": "The turn 35 trap",
   "黒 {play}　リバーシの着手点　黒{b}・白{w}": "Black {play} · Reversi moves · Black {b} / White {w}",
   "v1.3の実戦　囲碁の35手目・黒番": "v1.3 · Go turn 35 · Black to play",

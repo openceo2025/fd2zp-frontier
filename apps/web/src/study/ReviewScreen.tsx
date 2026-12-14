@@ -7,12 +7,13 @@ import { WEB_OPPONENT } from '../game/portable';
 import { t } from '../i18n';
 import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
 import { alternatives, compareLines, nearest, LIMIT, type Review, type Lines } from './review';
+import { RetryScreen, type Practice } from './RetryScreen';
 
 const none = new Set<number>();
 const actions = ['actual','change','keep'] as const;
 type Action = typeof actions[number];
 
-export function ReviewScreen({ data, cursor, onBack }: { data: Review; cursor?: number; onBack: () => void }) {
+export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice & { data: Review; cursor?: number; onBack: () => void }) {
   const [index, setIndex] = useState(() => nearest(data, cursor));
   const [choice, setChoice] = useState<Action>('actual');
   const [depth, setDepth] = useState(0);
@@ -20,6 +21,7 @@ export function ReviewScreen({ data, cursor, onBack }: { data: Review; cursor?: 
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState(false);
   const [complete,setComplete] = useState(false);
+  const [retry,setRetry] = useState(false);
   const cache = useRef(new Map<number, Lines>());
   const job = useRef<AbortController | null>(null);
   useEffect(() => () => job.current?.abort(), []);
@@ -66,6 +68,8 @@ export function ReviewScreen({ data, cursor, onBack }: { data: Review; cursor?: 
       if (!ctrl.signal.aborted) setBusy(false);
     }
   }
+  if (retry) return <RetryScreen Game={Game} profiles={profiles} frame={frame} before={data.actual[fork.ply-1]!}
+    near={data.near} onBack={() => setRetry(false)} />;
   return <div className="page trial-study trial-fork">
     <PageHead title={t('切り札を振り返る')} onBack={onBack} />
     <nav className="study-nav">
@@ -100,6 +104,8 @@ export function ReviewScreen({ data, cursor, onBack }: { data: Review; cursor?: 
     {!complete && possible && <button className="btn gold" disabled={busy} onClick={start}>
       {busy ? t('両方の続きを読んでいます') : t('B40で両方の続きを5手読む')}
     </button>}
+    {possible && <button className={'btn' + (complete ? ' gold' : '')} disabled={busy}
+      onClick={() => setRetry(true)}>{t('B40と指し直す')}</button>}
     {error && <p role="alert" className="hint">{t('続きを読めませんでした。本譜と直後の盤面は比較できます。')}</p>}
     {possible && <p className="hint">{complete ? t('本譜は実際の対局です。変更と温存の続きは両側ともB40が指した一例です。') :
       t('AIは初回に約2.8MBを読み込みます。棋譜は送信しません。')}</p>}

@@ -141,7 +141,7 @@ function Play({
   const data = useMemo(() => over && !practice && state.edition
     ? review(state, near, state.log.map(e => ({ move:e.move, change:e.change?.to })))
     : null, [state, near, over, practice]);
-  if (studying && data) return <ReviewScreen data={data} onBack={() => setStudying(false)} />;
+  if (studying && data) return <ReviewScreen data={data} Game={LocalGame} profiles={profiles} onBack={() => setStudying(false)} />;
   return (
     <>
     <GameScreen
@@ -166,7 +166,7 @@ function Play({
       <div className="panel sheet trial-review" role="alertdialog" aria-modal="true">
         <p>{t('対局AIの応答がありません。時計を止めました。')}</p>
         <button className="btn gold" onClick={() => setFailed(false)}>{t('もう一度試す')}</button>
-        <button className="btn" onClick={rest.onExit}>{t('トップに戻る')}</button>
+        <button className="btn" onClick={rest.onExit}>{t(practice ? '研究に戻る' : 'トップに戻る')}</button>
       </div>
     </div>}
     </>

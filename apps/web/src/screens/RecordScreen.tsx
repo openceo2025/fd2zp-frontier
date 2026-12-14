@@ -84,7 +84,7 @@ export function RecordScreen({ profile, server, onBack }: Props) {
       </div>
       {shown && (
         <div className="cover">
-          <ReplayScreen record={shown} onBack={() => setShown(null)} />
+          <ReplayScreen record={shown} profile={profile} onBack={() => setShown(null)} />
         </div>
       )}
     </>

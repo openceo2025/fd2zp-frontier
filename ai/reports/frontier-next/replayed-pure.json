@@ -1,0 +1,75 @@
+{
+  "tag": "pure",
+  "versions": {
+    "v13": null,
+    "wave": {
+      "id": "frontier-b1",
+      "chessMinimum": 13,
+      "bothSafe": false,
+      "natural": false,
+      "firstFrom": 0,
+      "secondFrom": 23,
+      "earlyFlip": 0,
+      "earlyResponse": 0,
+      "reversiPoints": 5,
+      "komi": 2.5
+    }
+  },
+  "checked": {
+    "v13": {
+      "games": 5400,
+      "decisions": 641667,
+      "plies": 467572,
+      "cut": 0,
+      "score": 4016,
+      "byMode": [
+        1384,
+        1343,
+        2673
+      ],
+      "whiteHalf": [
+        20,
+        12,
+        5
+      ]
+    },
+    "wave": {
+      "games": 5400,
+      "decisions": 491912,
+      "plies": 376725,
+      "cut": 0,
+      "score": 3022,
+      "byMode": [
+        2378,
+        1199,
+        1823
+      ],
+      "whiteHalf": [
+        291,
+        2,
+        4
+      ]
+    }
+  },
+  "blocks": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "engine": {
+    "board.ts": "09a2f98781836af10f3f6ecdcbc437f7ef015172e963e92fcd11e00c1eb71532",
+    "chess.ts": "9527903886a3e28b98dd7c5815f0f1d3c5ebeca9c4aaa8bd5f49dd25d0605f01",
+    "crown.ts": "a8e4e9524f6b157b60c0deea282e9ebcb0c89eb208daa7bca1bdc38b2b063c12",
+    "diagram.ts": "a9653a2436919e2259502684d7948bf192b1e65dcefc779ec6bb78815a0d2e45",
+    "edition.ts": "dd1217091bd73d0f3687fd20f436327a0e1fc409ec355661a31f00129e455094",
+    "game.ts": "a008c6efc31bd8e05e0be68dd9c36837e4c840ba832635d9b3e0a9b42b35ee3e",
+    "go.ts": "d97e9f0a7d05baf21e0520102928a5c7b12623bf4c66b042ffe37221bee1811a",
+    "index.ts": "4d2335cd405acccf4dc5d58089ab0ea9c2a5e78ad8efbb6eed3afbe050455b2a",
+    "reversi.ts": "a5f20494c4b15d6640d4243ec749121d260e15e8cc126f29f1edeaff3835037a",
+    "types.ts": "f34450f0c0ee2baaebf623e046a3a2ece454ea3231ef973d2b5891d536152d61"
+  },
+  "verifier": "00e2fa2364608b681aed81bd98b02260ebd831c42cbc023655cacd4d22dfab39"
+}

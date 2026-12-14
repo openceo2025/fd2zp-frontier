@@ -22,7 +22,9 @@ from frontier.scorecard import calibration
 from frontier.selection import AXES, dominates
 from frontier.calibrate import evaluate, classify
 from frontier.matrix import solve,detail
-from frontier.depth import delta,before_fixed
+from frontier.depth import delta,before_fixed,normalized_settings
+from frontier.pawns import enumerate_pawns,counts as pawn_counts
+from frontier.komi import rescore
 from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
@@ -716,6 +718,57 @@ class Study(unittest.TestCase):
         # 初手にまだ宣言できないルールの場合、今切る枝は作れない。
         r.jobs([(rules(**dict(cfg,hold1=3)),0,0,1)],loop=False)
         with self.assertRaises(ValueError): r.prefixes([[]],[1],[-2])
+
+    def test_depth_effort(self):
+        settings=dict(pro=None,judge=[20000,10,16],consult=0,sims=16,noise=1)
+        core,limits=normalized_settings(settings,None)
+        self.assertIsNone(limits)
+        cfg=dict(settings,pro=[4000,7,3],judge=[12000,8,8])
+        end,limits=normalized_settings(cfg,limits)
+        self.assertEqual(core,end)
+        self.assertEqual(end,{"noise":1})
+        with self.assertRaises(ValueError):
+            normalized_settings(dict(cfg,judge=[20000,10,16]),limits)
+        with self.assertRaises(ValueError):
+            normalized_settings(dict(cfg,pro=[5000,8,4]),limits)
+
+    def test_final_komi(self):
+        x=np.zeros((5,len(C)))
+        x[:,C["start"]]=[0,1,2,0,1]
+        x[:,C["final"]]=[1,1,1,2,0]
+        x[:,C["score"]]=[.5,.5,-.5,0,0]
+        x[:,C["result"]]=[1,-1,1,0,1]
+        np.testing.assert_array_equal(rescore(x,V13,2.5,0,0),x[:,C["result"]])
+        np.testing.assert_array_equal(rescore(x,V13,2.,.5,0),[0,0,1,1,1])
+        np.testing.assert_array_equal(rescore(x,V13,2.5,.5,1),[-1,-1,1,-1,1])
+        x[0,C["reason"]]=9
+        with self.assertRaises(ValueError):
+            rescore(x,V13,2.5,0,0)
+
+    def test_pawn_replies(self):
+        rows,labels=enumerate_pawns({"wave":dict(V13,crown=13,hold2=23,limit2=0)})
+        self.assertEqual(len(rows),1811)
+        idx={label:i for i,label in enumerate(labels)}
+        self.assertEqual(len(idx),len(rows))
+        def cases(key):
+            return {p for name,role,p in labels if role==key}
+        self.assertEqual(len(cases("switch2")),20)
+        self.assertEqual(len(cases("switch4")),445)
+        self.assertEqual(len(cases("cut")),438)
+        self.assertEqual(cases("cut"),cases("stay"))
+        self.assertEqual(cases("forced"),{("e7e5","d8h4"),("e7e6","d8h4")})
+        self.assertEqual(len(cases("blocked")),5)
+        self.assertEqual(cases("g3cut"),cases("forced"))
+        for moves in cases("cut"):
+            a,b=[rows[idx["wave",k,moves]] for k in ("cut","stay")]
+            self.assertEqual(a[2],b[2])
+            self.assertEqual(a[3][0],b[3][0])
+            self.assertEqual(a[3][1],TO+1)
+            self.assertEqual(b[3][1],KEEP)
+        trial=pawn_counts([[1,.5],[0,0],[np.nan,1]])
+        self.assertEqual(trial["incomplete"],1)
+        self.assertEqual(trial["all_loss"],1)
+        self.assertEqual(trial["first"],[.5,.25])
 
     def test_three_prefixes(self):
         # 乱数を使わない同一のダミー評価で、3枝の起点と権利の違いを検査。

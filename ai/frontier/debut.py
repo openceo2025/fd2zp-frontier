@@ -116,7 +116,12 @@ def run(cfg,items,net):
 def read_games(tag):
     folder=DIR/tag
     plan=json.loads((folder/"plan.json").read_text(encoding="utf8"))
-    if plan["items"]!=enumerate_jobs(plan["rules"],plan["reply"]):
+    if plan.get("book")=="three-pawns":
+        from .pawns import enumerate_pawns
+        jobs,_=enumerate_pawns(plan["rules"])
+    else:
+        jobs=enumerate_jobs(plan["rules"],plan["reply"])
+    if plan["items"]!=jobs:
         raise ValueError("合法手の網羅性")
     spec=None
     x=[]
@@ -142,7 +147,9 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("tag")
     p.add_argument("--variants",type=Path,default=STORE/"hands.json")
-    p.add_argument("--reply",type=Path,help="debut_reportで選んだ対策試験の初手")
+    kind=p.add_mutually_exclusive_group()
+    kind.add_argument("--reply",type=Path,help="debut_reportで選んだ対策試験の初手")
+    kind.add_argument("--three-pawns",action="store_true",help="白f4・b4・g4に対する黒の全応手を調べる")
     p.add_argument("--net",default="lab/seed-b/s040")
     p.add_argument("--sims",type=int,default=16)
     p.add_argument("--width",type=int,default=16)
@@ -164,11 +171,17 @@ def main():
         if targets["rules"]!=ruleset:
             raise ValueError("別のルールの候補")
         reply=targets["selected"]
-    items=enumerate_jobs(ruleset,reply)
+    if o.three_pawns:
+        from .pawns import enumerate_pawns
+        items,_=enumerate_pawns(ruleset)
+    else:
+        items=enumerate_jobs(ruleset,reply)
     netpath=ROOT/"models"/(o.net+".pt")
     folder=DIR/o.tag
     folder.mkdir(parents=True,exist_ok=True)
     job=dict(rules=ruleset,reply=reply,source=sha(o.reply) if o.reply else None,items=items)
+    if o.three_pawns:
+        job["book"]="three-pawns"
     plan=folder/"plan.json"
     if plan.exists():
         if job!=json.loads(plan.read_text(encoding="utf8")):

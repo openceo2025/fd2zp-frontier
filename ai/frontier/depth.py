@@ -49,11 +49,22 @@ def delta(control,effect,matching):
         by_start=[moments(inc[ok & (control[:,1]==m)]) for m in range(3)])
 
 
+def normalized_settings(cfg,effort):
+    """終局まで統合AIの条件ではjudgeの欄は保存されるが、一度も呼び出されない。"""
+    if cfg["pro"]:
+        pair=(cfg["pro"],cfg["judge"])
+        if effort and effort!=pair:
+            raise ValueError("固定後の読みか判定の条件が異なります")
+        effort=pair
+    return {k:v for k,v in cfg.items() if k not in ("sims","pro","judge","consult")},effort
+
+
 def inspect(prefix,counts,n,groups):
     info={}
     rows={}
     conditions={}
     reference=None
+    effort=None
     for sims in counts:
         for kind in TREATMENTS:
             tag=f"{prefix}-{sims}-{kind}"
@@ -69,9 +80,8 @@ def inspect(prefix,counts,n,groups):
                     bool(cfg["pro"])!=(kind!="core") or cfg["consult"]!=3*(kind=="all") or
                     sum(b[1] for b in env[g]["blocks"])!=n):
                     raise ValueError("未完または条件が異なります")
-                constant[g]=dict(env[g],settings={k:v for k,v in cfg.items() if k not in ("sims","pro","consult")})
-                if cfg["pro"] and kind=="all" and cfg["pro"]!=info[sims,"end"][1][g]["settings"]["pro"]:
-                    raise ValueError("固定後の読みの条件が一致しません")
+                stable,effort=normalized_settings(cfg,effort)
+                constant[g]=dict(env[g],settings=stable)
             spec=plan,list(plan),constant
             if reference and spec!=reference:
                 raise ValueError("方針以外の条件が異なります")

@@ -9,7 +9,7 @@ import numpy as np
 
 from .core import ROOT
 from .contrast import read
-from .selection import load,axes
+from .selection import load,axes,RANKED
 from .design import V13,V12,plan
 
 KEYS=("hold1","hold2","crown","nocheck","heirs","spark","safe","komi","response")
@@ -82,8 +82,8 @@ def samples(tags):
             config=key(rule)
             if name in card and name in access:
                 features_=axes(card[name],access[name])
-                if not None in features_.values():
-                    feelings[config].append(list(features_.values()))
+                if all(features_[k] is not None for k in RANKED):
+                    feelings[config].append([features_[k] for k in RANKED])
             for group,z in by_group.items():
                 spec=settings[group]["settings"]
                 if len(spec["nets"])!=1 or spec.get("strategy") or spec.get("matrix") or not spec["pro"] or any(sum(spec["focus"],[])):
@@ -212,7 +212,7 @@ def explore(args):
     plan(args.name,trials)
     path=ROOT/"data"/"insight"/f"forecast-{args.name}.json"
     path.parent.mkdir(parents=True,exist_ok=True)
-    content=json.dumps(dict(settings=vars(args),pool=len(pool),models=details,proxy_fit=diagnostic,forecast=report),
+    content=json.dumps(dict(settings=vars(args),pool=len(pool),models=details,axes=RANKED,proxy_fit=diagnostic,forecast=report),
                        allow_nan=False,indent=2)
     if path.exists() and path.read_text(encoding="utf8")!=content:
         raise ValueError("既存の予測を上書きできません")

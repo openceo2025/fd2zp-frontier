@@ -22,6 +22,25 @@ from frontier.matrix import solve,detail
 from frontier.depth import delta,before_fixed
 from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
+from frontier.sightline import evidence,accuracy
+
+
+class ShortReading(unittest.TestCase):
+    def test_unknown_is_not_defeat(self):
+        a=np.array([1.,1.,-1.,-1.,1.,0.])
+        b=np.array([-1.,1.,1.,np.nan,np.nan,np.nan])
+        seen=np.ones(6,bool)
+        for side in (1,-1):
+            r=evidence(a,b,seen,side)
+            self.assertEqual([r[k] for k in ("better","same","worse","unclear","possible")],[1,1,1,3,2])
+            self.assertAlmostEqual(r["lo"],1/6)
+            self.assertAlmostEqual(r["hi"],.5)
+        statistic=accuracy(np.array([.1,.3,0,.4,.7,.1]),a,b)
+        self.assertEqual(statistic["ties"],1)
+        self.assertEqual(statistic["n"],2)
+        self.assertEqual(statistic["balanced"],.75)
+        self.assertIsNone(evidence(a,b,~seen,1)["lo"])
+        self.assertIsNone(accuracy(a,abs(a),b)["balanced"])
 
 
 class Specialization(unittest.TestCase):
@@ -327,6 +346,8 @@ class Study(unittest.TestCase):
         self.assertTrue(dominates(a,dict(a,dead=.2)))
         self.assertFalse(dominates(a,dict(a,dead=.2,thin=.09)))
         self.assertFalse(dominates(a,dict(a,miss=None)))
+        self.assertFalse(dominates(a,dict(a,transparent=.3)))
+        self.assertTrue(dominates(a,dict(a,transparent=None,dead=.3)))
         self.assertFalse(dominates(a,a))
 
     def test_early_capture(self):

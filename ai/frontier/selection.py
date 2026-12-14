@@ -8,6 +8,8 @@ from .balance import FIRST_MIN, FIRST_MAX, GAP, FINAL_MIN, TOL
 ROOT = Path(__file__).resolve().parents[1]
 # 全て小さい方を好む。欠測は 0 点には変換しない。
 AXES = ("blocked", "rushed", "dead", "thin", "miss", "squeeze", "transparent", "closing", "unavailable", "timing_gap")
+# 切り替える利を5手後に見出す率は、実際の勝敗と食い違ったので診断用に残す。
+RANKED = tuple(k for k in AXES if k!="transparent")
 
 
 def gates(card):
@@ -42,9 +44,9 @@ def axes(card,access):
 
 def dominates(a,b):
     """全軸で同等以上、少なくとも一つで勝る。欠測は比較保留。"""
-    if any(a[k] is None or b[k] is None for k in AXES):
+    if any(a[k] is None or b[k] is None for k in RANKED):
         return False
-    return all(a[k]<=b[k] for k in AXES) and any(a[k]<b[k] for k in AXES)
+    return all(a[k]<=b[k] for k in RANKED) and any(a[k]<b[k] for k in RANKED)
 
 
 def screen(environment):
@@ -74,7 +76,7 @@ def screen(environment):
                        interval=all(r["interval"] for r in results.values()),
                        excess=max(r["excess"] for r in results.values()),
                        axes={k:worst(k) for k in AXES})
-    eligible=[k for k,v in rows.items() if v["point"] and None not in v["axes"].values()]
+    eligible=[k for k,v in rows.items() if v["point"] and all(v["axes"][j] is not None for j in RANKED)]
     for k,v in rows.items():
         v["front"]=k in eligible and not any(dominates(rows[j]["axes"],v["axes"]) for j in eligible)
     return rows

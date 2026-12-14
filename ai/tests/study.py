@@ -31,6 +31,7 @@ from frontier.parry import distance as move_distance
 from frontier import paths,timing_policy as timing,replicate,strike
 from frontier import teacher_sets
 from frontier import reader,continuations,after,trump
+from frontier import design,double,pressure,narrow
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
 from frontier.searchplan import features as trial_features,kernel,left_out
@@ -218,6 +219,55 @@ class Power(unittest.TestCase):
         self.assertGreaterEqual(equivalent(n,.01),.8)
         with self.assertRaises(ValueError):
             needed(.8,.03)
+
+
+class PressureTests(unittest.TestCase):
+    def test_cut_or_wait_with_just_one_safe_square(self):
+        line=[33132,33117,33108,32939,33122,32948,33130,33129,33138,33083,32936,
+              33121,32922,33045,33085,33139,33046,33005,32825,33120,32856]
+        r=rules(**dict(V13,crown=13,hold2=23,limit2=0))
+        a,_=trump.probe(r,2,line)
+        detail=dict(table=a,step=22,actual=32781,change=False)
+        obs=pressure.facts(detail)
+        self.assertTrue(obs["actual"])
+        self.assertEqual(obs["safe"],1)
+        self.assertGreaterEqual(obs["safe0"],3)
+        self.assertTrue(obs["actualVoluntarySqueeze"])
+        detail["change"]=True
+        self.assertEqual(pressure.facts(detail)["actual"],0)
+        t=State(2,r)
+        for token in line+[32781,KEEP]:
+            self.assertIn(token,t.moves())
+            t.apply(token)
+        safe=[m for m,u in double.actions(t) if not narrow.lost(r,2,line+[32781,KEEP]+m,0)]
+        self.assertEqual(safe,[[33018],[33146]])
+        self.assertEqual({m[0]&63 for m in safe},{58})
+
+    def test_forced_choices_are_not_unconditional_gains(self):
+        records=[dict(branches=dict(D=[],S=[],R=[],H=[]),phase=2,known=False,band="unclear",
+                      can_change=True) for _ in range(4)]
+        def branch(v):
+            return dict(score=v,cut=False,safe=True,escaped=True)
+        def entry(v):
+            return dict(D=branch(0),S=branch(v),R=branch(.5),H=branch(0))
+        result=narrow.summary(records,dict(a50=[entry(1)for _ in records],b52=[entry(0)for _ in records]))
+        self.assertEqual(result["all"]["SD"]["avg"]["value"],.5)
+        self.assertEqual(result["all"]["SD"]["avg"]["n"],4)
+        self.assertFalse(result["priority"])
+        self.assertEqual(result["all"]["SW"]["n"],0)
+
+    def test_crossing_is_a_distinct_optional_plan(self):
+        trials=design.crossing()
+        self.assertEqual(len(trials),48)
+        self.assertEqual(len({rules(**x).tobytes()for x in trials.values()}),48)
+        self.assertEqual(sum(x["komi"]==2 for x in trials.values()),6)
+        for name,v in trials.items():
+            if name!="v13":
+                self.assertEqual(v["limit2"],0)
+                self.assertEqual(v["hold1"],0)
+                self.assertGreaterEqual(v["hold2"],3)
+                self.assertEqual(v["hold2"]%2,1)
+                self.assertGreater(v["crown"],0)
 
 
 class InitialChoice(unittest.TestCase):

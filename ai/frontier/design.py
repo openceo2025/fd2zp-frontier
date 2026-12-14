@@ -132,6 +132,27 @@ def openhand():
     return items
 
 
+def crossing():
+    """初回自由。早い王の継承、2回目を3手目から許す境界、コミ2目の対照。"""
+    v=dict(V13,limit2=0)
+    items={"v13":V13,"wave":dict(v,crown=13,hold2=23),"k13n0h5":dict(v,crown=13,hold2=5)}
+    for k in (8,10,13):
+        for h in (3,9,13,15,17,19,21,23):
+            if (k,h)!=(13,23):
+                items[f"c{k}h{h}"]=dict(v,crown=k,hold2=h)
+    for h in (15,19,21):
+        items[f"natural{h}"]=dict(v,crown=13,hold2=h,heirs=1)
+    for h in (15,19,21,23):
+        for flips in (3,4):
+            items[f"reply{h}f{flips}"]=dict(v,crown=8,hold2=h,spark=flips,response=1)
+    for k in (8,13):
+        for h in (21,23,25):
+            items[f"draw{k}h{h}"]=dict(v,crown=k,hold2=h,komi=2.)
+    for h,s in ((9,5),(15,5),(15,7),(19,7),(21,7)):
+        items[f"r{s-1}h{h}"]=dict(v,crown=8,hold2=h,safe=s)
+    return items
+
+
 def college():
     # 再学習の分布。対局試験とは種も記録も分ける。
     import random
@@ -161,7 +182,7 @@ def school():
 
 def main():
     name = sys.argv[1]
-    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand)}[name]())
+    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing)}[name]())
 
 
 if __name__ == "__main__":

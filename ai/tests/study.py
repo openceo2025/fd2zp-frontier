@@ -9,7 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from frontier.core import State, lib, ptr, rules, NGL, NPL, MAXL, TO, KEEP, PASS
 from frontier.endings import squares
 from frontier.tactics import mates,check as prove_mate
-from frontier.arena import V13,portions
+from frontier.arena import V13,portions,feature_version,FEATURES,VERSIONS
 from frontier.balance import gates,point,clustered_moments,opening_sensitivity
 from frontier.branches import check,compare
 from frontier.insight import probe, trailing, V
@@ -23,9 +23,63 @@ from frontier.depth import delta,before_fixed
 from frontier import teacher_sets
 from frontier.specialists import assess,local_skill
 from frontier.sightline import evidence,accuracy
+from frontier.searchplan import features as trial_features,kernel,left_out
 
 
 class ShortReading(unittest.TestCase):
+    def test_equivalent_trials(self):
+        raw=np.array([[0,23,12,1,0,2,6,2.5,1],[20,23,12,1,0,4,6,2.5,1]],float)
+        self.assertEqual(len(np.unique(trial_features(raw,2),axis=0)),1)
+        self.assertEqual(len(np.unique(trial_features(raw,1),axis=0)),2)
+        x=np.array([[0.3],[1.],[1.],[.1],[.2],[.2]])
+        y=np.c_[np.arange(6.),np.array([.2,.8,.2,.8,.3,.8])]
+        gram=kernel(x,x)+.23*np.eye(6)
+        def projection(a):
+            inv=np.linalg.inv(a)
+            z=inv.sum(1)
+            return inv-np.outer(z,z)/z.sum()
+        P=projection(gram)
+        n,r=left_out(x,P,P@y)
+        actual=[]
+        for i,row in enumerate(x):
+            keep=x[:,0]!=row[0]
+            mat=gram[np.ix_(keep,keep)]
+            w=np.linalg.solve(mat,np.ones(len(mat)))
+            estimate=w@y[keep]/w.sum()+gram[i,keep]@projection(mat)@y[keep]
+            actual.append(estimate-y[i])
+        self.assertEqual(n,4)
+        np.testing.assert_allclose(r,np.sqrt(np.mean(np.array(actual)**2,axis=0)))
+
+    def test_earliest_reversi_release(self):
+        def features(first=0,mode=2,heirs=0,hold=23,version=FEATURES,**kw):
+            params=rules(**dict(V13,hold1=first,hold2=hold,limit2=0,crown=12,heirs=heirs,**kw))
+            params[23]=VERSIONS[version]
+            s=State(mode,params)
+            grid=np.empty(NPL,np.uint64)
+            feats=np.empty(NGL,np.float32)
+            lib.st_feat(s.h,ptr(grid),ptr(feats))
+            return feats
+        for v in (0,1,2):
+            np.testing.assert_array_equal(features(mode=v),features(1,mode=v))
+            np.testing.assert_array_equal(features(mode=v,hold=0),features(1,mode=v,hold=1,spark=3,response=2))
+        np.testing.assert_array_equal(features(20,spark=2),features(spark=4))
+        self.assertFalse(np.array_equal(features(20,heirs=1),features(heirs=1)))
+        self.assertFalse(np.array_equal(features(21),features()))
+        self.assertFalse(np.array_equal(features(20,version="cycle-1"),features(version="cycle-1")))
+        self.assertFalse(np.array_equal(features(12,mode=1),features(mode=1)))
+        self.assertFalse(np.array_equal(features(12,mode=0),features(mode=0)))
+
+    def test_keep_old_feature_version(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            d=Path(directory)
+            self.assertEqual(feature_version(d),FEATURES)
+            for version in VERSIONS:
+                np.savez(d/"part.npz",cfg=json.dumps(dict(features=version)))
+                self.assertEqual(feature_version(d),version)
+            np.savez(d/"part.npz",cfg="{}")
+            self.assertEqual(feature_version(d),"legacy")
+
     def test_unknown_is_not_defeat(self):
         a=np.array([1.,1.,-1.,-1.,1.,0.])
         b=np.array([-1.,1.,1.,np.nan,np.nan,np.nan])

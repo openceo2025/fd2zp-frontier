@@ -13,7 +13,7 @@ import time
 import numpy as np
 import torch
 
-from .arena import prepare,sha
+from .arena import prepare,sha,FEATURES,VERSIONS
 from .core import ROOT,guard,lib,ptr,rules
 from .net import Net,fast,load,save
 from .play import Runner
@@ -54,6 +54,12 @@ def main():
     spec=dict(**{k:v for k,v in vars(o).items() if k!="plan"},
               rules=pop,parent=sha(src) if not o.scratch else None)
     manifest=out/"experiment.json"
+    # 既に開始した学習の途中で表現を変えない。記録のなかった学習は cycle-1。
+    old=json.loads(manifest.read_text(encoding="utf8")) if manifest.exists() else None
+    if old is None or "features" in old:
+        spec["features"]=FEATURES if old is None else old["features"]
+    for r in plan:
+        r[23]=VERSIONS[spec.get("features","cycle-1")]
     if manifest.exists() and json.loads(manifest.read_text(encoding="utf8"))!=spec:
         raise ValueError("保存先は別の実験です")
     if not manifest.exists():

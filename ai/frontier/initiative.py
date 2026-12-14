@@ -11,7 +11,7 @@ import time
 
 import numpy as np
 
-from .arena import FEATURES,STORE,prepare,sha,pack,save,read
+from .arena import VERSIONS,STORE,prepare,sha,pack,save,read,feature_version
 from .balance import moments
 from .branches import check
 from .core import ROOT,TO,lib,ptr,rules,guard
@@ -104,12 +104,13 @@ def sample(o):
     rng.shuffle(out)
     if not out:
         raise ValueError("選べる局面なし")
-    return out,dict(games=games,totals=totals,manifest=files,rule=rule,features=FEATURES)
+    return out,dict(games=games,totals=totals,manifest=files,rule=rule,features=feature_version(BASE/o.tag))
 
 
 def run(pop,spec,nets):
     jobs,prefixes,salts,drop=[],[],[],[]
     ru=rules(**spec["rule"])
+    ru[23]=VERSIONS[spec.get("features","cycle-1")]
     for j,(v,line,_,_) in enumerate(pop):
         side,start=int(v[I["side"]]),int(v[I["start"]])
         for i,control in enumerate((-2,-3,side,-1)):

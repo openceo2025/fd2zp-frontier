@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .arena import STORE, prepare, read, sha, save, pack
+from .arena import STORE, prepare, read, sha, save, pack, VERSIONS
 from .balance import clustered_moments
 from .branches import BASE, check
 from .core import KEEP, ROOT, State, guard, lib, rules
@@ -75,8 +75,7 @@ def design(rule,events,lines):
 
 def run(events,lines,spec,nets):
     rule=rules(**spec["rule"])
-    if spec["legacy"]:
-        rule[23]=1
+    rule[23]=1 if spec["legacy"] else VERSIONS[spec.get("features","cycle-1")]
     scores,flags,ids,prefixes=design(rule,events,lines)
     jobs,salts,drop=[],[],[]
     for k,(i,_) in enumerate(ids):
@@ -183,6 +182,8 @@ def main():
             m,y,lines=read(path)
             cfg=dict(tag=o.tag,sha=sha(path),offset=m["offset"],seed=m["seed"],sims=m["sims"],rule=spec,
                      cpu=o.cpu,legacy=o.legacy,dll=Path(lib._name).name,models=meta["checkpoints"])
+            if "features" in m:
+                cfg["features"]=m["features"]
             dest=folder/path.name
             if dest.exists():
                 with np.load(dest,allow_pickle=False) as a:

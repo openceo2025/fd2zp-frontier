@@ -32,6 +32,10 @@ def features(raw,m):
     a,h,c,n,b,f,s,k,r=raw.T
     a=np.maximum(1,a)
     h=h+(h%2==0)
+    if m==2:
+        # リバーシ開始で継承免除がなければ、先に解禁しても各色の必要枚数が揃わない。
+        a=np.where((b==0)&(c>0)&(a<=2*c-4),1,a)
+    f=np.where((h>1)|(a>1),f,0)
     g=[a/6,(a==1)*1.3,((a%2)*(a>1))*.9,h/4,k/2,
        ((a>1)&(f>0))*.8,((h>1)&(f>0))*.8,
        ((f>0)&(r!=1))*.9,((f>0)&(r!=0))*.9]
@@ -48,6 +52,18 @@ def kernel(x,y):
     return .12+.55*np.exp(-.5*dist)+.33*np.exp(-.075*dist)
 
 
+def left_out(x,projection,weights):
+    """同じ特徴に写った条件を全てまとめて除外した誤差。定数項も再推定する。"""
+    groups,at=np.unique(x,axis=0,return_inverse=True)
+    if len(groups)<2:
+        return 1,None
+    errors=np.empty_like(weights)
+    for g in range(len(groups)):
+        keep=np.flatnonzero(at==g)
+        errors[keep]=np.linalg.solve(projection[np.ix_(keep,keep)],weights[keep])
+    return len(groups),np.sqrt(np.mean(errors**2,axis=0)).tolist()
+
+
 def estimate(raw,y,candidates,m,sigma,noise):
     """正規化したカーネルリッジ回帰。予測の荒さを調べるため1点ずつ外した誤差も出す。"""
     X=features(raw,m)
@@ -59,6 +75,7 @@ def estimate(raw,y,candidates,m,sigma,noise):
     avg=z@y/z.sum()
     weights=projection@y
     loo=np.sqrt(np.mean((weights/np.diag(projection)[:,None])**2,axis=0))
+    groups,group_loss=left_out(X,projection,weights)
     base=np.std(y,axis=0)
     blocks=[]
     for j in range(0,len(candidates),2048):
@@ -67,7 +84,8 @@ def estimate(raw,y,candidates,m,sigma,noise):
         pred=xy@weights+avg
         support=np.sqrt(np.maximum(0,1-(xy*(xy@inv)).sum(axis=1)+(1-xy@inv.sum(1))**2/inv.sum()))
         blocks.append(np.c_[pred,support*sigma])
-    return np.vstack(blocks),dict(leave_one_out=loo.tolist(),spread=base.tolist())
+    return np.vstack(blocks),dict(leave_one_out=loo.tolist(),spread=base.tolist(),
+                                  distinct=groups,leave_equivalent_out=group_loss)
 
 
 def samples(tags):

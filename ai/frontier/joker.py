@@ -19,7 +19,8 @@ def load(tag):
             if model is None:
                 model=m
             fields=["source","variant","net","opponent","checkpoints","sims","teachers","manifest","total"]
-            if m["offset"]!=size or any(model[k]!=m[k] for k in fields) or list(a["schema"])!=EVENT:
+            if (m["offset"]!=size or any(model[k]!=m[k] for k in fields)
+                    or m.get("features")!=model.get("features") or list(a["schema"])!=EVENT):
                 raise ValueError(f"比較の設定が一致しません {path}")
             e,x=a["events"],a["x"]
             if not np.array_equal(x[:,0],np.arange(len(e)*3)):

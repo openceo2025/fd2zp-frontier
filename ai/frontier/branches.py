@@ -9,7 +9,7 @@ import time
 
 import numpy as np
 
-from .arena import STORE,prepare,sha,pack,save,read
+from .arena import STORE,prepare,sha,pack,save,read,VERSIONS,FEATURES
 from .balance import clustered_moments
 from .core import ROOT,State,KEEP,TO,lib,ptr,rules,guard
 from .insight import E,EVENT,data
@@ -65,7 +65,9 @@ def run(samples,spec,nets):
         mode,side=int(v[E["start"]]),int(v[E["side"]])
         for action in range(3):
             salt=i+1
-            jobs.append((rules(**r),i*3+action,mode,int(side==int(mode!=0))))
+            ru=rules(**r)
+            ru[23]=VERSIONS[spec.get("features","cycle-1")]
+            jobs.append((ru,i*3+action,mode,int(side==int(mode!=0))))
             lines.append(np.append(start,np.uint16(TO+int(v[E["target"]]) if action==0 else KEEP)))
             salts.append(salt)
             drop.append(side if action==2 else -1)
@@ -182,6 +184,8 @@ def main():
     o=p.parse_args()
     prepare()
     pop,source,eligible=choose(o)
+    initial=BASE/o.tag/"000000.npz"
+    features=read(initial)[0].get("features") if initial.exists() else FEATURES
     models=[ROOT/"models"/(name+".pt") for name in (o.net,o.opponent) if name]
     nets=[fast(load(p)[0]) for p in models]
     print("対象",eligible,"抽出",len(pop),flush=True)
@@ -189,6 +193,8 @@ def main():
         check_stop()
         path=BASE/o.tag/f"{i:06d}.npz"
         spec=dict(**vars(o),manifest=source,checkpoints=[sha(p) for p in models],available=eligible,total=len(pop))
+        if features is not None:
+            spec["features"]=features
         spec.update(seed=o.seed+i,offset=i)
         if path.exists():
             old=read(path)[0]

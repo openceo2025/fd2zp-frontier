@@ -1,0 +1,538 @@
+{
+  "canonical": false,
+  "limits": true,
+  "source": "pure",
+  "positions": 600,
+  "legacy": false,
+  "dll": "engine-fc926197.dll",
+  "models": {
+    "lab/succession-a/s024": "f9f0b5acffa415dd90f535921ad562fa6b24660a627b19c424ab42b220a856b2",
+    "lab/seed-b/s040": "8a4d9260e53071b9308b23de0ec32fa090f1c2deb250b0c63ed9f22b8e2d5e6f"
+  },
+  "observations": {
+    "R-before-count": {
+      "start": 2,
+      "rules": [
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 0,
+          "hold2": 23,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 2,
+          "heirs": 0,
+          "response": 0
+        },
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 20,
+          "hold2": 23,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 2,
+          "heirs": 0,
+          "response": 0
+        }
+      ],
+      "features": [
+        37,
+        38
+      ],
+      "comparisons": {
+        "lab/succession-a/s024": {
+          "move": {
+            "n": 600,
+            "different_top": 227,
+            "total_variation": 0.31843233981808833,
+            "mean_delta_score": 0.038230173389116925,
+            "largest_delta_score": 0.16265873610973358
+          }
+        },
+        "lab/seed-b/s040": {
+          "move": {
+            "n": 600,
+            "different_top": 134,
+            "total_variation": 0.12795819092801655,
+            "mean_delta_score": 0.01696919322013855,
+            "largest_delta_score": 0.08795598149299622
+          }
+        }
+      }
+    },
+    "R-first-flips": {
+      "start": 2,
+      "rules": [
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 18,
+          "hold2": 23,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 2,
+          "heirs": 0,
+          "response": 0
+        },
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 18,
+          "hold2": 23,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 4,
+          "heirs": 0,
+          "response": 0
+        }
+      ],
+      "features": [
+        38
+      ],
+      "comparisons": {
+        "lab/succession-a/s024": {
+          "move": {
+            "n": 600,
+            "different_top": 34,
+            "total_variation": 0.038329968692347574,
+            "mean_delta_score": 0.004929554139574369,
+            "largest_delta_score": 0.029562145471572876
+          }
+        },
+        "lab/seed-b/s040": {
+          "move": {
+            "n": 600,
+            "different_top": 51,
+            "total_variation": 0.04764398874795097,
+            "mean_delta_score": 0.006925188377499581,
+            "largest_delta_score": 0.041986629366874695
+          }
+        }
+      }
+    },
+    "C-first": {
+      "start": 0,
+      "rules": [
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 0,
+          "hold2": 23,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 2,
+          "heirs": 0,
+          "response": 0
+        },
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 1,
+          "hold2": 23,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 2,
+          "heirs": 0,
+          "response": 0
+        }
+      ],
+      "features": [],
+      "comparisons": {
+        "lab/succession-a/s024": {
+          "move": {
+            "n": 598,
+            "different_top": 0,
+            "total_variation": 0.0,
+            "mean_delta_score": 0.0,
+            "largest_delta_score": 0.0
+          },
+          "change": {
+            "n": 600,
+            "different_top": 0,
+            "total_variation": 0.0,
+            "mean_delta_score": 0.0,
+            "largest_delta_score": 0.0
+          }
+        },
+        "lab/seed-b/s040": {
+          "move": {
+            "n": 598,
+            "different_top": 0,
+            "total_variation": 0.0,
+            "mean_delta_score": 0.0,
+            "largest_delta_score": 0.0
+          },
+          "change": {
+            "n": 600,
+            "different_top": 0,
+            "total_variation": 0.0,
+            "mean_delta_score": 0.0,
+            "largest_delta_score": 0.0
+          }
+        }
+      }
+    },
+    "G-first": {
+      "start": 1,
+      "rules": [
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 0,
+          "hold2": 23,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 0,
+          "heirs": 0,
+          "response": 0
+        },
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 1,
+          "hold2": 23,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 0,
+          "heirs": 0,
+          "response": 0
+        }
+      ],
+      "features": [],
+      "comparisons": {
+        "lab/succession-a/s024": {
+          "move": {
+            "n": 600,
+            "different_top": 0,
+            "total_variation": 0.0,
+            "mean_delta_score": 0.0,
+            "largest_delta_score": 0.0
+          },
+          "change": {
+            "n": 62,
+            "different_top": 0,
+            "total_variation": 0.0,
+            "mean_delta_score": 0.0,
+            "largest_delta_score": 0.0
+          }
+        },
+        "lab/seed-b/s040": {
+          "move": {
+            "n": 600,
+            "different_top": 0,
+            "total_variation": 0.0,
+            "mean_delta_score": 0.0,
+            "largest_delta_score": 0.0
+          },
+          "change": {
+            "n": 62,
+            "different_top": 0,
+            "total_variation": 0.0,
+            "mean_delta_score": 0.0,
+            "largest_delta_score": 0.0
+          }
+        }
+      }
+    },
+    "C-second": {
+      "start": 0,
+      "rules": [
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 0,
+          "hold2": 0,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 2,
+          "heirs": 0,
+          "response": 0
+        },
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 0,
+          "hold2": 1,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 2,
+          "heirs": 0,
+          "response": 0
+        }
+      ],
+      "features": [
+        40,
+        41
+      ],
+      "comparisons": {
+        "lab/succession-a/s024": {
+          "move": {
+            "n": 598,
+            "different_top": 34,
+            "total_variation": 0.03202892147092389,
+            "mean_delta_score": 0.01876208542715322,
+            "largest_delta_score": 0.13431192934513092
+          },
+          "change": {
+            "n": 600,
+            "different_top": 1,
+            "total_variation": 0.0018897510008402223,
+            "mean_delta_score": 0.018950792365552235,
+            "largest_delta_score": 0.09784257411956787
+          }
+        },
+        "lab/seed-b/s040": {
+          "move": {
+            "n": 598,
+            "different_top": 14,
+            "total_variation": 0.018816602823580792,
+            "mean_delta_score": 0.005900210422155351,
+            "largest_delta_score": 0.04305167496204376
+          },
+          "change": {
+            "n": 600,
+            "different_top": 0,
+            "total_variation": 2.0816318336109225e-07,
+            "mean_delta_score": 0.005346604093598823,
+            "largest_delta_score": 0.023389339447021484
+          }
+        }
+      }
+    },
+    "G-no-window": {
+      "start": 1,
+      "rules": [
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 0,
+          "hold2": 1,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 2,
+          "heirs": 0,
+          "response": 2
+        },
+        {
+          "komi": 2.5,
+          "komi_to": 0,
+          "hold1": 0,
+          "hold2": 0,
+          "limit1": 0,
+          "limit2": 0,
+          "right1": 2,
+          "right2": 3,
+          "changes": 2,
+          "again": 0,
+          "kingp": 8,
+          "nocheck": 0,
+          "cdraw": 0,
+          "revkomi": 0,
+          "safe": 6,
+          "order": 1,
+          "kpass": 1,
+          "free2": 0,
+          "kingback": 0,
+          "crown": 12,
+          "spark": 0,
+          "heirs": 0,
+          "response": 0
+        }
+      ],
+      "features": [
+        40,
+        41,
+        63
+      ],
+      "comparisons": {
+        "lab/succession-a/s024": {
+          "move": {
+            "n": 600,
+            "different_top": 90,
+            "total_variation": 0.11236183070304288,
+            "mean_delta_score": 0.016291442612806958,
+            "largest_delta_score": 0.08375892043113708
+          },
+          "change": {
+            "n": 62,
+            "different_top": 0,
+            "total_variation": 0.0027986995068019073,
+            "mean_delta_score": 0.016684139688168804,
+            "largest_delta_score": 0.0661739856004715
+          }
+        },
+        "lab/seed-b/s040": {
+          "move": {
+            "n": 600,
+            "different_top": 106,
+            "total_variation": 0.08560025990855333,
+            "mean_delta_score": 0.031843057150642076,
+            "largest_delta_score": 0.22923795878887177
+          },
+          "change": {
+            "n": 62,
+            "different_top": 0,
+            "total_variation": 0.0001607731324537487,
+            "mean_delta_score": 0.028407674883642504,
+            "largest_delta_score": 0.11049644649028778
+          }
+        }
+      }
+    }
+  }
+}

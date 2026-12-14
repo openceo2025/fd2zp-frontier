@@ -20,7 +20,8 @@ from .train import check_stop, low_priority
 
 STORE = ROOT / "data" / "arena"
 MODELS = ["main/check5", "main/final3", "main/search3-8", "main/search3-5"]
-FEATURES = "cycle-1"
+FEATURES = "cycle-2"
+VERSIONS = {"legacy":1,"cycle-1":0,FEATURES:2}
 V13 = dict(NOW, komi=2.5, hold1=0, hold2=0, limit2=35, safe=6, order=1, kingback=0)
 V12 = dict(V13, komi=7.5, hold1=20, limit2=0, safe=4, order=4)
 
@@ -80,9 +81,8 @@ def run(nets, cfg, offset=0):
     count = np.zeros(2, np.uint64)
     lib.ma_count(ptr(count))
     params = [rules(**r) for r in cfg["rules"].values()]
-    if cfg.get("features","legacy")=="legacy":
-        for v in params:
-            v[23]=1 # 以前の試験の継続時だけ。対局規則には影響しない。
+    for v in params:
+        v[23]=VERSIONS[cfg.get("features","legacy")]  # 対局規則には影響しない。
     n, seed = cfg["n"], cfg["seed"]
     jobs = [(v, i, m, g % 2) for g in range(n) for m in range(3) for i,v in enumerate(params)]
     # 2つのタスクを同時に開始してもルールごとに毎回同じ乱数列にする
@@ -201,7 +201,7 @@ def feature_version(folder,legacy=False):
     if old:
         with np.load(old,allow_pickle=False) as item:
             version=json.loads(str(item["cfg"])).get("features","legacy")
-        if version not in ("legacy",FEATURES) or (legacy and version!="legacy"):
+        if version not in VERSIONS or (legacy and version!="legacy"):
             raise ValueError("別の入力形式で始めた試験です")
         return version
     return "legacy" if legacy else FEATURES

@@ -60,8 +60,9 @@ inline void features(const State& s, u64* p, float* g) {
   const Rules& r = *s.ru;
   // 規則が違って見えても同じゲームになる条件を同じ入力にする。
   // 採点するルール、合法手、学習済みの重みは変更しない。旧評価の再開は別扱い。
-  const bool cycle = !r.i(LEGACY_INPUT) && r.i(ORDER)==1 && !r.i(FREE2) && !r.i(AGAIN)
+  const bool cycle = r.i(LEGACY_INPUT)!=1 && r.i(ORDER)==1 && !r.i(FREE2) && !r.i(AGAIN)
     && r.i(CHANGES)==2 && r.i(RIGHT2)==3 && !r.i(LIMIT1) && !r.i(LIMIT2);
+  const bool logicalLimits = cycle && r.i(LEGACY_INPUT)==2;
   u64 me = s.occ[c], op = s.occ[o], e = ~(me | op);
   std::memset(p, 0, NPL * 8);
   for (int k = 0; k < 6; k++) {
@@ -120,6 +121,16 @@ inline void features(const State& s, u64* p, float* g) {
   // 2番目の唯一の権利者は1,3,5...手目に指す（パスも1手）。
   int later = r.i(HOLD2);
   if (cycle && later>0 && !(later&1)) ++later;
+  if (logicalLimits) {
+    // 着手後に宣言するので、初手からの解禁は無条件と同じ。
+    if (later==1) later=0;
+    if (hold==1) hold=0;
+    // 初期4枚から、パスなしでも1手につき1枚しか増えない。
+    // 各色の必要枚数を揃える前に明ける手数制限は、取りの例外も含めて効かない。
+    // 既存の王なら免除する規則ではこの置き換えをしない。
+    if (s.phase==1 && s.mode==REV && !r.i(HEIRS) && r.i(CROWN)>0
+        && hold<=2*r.i(CROWN)-4) hold=0;
+  }
   if (s.phase==2) hold=later;
   if (s.phase > 2) hold = lim = 0;
   g[37] = std::max(0, hold - s.phasePly) / 20.f;
@@ -133,7 +144,7 @@ inline void features(const State& s, u64* p, float* g) {
     g[40] = later / 20.f;
     g[41] = (r.v[LIMIT2] > 0) - (r.v[LIMIT2] < 0);
     g[42] = std::abs(r.v[LIMIT2]) / 40;
-    if (!r.i(LIMIT2) && r.i(HOLD2) && r.i(SPARK))
+    if (!r.i(LIMIT2) && later && r.i(SPARK))
       g[41] = -.125f * (cycle && s.mode!=GO ? 1.f : std::abs(r.v[SPARK]));
   }
   g[43] = s.again() ? (r.i(AGAIN) == 2 ? .75f : 1.f) : 0.f;
@@ -165,7 +176,9 @@ inline void features(const State& s, u64* p, float* g) {
     g[6] = 1;
   } else {
     g[59] = r.v[KPASS], g[60] = ord == 4, g[61] = ord == 5, g[62] = ord == 6, g[63] = r.v[FREE2];
-    if (r.i(SPARK) && r.i(RESPONSE) && !r.i(FREE2)) g[63]=-.5f*r.v[RESPONSE];
+    if (r.i(SPARK) && r.i(RESPONSE) && !r.i(FREE2) &&
+        (!logicalLimits || (s.phasePly<hold && s.captureThreshold()) || (s.phase==1 && later)))
+      g[63]=-.5f*r.v[RESPONSE];
     if (r.i(CROWN) && s.chessAhead()) {
       g[46] = -.5f - std::abs(r.v[CROWN]) / (r.v[CROWN] < 0 ? 24.f : 12.f);
       if (r.v[CROWN] < 0) g[47] = -1.f;

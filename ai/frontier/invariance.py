@@ -26,6 +26,17 @@ SAME=[
     ("G-second",1,dict(BASE,hold2=22),BASE),
 ]
 
+# リバーシ開始は4枚。各色k枚が要るならパスなしでも2k−4手より早くチェスに入れない。
+# 免除条件ありのときには同じと扱えない。0手目での宣言そのものは常に不可能。
+LIMITS=[
+    ("R-before-count",2,BASE,dict(BASE,hold1=20)),
+    ("R-first-flips",2,dict(BASE,hold1=18),dict(BASE,hold1=18,spark=4)),
+    ("C-first",0,BASE,dict(BASE,hold1=1)),
+    ("G-first",1,dict(BASE,spark=0),dict(BASE,spark=0,hold1=1)),
+    ("C-second",0,dict(BASE,hold2=0),dict(BASE,hold2=1)),
+    ("G-no-window",1,dict(BASE,hold2=1,response=2),dict(BASE,hold2=0,spark=0)),
+]
+
 
 def prefix(tag,mode,max_n):
     """既存の棋譜の最初の12手以内。初回宣言より前の実際の指し手を重複なく使う。"""
@@ -54,11 +65,11 @@ def prefix(tag,mode,max_n):
     return [ordered[j] for j in idx]
 
 
-def observations(mode,rule,lines,old=False):
+def observations(mode,rule,lines,old=False,canonical=False):
     ids=[]
     seen=[]
     v=rules(**rule)
-    v[23]=float(old)
+    v[23]=2 if canonical else float(old)
     for l in lines:
         s=State(mode,v)
         for m in l:
@@ -118,20 +129,24 @@ def compare(net,first,second):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--old",action="store_true")
+    p.add_argument("--limits",action="store_true")
+    p.add_argument("--canonical",action="store_true")
     p.add_argument("--source",default="compass")
     p.add_argument("--nets",nargs="+",default=NETS)
     p.add_argument("--n",type=int,default=600)
     p.add_argument("--report")
     args=p.parse_args()
+    if args.old and args.canonical:
+        p.error("入力形式は1つだけ選べます")
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     paths={n:ROOT/"models"/(n+".pt") for n in args.nets}
     nets={n:fast(load(p,"cpu")[0],half=False) for n,p in paths.items()}
     data={}
     lines=[prefix(args.source,m,args.n) for m in range(3)]
-    for item,m,a,b in SAME:
-        k,x=observations(m,a,lines[m],args.old)
-        j,y=observations(m,b,lines[m],args.old)
+    for item,m,a,b in (LIMITS if args.limits else SAME):
+        k,x=observations(m,a,lines[m],args.old,args.canonical)
+        j,y=observations(m,b,lines[m],args.old,args.canonical)
         if j!=k:
             raise ValueError("呼び出した局面の合法手が違います")
         varying=np.flatnonzero(np.any([p[1]!=q[1] for p,q in zip(x,y)],axis=0)).tolist()
@@ -140,7 +155,8 @@ def main():
                                      for v in r.values()])for name,r in result.items()],flush=True)
         data[item]=dict(start=m,rules=[a,b],features=varying,comparisons=result)
     if args.report:
-        store(args.report,dict(source=args.source,positions=args.n,legacy=args.old,dll=Path(lib._name).name,
+        extra=dict(canonical=args.canonical,limits=args.limits) if args.limits or args.canonical else {}
+        store(args.report,dict(**extra,source=args.source,positions=args.n,legacy=args.old,dll=Path(lib._name).name,
                                models={k:sha(p) for k,p in paths.items()},observations=data))
 
 

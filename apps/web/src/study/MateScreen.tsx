@@ -97,6 +97,7 @@ export function MateScreen({ onBack }: { onBack: () => void }) {
     </div>}
     {message && <p role="status" className="mate-message">{message}</p>}
     {done && <p className="hint mate-note">{t('黒のf2がe3とd4を反転。白王がe1で王手を受けます。d1にはf1でクイーンかルークに昇格。f1にはh1のビショップをg2へ。実戦のAIは初手にg2を選び、94手目に負けました。')}</p>}
+    {done && <p className="hint">{t('B40に黒を持たせると、β1で基本64回探索ではf3、256回ではb2を選び、どちらも変更を見送りました。20回ではf2から変更。読みを増やすほど良くなるとは限らない一例です。')}</p>}
     <div className="btn-row study-path">
       <button className="btn" onClick={reset}>{t('初手に戻る')}</button>
       {!done ? <button className="btn" onClick={reveal}>{t('答えを見る')}</button>

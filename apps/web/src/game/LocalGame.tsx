@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import type { Color, GameState, Mode, Move } from '@three-rules/engine';
 import { FIRST_COLOR, MODES, loseOnTime, newGame, opposite, playTurn, resign } from '@three-rules/engine';
 import type { Profile, TimeControl } from '@three-rules/protocol';
@@ -25,6 +25,7 @@ const CHOOSE_MS = 1400;
 interface Props {
   edition: GameState['edition'];
   practice?: boolean;
+  studyResult?: (game: GameState) => ReactNode;
   challenge?: Challenge;
   tc: TimeControl;
   /** 相手はCPUか。違えば1台で2人対戦 */
@@ -60,6 +61,7 @@ function Play({
   start,
   edition,
   practice,
+  studyResult,
   challenge,
   near,
   far,
@@ -155,6 +157,7 @@ function Play({
       {...rest}
     >
       {data && <button className="btn" onClick={() => setStudying(true)}>{t('切り札を振り返る')}</button>}
+      {practice && over && studyResult?.(state)}
       <button className="btn gold" onClick={onRestart}>
         {t('もう一度')}
       </button>

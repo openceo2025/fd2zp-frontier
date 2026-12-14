@@ -1,6 +1,24 @@
 import { expect, test } from 'vitest';
-import { parseSquare, squareName } from '@three-rules/engine';
-import { notation, placements, switchAt } from '../src/study/mate';
+import { chessMoves, parseSquare, playTurn, squareName } from '@three-rules/engine';
+import { chess, notation, placements, position, switchAt } from '../src/study/mate';
+import { startAt60 } from '../src/study/duel';
+
+test('初手からβ1で再現しても全応手で勝ちが決まる', () => {
+  const s = startAt60();
+  expect(s.log.length).toBe(60);
+  expect(s.log[19]!.change?.to).toBe('reversi');
+  expect(s.turn).toBe('B');
+  const key = (b:typeof s.board) => b.map(p => p && p.kind+p.color);
+  expect(key(s.board)).toEqual(key(position.board));
+  const next = playTurn(s, {type:'place', at:parseSquare('f2'),kind:'P'}, 'chess');
+  expect(chessMoves(next).map(notation).sort()).toEqual(['e1–d1','e1–f1']);
+  for (const m of chessMoves(next)) {
+    const after=chess(next,m);
+    const wins = chessMoves(after).map(move => chess(after,move)).filter(t => t.result?.winner==='B');
+    expect(wins.length).toBe(m.to===parseSquare('d1') ? 2 : 1);
+    for (const w of wins) expect(w.result?.reason).toBe('checkmate');
+  }
+});
 
 test('黒ポーンを置く3手詰め。初手を全探索して各応手と詰む手を照合する', () => {
   const answers = Array.from(placements).map(switchAt).filter(x => x?.forced);

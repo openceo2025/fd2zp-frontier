@@ -233,3 +233,13 @@
 .trial-fork .study-nav button:disabled,
 .trial-fork .study-stops button:disabled { opacity: .4; }
 .trial-fork > .btn { font-size: clamp(14px,4.2cqw,17px); }
+.study-duel-link, .study-mate-link {
+  flex: 1; min-width: 0; border: 1px solid var(--gold); border-radius: 5px;
+  font-size: clamp(12px, 3.7cqw, 16px); min-height: 42px; padding: 5px 2px;
+}
+.study-duel-link { color: var(--teal); background-color: #0d323c; border-color: #64918b; }
+.trial-duel .duel-brief, .sheet.result .duel-feedback {
+  font-size: clamp(14px, 4.2cqw, 18px); line-height: 1.6; text-align: left;
+}
+.trial-duel .study-steps { margin-top: 8px; }
+.trial-duel > .study-title p { font-size: clamp(14px, 4.15cqw, 18px); }

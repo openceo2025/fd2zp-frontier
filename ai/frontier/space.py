@@ -27,6 +27,7 @@ SPACE = dict(
     crown=[0], # 王の継承は専用の比較試験だけで選ぶ。従来の探索・学習の乱数列も保つ
     spark=[0],
     heirs=[0],
+    response=[0],
 )
 # おもに動かす項目。ほかの項目はルールが複雑になるので、たまにしか試さない
 # 出口のしくみ（free2、kingback）と、キングを置く時期（kingp）も、ユーザーの決定（2026-12-08）で、おもに動かす項目に入れた
@@ -127,6 +128,7 @@ def describe(r):
     if r.get("heirs"):
         out.append("盤上の王で入れれば枚数を問わない")
     if r.get("spark"):
+        at=["その手","次の人が指した直後","その手と次の人が指した直後"][int(r.get("response",0))]
         out.append(("2回目だけ、" if r["spark"]<0 else "")+
-                   f"駒を取った手、リバーシなら{abs(r['spark']):g}枚以上返した手も変更できる")
+                   f"駒を取ったとき、リバーシなら{abs(r['spark']):g}枚以上返したときは、{at}も変更できる")
     return out or ["今のルール"]

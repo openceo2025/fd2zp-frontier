@@ -18,6 +18,8 @@ from frontier.play import Runner
 from frontier.scorecard import calibration
 from frontier.selection import AXES, dominates
 from frontier.calibrate import evaluate, classify
+from frontier.matrix import solve,detail
+from frontier.depth import delta,before_fixed
 
 def sequence(crown):
     s=State(2,rules(**dict(V13,crown=crown,nocheck=1,limit2=0,hold2=21)))
@@ -32,6 +34,81 @@ def sequence(crown):
     return s,line
 
 class Study(unittest.TestCase):
+    def test_role_split(self):
+        line=np.array([12,TO+1,45,TO+2,99],np.uint16)
+        x=np.zeros((6,40))
+        x[:,1]=[0,0,1,1,2,2]
+        x[:,7]=3
+        x[:,26]=1
+        x[:,25]=np.arange(6)
+        self.assertEqual(before_fixed(x[0],line),line[:4].tobytes())
+        y=x.copy()
+        y[:,3]=[1,0,-1,-1,1,1]
+        y[-1,4]=9
+        d=delta(x,y,np.array([True,True,False,False,True,False]))
+        self.assertEqual(d["gain"]["value"],0)
+        self.assertEqual(d["cut"],1)
+        self.assertEqual(d["by_start"][1]["value"],-.5)
+        self.assertAlmostEqual(d["common_gain"]["value"],1/3)
+        with self.assertRaises(ValueError):
+            delta(x,y[::-1],np.ones(6,dtype=bool))
+        with self.assertRaises(ValueError):
+            before_fixed(x[0],line[:3])
+
+    def test_equivalent_input(self):
+        from frontier.invariance import SAME,observations
+        for key,start,a,b in SAME:
+            pos,x=observations(start,a,[()])
+            pos2,y=observations(start,b,[()])
+            self.assertEqual(pos,pos2)
+            np.testing.assert_array_equal(x[0][1],y[0][1],err_msg=key)
+            _,x=observations(start,a,[()],True)
+            _,y=observations(start,b,[()],True)
+            self.assertFalse(np.array_equal(x[0][1],y[0][1]),key)
+        # 同じ設定差でも、囲碁開始からはリバーシへの入口とチェス移行時の安全は有効。
+        for _,_,a,b in SAME[:3]:
+            _,x=observations(1,a,[()])
+            _,y=observations(1,b,[()])
+            self.assertFalse(np.array_equal(x[0][1],y[0][1]))
+
+    def test_feature_resume(self):
+        from tempfile import TemporaryDirectory
+        from frontier.arena import FEATURES,feature_version
+        with TemporaryDirectory() as loc:
+            d=Path(loc)
+            self.assertEqual(feature_version(d),FEATURES)
+            self.assertEqual(feature_version(d,True),"legacy")
+            (d/"pieces").mkdir()
+            np.savez(d/"pieces"/"partial.npz",cfg="{}")
+            self.assertEqual(feature_version(d),"legacy")
+            np.savez(d/"pieces"/"partial.npz",cfg=json.dumps(dict(features=FEATURES)))
+            self.assertEqual(feature_version(d),FEATURES)
+            with self.assertRaises(ValueError):
+                feature_version(d,True)
+
+    def test_pairs(self):
+        # 行、列に優位な純戦略がない2種類、重複戦略、じゃんけん、非対称な表。
+        for pay,d in [([[0,1],[1,0]],.5),([[0,1,1],[1,0,0]],.5),
+                      ([[.5,1,0],[0,.5,1],[1,0,.5]],.5),([[.8,.7],[.2,.1]],.7)]:
+            a=np.array(pay)
+            p,q,v=solve(a)
+            self.assertAlmostEqual(v,d)
+            self.assertAlmostEqual((p@a).min(),d)
+            self.assertAlmostEqual((a@q).max(),d)
+        # 同じ組を両視点から見る。1が最善なら両側から見た差は正。
+        z=detail(np.repeat(np.array([[[.5,.25],[.75,.5]]]),80,axis=0),[0,1])
+        self.assertEqual(z["options"][1]["as_either"]["value"],.25)
+        self.assertEqual(z["out_of_fold"]["reply_first"],.25)
+        self.assertEqual(z["out_of_fold"]["reply_second"],.25)
+        self.assertEqual(z["out_of_fold"]["versus_mix"],.5)
+        rng=np.random.default_rng(137)
+        for n in range(2,7):
+            for _ in range(8):
+                m=rng.integers(0,8,size=(n,n))/7
+                p,q,v=solve(m)
+                self.assertAlmostEqual((p@m).min(),v)
+                self.assertAlmostEqual((m@q).max(),v)
+
     def test_archived_mate(self):
         file=Path(__file__).resolve().parents[1]/"reports"/"frontier-next"/"mate-wave-c8h19n0.json"
         data=json.loads(file.read_text(encoding="utf8"))
@@ -176,6 +253,23 @@ class Study(unittest.TestCase):
                 self.assertIn(m,s.moves())
                 s.apply(m)
             self.assertEqual(s.info()["stage"],int(heirs and spark==1))
+
+    def test_reply(self):
+        # 白のexd5に続いて黒がe6。早期解禁は指定した手だけに生じる。
+        for response in (0,1,2):
+            rule=rules(**dict(V13,limit2=0,hold1=25,hold2=25,spark=3,response=response))
+            s=State(0,rule)
+            observed=[]
+            for f,t in [(12,28),(51,35),(28,35),(52,44),(6,21)]:
+                self.assertIn(f+64*t,s.moves())
+                s.apply(f+64*t)
+                can=s.info()["stage"]==1
+                observed.append(can)
+                if can:
+                    self.assertIn(TO+1,s.moves())
+                    self.assertIn(KEEP,s.moves())
+                    s.apply(KEEP)
+            self.assertEqual(observed,[False,False,response!=1,response!=0,False])
 
     def test_gates(self):
         self.assertTrue(point([.47,.50,.48])["point_ok"])

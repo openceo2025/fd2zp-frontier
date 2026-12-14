@@ -19,7 +19,7 @@ REASONS = ["", "kingCapture", "checkmate", "stalemate", "threefold", "fiftyMove"
 # ルールの項目（engine/rules.hpp の enum と同じ順）。値は v1.0 のルール。今のルールは space.py の NOW
 RULES = dict(komi=7.5, komi_to=0, hold1=0, hold2=0, limit1=0, limit2=0, right1=0, right2=1, changes=2,
              again=0, kingp=8, nocheck=0, cdraw=0, revkomi=0, safe=0, order=0, kpass=0, free2=0, kingback=0, crown=0,
-             spark=0, heirs=0)
+             spark=0, heirs=0, response=0)
 _KEYS = list(RULES)
 
 

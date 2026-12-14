@@ -1,6 +1,7 @@
 """王の継承と切り札を、同じ席順・三つの開始で比べる。公式版は変更しない。"""
 import json
 import sys
+import numpy as np
 from .arena import STORE, V12, V13
 from .core import rules
 from .space import ok
@@ -13,11 +14,15 @@ def plan(name, variants):
         rules(**r)
         assert ok(r)
         assert not (r.get("kingback") and r.get("crown"))
+        assert r.get("response",0) in (0,1,2) and (not r.get("response") or r.get("spark"))
     path = STORE / f"{name}.json"
     path.parent.mkdir(exist_ok=True, parents=True)
     data = json.dumps(variants, indent=2, ensure_ascii=False)
     if path.exists() and path.read_text(encoding="utf8") != data:
-        raise ValueError(f"別の名前を使用してください {path}")
+        # 古い計画では予備欄の0を明示していない。計画の順番・実効値は必ず照合する。
+        old=json.loads(path.read_text(encoding="utf8"))
+        if list(old)!=list(variants) or any(not np.array_equal(rules(**r),rules(**old[key])) for key,r in variants.items()):
+            raise ValueError(f"別の名前を使用してください {path}")
     if not path.exists():
         path.write_text(data, encoding="utf8")
     print(path,len(variants))
@@ -92,6 +97,40 @@ def compass():
     return items
 
 
+def depth():
+    """読みの深さ・固定後の担当・宣言時の相談を分けて比べる対照案。"""
+    c=compass()
+    return {k:c[k] for k in ("v13","wave","a19h19f3")}
+
+
+def reply():
+    """同じ盤上条件で、取りに動いた側か、取り返す側か、両方に機会を与える。"""
+    items={"v13":V13,"v12":V12}
+    # 最初、2回目、各色の枚数、双方安全、自然な王を免除、R入口、コミ
+    seeds=[(0,23,13,0,0,5,2.5),(8,21,12,1,0,5,2.5),(15,15,12,1,0,5,2.5),
+           (0,25,10,1,0,5,2.5),(11,21,11,0,1,6,2.5),(8,23,12,1,1,7,3.5),
+           (0,27,12,0,1,7,1.5),(0,21,12,1,0,6,3.5)]
+    for j,(a,h,k,n,b,r,c) in enumerate(seeds):
+        base=dict(V13,limit2=0,hold1=a,hold2=h,crown=k,nocheck=n,heirs=b,safe=r+1,komi=c)
+        items[f"r{j}"]=base
+        for f in (2,4):
+            for s in range(3):
+                items[f"r{j}f{f}d{s}"]=dict(base,spark=f,response=s)
+    return items
+
+
+def college():
+    # 再学習の分布。対局試験とは種も記録も分ける。
+    import random
+    items=school()
+    r=random.Random(156128)
+    for rule in items.values():
+        if rule.get("spark"):
+            rule["response"]=r.choice((0,0,1,1,2))
+    items.update({"reply-"+key:value for key,value in reply().items()})
+    return items
+
+
 def school():
     """次の学習用。比較用の局数とは別。初期手数、必要枚数、反転条件にばらつきを持たせる。"""
     import random
@@ -109,7 +148,7 @@ def school():
 
 def main():
     name = sys.argv[1]
-    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass)}[name]())
+    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college)}[name]())
 
 
 if __name__ == "__main__":

@@ -58,6 +58,10 @@ void chessSense(const State& s, float* o);
 inline void features(const State& s, u64* p, float* g) {
   int c = s.turn, o = c ^ 1;
   const Rules& r = *s.ru;
+  // 規則が違って見えても同じゲームになる条件を同じ入力にする。
+  // 採点するルール、合法手、学習済みの重みは変更しない。旧評価の再開は別扱い。
+  const bool cycle = !r.i(LEGACY_INPUT) && r.i(ORDER)==1 && !r.i(FREE2) && !r.i(AGAIN)
+    && r.i(CHANGES)==2 && r.i(RIGHT2)==3 && !r.i(LIMIT1) && !r.i(LIMIT2);
   u64 me = s.occ[c], op = s.occ[o], e = ~(me | op);
   std::memset(p, 0, NPL * 8);
   for (int k = 0; k < 6; k++) {
@@ -113,20 +117,24 @@ inline void features(const State& s, u64* p, float* g) {
   g[35] = sg * s.forWhite(r.v[KOMI]) / 10;
   g[36] = sg * s.forWhite(r.v[REVKOMI]) / 10;
   int hold = r.i(s.phase == 1 ? HOLD1 : HOLD2), lim = r.i(s.phase == 1 ? LIMIT1 : LIMIT2);
+  // 2番目の唯一の権利者は1,3,5...手目に指す（パスも1手）。
+  int later = r.i(HOLD2);
+  if (cycle && later>0 && !(later&1)) ++later;
+  if (s.phase==2) hold=later;
   if (s.phase > 2) hold = lim = 0;
   g[37] = std::max(0, hold - s.phasePly) / 20.f;
   g[38] = (lim > 0) - (lim < 0);
   g[39] = lim ? std::max(0, std::abs(lim) - s.phasePly) / 40.f : 0;
   if (!lim && s.phasePly < hold && s.captureThreshold()) {
     g[38] = -.125f * s.captureThreshold();
-    if (s.stage == CHANGE) g[37] = 0;
+    if (s.stage == CHANGE || (r.i(RESPONSE) && s.taken>=s.captureThreshold())) g[37] = 0;
   }
   if (s.phase == 1) {
-    g[40] = r.v[HOLD2] / 20;
+    g[40] = later / 20.f;
     g[41] = (r.v[LIMIT2] > 0) - (r.v[LIMIT2] < 0);
     g[42] = std::abs(r.v[LIMIT2]) / 40;
     if (!r.i(LIMIT2) && r.i(HOLD2) && r.i(SPARK))
-      g[41] = -.125f * std::abs(r.v[SPARK]);
+      g[41] = -.125f * (cycle && s.mode!=GO ? 1.f : std::abs(r.v[SPARK]));
   }
   g[43] = s.again() ? (r.i(AGAIN) == 2 ? .75f : 1.f) : 0.f;
   g[44] = r.v[KINGP] / 8;
@@ -140,6 +148,12 @@ inline void features(const State& s, u64* p, float* g) {
   g[52] = std::max(0.f, r.v[SAFE] - 1) / 2;
   int ord = r.i(ORDER);
   if (ord >= 1 && ord <= 3) g[52 + ord] = 1;
+  if (cycle) {
+    // 既に通った種目の入口や、二度と使わないコミは先の判断に影響しない。
+    if (s.used & (1<<CHESS)) g[45]=0;
+    if ((s.used & (1<<REV)) && r.i(SAFE)>0) g[52]=2.5f;
+    if ((s.used & (1<<GO)) && s.mode!=GO) g[35]=sg*.25f;
+  }
   if (s.fixed()) { // もうルールが変わらないなら、変え方の決まりは関係ない。どのルール案でも同じ入力にする
     int left[2] = {0, 0};
     for (int k = 0; k < 6; k++) left[0] += s.res[c][k], left[1] += s.res[o][k];
@@ -151,6 +165,7 @@ inline void features(const State& s, u64* p, float* g) {
     g[6] = 1;
   } else {
     g[59] = r.v[KPASS], g[60] = ord == 4, g[61] = ord == 5, g[62] = ord == 6, g[63] = r.v[FREE2];
+    if (r.i(SPARK) && r.i(RESPONSE) && !r.i(FREE2)) g[63]=-.5f*r.v[RESPONSE];
     if (r.i(CROWN) && s.chessAhead()) {
       g[46] = -.5f - std::abs(r.v[CROWN]) / (r.v[CROWN] < 0 ? 24.f : 12.f);
       if (r.v[CROWN] < 0) g[47] = -1.f;

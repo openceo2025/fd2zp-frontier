@@ -20,6 +20,7 @@ from .train import check_stop, low_priority
 
 STORE = ROOT / "data" / "arena"
 MODELS = ["main/check5", "main/final3", "main/search3-8", "main/search3-5"]
+FEATURES = "cycle-1"
 V13 = dict(NOW, komi=2.5, hold1=0, hold2=0, limit2=35, safe=6, order=1, kingback=0)
 V12 = dict(V13, komi=7.5, hold1=20, limit2=0, safe=4, order=4)
 
@@ -79,6 +80,9 @@ def run(nets, cfg, offset=0):
     count = np.zeros(2, np.uint64)
     lib.ma_count(ptr(count))
     params = [rules(**r) for r in cfg["rules"].values()]
+    if cfg.get("features","legacy")=="legacy":
+        for v in params:
+            v[23]=1 # 以前の試験の継続時だけ。対局規則には影響しない。
     n, seed = cfg["n"], cfg["seed"]
     jobs = [(v, i, m, g % 2) for g in range(n) for m in range(3) for i,v in enumerate(params)]
     # 2つのタスクを同時に開始してもルールごとに毎回同じ乱数列にする
@@ -106,6 +110,8 @@ def run(nets, cfg, offset=0):
         schedule=np.asarray([pairs[i] if first else pairs[i,::-1] for _,i,_,first in jobs],np.int32)
         if not lib.fr_policies(r.h,len(jobs),ptr(schedule)):
             raise ValueError("方針を設定できません")
+        r.prefixes([()] * len(jobs), np.arange(offset,offset+len(jobs))//len(params), [-1]*len(jobs))
+    elif cfg.get("paired_variants"):
         r.prefixes([()] * len(jobs), np.arange(offset,offset+len(jobs))//len(params), [-1]*len(jobs))
     elif offset:
         # 中間保存を挟んでも、対局ごとの乱数の種と席順を変えない。
@@ -189,6 +195,18 @@ def summary(cfg, x):
         print(f" {name} n={len(y)} cut={sum(~done)} first={wr} finals={finals} plies={lengths}",flush=True)
 
 
+def feature_version(folder,legacy=False):
+    """途中再開時に学習器の入力が変わらないようにする。"""
+    old=next(folder.glob("*.npz"),None) or next((folder/"pieces").glob("*.npz"),None)
+    if old:
+        with np.load(old,allow_pickle=False) as item:
+            version=json.loads(str(item["cfg"])).get("features","legacy")
+        if version not in ("legacy",FEATURES) or (legacy and version!="legacy"):
+            raise ValueError("別の入力形式で始めた試験です")
+        return version
+    return "legacy" if legacy else FEATURES
+
+
 def series(o):
     if o.tag=="baseline":
         variants={"v13":V13, "v12":V12, "optional":dict(V13,limit2=0)}
@@ -209,6 +227,7 @@ def series(o):
                     variants[f"{name}@{a}_{b}"]=rule
                     matrix.append([a,b])
     nets={}
+    version=feature_version(STORE/o.tag,getattr(o,"legacy_features",False))
     prepare(o.cpu)
     for q,g in enumerate(o.groups.split(",")):
         names = list(dict.fromkeys(o.nets[int(i)] for i in g.split("-")))
@@ -220,8 +239,12 @@ def series(o):
                       nets=names,checksums=[sha(p) for p in paths],pro=o.pro,judge=o.judge,focus=o.focus)
             if o.strategy:
                 spec["strategy"]=o.strategy
+            if version!="legacy":
+                spec["features"]=version
             if matrix:
                 spec["matrix"]=matrix
+            if getattr(o,"paired_variants",False):
+                spec["paired_variants"]=True
             if o.cpu:
                 spec["cpu"]=o.cpu
             if o.full_reads:
@@ -230,8 +253,12 @@ def series(o):
                 spec["width"]=o.width
             if path.exists():
                 saved=read(path)[0]
+                if saved.get("features","legacy")!=version:
+                    raise RuntimeError(f"入力形式が違います {path}")
                 if saved.get("matrix",[])!=matrix or saved.get("width",16)!=o.width or saved.get("full_reads",False)!=o.full_reads:
                     raise RuntimeError(f"読みの条件が違います {path}")
+                if saved.get("paired_variants",False)!=spec.get("paired_variants",False):
+                    raise RuntimeError(f"開幕乱数の対応が違います {path}")
                 if saved.get("strategy",0)!=o.strategy or saved.get("cpu",0)!=o.cpu or not all(saved[k]==v if k!="rules" else
                            list(saved[k])==list(v) and all(np.array_equal(rules(**saved[k][name]),rules(**rule))
                            for name,rule in v.items()) for k,v in spec.items()):
@@ -287,6 +314,8 @@ def main():
     a.add_argument("--strategy",type=int,choices=range(11),default=0,
                    help="Aだけ方針を指定。1=即 2=初回を見送り 3=31手まで待つ 4=温存 5=隣接K 6=解禁手から即使用 7=期限回避 8〜10=2,3,5手読み")
     a.add_argument("--policies",type=int,nargs="+",choices=range(11),help="先手と後手の方針の総当たり")
+    a.add_argument("--paired-variants",action="store_true",help="同一組・席・開始の各案に同じ乱数の種を使う")
+    a.add_argument("--legacy-features",action="store_true",help="以前の入力で再現試験を行う")
     a.add_argument("--full-reads",action="store_true",help="宣言時・大差判定後も読みを減らさない")
     a.add_argument("--width",type=int,choices=range(2,64),default=16)
     a.add_argument("--no-pro",action="store_true")

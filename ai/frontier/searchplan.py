@@ -23,7 +23,7 @@ def key(rule):
 def eligible(r):
     return (r.get("crown",0)>0 and not r.get("limit2") and not r.get("limit1") and
             r["changes"]==2 and r["right1"]==2 and r["right2"]==3 and r["order"]==1 and
-            not any(r.get(x) for x in ("again","free2","kingback","revkomi","komi_to","cdraw")) and
+            not any(r.get(x) for x in ("again","free2","kingback","revkomi","komi_to","cdraw","response")) and
             not r.get("spark",0)<0 and r["safe"]>1 and r["kingp"]==8 and r["kpass"]==1)
 
 

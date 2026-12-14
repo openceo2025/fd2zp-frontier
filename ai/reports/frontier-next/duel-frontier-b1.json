@@ -1,0 +1,55 @@
+{
+  "edition": {
+    "id": "frontier-b1",
+    "chessMinimum": 13,
+    "bothSafe": false,
+    "natural": false,
+    "firstFrom": 0,
+    "secondFrom": 23,
+    "earlyFlip": 0,
+    "earlyResponse": 0,
+    "reversiPoints": 5,
+    "komi": 2.5
+  },
+  "source": "3c3d32e8ec212bb8e1a746c7cdacb63cf73b51249fd185e59d46fbfc006c6e6c",
+  "wasm": "18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4",
+  "model": "0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972",
+  "position": 7279,
+  "role": "black",
+  "lines": [
+    {
+      "reads": 8,
+      "at": "f2",
+      "move": 33101,
+      "to": null
+    },
+    {
+      "reads": 20,
+      "at": "f2",
+      "move": 33101,
+      "to": 0
+    },
+    {
+      "reads": 64,
+      "at": "f3",
+      "move": 33109,
+      "to": null
+    },
+    {
+      "reads": 256,
+      "at": "b2",
+      "move": 33097,
+      "to": null
+    }
+  ],
+  "asWhite": {
+    "reads": 256,
+    "defense": {
+      "move": 324,
+      "to": null
+    },
+    "answer": [
+      903
+    ]
+  }
+}

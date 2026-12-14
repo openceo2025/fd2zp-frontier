@@ -6,6 +6,18 @@ import { BETA, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engine'
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "黒でAIに挑む": "Challenge as Black",
+  "3手で詰み。黒を持ったB40が見落とした勝ち筋です。": "Mate in three turns. B40 missed this win as Black.",
+  "この局面には、黒から3手で詰ませる順がありました。": "Black had a forced mate in three turns.",
+  "全ての応手を確かめる": "Try every defense",
+  "AIが落とした一局。ここから勝てますか？": "The AI lost. Can you win from here?",
+  "囲碁からリバーシへ。あなたは黒。白は切り札を使い、黒はまだ持っています。": "Go switched to Reversi. You play Black. White used its switch. You still have yours.",
+  "AIを準備しています": "Loading AI…",
+  "黒で指し継ぐ": "Take over as Black",
+  "AIの準備ができません。解説だけでも試せます。": "The AI is unavailable. You can still try the walkthrough.",
+  "解説を開く": "Walkthrough",
+  "β1の練習対局です。白はB40、基本256回探索。成績には残りません。": "β1 practice. White is B40 with a base of 256 simulations. No stats recorded.",
+  "B40に黒を持たせると、β1で基本64回探索ではf3、256回ではb2を選び、どちらも変更を見送りました。20回ではf2から変更。読みを増やすほど良くなるとは限らない一例です。": "As Black in β1, B40 played f3 at 64 simulations and b2 at 256, holding the switch both times. At 20 it played f2 and switched. A larger search can still miss a win.",
   "本譜": "Played",
   "変更": "Switch",
   "温存": "Hold",

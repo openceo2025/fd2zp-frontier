@@ -43,7 +43,7 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
   return {
     load(rule: TrialSettings, start: number, moves: [number, number | null][]) {
       const ok = api.openGame(start, rule.chessMinimum, +rule.bothSafe, +rule.natural,
-        rule.firstFrom, rule.secondFrom, rule.earlyFlip, rule.reversiPoints, rule.komi);
+        rule.firstFrom, rule.secondFrom, rule.earlyFlip, rule.reversiPoints, rule.komi, rule.earlyResponse ?? 0);
       if (!ok) throw Error('Invalid trial');
       for (const [move, to] of moves) {
         if (api.put(move, to ?? -1) !== 0) throw Error('Position mismatch');

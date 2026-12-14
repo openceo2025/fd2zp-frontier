@@ -44,7 +44,9 @@ enum {
   CROWN,     // 0=従来。1〜63=継承あり、各色の最低駒数。負=今の王で入れない時だけ、総数が絶対値以上なら継承
   SPARK,     // 0=従来。捕獲、リバーシでは絶対値以上の反転で、その手だけ解禁を早める。負なら2回目だけ
   HEIRS,     // 正のCROWNの最低数を、本来の王で入れるときは問わない
-  NRULE = 24 // 予備を含む（ネットの入力の形を変えずに足せる）
+  RESPONSE,  // 早期解禁。0=取った手、1=相手に取られた直後の自分の手、2=両方
+  LEGACY_INPUT, // 対局規則外。旧実験を再開するときのニューラルネットの入力形式
+  NRULE = 24
 };
 
 struct Rules {
@@ -206,7 +208,7 @@ struct State {
   u8 first, turn, stage, phase, mode, used, order[3];
   u8 res[2][6], kingPlaced;
   u8 native, castle, ep, passes, last, by; // by: 最後にルールを変えた側
-  u8 reason, taken; // 直前の手で取った駒・裏返した石の数
+  u8 reason, taken, priorTaken; // 直前の手と、その1手前の取り数。同じルール内に限る
   int8_t winner; // -1=未決着 0=白 1=黒 2=引き分け
   u64 hist[HMAX];
 
@@ -723,11 +725,14 @@ struct State {
     if (!k || (k < 0 && phase == 1)) return 0;
     return mode == REV ? std::abs(k) : 1;
   }
+  bool captureWindow() const {
+    const int k=captureThreshold(), r=ru->i(RESPONSE);
+    return k && ((r!=1 && taken>=k) || (r!=0 && priorTaken>=k));
+  }
   int options(int c) const {
     if (!mayChange(c, phase)) return 0;
     if (phasePly < ru->i(phase == 1 ? HOLD1 : HOLD2)) {
-      int k=captureThreshold();
-      if (!k || taken<k) return 0;
+      if (!captureWindow()) return 0;
     }
     if (phase == 2 && ru->i(LIMIT2)<0 && phasePly > -ru->i(LIMIT2)) return 0;
     int o = 0;
@@ -750,7 +755,7 @@ struct State {
     order[phase - 1] = (u8)m;
     used |= (u8)(1 << m);
     phasePly = 0;
-    native = castle = passes = taken = 0;
+    native = castle = passes = taken = priorTaken = 0;
     half = 0;
     ep = 64;
     if (m == GO) { // 同じ盤面から、呼吸点のない石をいっせいに取り除く
@@ -795,6 +800,7 @@ struct State {
     const u64 before=occ[turn^1];
     if (mode == CHESS) doChess(m, full);
     else doPlace(m);
+    priorTaken=taken;
     taken=(u8)popc(before & ~occ[turn^1]);
     ply++;
     phasePly++;

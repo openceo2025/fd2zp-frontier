@@ -58,7 +58,9 @@ def screen(environment):
         configs=[]
         for tag,(cards,access) in environment.items():
             card=cards[key]
-            configs.append(card["rule"])
+            # 過去のカードでは後から追加した任意の条件を省略している。
+            # 既存のコミ等の欠測まで0とみなさない。
+            configs.append({"spark":0,"heirs":0,"response":0,**card["rule"]})
             item=access.get(key)
             if item and card["rule"].get("changes",2)>0 and item["overall"][0]["n"]!=card["n"]-card["balance"]["cut"]:
                 raise ValueError(f"{tag} の access を更新してください")

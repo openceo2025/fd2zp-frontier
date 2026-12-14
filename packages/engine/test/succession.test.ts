@@ -116,7 +116,7 @@ describe('β 王の継承', () => {
     expect(succession(none.board,'W',25,true,'B',true)).toBeNull();
   });
   it('駒取り・反転による早期解禁は該当の手だけ。自動的な繰越しはない', () => {
-    const settings = { ...BETA, firstFrom: 15, secondFrom: 17, earlyFlip: 2 };
+    const settings = { ...BETA, firstFrom: 15, secondFrom: 17, earlyFlip: 2, earlyResponse:0 as const };
     const start = newGame('chess',BETA_ID);
     const first = playTurn(start,{type:'move',from:parseSquare('e2'),to:parseSquare('e4')});
     const second = playTurn(first,{type:'move',from:parseSquare('d7'),to:parseSquare('d5')});
@@ -129,6 +129,19 @@ describe('β 王の継承', () => {
     const r = put(newGame('reversi',BETA_ID),'Pd3');
     expect(opensIn({ ...r,stage:'change' },settings)).toBe(14);
     expect(opensIn({ ...r,stage:'change' },{ ...settings, earlyFlip:1 })).toBe(0);
+    // 返し手で使える試験条件。予告と指した後の判定の両方を調べる。
+    const answer = { ...settings, earlyResponse:1 as const };
+    expect(opensIn(decision,answer)).toBe(12);
+    const reply = playTurn(second,{type:'move',from:parseSquare('e4'),to:parseSquare('d5')});
+    expect(opensIn(reply,answer)).toBe(0);
+    const after = applyMove(reply,{type:'move',from:parseSquare('g8'),to:parseSquare('f6')});
+    expect(opensIn({ ...after,stage:'change' },answer)).toBe(0);
+    expect(opensIn({ ...after,stage:'move' },answer)).toBe(11);
+    expect(opensIn({ ...after,stage:'change' },settings)).toBe(11);
+    const both = { ...settings,earlyResponse:2 as const };
+    expect(opensIn(decision,both)).toBe(0);
+    expect(opensIn({ ...after,stage:'change' },both)).toBe(0);
+    expect(opensIn({...reply,mode:'go'},both)).toBe(12);
   });
   it('2回目が使える最初の手で見送れて、35手経っても温存できる', () => {
     const rows = ['....k...', 'pppppppp', 'pppppppp', '........', '........', 'PPPPPPPP', 'PPPPPPPP', '....K...'];

@@ -13,7 +13,8 @@ static bool ready=false;
 EXPORT(weights) void* weights() { return &model; }
 EXPORT(size) int size() { return sizeof(model)/sizeof(float); }
 EXPORT(prepare) void prepare() { mobile::prepare(); ready=true; }
-EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first,int second,int flips,int spots,float komi) {
+EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first,int second,int flips,int spots,float komi,int response) {
+  if (unsigned(response)>2 || (response && !flips)) return 0;
   if (!ready || unsigned(start)>2 || least<1 || least>32 || unsigned(first)>64 || unsigned(second)>64 ||
       unsigned(flips)>32 || spots<1 || spots>60 || !std::isfinite(komi) || std::abs(komi)>64) return 0;
   trial=Rules();
@@ -21,6 +22,7 @@ EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first
   trial.v[RIGHT1]=2; trial.v[RIGHT2]=3; trial.v[SAFE]=spots+1;
   trial.v[ORDER]=1; trial.v[KPASS]=1; trial.v[CROWN]=least;
   trial.v[SPARK]=flips; trial.v[NOCHECK]=!!safe; trial.v[HEIRS]=!!natural;
+  trial.v[RESPONSE]=response;
   state.init(&trial,start);
   return 1;
 }

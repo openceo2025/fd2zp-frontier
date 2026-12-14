@@ -180,19 +180,22 @@ export const komiFor = (s: Pick<GameState, 'edition'>) => (s.edition === BETA_ID
 /** 最後の変更からの着手数。宣言自体では進まない。 */
 export const phasePly = (s: GameState) => s.log.length - 1 - s.log.findLastIndex((e) => e.change);
 
-/** 手数の制限だけを見る。早期解禁は今の着手に限る。相手が取った駒の数は持ち越さない。 */
+/** 手数の制限だけを見る。早期解禁はその手または同じルールの返し手に限る。 */
 export function opensIn(s: GameState, settings: Readonly<TrialSettings> = BETA): number {
   if (s.edition !== BETA_ID || s.result || s.modes.length > 2) return 0;
-  const last = s.log.at(-1);
-  if (s.stage === 'change' && last && settings.earlyFlip > 0 &&
-      (s.mode === 'reversi' ? last.flipped.length >= settings.earlyFlip : last.captured.length > 0)) return 0;
+  if (settings.earlyFlip > 0) {
+    const took = (e?: LogEntry) => e && !e.change && e.mode === s.mode &&
+      (s.mode === 'reversi' ? e.flipped.length >= settings.earlyFlip : e.captured.length > 0);
+    if (settings.earlyResponse !== 1 && s.stage === 'change' && took(s.log.at(-1))) return 0;
+    if (settings.earlyResponse && took(s.log.at(s.stage === 'change' ? -2 : -1))) return 0;
+  }
   const from = s.modes.length === 1 ? settings.firstFrom : settings.secondFrom;
   return Math.max(0, from - phasePly(s));
 }
 
 /** 0 なら早期解禁なし。正なら必要な反転数または取り数。 */
 export function earlyCount(s: GameState): number {
-  return BETA.earlyFlip && opensIn(s)>1 ? (s.mode === 'reversi' ? BETA.earlyFlip : 1) : 0;
+  return BETA.earlyResponse!==1 && BETA.earlyFlip && opensIn(s)>1 ? (s.mode === 'reversi' ? BETA.earlyFlip : 1) : 0;
 }
 
 /** 手番の人が、この手といっしょにルールを変えなければならないか。変えられない形なら、そのまま続ける（第8.1節） */

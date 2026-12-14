@@ -69,7 +69,7 @@ async function asset(url: string, checksum: string) {
 }
 async function create() {
   const [binary,model] = await Promise.all([
-    asset(engineUrl,'baa4e534895b1956b5f519851f8da742bb125fbfd00ec881a6351d75dad2adf6'),
+    asset(engineUrl,'18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4'),
     asset(modelUrl,'0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972'),
   ]);
   const worker = new Worker(new URL('./portable-worker.ts',import.meta.url),{ type:'module' });

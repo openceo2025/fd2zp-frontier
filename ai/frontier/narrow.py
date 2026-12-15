@@ -18,7 +18,7 @@ from .core import KEEP,TO,PASS,ROOT,NPL,NGL,State,lib,ptr,rules
 from .cpuarena import CpuRunner
 from .double import actions
 from .evidence import store,files
-from .force import proof_library
+from .force import proof_library,HEADER
 from .measure import C
 from .net import fast,load
 from .pressure import WEIGHTS,evaluate,facts
@@ -31,7 +31,7 @@ RANKER=ROOT/"models/lab/seed-b/s040.pt"
 
 def source():
     return hashlib.sha256(b"".join(path.read_bytes() for path in [
-        ROOT/"proof/threat.cpp",ROOT/"proof/after.cpp",ROOT/"engine/rules.hpp"])).hexdigest()
+        ROOT/"proof/threat.cpp",ROOT/"proof/after.cpp",HEADER])).hexdigest()
 
 
 @lru_cache(maxsize=1)

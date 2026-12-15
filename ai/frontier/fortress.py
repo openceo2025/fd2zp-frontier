@@ -8,13 +8,13 @@ import numpy as np
 from .core import State,GO,KEEP,REV,ROOT,TO,PASS,rules,ptr
 from .design import deuce
 from .evidence import store
-from .force import proof_library
+from .force import proof_library,HEADER
 from .rights import prove
 from .repertoire import text
 from .train import check_stop,low_priority
 
 SOURCE=hashlib.sha256(b"".join(p.read_bytes() for p in
-              (ROOT/"proof/fortress.cpp",ROOT/"engine/rules.hpp"))).hexdigest()
+              (ROOT/"proof/fortress.cpp",HEADER))).hexdigest()
 
 
 @lru_cache(maxsize=1)

@@ -14,7 +14,7 @@ import numpy as np
 from .arena import read,save,sha,STORE
 from .core import ROOT,ptr,rules
 from .evidence import store
-from .force import DIR,K,proof_library,fingerprint as check_source
+from .force import DIR,K,HEADER,proof_library,fingerprint as check_source
 from .train import check_stop,low_priority
 
 DEST=ROOT/"data"/"trump"
@@ -24,7 +24,7 @@ F={k:i for i,k in enumerate(FIELDS)}
 
 def fingerprint():
     return hashlib.sha256(b"".join(p.read_bytes() for p in (
-        ROOT/"proof/joker.cpp",ROOT/"engine/rules.hpp"))).hexdigest()
+        ROOT/"proof/joker.cpp",HEADER))).hexdigest()
 
 
 @lru_cache(maxsize=1)

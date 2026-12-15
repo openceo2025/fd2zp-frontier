@@ -12,7 +12,7 @@ import numpy as np
 from .arena import read, STORE, V13, sha, save
 from .core import GO, ROOT, KEEP, PASS, TO, rules, ptr
 from .evidence import store
-from .force import proof_library
+from .force import proof_library,HEADER
 from .train import check_stop, low_priority
 
 KEYS="ply side sites offer wins example width actual chosen threshold prev alts avoid preempt ends empty".split()
@@ -20,7 +20,7 @@ C={k:i for i,k in enumerate(KEYS)}
 DIR=ROOT/"data"/"shore"
 TRIAL=rules(**dict(V13,safe=5,crown=3,limit2=0,hold2=3))
 SRC=hashlib.sha256(b"".join(p.read_bytes() for p in
-                     [ROOT/"engine"/"rules.hpp",ROOT/"proof"/"shore.cpp"])).hexdigest()
+                     [HEADER,ROOT/"proof"/"shore.cpp"])).hexdigest()
 
 
 @lru_cache(maxsize=1)

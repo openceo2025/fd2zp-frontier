@@ -11,7 +11,7 @@ import numpy as np
 from .arena import STORE,read
 from .core import ROOT,ptr,rules
 from .evidence import files,store
-from .force import proof_library
+from .force import proof_library,HEADER
 from .train import check_stop,low_priority
 
 FIELDS="index side step empty move option now actions pure floor answers win draw mate safe least used stayed".split()
@@ -20,8 +20,8 @@ C={k:i for i,k in enumerate(FIELDS)}
 
 
 def fingerprint():
-    return hashlib.sha256(b''.join((ROOT/p).read_bytes() for p in (
-        "proof/force.cpp","engine/rules.hpp","proof/reserve.cpp"))).hexdigest()
+    return hashlib.sha256(b''.join(p.read_bytes() for p in (
+        ROOT/"proof/force.cpp",HEADER,ROOT/"proof/reserve.cpp"))).hexdigest()
 
 
 @lru_cache(maxsize=1)

@@ -38,9 +38,14 @@ def proof_library(name,digest):
     # 独立の検算用DLL。対局中の探索本体や再開時のハッシュは変更しない。
     src=ROOT/("proof/"+name+".cpp")
     if WINDOW:
-        if name not in ("reader","force","mate"):
+        if name not in ("reader","force","mate","capture","continuation","fortress","intro","joker",
+                        "race","shore","reserve","rights","after","threat"):
             raise ValueError("この集計は切り返し版に未対応です "+name)
         data=src.read_bytes()
+        extra={"reserve":"force.cpp","threat":"after.cpp"}.get(name)
+        if extra:
+            # 別の検算ファイルを経由しているときも同じ規則で構築。
+            data=data.replace(f'#include "{extra}"'.encode(),(ROOT/"proof"/extra).read_bytes())
         if data.count(b'../engine/rules.hpp')!=1:
             raise ValueError("切り返し版の参照先")
         out=HEADER.parent/(name+"-"+digest[:12]+".dll")

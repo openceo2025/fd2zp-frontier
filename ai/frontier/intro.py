@@ -15,7 +15,7 @@ import numpy as np
 from .arena import read,STORE
 from .core import ROOT,TO,rules,ptr
 from .evidence import store
-from .force import proof_library
+from .force import proof_library,HEADER
 from .train import check_stop,low_priority
 
 COLS="moves mate disc force played replies save_mate save_disc save actual example shield take_chess take_disc win_first avoid_first".split()
@@ -23,7 +23,7 @@ MATE,DISC,WIN=1,2,4
 
 
 def fingerprint():
-    return hashlib.sha256(b"".join((ROOT/p).read_bytes() for p in ("proof/intro.cpp","engine/rules.hpp"))).hexdigest()
+    return hashlib.sha256((ROOT/"proof/intro.cpp").read_bytes()+HEADER.read_bytes()).hexdigest()
 
 
 @lru_cache(maxsize=1)
@@ -38,6 +38,8 @@ def library():
 
 
 def scan(rule,prefix,first=-1,second=-1,proof=False):
+    if 'counter' in rule or 'even_from' in rule:
+        raise ValueError("3手目の固定解禁だけを検査します")
     ru=rules(**rule)
     line=np.ascontiguousarray(prefix,dtype=np.uint16)
     result=np.zeros(len(COLS),np.int32)

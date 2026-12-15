@@ -12,7 +12,7 @@ import numpy as np
 from .arena import read,save,sha,STORE
 from .core import ROOT,rules,ptr
 from .evidence import files,store
-from .force import proof_library
+from .force import proof_library,HEADER
 from .train import low_priority,check_stop
 
 DIR=ROOT/"data"/"capture"
@@ -23,7 +23,7 @@ K={k:i for i,k in enumerate(FIELDS+["game"])}
 
 def fingerprint():
     return hashlib.sha256(b"".join(p.read_bytes() for p in (
-        ROOT/"proof/capture.cpp",ROOT/"engine/rules.hpp"))).hexdigest()
+        ROOT/"proof/capture.cpp",HEADER))).hexdigest()
 
 
 @lru_cache(maxsize=1)

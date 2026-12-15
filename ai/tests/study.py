@@ -1805,5 +1805,92 @@ class PieceCount(unittest.TestCase):
                          [4,2,2,2,1])
 
 
+class Confrontation(unittest.TestCase):
+    def test_parity(self):
+        from frontier.parity import assess
+        x=np.zeros((20,2,8,29))
+        x[1::2,:,:,3]=1
+        x[::2,:,:,3]=-1
+        x[:,:,:,7]=2
+        x[:,:,:,9]=np.arange(2,22)[:,None,None]
+        a=assess(x)
+        self.assertEqual(a['difference']['value'],1)
+        self.assertEqual(a['interior']['value'],1)
+        self.assertEqual(a['on_threshold'],[16]*20)
+        x[0,0,0,4]=9
+        with self.assertRaises(ValueError):assess(x)
+
+    def test_whose_turn(self):
+        from frontier.trial import TABLE, split_table, result
+        rows=np.zeros((24,26))
+        rows[:,1]=np.repeat(range(3),8)
+        rows[:,2]=np.tile([0,1],12)
+        rows[:,4]=1
+        rows[:,5]=rows[:,1]
+        d={k:rows.copy() for k in TABLE}
+        d['0-1'][:,3]=rows[:,2]*2-1
+        t=split_table(d,0)
+        self.assertTrue(np.all(t[0][1]==1))
+        self.assertTrue(np.all(t[1][0]==0))
+        self.assertEqual(t[0][0].shape,(8,2))
+        z=result(d)
+        self.assertEqual(z['charts'][0]['n'][1],[4,8,4,4])
+        self.assertEqual(z['charts'][0]['restricted'],.5)
+        self.assertEqual(z['span'],0)
+        self.assertTrue(z['primary']['check']['extreme']['passed'])
+        d['2-3'][0,2]=1
+        with self.assertRaises(ValueError):
+            split_table(d,0)
+
+    def test_held_out(self):
+        from frontier.trial import table
+        eye=np.eye(2)
+        s=lambda v:np.full((4,2),v)
+        z=[[s(eye[i,j]) for j in range(2)] for i in range(2)]
+        x=table(z)
+        self.assertAlmostEqual(x['restricted'],.5)
+        self.assertTrue(np.allclose(x['holdout']['row'],[.5,.5]))
+        self.assertTrue(np.allclose(x['holdout']['raw'],[.5,.5]))
+        z[1][1][2:]=[0,1]  # 検査分だけ打切り
+        y=table(z)
+        self.assertTrue(np.allclose(y['holdout']['row'],[.5,.5]))
+        self.assertEqual(y['holdout']['raw'],[0,.5])
+        self.assertLess(y['cut_bounds'][0],y['cut_bounds'][1])
+
+    def test_draw_and_cut(self):
+        from frontier.bridge import cell,choose
+        rows=np.zeros((24,6))
+        rows[:,1]=np.repeat(range(3),8)
+        rows[:,2]=np.tile([0,1],12)
+        rows[:,4]=1
+        rows[:,5]=rows[:,1]
+        rows[0,4]=9
+        a,b=cell(rows)
+        self.assertEqual(list(a[0]),[.4375,.5625,.875,0,0])
+        self.assertEqual(list(a[1]),[.5,.5,0,1,0])
+        self.assertAlmostEqual(b[0,0],.00390625)
+        r=dict(max_risk=.02,pooled={'worst':.01},point=False,floor=.1,never=.02)
+        d={'x':r,'y':dict(r,max_risk=.03,floor=.2),'z':dict(r,max_risk=.031,floor=.8)}
+        self.assertEqual(choose(d)['name'],'y')
+        d['x']=dict(r,point=True)
+        self.assertEqual(choose(d)['name'],'x')
+        self.assertTrue(choose(d)['point'])
+
+    def test_three_competitions(self):
+        from frontier.bridge import nominate
+        from frontier.core import EVEN
+        from frontier.design import even,windows,crossing
+        if not EVEN:return
+        r=dict(max_risk=.01,pooled={'worst':.02},point=False,floor=.1,never=.02)
+        source={tag:(opts,{k:r for k in opts},None) for tag,opts in
+                [('shortlist',crossing()),('windows',windows()),('even',even())]}
+        opts,entry=nominate(source)
+        self.assertEqual(len(opts),8)
+        self.assertIn('even3',entry)
+        self.assertEqual(sum(v['why']=='joker' for v in entry.values()),1)
+        self.assertEqual(sum('counter' in v for v in opts.values()),1)
+        self.assertEqual(sum('even_from' in v for v in opts.values()),2)
+
+
 if __name__=="__main__":
     unittest.main()

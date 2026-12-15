@@ -11,7 +11,7 @@ import numpy as np
 from .arena import STORE,read,sha,save
 from .core import ROOT,TO,rules,ptr
 from .evidence import store
-from .force import proof_library
+from .force import proof_library,HEADER
 from .measure import C
 from .train import check_stop,low_priority
 
@@ -19,7 +19,7 @@ DIR=ROOT/"data"/"race"
 FIELDS="u end replies ends enough offers example shut answer prevent site".split()
 F={k:j for j,k in enumerate(FIELDS)}
 SRC=hashlib.sha256(b"".join(p.read_bytes() for p in
-      [ROOT/"engine/rules.hpp",ROOT/"proof"/"race.cpp"])).hexdigest()
+      [HEADER,ROOT/"proof"/"race.cpp"])).hexdigest()
 
 
 @lru_cache(maxsize=1)

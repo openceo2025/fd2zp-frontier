@@ -13,13 +13,13 @@ from .arena import save
 from .core import ROOT,ptr
 from .door import sources, variants, early_access, DIR
 from .evidence import store
-from .force import proof_library
+from .force import proof_library,HEADER
 from .train import low_priority,check_stop
 
 
 def source():
     return hashlib.sha256(b"".join(p.read_bytes() for p in
-                          [ROOT/"proof"/"rights.cpp",ROOT/"engine"/"rules.hpp"])).hexdigest()
+                          [ROOT/"proof"/"rights.cpp",HEADER])).hexdigest()
 
 
 @lru_cache(maxsize=1)

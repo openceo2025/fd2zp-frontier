@@ -11,14 +11,14 @@ import numpy as np
 
 from .core import ROOT, TO, ptr
 from .evidence import store
-from .force import proof_library
+from .force import proof_library,HEADER
 from .reader import DATA, fingerprint, params, selected, tactical_sets
 from .train import check_stop,low_priority
 
 
 def source():
     return hashlib.sha256(b"".join(p.read_bytes() for p in (
-        ROOT/"proof/after.cpp",ROOT/"engine/rules.hpp"))).hexdigest()
+        ROOT/"proof/after.cpp",HEADER))).hexdigest()
 
 
 @lru_cache(maxsize=1)

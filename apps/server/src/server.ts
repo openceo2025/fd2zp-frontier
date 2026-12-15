@@ -71,7 +71,7 @@ interface Seat {
   conn: Conn | null;
   /** 接続が切れたまま、この時刻になると負け */
   awayUntil: number;
-  again: boolean;
+  again: boolean | 'reverse';
   /** 引き分けを申し込んでいるか */
   draw: boolean;
   /** 最後に引き分けを申し込んだときの手数 */
@@ -188,9 +188,12 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
 
   function peerOf(t: Table, color: Color): Peer {
     const rival = t.seats[opposite(color)];
+    const own = t.seats[color]?.again;
     return {
       away: rival?.conn ? null : Math.max(0, (rival?.awayUntil ?? 0) - now()),
-      again: rival?.again ?? false,
+      again: rival?.again === true,
+      ...(rival?.again === 'reverse' && { reverse: true }),
+      ...(t.studyAt && own && { requested: own === true ? 'choose' as const : 'reverse' as const }),
       draw: rival?.draw ?? false,
       offered: t.seats[color]?.draw ?? false,
     };
@@ -202,7 +205,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     const players = { W: t.seats.W?.profile ?? null, B: t.seats.B?.profile ?? null };
     const choose = t.chooseBy === null ? null : Math.max(0, t.chooseBy - now());
     const clocks = t.room.clocksAt(now());
-    return { code: t.code, edition: t.room.state.edition, start, tc, turns, running, choose, ended, players, rated: t.rated, clocks, peer: peerOf(t, color) };
+    return { code: t.code, edition: t.room.state.edition, start, tc, turns, running, choose, ended, players,
+      rated: t.rated, clocks, peer: peerOf(t, color), ...(t.studyAt && { studyAt: t.studyAt }) };
   }
 
   function newTable(room: Room, rated: boolean, seek: boolean, code = ''): Table {
@@ -617,18 +621,35 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
         me.saidAt = now();
         return broadcast(t, { t: 'said', color, phrase: m.phrase });
       }
+      case 'betaAgain':
       case 'again': {
         if (!t.room.over || !rival?.player) return;
-        me.again = true;
-        if (!rival.again) return tellPeer(t, opposite(color));
-        t.room = new Room('chess', t.room.tc, [], undefined, t.room.state.edition);
+        if (m.t === 'betaAgain' && (!t.room.state.edition || t.rated || m.at !== t.studyAt)) return;
+        const style = m.t === 'again' ? 'choose' : m.style;
+        me.again = style === 'reverse' ? 'reverse' : style === 'choose';
+        if (!me.again || me.again !== rival.again) {
+          if (t.studyAt) tellPeer(t, color);
+          return tellPeer(t, opposite(color));
+        }
+        const previous = t.room;
+        const reverse = style === 'reverse';
+        if (reverse && (!rival.conn || !t.studyAt)) return;
+        t.room = reverse
+          ? new Room(previous.start, previous.tc, [], undefined, previous.state.edition,
+            { movesMs: [], elapsedMs: 0, autoStart: false, reverseOf: t.studyAt })
+          : new Room('chess', previous.tc, [], undefined, previous.state.edition);
         delete t.studyAt;
         t.abandoned = null;
         for (const w of t.watchers) w.watching = null;
         t.watchers.clear();
-        const seat = toss();
+        // 再戦を受けた人の元の席に相手を座らせる。囲碁・リバーシでは黒が先手。
+        const seat = reverse ? color : toss();
         sit(t, seat, rival.player);
         sit(t, opposite(seat), c.player);
+        if (reverse) {
+          t.room.begin(now());
+          return announce(t);
+        }
         return begin(t);
       }
     }

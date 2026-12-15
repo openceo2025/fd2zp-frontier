@@ -179,7 +179,9 @@ def main():
     p.add_argument("--edition",help="指定しなければ現在の試験版")
     o=p.parse_args()
     v=edition(o.edition)
-    data=evaluate(v,records(o.database,v))
+    rows=list(records(o.database,v))
+    data=evaluate(v,[r for r in rows if r[3].get("reverseOf") is None])
+    data["reversed"]=evaluate(v,[r for r in rows if r[3].get("reverseOf") is not None])
     print(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False))
 
 

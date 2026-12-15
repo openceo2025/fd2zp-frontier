@@ -156,6 +156,48 @@ test('試験版への招待は版の一致を必要とし、再戦にも同じ�
   expect((await b.next('match')).snap.edition).toBe(edition);
 });
 
+test('双方が同じ試験対局で同意したときだけ先後交替。申込みの競合・撤回・前局への古い要求', async () => {
+  const [a,b] = [await client('a',false), await client('b',false)];
+  const edition=BETA_ID;
+  a.send({ t:'create',time:1,edition });
+  const { code }=(await a.next('match')).snap;
+  b.send({ t:'join',code,edition });
+  const first=await choose(a,b,'go');
+  expect(first.color).toBe('B');
+  async function passTwice(x:Client,y:Client) {
+    for (const [n,p] of [x,y].entries()) {
+      p.send({t:'turn',n,move:{type:'pass'}});
+      await Promise.all([x.next('turn'),y.next('turn')]);
+    }
+    const {studyAt}=await x.next('end');
+    expect((await y.next('end')).studyAt).toBe(studyAt);
+    return studyAt!;
+  }
+  const at=await passTwice(a,b);
+  const req={t:'betaAgain',at,style:'reverse'} as const;
+  a.send(req);
+  expect((await b.next('peer')).reverse).toBe(true);
+  expect((await a.next('peer')).requested).toBe('reverse');
+  b.send({...req,style:'choose'});
+  expect(await a.next('peer')).toMatchObject({again:true,requested:'reverse'});
+  expect(await b.next('peer')).toMatchObject({reverse:true,requested:'choose'});
+  b.send({...req,style:'cancel'});
+  expect((await a.next('peer')).again).toBe(false);
+  expect((await b.next('peer')).requested).toBeUndefined();
+  b.send(req);
+  const [ma,mb]=await Promise.all([a.next('match'),b.next('match')]);
+  expect(ma).toMatchObject({color:'W',snap:{code,edition,start:'go',rated:false,tc:first.snap.tc,turns:[],running:true,choose:null}});
+  expect(mb.color).toBe('B');
+  expect(ma.snap).not.toHaveProperty('studyAt');
+  const second=await passTwice(b,a);
+  expect(second).not.toBe(at);
+  a.send(req);
+  a.send({...req,at:second,style:'choose'});
+  expect(await b.next('peer')).toMatchObject({again:true});
+  b.send({...req,at:second,style:'choose'});
+  expect((await a.next('match')).snap).toMatchObject({choose:expect.any(Number),running:false,edition});
+});
+
 test('同じ持ち時間を選んだ人どうしが組まれ、先手の選んだルールで始まる', async () => {
   const [a, b, c] = [await client('a'), await client('b'), await client('c')];
   a.send({ t: 'seek', time: 1 });
@@ -325,6 +367,24 @@ test('再起動をまたいでも試験版の手順と計時が一致し、終�
     expect((await b2.next('betaSaved')).ok).toBe(true);
     const summary = betaSummary(db)[BETA_ID];
     expect(summary).toMatchObject({ all: { n: 1 }, chosen: { n: 1 }, experience: { seats: 2, withReply: 1 } });
+    const req = { t:'betaAgain', at, style:'reverse' } as const;
+    a2.send(req);
+    b2.send(req);
+    const returned = await a2.next('match');
+    expect(returned).toMatchObject({color:'B',snap:{rated:false,start:'chess',running:true,choose:null}});
+    await b2.next('match');
+    await play(b2,a2,'e2e4 e7e5');
+    server.close();
+    await start({ db });
+    const [a3,b3]=[await client('a'),await client('b')];
+    expect(b3.welcome.game?.color).toBe('W');
+    b3.send({t:'resign'});
+    await a3.next('end');
+    const merged=betaSummary(db)[BETA_ID];
+    expect(merged).toMatchObject({ all:{n:2}, chosen:{n:1}, reversed:{n:1}, automatic:{n:0},
+      reversePairs:{returns:1, complete:1, gapPoints:null}, experience:{seats:4,withReply:1} });
+    expect(merged!.reversePairs.byStart[0]).toMatchObject({mode:'chess',sets:1,secondWonBoth:1,first:{mean:0}});
+    expect(JSON.stringify(merged)).not.toContain(String(at));
   } finally {
     server.close();
     for (const end of ['', '-wal', '-shm']) rmSync(db + end, { force: true });

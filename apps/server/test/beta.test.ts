@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { BETA_ID, parseSquare } from '@three-rules/engine';
 import { parseClientMessage, type BetaReply } from '@three-rules/protocol';
-import { betaSummary, matchedStarts, together } from '../src/beta-summary';
+import { betaSummary, matchedStarts, reversePairs, together } from '../src/beta-summary';
 import { Room } from '../src/room';
 import { Store } from '../src/store';
 
@@ -20,6 +20,10 @@ test('試験版の通信は未知の版、不正な手数、評点、全項目�
   const message = { t: 'betaReply', at: 30, reply };
   const parse = (data: unknown) => parseClientMessage(JSON.stringify(data));
   expect(parse(message)).toEqual(message);
+  const swap = { t:'betaAgain', at:30, style:'reverse' };
+  expect(parse(swap)).toEqual(swap);
+  expect(parse({ ...swap, style:'bad' })).toBeNull();
+  expect(parse({ ...swap, at:-1 })).toBeNull();
   expect(parse({ t: 'seek', time: 0, edition: 'bad' })).toBeNull();
   expect(parse({ t: 'seek', time: 0, edition: BETA_ID })?.t).toBe('seek');
   const bad = [{ settled: -1 }, { settled: 1.2 }, { behind: 'no' }, { enjoyed: 0 }, { options: 6 },
@@ -71,6 +75,39 @@ test('常連の反復を抑え、同じ相手に別の開始を選んだ場合�
   expect(b.eligibleGames).toBe(5);
   expect(b.gapPoints).toBe(100);
   expect(b.pairs[0]!.differencePoints.mean).toBe(-100);
+});
+
+test('先後交替の2局を対にする。連続再戦、欠けた対局、時間切れ、席違いを混ぜない', () => {
+  function row(mode:'chess'|'go'|'reversi', at:number, one:number, won:boolean, reverseOf?:number) {
+    const first = mode==='chess' ? 'W' : 'B', second = first==='B' ? 'W' : 'B';
+    const room = new Room(mode,tc,[],undefined,BETA_ID);
+    room.begin(0);
+    room.resign(won ? second : first,2000);
+    return { at, game:{ edition:BETA_ID, modes:room.state.modes, result:room.state.result!, turns:room.turns },
+      time:{ ...room.timing(2000)!, tc, seek:true, abandoned:false, reverseOf }, replies:{},
+      seats:{ [first]:one, [second]:3-one } };
+  }
+  const games = [row('go',1,1,true),row('go',2,2,false,1),row('go',3,1,false,2),
+    row('chess',4,1,false),row('chess',5,2,false,4),row('reversi',6,2,true),row('reversi',7,1,true,6)];
+  const { complete, byStart, rates, allStarts, gapPoints, omitted } = reversePairs(games);
+  expect(complete).toBe(3);
+  expect(rates).toEqual([0,.5,1]);
+  expect(allStarts).toBe(1);
+  expect(gapPoints).toBe(100);
+  expect(byStart[1]!.equalPair).toMatchObject({ n:1,mean:.5 });
+  expect(byStart[1]).toMatchObject({ samePersonWonBoth:1,withDraw:0,firstWonBoth:0,secondWonBoth:0 });
+  expect(omitted.continuation).toBe(1);
+  expect(matchedStarts(games).eligibleGames).toBe(3);
+  const b=row('go',9,2,true,8);
+  const a=row('go',8,1,true);
+  expect(reversePairs([b])).toMatchObject({ complete:0, gapPoints:null, omitted:{ invalid:1 } });
+  expect(reversePairs([a,row('go',9,1,true,8)]).complete).toBe(0);
+  expect(reversePairs([a,row('chess',9,2,true,8)]).complete).toBe(0);
+  expect(reversePairs([a,b,b]).complete).toBe(1);
+  b.time.abandoned=true;
+  expect(reversePairs([a,b]).omitted.timeoutOrDisconnect).toBe(1);
+  a.time.autoStart=true;
+  expect(reversePairs([a,b]).omitted.automatic).toBe(1);
 });
 
 test('集計は試験版だけ。対戦者の名前と生の回答は公開せず、削除も反映', () => {

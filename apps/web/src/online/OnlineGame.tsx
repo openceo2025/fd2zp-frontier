@@ -7,6 +7,7 @@ import { tierLabel } from '../components/Emblem';
 import { GameScreen } from '../game/GameScreen';
 import { Opening } from '../game/Opening';
 import { nameOf, t } from '../i18n';
+import { MODE_LABEL } from '../labels';
 import { ReviewButton } from './ReviewButton';
 import type { GameServer, Match } from './useServer';
 
@@ -66,6 +67,36 @@ export function OnlineOpening({ server, match }: { server: GameServer; match: Ma
       notice={!server.ready ? t(OFFLINE) : peer.away !== null ? t('相手の接続が切れました') : null}
       onChoose={server.choose}
     />
+  );
+}
+
+function Rematch({ server, match, at }: Pick<Props, 'server' | 'match'> & { at: number }) {
+  const { peer, state, me } = match;
+  if (!server.ready || peer.away !== null) return <p className="muted">{t('相手は帰りました')}</p>;
+  const opening = MODE_LABEL[state.modes[0]!];
+  const next = me === state.first ? t('後手') : t('先手');
+  const ask = (style: 'reverse' | 'choose' | 'cancel') => server.betaAgain(at, style);
+  return (
+    <section className="trial-rematch" aria-label={t('再戦の方法')}>
+      <span aria-live="polite">
+        {peer.reverse ? t('相手は先後を替えて再戦を希望しています')
+          : peer.again ? t('相手は通常の再戦を希望しています')
+          : peer.requested ? t('相手の返事を待っています')
+          : t('両者が同じ再戦を選ぶと始まります')}
+      </span>
+      <button className={peer.again ? 'btn' : 'btn gold'} aria-pressed={peer.requested === 'reverse'}
+        disabled={peer.requested === 'reverse'} onClick={() => ask('reverse')}>
+        {t('先後を替えて再戦')}
+        <small>{t('{mode}から・あなたが{turn}', { mode: opening, turn: next })}</small>
+      </button>
+      <button className={peer.again ? 'btn gold' : 'btn'} aria-pressed={peer.requested === 'choose'}
+        disabled={peer.requested === 'choose'} onClick={() => ask('choose')}>
+        {t('通常の再戦（先手は抽選）')}
+      </button>
+      {peer.requested && (
+        <button className="text-btn" onClick={() => ask('cancel')}>{t('再戦の申込みを取り消す')}</button>
+      )}
+    </section>
   );
 }
 
@@ -178,13 +209,15 @@ export function OnlineGame({ server, match, onNext, onExit, onRules }: Props) {
         )}
         {promoted && <p className="promoted">{promoted}</p>}
         {!match.rated && <p className="muted">{t('この対局では、レーティングは動きません')}</p>}
-        {state.edition && match.studyAt && (
+        {state.edition && match.studyAt && (!peer.requested || gone) && (
           <ReviewButton key={match.studyAt} at={match.studyAt} state={state} server={server} />
         )}
         {match.rated ? (
           <button className="btn gold" onClick={onNext}>
             {t('次の相手を探す')}
           </button>
+        ) : state.edition && match.studyAt ? (
+          <Rematch server={server} match={match} at={match.studyAt} />
         ) : (
           <button
             className="btn gold"

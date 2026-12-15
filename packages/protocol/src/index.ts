@@ -85,6 +85,8 @@ export type Tally = Record<Mode, Record<Outcome, number>>;
 
 export interface Snapshot {
   edition?: Edition;
+  /** 終局した試験対局。対局者がつなぎ直したときも同じ対局で再戦を申し込める。 */
+  studyAt?: number;
   code: string;
   start: Mode;
   tc: TimeControl;
@@ -110,6 +112,9 @@ export interface Peer {
   away: number | null;
   /** 終局後、相手がもう一度指したがっているか */
   again: boolean;
+  /** βだけ。先後を交替し、同じ種目から始める再戦。 */
+  reverse?: boolean;
+  requested?: 'choose' | 'reverse';
   /** 相手が引き分けを申し込んでいるか */
   draw: boolean;
   /** 自分の引き分けの申し込みが、相手の返事を待っているか */
@@ -214,6 +219,7 @@ export type ClientMessage =
   | { t: 'create'; time: number; edition?: Edition }
   | { t: 'join'; code: string; edition?: Edition }
   | { t: 'betaReply'; at: number; reply: BetaReply }
+  | { t: 'betaAgain'; at: number; style: 'choose' | 'reverse' | 'cancel' }
   /** 先手が最初のルールを選ぶ */
   | { t: 'choose'; start: Mode }
   /** 待つのをやめる。または、終わった対局から離れる */
@@ -336,6 +342,10 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return isMode(v.start) ? { t: 'choose', start: v.start } : null;
     case 'join':
       return isText(v.code, 12) ? { t: 'join', code: v.code.toUpperCase(), ...version } : null;
+    case 'betaAgain':
+      return isCount(v.at, Number.MAX_SAFE_INTEGER) &&
+        (v.style === 'choose' || v.style === 'reverse' || v.style === 'cancel')
+        ? { t: 'betaAgain', at: v.at, style: v.style } : null;
     case 'betaReply': {
       if (!isCount(v.at, Number.MAX_SAFE_INTEGER) || !isObj(v.reply)) return null;
       const { settled, prediction, behind, enjoyed, options, specialty, changes } = v.reply;

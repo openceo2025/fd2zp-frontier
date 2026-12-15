@@ -10,6 +10,7 @@ const modes = ['chess', 'go', 'reversi'] as const;
 const colors = ['W', 'B'] as const;
 type Timing = BetaTiming & { seek: boolean; abandoned: boolean; tc: TimeControl };
 type Row = {
+  at?: number;
   game: Pick<GameRecord, 'modes'|'turns'|'result'|'edition'>;
   time: Timing;
   replies: Partial<Record<Color, BetaReply>>;
@@ -47,13 +48,52 @@ function by<T, R>(items: T[], key: (x: T) => string, fn: (items: T[]) => R): Rec
 const first = (x: Row) => x.game.modes[0] === 'chess' ? 'W' : 'B';
 const score = (x: Row, c: Color = first(x)) => x.game.result.winner === null ? .5 : Number(x.game.result.winner === c);
 const pairKey = (x: Row) => Object.values(x.seats).sort((a,b) => a-b).join('/');
+const control = (x: Row) => [pairKey(x),x.time.tc.base,x.time.tc.inc,x.time.tc.byo,Number(x.time.seek)].join('/');
+const freelyChosen = (x: Row) => !x.time.autoStart && x.time.reverseOf == null;
+const finished = (x: Row) => !x.time.abandoned && x.game.result.reason !== 'timeout';
+
+/** 1局目が自由選択、2局目はその直後に両者が合意した先後交替。続けて交替した3局目は再利用しない。 */
+export function reversePairs(rows: Row[]) {
+  const index = new Map(rows.filter(x => x.at != null).map(x => [x.at!,x]));
+  const links = rows.filter(x => x.time.reverseOf != null);
+  const used = new Set<Row>();
+  const omitted = { invalid:0, continuation:0, automatic:0, timeoutOrDisconnect:0 };
+  const games = links.flatMap(b => {
+    const a = index.get(b.time.reverseOf!);
+    if (!a || used.has(a) || b.at == null || b.at <= a.at! || !a.seats.W || !a.seats.B || a.seats.W === a.seats.B ||
+        a.seats.W !== b.seats.B || a.seats.B !== b.seats.W || a.game.edition !== b.game.edition ||
+        a.game.modes[0] !== b.game.modes[0] || control(a) !== control(b)) {
+      omitted.invalid++;
+      return [];
+    }
+    used.add(a);
+    if (a.time.reverseOf != null) { omitted.continuation++; return []; }
+    if (a.time.autoStart || b.time.autoStart) { omitted.automatic++; return []; }
+    if (!finished(a) || !finished(b)) { omitted.timeoutOrDisconnect++; return []; }
+    return [{ a, b, first:(score(a)+score(b))/2 }];
+  });
+  const sets = Object.values(group(games, x => control(x.a)));
+  const byStart = modes.map(mode => {
+    const pairs = sets.map(s => s.filter(x => x.a.game.modes[0] === mode)).filter(s => s.length);
+    const data = pairs.flat();
+    return { mode, sets:data.length, first:stat(data.map(x => x.first)),
+      equalPair:stat(pairs.map(s => stat(s.map(x => x.first)).mean)),
+      original:stat(data.map(x => score(x.a))), reversed:stat(data.map(x => score(x.b))),
+      samePersonWonBoth:data.filter(({a,b}) => Math.abs(score(a)-score(b)) === 1).length,
+      withDraw:data.filter(({a,b}) => score(a) === .5 || score(b) === .5).length,
+      firstWonBoth:data.filter(x => x.first === 1).length, secondWonBoth:data.filter(x => x.first === 0).length };
+  });
+  const matched = sets.map(s => modes.map(m =>
+    stat(s.filter(x => x.a.game.modes[0] === m).map(x => x.first)).mean)).filter(s => s.every(x => x != null));
+  const rates = modes.map((_,i) => stat(matched.map(s => s[i])).mean);
+  return { returns:links.length, complete:games.length, omitted, byStart, allStarts:matched.length,
+    rates, gapPoints:matched.length ? (Math.max(...rates as number[])-Math.min(...rates as number[]))*100 : null };
+}
 
 /** 自由選択の偏りの検査。同じ組と持ち時間の中で、先手を固定して開始を変えた場合と、
  * 開始を固定して先後を入れ替えた場合を分ける。比較のない人は推定で補わない。 */
 export function matchedStarts(rows: Row[]) {
-  const sample = rows.filter(x => x.seats.W && x.seats.B && !x.time.autoStart && !x.time.abandoned &&
-    x.game.result.reason !== 'timeout');
-  const control = (x: Row) => [pairKey(x),x.time.tc.base,x.time.tc.inc,x.time.tc.byo,Number(x.time.seek)].join('/');
+  const sample = rows.filter(x => x.seats.W && x.seats.B && freelyChosen(x) && finished(x));
   const sessions = Object.values(group(sample,x => control(x)+'/'+x.seats[first(x)]));
   const cells = sessions.map(xs => modes.map(m => stat(xs.filter(x => x.game.modes[0]===m).map(x => score(x)))));
   const all = cells.filter(s => s.every(v => v.n>0));
@@ -146,7 +186,7 @@ function experience(rows: Row[]) {
 export function pace(rows: Row[]) {
   return modes.map((mode) => {
     const games = rows.filter((x) => x.game.modes[0] === mode && x.time.tc.base === 300000 &&
-      x.time.tc.inc === 5000 && !x.time.tc.byo && !x.time.autoStart);
+      x.time.tc.inc === 5000 && !x.time.tc.byo && freelyChosen(x));
     const pairs = new Set(games.filter((x) => x.seats.B && x.seats.W).map(pairKey)).size;
     const ready = games.length >= 100 && pairs >= 30;
     const seconds = stat(games.map((x) => x.time.elapsedMs / 1000));
@@ -159,8 +199,8 @@ export function pace(rows: Row[]) {
 }
 
 function summarize(rows: Row[], short: Short[]) {
-  const chosen = rows.filter((x) => !x.time.autoStart);
-  const played = chosen.filter((x) => !x.time.abandoned && x.game.result.reason !== 'timeout');
+  const chosen = rows.filter(freelyChosen);
+  const played = chosen.filter(finished);
   // この版で過去に遊んだ対局数。外部ゲームの棋力や本人の実力とは別に見る。
   const history = new Map<number,number>();
   const band = new Map<Row,Record<Color,string>>();
@@ -194,7 +234,8 @@ function summarize(rows: Row[], short: Short[]) {
     people: new Set(rows.flatMap((x) => Object.values(x.seats))).size, all: outcomes(rows),
     chosen: outcomes(chosen), automatic: outcomes(rows.filter((x) => x.time.autoStart)),
     chosenNoDisconnectOrTimeout: outcomes(played),
-    matchedStarts: matchedStarts(rows),
+    matchedStarts: matchedStarts(rows), reversePairs: reversePairs(rows),
+    reversed: outcomes(rows.filter(x => x.time.reverseOf != null)),
     byTimeControl: by(chosen, (x) => JSON.stringify(x.time.tc), outcomes), pace: pace(chosen),
     byMatch: by(chosen, (x) => x.time.seek ? 'queue' : 'invitation', outcomes),
     byEnd: by(rows, (x) => x.time.abandoned ? 'abandoned' : x.game.result.reason, (xs) => xs.length),
@@ -220,7 +261,7 @@ export function betaSummary(path: string) {
     db.exec('BEGIN');
     const short = db.prepare('SELECT edition,start,reason,n FROM beta_short').all() as Short[];
     const rows: Row[] = [];
-    const query = db.prepare(`SELECT json_remove(g.record, '$.players', '$.at') AS game, b.timing,
+    const query = db.prepare(`SELECT b.at, json_remove(g.record, '$.players', '$.at') AS game, b.timing,
       w.reply AS rw, k.reply AS rb, a.player AS pw, z.player AS pb
       FROM beta_games b JOIN games g USING(at)
       LEFT JOIN beta_replies w ON w.at=b.at AND w.color='W'
@@ -231,7 +272,7 @@ export function betaSummary(path: string) {
     for (const r of query.iterate()) {
       const game = JSON.parse(String(r.game)), time = JSON.parse(String(r.timing));
       if (!game.edition || time.movesMs.length !== game.turns.length) throw new Error('Invalid beta record');
-      rows.push({ game, time, replies: {
+      rows.push({ at: Number(r.at), game, time, replies: {
         ...(r.rw && { W: JSON.parse(String(r.rw)) }), ...(r.rb && { B: JSON.parse(String(r.rb)) }),
       }, seats: { ...(r.pw && { W: Number(r.pw) }), ...(r.pb && { B: Number(r.pb) }) } });
     }

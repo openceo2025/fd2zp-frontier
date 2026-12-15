@@ -175,12 +175,28 @@
   outline: 2px solid #fff3c9;
   outline-offset: 2px;
 }
-.sheet.result:has(.btn + .btn) {
+.sheet.result:has(.btn + .btn, .trial-rematch) {
   overflow-y: auto;
 }
-.sheet.result:has(.btn + .btn) > * {
+.sheet.result:has(.btn + .btn, .trial-rematch) > * {
   flex-shrink: 0;
 }
+.sheet.result:has(.trial-rematch) > .muted {
+  font-size: 13px;
+  text-wrap: balance;
+  line-height: 1.55;
+}
+.trial-rematch {
+  display: grid;
+  gap: 7px;
+  border-top: 1px solid #a27c425e;
+  padding-top: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.trial-rematch small { display: block; font-weight: 500; }
+.trial-rematch .btn[aria-pressed=true] { opacity: .72; }
+.trial-rematch .text-btn { min-height: 40px; }
 .trial-study-link {
   display: flex;
   border-radius: 8px;

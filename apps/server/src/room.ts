@@ -15,6 +15,8 @@ export interface BetaTiming {
   movesMs: number[];
   elapsedMs: number;
   autoStart: boolean;
+  /** 両者が同じ開始で先後交替を選んだ場合だけ前局に対応づける。 */
+  reverseOf?: number;
 }
 
 export class Room {

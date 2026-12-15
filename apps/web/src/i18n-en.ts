@@ -6,6 +6,14 @@ import { TRIALS, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engin
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "再戦の方法": "Rematch options",
+  "相手は先後を替えて再戦を希望しています": "Your opponent wants to swap sides.",
+  "相手は通常の再戦を希望しています": "Your opponent wants a regular rematch.",
+  "両者が同じ再戦を選ぶと始まります": "Choose the same option to begin.",
+  "先後を替えて再戦": "Swap sides and play again",
+  "{mode}から・あなたが{turn}": "{mode} · You play {turn}",
+  "通常の再戦（先手は抽選）": "Regular rematch · Coin toss",
+  "再戦の申込みを取り消す": "Cancel request",
   "65手目のジョーカー": "The joker on move 65",
   "黒の切り札で4手勝負": "Four plies as Black",
   "同じe2、二つの結末": "One square, two endings",

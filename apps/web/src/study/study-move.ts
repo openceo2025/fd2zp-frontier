@@ -1,5 +1,5 @@
 import {
-  applyMove, declareChange, declineChange, nextMode, squareName,
+  applyMove, declareChange, declineChange, legalMoves, MODES, nextMode, playTurn, squareName,
   type GameState, type Move,
 } from '@three-rules/engine';
 
@@ -18,4 +18,13 @@ export function preview(s:GameState,m:Move) {
   const after=applyMove(s,m);
   if(after.stage==='change')return {stay:declineChange(after),fire:declareChange(after,nextMode(after)!)};
   return {stay:after};
+}
+
+/** 検証した試験局の手。下位16ビットは着手、上位は0が見送り、1〜3が変更先。 */
+export function playCode(s:GameState,code:number) {
+  const m=code & 0xffff;
+  const to=code>>>16;
+  const move=legalMoves(s).find(x=>token(x)===m);
+  if (!Number.isSafeInteger(code)||code<0||code>=4*65536||!move) throw Error('Invalid study move');
+  return playTurn(s,move,to ? MODES[to-1] : undefined);
 }

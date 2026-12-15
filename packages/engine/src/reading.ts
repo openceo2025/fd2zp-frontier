@@ -90,3 +90,5 @@ export function deepen(root: GameState, last: Reading, cap: number, expired = ()
 }
 
 export const doneReading = (v: Reading) => !!(v.win || v.limited || v.clear === 5);
+
+export { canReadDiscs, readDiscs, type DiscChoice, type DiscReply } from './reversi-reading';

@@ -2177,6 +2177,31 @@ class WaitExperiment(unittest.TestCase):
         np.testing.assert_equal(a,[.25,.5])
         np.testing.assert_equal(b,[.75,.5])
 
+    def test_offer_only_when_every_defense_loses(self):
+        from frontier.endplay import offer
+        a={7:(-1,4,2,1),12:(-2,2,1,1),20:(-1,0,0,0)}
+        self.assertEqual(offer(a),7)
+        self.assertEqual(offer({**a,3:(-5,4,2,0)}),3)
+        self.assertEqual(offer({**a,6:(-5,4,3,0)}),6)
+        self.assertIsNone(offer({**a,6:(0,2,2,0)}))
+        self.assertIsNone(offer({12:(-1,0,0,0)}))
+
+    def test_endplay_outcomes(self):
+        from frontier.endplay_match import path_stats,summary,JOBS
+        with self.assertRaises(ValueError):
+            path_stats([2,2,2])
+        with self.assertRaises(ValueError):
+            path_stats([-1,0,1])
+        a=path_stats([-4,-6,0,-4,-2])
+        self.assertEqual(a,dict(first=0,end=-1,back=2,lostAgain=True))
+        b=path_stats([-1,-1,-1,-2,6,6])
+        self.assertEqual(b,dict(first=-1,end=1,back=4,lostAgain=False))
+        z=summary({i:dict.fromkeys(JOBS,v) for i,v in enumerate([a,a,b])},{"x":[0,1],"y":[2]})
+        self.assertEqual(z["depth5"]["end"],[1,0,2])
+        self.assertEqual(z["depth5"]["first"],[0,2,1])
+        self.assertEqual(z["depth5"]["winningShapes"],1)
+        self.assertEqual(z["depth5"]["shapeScore"],.5)
+
     def test_agency_in_reversi(self):
         from frontier.agency import check,labels
         def record(n,r,p=True,behind=True):

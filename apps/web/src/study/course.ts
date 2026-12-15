@@ -1,9 +1,9 @@
 import {
-  BETA1_ID, MODES, legalMoves, newGame, playTurn, type Color, type GameState, type LogEntry,
+  BETA1_ID, MODES, newGame, playTurn, type Color, type GameState, type LogEntry,
 } from '@three-rules/engine';
 import type { LocalModel } from '../game/portable';
 import bank from './course.json';
-import { token } from './study-move';
+import { token, playCode as next } from './study-move';
 
 type Example = { line:number[]; mode:number; reason:string; winner:number; ply:number };
 type Entry = { start:number[]; games:Partial<Record<string,Example>> };
@@ -11,14 +11,6 @@ export const course:readonly Entry[]=bank;
 export const budgets=[64,256] as const;
 export type Budget=typeof budgets[number];
 export const codeFor=(model:LocalModel,budget:Budget,side:Color)=>[model,budget,side].join('-');
-
-function next(s:GameState,code:number) {
-  const m=code & 0xffff;
-  const to=code>>>16;
-  const move=legalMoves(s).find(x=>token(x)===m);
-  if (!Number.isSafeInteger(code)||code<0||code>=4*65536||!move) throw Error('Invalid study move');
-  return playTurn(s,move,to ? MODES[to-1] : undefined);
-}
 
 /** 6手目まで色・駒種と全ての履歴を保持。新たな配置へ飛ばさない。 */
 export function opening(item:Entry) {

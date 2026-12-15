@@ -79,6 +79,7 @@ export function StudyIndex({ position, actor, version, current, last, open, onBa
       <h2>{t('攻めと受けを読み切る')}</h2>
       <div className="study-exercises">
         {link('spot', t('切り札で3手勝ち'), t('同じ21手から分かれた2局'))}
+        {link('discs', t('一手のすき'), t('リバーシ終盤を読み切る　16問'))}
         {link('puzzles', t('実戦の3手詰め'), t('全ての受けを詰ます　100問'))}
         {link('five', t('実戦の5手詰め'), t('さらに2手先へ　35問'))}
         {link('guard', t('一手前を白で守る'), t('詰みを防ぐ　12局'))}

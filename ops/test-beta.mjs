@@ -46,7 +46,7 @@ try {
   assert.ok(!(await a.locator('.rules').innerText()).includes('35手目までに必ず'));
   await click(a,'戻る');
   await a.locator('.trial-study-link').click();
-  assert.equal(await a.locator('.study-index .study-exercises button').count(),23);
+  assert.equal(await a.locator('.study-index .study-exercises button').count(),24);
   await a.locator('.study-guard-link').click();
   await a.locator('.trial-guard').waitFor();
   await click(a,'戻る');
@@ -271,6 +271,41 @@ try {
   await c.getByRole('button',{name:'着手前から3手勝ちを探す'}).waitFor();
   assert.equal(await c.evaluate(()=>localStorage.getItem('three-rules.records')),saved);
   console.log('OK search switches from a played position including turns without a switch');
+  // 一時ブラウザで、実局を40手目まで再生して対局に復帰する。終盤解析は終局後だけ。
+  const {readFileSync}=await import('node:fs');
+  const {playCode}=await import('../apps/web/src/study/study-move.ts');
+  const {TIME_CONTROLS}=await import('@three-rules/protocol');
+  const discFile=JSON.parse(readFileSync(new URL('../apps/web/src/study/discs.json',import.meta.url),'utf8'));
+  const start=discFile[9].position.reduce(playCode,engine.newGame('chess',engine.BETA1_ID));
+  const ending=await page(360,740);
+  const tc=TIME_CONTROLS[1].tc;
+  await ending.addInitScript(session=>localStorage.setItem('three-rules.local',JSON.stringify(session)),
+    {game:start,near:'W',cpu:false,tc,clocks:{W:tc.base,B:tc.base}});
+  await ending.goto(app.url);
+  const discRead='この対局のリバーシ終盤を読み切る';
+  await ending.locator('.game .ply-now').filter({hasText:'41手目'}).waitFor();
+  assert.equal(await ending.getByText(discRead).count(),0);
+  for(const sq of ['g6','f2','d6','d7','c6','b2','a3']){
+    await ending.locator('.game .tray .kind').nth(5).click();
+    await click(ending,sq);
+  }
+  await click(ending,'切り札を振り返る');
+  const old=await ending.evaluate(()=>localStorage.getItem('three-rules.records'));
+  await click(ending,discRead);
+  const endLab=ending.locator('.disc-lab');
+  const menu=endLab.getByLabel('終盤の局面');
+  await menu.waitFor();
+  const option=(await menu.locator('option').allTextContents()).findIndex(x=>x.includes('本譜の41手目'));
+  assert.ok(option>=0);
+  await menu.selectOption({index:option});
+  await click(ending,'該当なしで答える');
+  assert.match(await endLab.innerText(),/本譜の手\s+g6/);
+  assert.equal(await endLab.locator('.disc-answers').count(),0);
+  await fits(ending);
+  await click(ending,'戻る');
+  await text(ending,discRead);
+  assert.equal(await ending.evaluate(()=>localStorage.getItem('three-rules.records')),old);
+  console.log('OK resumed at ply 40, played to the end, opened the exact Reversi reading without editing the game');
   const local=await page(375,750);
   await local.addInitScript(() => { Math.random = () => .25; });
   await local.goto(app.url);

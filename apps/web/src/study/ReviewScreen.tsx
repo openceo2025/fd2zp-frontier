@@ -12,9 +12,11 @@ import { RetryScreen, type Practice } from './RetryScreen';
 import { ShortWinScreen } from './ShortWinScreen';
 import { playable } from './one';
 import { windows } from './even';
+import { discFrames } from './discs';
 
 const OneScreen = lazy(() => import('./OneScreen').then(m=>({default:m.OneScreen})));
 const EvenScreen = lazy(() => import('./EvenScreen').then(m=>({default:m.EvenScreen})));
+const DiscsScreen = lazy(() => import('./DiscsScreen').then(m=>({default:m.DiscsScreen})));
 const SpotScreen = lazy(() => import('./SpotScreen').then(m=>({default:m.SpotScreen})));
 
 const none = new Set<number>();
@@ -31,6 +33,8 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
   const [complete,setComplete] = useState(false);
   const [retry,setRetry] = useState(false);
   const [verify,setVerify] = useState(false);
+  const [discs,setDiscs] = useState(false);
+  const endgames=discFrames(data.actual);
   const [spot,setSpot] = useState(false);
   const [one,setOne] = useState(false);
   const [even,setEven] = useState(false);
@@ -96,6 +100,9 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
   </Suspense>;
   if (retry) return <RetryScreen Game={Game} profiles={profiles} frame={frame} before={data.actual[fork.ply-1]!}
     near={data.near} initialModel={model} onBack={() => setRetry(false)} />;
+  if (discs && endgames.length) return <Suspense fallback={<div className="page"><PageHead title={t('一手のすき')} onBack={()=>setDiscs(false)} /></div>}>
+    <DiscsScreen profiles={profiles} source={endgames} history={data.actual} onBack={()=>setDiscs(false)}/>
+  </Suspense>;
   if (spot) return <Suspense fallback={<div className="page"><PageHead title={t('切り札で3手勝ち')} onBack={()=>setSpot(false)} /></div>}>
     <SpotScreen source={data.actual} cursor={fork.ply-1} onBack={()=>setSpot(false)}/>
   </Suspense>;
@@ -136,6 +143,8 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
       onClick={()=>setVerify(true)}>{t('両方の勝ち筋を5手まで調べる')}</button>}
     {typeof Worker !== 'undefined' && <button className="btn" disabled={busy}
       onClick={()=>setSpot(true)}>{t('着手前から3手勝ちを探す')}</button>}
+    {endgames.length>0&&<button className="btn" disabled={busy}
+      onClick={()=>setDiscs(true)}>{t('この対局のリバーシ終盤を読み切る')}</button>}
     {possible&&playable(data.actual[fork.ply-1]!)&&<button className="btn" disabled={busy}
       onClick={()=>setOne(true)}>{t('この棋譜で一手勝負')}</button>}
     {possible&&replays.length>0&&<button className="btn" disabled={busy}

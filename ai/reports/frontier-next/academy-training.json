@@ -1,0 +1,179 @@
+{
+  "plan": "7abf01c1076616a3415824245f6f9984a7e179957fcb6b4bbf1f0c4a91c8a299",
+  "training": {
+    "lab/academy-a/s036": {
+      "parent": "lab/school-a/s050",
+      "parent_hash": "0498b4ad096234776665c5a162e86cf87b6b1da516f96203bb9ab11d16751062",
+      "seed": 425171,
+      "manifest": "c0b495ab7c58a1667bb108b26b9200613e5c6d6f118189addebadffdff5d613a",
+      "cycles_hash": "eb3c55292bd9468b191ebb19158770bdf7c38db23e9bbd8d6f5855740139e176",
+      "peakMB": 816,
+      "snapshots": {
+        "s012": {
+          "cycle": 12,
+          "samples": 1077484,
+          "steps": 5840,
+          "games": 16010,
+          "teacher": 26513,
+          "evals": 26542080,
+          "model": "a0311aab4553aab558d76bd92a7f97c124963303f10787ec71301cd2d9e8bd63",
+          "shape": {
+            "blocks": 8,
+            "c": 128
+          }
+        },
+        "s024": {
+          "cycle": 24,
+          "samples": 2354010,
+          "steps": 12760,
+          "games": 32414,
+          "teacher": 54459,
+          "evals": 53084160,
+          "model": "faa8a071787edc191238c492f1b7addc19e19db5402fc171a76abd959b4b0e80",
+          "shape": {
+            "blocks": 8,
+            "c": 128
+          }
+        },
+        "s036": {
+          "cycle": 36,
+          "samples": 3360245,
+          "steps": 18212,
+          "games": 47866,
+          "teacher": 79971,
+          "evals": 79626240,
+          "model": "4497654ace2b1165a8256bb66fe999afd6d8e187a7e80832989a33c7e5051349",
+          "shape": {
+            "blocks": 8,
+            "c": 128
+          }
+        }
+      },
+      "shards": {
+        "replay-001.bin": "38b9a12dafad2fe19478a87be2cc28f45e22d22a6d9008414d89ef4f8123acb1",
+        "replay-002.bin": "e9f5e0753f91ed0af2f48f72566c80eba25b2a1fd59547c8b4a5a5f01bcb6147",
+        "replay-003.bin": "db95e9200fb81805fa7b7bc250a28f41b5d4a4c043d52e17e6cbd17d7c409d2d",
+        "replay-004.bin": "74f2a750d3ce83e82628380da0d9345b153ed18c14837c0306feecf42dc35f0f",
+        "replay-005.bin": "49c3a2d611bcd6af53f9aa2e31d424dc661cc4885d19f5db90618c101066d50a",
+        "replay-006.bin": "39ca5e165993710a2a829a54ee9de500168b2f3de11590120c8121ca78b1e727",
+        "replay-007.bin": "5847b41ddf856ed66cf8b9df3166c85f5921cd151dfef82545764f15c35c3903",
+        "replay-008.bin": "144924d10feb2deb81f8519102071a1e7a1468e209bcbd031e3602588ac3a612",
+        "replay-009.bin": "3d19a5f1537dca09d54d1f0eb0e677d9f4e7ec4410b0bb0378768c9d38215bb7",
+        "replay-010.bin": "6674c219e0e16eaf312e858750b38dc78525b09b755fb05239358c5bf7f78d56",
+        "replay-011.bin": "7385f1d6806ef49cb2e154a7c908e96173cb0dcad44e36828e87dfc4eb40be95",
+        "replay-012.bin": "17d94bfd5d04f8d48e6f076c7768f3c0065dbc318bff3c8a6b682c13e508a86d",
+        "replay-013.bin": "473584d1b52da06580c033b05c38109177e81a0cee26d50f3370bbba63736cae",
+        "replay-014.bin": "9b4e36b13fbb284d43611901329dad5219cc6ff735220c200ff120cea51af9ea",
+        "replay-015.bin": "19329d00bfcc279a492bc4a0a700265e26c84aa1ebf0818c83c95a383401d8ae",
+        "replay-016.bin": "8b36f8b029cc04409a486efe107a843ecde99c9dee57622994e1ee903738a1c7",
+        "replay-017.bin": "fb94aa00e5cd3015bf33c82876df1eb9e8f6be3e4f37c5823c377a1c8ca5c50a",
+        "replay-018.bin": "7a99d958d8b3ea3087df3c24be4db987579f4f61d8bbb59570bb85ddfbd60972",
+        "replay-019.bin": "b6ae6a3697a04360406de50e9a13039c2a65bb454f9f8f9145696b67079c8dc1",
+        "replay-020.bin": "a6ee784c75090abe4a062800b4b58d0d3f9cfd82549912e4731d1b9b48dca2e5",
+        "replay-021.bin": "2ca23323b5221fc8e4c7d8abbbc0395707f69d88b19e8634588a32176f633c74",
+        "replay-022.bin": "78b9f29a0bdcdf1d369bc17ce38a664b4e884d0f7781be28c0e32b465adeae4e",
+        "replay-023.bin": "cf386e70e76e0a5d0580cc47d2640849335c8ae3984a220bd6eef3d38aa9bbee",
+        "replay-024.bin": "3d5a747847f09086445044194c9ddd0d5e3d6b7e2970190e96421aa21d729607",
+        "replay-025.bin": "b35e1990e4ab50adc4a3ac3693e7661624749df5612749fe8c3c41842b3bcf89",
+        "replay-026.bin": "90340ff56fa760904a04b781cb9b59235ddf56acdfb252efae689518a59e4226",
+        "replay-027.bin": "115a1914ae4715e85c01862d2d93f2e13d0ef205e978f208b893e9569bd42c56",
+        "replay-028.bin": "b9aa44d145f1b16a714d8ad370bcb341c9719fc92534946b7936c0a3c844fc29",
+        "replay-029.bin": "f8448010dde76fe5f5c196ccf6594e8e34c3b3d2af3cc48516c171d5ea88c77b",
+        "replay-030.bin": "4bd44495e7664a42288c1df237a5034fe9a264c3612c94cba748cb663f66b33d",
+        "replay-031.bin": "a8241b5ed729ef553933d0b0dab60f29b19e431bcbc401d69e60cf2ec477075b",
+        "replay-032.bin": "c03eccc9df7260c1b712aefc61fb46f0948dd3fcfde794b7eb1f9779b7e39d0f",
+        "replay-033.bin": "88aad243ec9d19349d6d92c4f50024af9b80ab6bc73c4a7e2232279d5f9cf6f3",
+        "replay-034.bin": "bf5288e7d5d75a3ad85f6e10659dd09cda139cb5764f52df42aee1a8a928c387",
+        "replay-035.bin": "497372c1843a8ba5dfc51a8f7885594c3b35b5a23f0a7d26f97c15352e1a0c94",
+        "replay-036.bin": "dc0718ab79b1191099e0df3e73047f9dafd7d2c32aeb81a1e86dda9f783a32e3"
+      }
+    },
+    "lab/academy-b/s036": {
+      "parent": "lab/school-b/s052",
+      "parent_hash": "8588cfd781022535b7bced7749f39cacd365968619f734e19a7acee49a3eaca8",
+      "seed": 583971,
+      "manifest": "d221c35bd783f98ec4fd45908900c91af8e85e702ed5c935de29134299f00ab6",
+      "cycles_hash": "fd9d8f876d8bb2d98a6522fb30050213010ecb2f852ab982367f912e148075c3",
+      "peakMB": 412,
+      "snapshots": {
+        "s012": {
+          "cycle": 12,
+          "samples": 375517,
+          "steps": 2030,
+          "games": 11315,
+          "teacher": 10299,
+          "evals": 26542080,
+          "model": "6982494522e0b8a4d6187a31a5e7c95905fd842e5bcd7920ba9901ad90d9e1d3",
+          "shape": {
+            "blocks": 5,
+            "c": 96
+          }
+        },
+        "s024": {
+          "cycle": 24,
+          "samples": 1259122,
+          "steps": 6819,
+          "games": 24791,
+          "teacher": 26312,
+          "evals": 53084160,
+          "model": "23efc29ae4bee876ec91b81c60d65ca7423ec727157259a53a7f6781c62bc3e3",
+          "shape": {
+            "blocks": 5,
+            "c": 96
+          }
+        },
+        "s036": {
+          "cycle": 36,
+          "samples": 2587494,
+          "steps": 14020,
+          "games": 37979,
+          "teacher": 45020,
+          "evals": 79626240,
+          "model": "e1cb24b31d6202e70cfe025b553cff52e0a3d47bee104cc020ae3b88bcf9790f",
+          "shape": {
+            "blocks": 5,
+            "c": 96
+          }
+        }
+      },
+      "shards": {
+        "replay-001.bin": "d88e43ebb5ae03e5654604e1eb1557dd67d4325a5351fb5ed8fbd78b26c9e686",
+        "replay-002.bin": "c5b53814044fa6ba928f6291c39b3edd0e55822f41a98d59cf93562249a0eba8",
+        "replay-003.bin": "d4ffb30e2168b8351d274668233cffe4b31050d8c0ce5f20fc58e34f0fcfbfd5",
+        "replay-004.bin": "4f3d79298dfcdd44570cebacde86f3fec07c99382da4eecd901f201749bf2db0",
+        "replay-005.bin": "a31ce9373a10a697f305be01ce5adfa58058f8a75356ca3e34dc87f60676ba01",
+        "replay-006.bin": "c8ccf000be89900d8d0ed9dbebfdfd89eaaba416157bff5d83c8f7fbdfd057b9",
+        "replay-007.bin": "476fa089be5e9366d76cfb069c07555595562438600f4b6764456a331f0f16ab",
+        "replay-008.bin": "c7e7017bdc3e3e39e1d402b6c80bf86751bf3908801831b273bd6fceb36f3d23",
+        "replay-009.bin": "c13b69050cb6fd591a0507ef1f3e5321f7673b87b8b9613ba481b5e9c94d91d1",
+        "replay-010.bin": "fff22e077aa56e8828f19fa122d78dc7bd4e672e82f2270325af15b8b18700e3",
+        "replay-011.bin": "0715c2f571d0b8e7a2762ffb32f736d314ac15b52c1f64189718e2f1099e6bce",
+        "replay-012.bin": "00dca6539b94bc2af54943ee77f39a5c4f9ce5ecfde35772ee032176e7971cd3",
+        "replay-013.bin": "9c80085d343db84967e95b4d4db18d1542135f668f309138911ef98484f5ca40",
+        "replay-014.bin": "b76c0f0e421e09fc9917051ab9a0b25c49ba56e1e3115530390cb0a2e5dac5fa",
+        "replay-015.bin": "a6673089bf6faab0edaecd0645d10c9ab596103e5abac4d894e6d9e571b06364",
+        "replay-016.bin": "b036538d4af45436c384de7fb7427eafd757b90dd9f6360246cc7aabf71a6848",
+        "replay-017.bin": "02a70d3e0ac87848fda07dd21df24e6775b7361e9e84da52977fb67feaf1f346",
+        "replay-018.bin": "5e1893b5552ee19899be3a718f1300605cb56df230e2502db70fcf063b7ebd64",
+        "replay-019.bin": "726ad639ec46989d1a970b7ec940a07f304cbf1b65ec816348751f0d4be48df0",
+        "replay-020.bin": "d28cd290e3211f758df1e7f7fc17240e6260dd41aefc400e56f998633aa151fb",
+        "replay-021.bin": "872c783c40bcc1c55189a96b5ead2ba3c4c86a4d45b0fd1133eada0999db1ded",
+        "replay-022.bin": "996b24a0ebcd314c57647d57de449d6f29e21f6273dd96e3a354f76f977406a1",
+        "replay-023.bin": "7fe148b7c88462a31c36d188d8b7d1fa50e53bfa563d6a4a06ece0df3f9329b0",
+        "replay-024.bin": "a515f215c89f4add86adb834cabffe80d1e1bed9838daaa0f8a46af178b6f398",
+        "replay-025.bin": "61db157ec258448358e6a932d43dca9e20b5be3b7d50d5e6aeb1b1c6b8e521a9",
+        "replay-026.bin": "a51885457883f75328da7844abe546926aba5702d072146cd1ab38b7e96c5698",
+        "replay-027.bin": "7b382a744db441f8a30410ae1ab7fcde1d260e2d3daca82817e8457df63ebc2a",
+        "replay-028.bin": "fa5b057a5328dfb53714de4cd376acf9e4af0610b1c41740461040fbb23e050b",
+        "replay-029.bin": "fd33c94ea804fa2b110011a6ed316af60ad91c141039ca08de65a7573903f2a5",
+        "replay-030.bin": "96e8787e3185ad3139a05e01a9c82f37844534bf4ab3312d288c6232e836b020",
+        "replay-031.bin": "1f5db9c01d5a4c0347217f75f9356a8e07fc67fd25632574ce0ae38e992a01da",
+        "replay-032.bin": "a04d49f58747ca7b76120afa82e51055efd8b0d038c6ffed0c959355428407f3",
+        "replay-033.bin": "0c9750aa50e7839a12fe54bfe5fc251e2a8e894b9b7eea1dcf51f9413c3722ee",
+        "replay-034.bin": "5417db4c05373b27398c23cadc9249b6a3abe467e2f0ee7f7de980142221c77d",
+        "replay-035.bin": "cf252df80d2a8848c29af5d397cc0a4f7a258fd320ad35e8e708b25a12026a8c",
+        "replay-036.bin": "b1d36d11b52458fca610084cda53c341e234407e7982135839ec339417d87b71"
+      }
+    }
+  }
+}

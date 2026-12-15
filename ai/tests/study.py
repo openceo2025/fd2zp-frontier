@@ -1893,6 +1893,24 @@ class Confrontation(unittest.TestCase):
 
 
 class Cup(unittest.TestCase):
+    def test_after_review(self):
+        from frontier.cup_review import steps
+        from frontier.cup import RUNS
+        for tag,(_,groups,n,_,_) in RUNS.items():
+            trial=tag.startswith("trial")
+            scope=list(steps(tag,3,"example" if trial else None))
+            tools=[v[0] for v in scope]
+            self.assertEqual(scope[0],["frontier.cup","--audit",tag])
+            self.assertNotIn("frontier.arena",tools)
+            self.assertEqual("frontier.access" in tools,trial)
+            self.assertEqual("frontier.trump" in tools,trial)
+            if trial:
+                self.assertLess(tools.index("frontier.force"),tools.index("frontier.trump"))
+                self.assertLess(tools.index("frontier.force"),tools.index("frontier.glance"))
+            self.assertEqual(scope[tools.index("frontier.precision")][1:4],[tag,str(n),",".join(groups)])
+        with self.assertRaises(ValueError):
+            list(steps("trial64",2))
+
     def test_replay_cold(self):
         from frontier.cold import normalize
         raw={'tactics':dict(reader=[[1]],a50=[[3]])}

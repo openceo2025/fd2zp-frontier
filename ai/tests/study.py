@@ -1610,6 +1610,46 @@ class NetworkContest(unittest.TestCase):
         with self.assertRaises(ValueError):
             panel([a,a])
 
+    def test_race(self):
+        from frontier.race import earliest, inspect, F, flags
+        from frontier.design import deuce
+        k=deuce()["k3h3"]
+        self.assertEqual(earliest(k),2)
+        self.assertEqual(earliest(dict(k,hold1=7)),7)
+        _,x=inspect(k,[])
+        self.assertEqual(len(x),24)
+        self.assertTrue(np.all(x[:,F["replies"]]==18))
+        self.assertEqual(x[:,F["offers"]].sum(),348)
+        v=flags(x,int(x[0,0]))
+        self.assertTrue(v["always"])
+        self.assertFalse(v["can_answer"])
+        self.assertEqual(v["sites"],0)
+        self.assertTrue(flags(x[:0],0)["did_not_reach"])
+        with self.assertRaises(ValueError):flags(x,0)
+        with self.assertRaises(ValueError):inspect(dict(k,heirs=1),[])
+        with self.assertRaises(ValueError):inspect(dict(k,hold1=3),[])
+        _,b=inspect(deuce()["k1h3"],[])
+        self.assertEqual(len(b),1)
+        self.assertEqual(int(b[0,F["offers"]]),24)
+        self.assertTrue(flags(b,0)["allowed"])
+
+    def test_race_pairs(self):
+        from frontier.race_play import analyze, NAMES
+        s=np.full((5,2,6),.5)
+        d=np.zeros((5,2,4,2))
+        s[:,:,NAMES.index("S")]=1
+        s[0,0,NAMES.index("W")]=np.nan
+        groups=list("aabbc")
+        a=analyze(s,d,groups)
+        self.assertEqual((a["games"],a["cut"],a["complete"]),(60,1,4))
+        self.assertEqual(a["paired"]["S-L"]["clusters"],3)
+        self.assertTrue(a["paired"]["S-O"]["priority"])
+        self.assertFalse(a["paired"]["U-W"]["priority"])
+        self.assertEqual(a["paired"]["S-D"]["high"],.5)
+        self.assertAlmostEqual(a["paired"]["U-W"]["low"],-.05)
+        self.assertAlmostEqual(a["paired"]["U-W"]["high"],.05)
+        with self.assertRaises(ValueError):analyze(s,d[1:],groups)
+
     def test_opposite_defenses(self):
         from frontier.safe_replies import estimates,expand
         r=dict(safe=[[6],[3]],branches=dict(S=[1],R=[1,6]))

@@ -1,0 +1,1181 @@
+{
+  "tag": "pure",
+  "source": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "engine": "82c9d30d6d26bd2a7efaa5d44423e329d4f0906e4bc83fea9f9a1f1a05eb9c7e",
+  "rows": {
+    "wave": {
+      "m": 22,
+      "side": "W",
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0
+      },
+      "actual": {
+        "all": {
+          "n": 1800,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.5094444444444445,
+          "prefixes": 1762,
+          "boards": 1758
+        },
+        "reached": {
+          "n": 1796,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.5094654788418709,
+          "prefixes": 1758,
+          "boards": 1757
+        },
+        "always": {
+          "n": 211,
+          "cut": 0,
+          "fired": 74,
+          "black": 0.3744075829383886,
+          "prefixes": 209,
+          "boards": 209
+        },
+        "without_royal": {
+          "n": 211,
+          "cut": 0,
+          "fired": 74,
+          "black": 0.3744075829383886,
+          "prefixes": 209,
+          "boards": 209
+        },
+        "any": {
+          "n": 1219,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.4942575881870386,
+          "prefixes": 1192,
+          "boards": 1191
+        },
+        "king_denied": {
+          "n": 1,
+          "cut": 0,
+          "fired": 0,
+          "black": 1.0,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "can_block": {
+          "n": 1585,
+          "cut": 0,
+          "fired": 140,
+          "black": 0.5274447949526814,
+          "prefixes": 1549,
+          "boards": 1548
+        },
+        "can_keep_alive": {
+          "n": 1585,
+          "cut": 0,
+          "fired": 140,
+          "black": 0.5274447949526814,
+          "prefixes": 1549,
+          "boards": 1548
+        },
+        "can_answer": {
+          "n": 867,
+          "cut": 0,
+          "fired": 70,
+          "black": 0.5420991926182238,
+          "prefixes": 837,
+          "boards": 836
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 627,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.43460925039872406,
+          "prefixes": 620,
+          "boards": 620
+        },
+        "secured": {
+          "n": 461,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.5911062906724512,
+          "prefixes": 444,
+          "boards": 443
+        },
+        "missed": {
+          "n": 416,
+          "cut": 0,
+          "fired": 140,
+          "black": 0.4651442307692308,
+          "prefixes": 411,
+          "boards": 411
+        },
+        "missed_live": {
+          "n": 416,
+          "cut": 0,
+          "fired": 140,
+          "black": 0.4651442307692308,
+          "prefixes": 411,
+          "boards": 411
+        },
+        "missed_secure": {
+          "n": 214,
+          "cut": 0,
+          "fired": 70,
+          "black": 0.4742990654205608,
+          "prefixes": 210,
+          "boards": 210
+        },
+        "exposure_at_random": 0.3791123604749473
+      },
+      "relaxed": {
+        "all": {
+          "n": 1800,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.5094444444444445,
+          "prefixes": 1762,
+          "boards": 1758
+        },
+        "reached": {
+          "n": 1796,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.5094654788418709,
+          "prefixes": 1758,
+          "boards": 1757
+        },
+        "always": {
+          "n": 1796,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.5094654788418709,
+          "prefixes": 1758,
+          "boards": 1757
+        },
+        "without_royal": {
+          "n": 1796,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.5094654788418709,
+          "prefixes": 1758,
+          "boards": 1757
+        },
+        "any": {
+          "n": 1796,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.5094654788418709,
+          "prefixes": 1758,
+          "boards": 1757
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 1796,
+          "cut": 0,
+          "fired": 214,
+          "black": 0.5094654788418709,
+          "prefixes": 1758,
+          "boards": 1757
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "exposed_by_relaxation": 1585,
+      "evidence": {
+        "always": {
+          "ref": [
+            "0-0-000-00.npz",
+            49
+          ],
+          "seed": 580472,
+          "prefix": [
+            33132,
+            33117,
+            33108,
+            32939,
+            33122,
+            32948,
+            33130,
+            33129,
+            33138,
+            33083,
+            32936,
+            33121,
+            32922,
+            33045,
+            33085,
+            33139,
+            33046,
+            33005,
+            32825,
+            33120
+          ],
+          "board": "000000100f321c080000702c100d002200000000000000020000000000000000000000040009100000000000002000000000600000000028000010381f160c00",
+          "action": 32856,
+          "fired": true,
+          "score": 0.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 24,
+            "offers": 24,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 24,
+            "offers": 24,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        },
+        "secured": {
+          "ref": [
+            "0-0-000-00.npz",
+            68
+          ],
+          "seed": 580472,
+          "prefix": [
+            33132,
+            33117,
+            33108,
+            33131,
+            33122,
+            32948,
+            33130,
+            32937,
+            32944,
+            33128,
+            32992,
+            33049,
+            32993,
+            33112,
+            32912,
+            33105,
+            33050,
+            33035,
+            33032,
+            33097
+          ],
+          "board": "000a1222121e10000001011d0d01010000000000000000000000000000000000000001000002110000000000030000000009000600000000000212391c1d0000",
+          "action": 33106,
+          "fired": false,
+          "score": 1.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 42,
+            "offers": 12,
+            "ends": 0,
+            "always": false,
+            "without_royal": false,
+            "any": true,
+            "king_denied": false,
+            "can_block": true,
+            "can_keep_alive": true,
+            "can_answer": true,
+            "was_over": false,
+            "allowed": false,
+            "secured": true,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 10,
+            "blocks": [
+              32770,
+              32834,
+              33090,
+              32778,
+              32842,
+              33098,
+              32780,
+              32844,
+              33100,
+              32781,
+              32845,
+              33101,
+              32786,
+              32850,
+              33106,
+              32798,
+              32862,
+              33118,
+              32805,
+              32869,
+              33125,
+              32813,
+              32877,
+              33133,
+              32817,
+              32881,
+              33137,
+              32821,
+              32885,
+              33141
+            ],
+            "answers": [
+              32770,
+              32834,
+              33090,
+              32778,
+              32842,
+              33098,
+              32780,
+              32844,
+              33100,
+              32781,
+              32845,
+              33101,
+              32786,
+              32850,
+              33106,
+              32798,
+              32862,
+              33118,
+              32805,
+              32869,
+              33125,
+              32817,
+              32881,
+              33137,
+              32821,
+              32885,
+              33141
+            ]
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 42,
+            "offers": 42,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        },
+        "missed_secure": {
+          "ref": [
+            "0-0-000-00.npz",
+            52
+          ],
+          "seed": 580472,
+          "prefix": [
+            33132,
+            33117,
+            33108,
+            33131,
+            33058,
+            32948,
+            33130,
+            33001,
+            33138,
+            33057,
+            32922,
+            33011,
+            32936,
+            32920,
+            33136,
+            32890,
+            33113,
+            32800,
+            32848,
+            33105
+          ],
+          "board": "000002261e1e1c040000111901010100000000000100000000000100000000040000000500011000000000000002080000000000060000000000123a181c0500",
+          "action": 33020,
+          "fired": true,
+          "score": 0.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 44,
+            "offers": 12,
+            "ends": 0,
+            "always": false,
+            "without_royal": false,
+            "any": true,
+            "king_denied": false,
+            "can_block": true,
+            "can_keep_alive": true,
+            "can_answer": true,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": true,
+            "missed_live": true,
+            "missed_secure": true,
+            "sites": 8,
+            "blocks": [
+              32778,
+              32970,
+              33034,
+              33098,
+              32786,
+              32978,
+              33042,
+              33106,
+              32787,
+              32979,
+              33043,
+              33107,
+              32798,
+              32990,
+              33054,
+              33118,
+              32805,
+              32997,
+              33061,
+              33125,
+              32806,
+              32998,
+              33062,
+              33126,
+              32817,
+              33009,
+              33073,
+              33137,
+              32829,
+              33021,
+              33085,
+              33149
+            ],
+            "answers": [
+              32778,
+              32970,
+              33034,
+              33098,
+              32786,
+              32978,
+              33042,
+              33106,
+              32787,
+              32979,
+              33043,
+              33107,
+              32798,
+              32990,
+              33054,
+              33118,
+              32805,
+              32997,
+              33061,
+              33125,
+              32806,
+              32998,
+              33062,
+              33126,
+              32817,
+              33009,
+              33073,
+              33137,
+              32829,
+              33021,
+              33085,
+              33149
+            ]
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 44,
+            "offers": 44,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        },
+        "missed_live": {
+          "ref": [
+            "0-0-000-00.npz",
+            42
+          ],
+          "seed": 580472,
+          "prefix": [
+            33132,
+            33117,
+            33108,
+            33131,
+            33122,
+            32948,
+            33130,
+            33065,
+            32944,
+            32921,
+            33121,
+            33128,
+            32928,
+            32971,
+            33074,
+            32889,
+            32848,
+            33043,
+            33019,
+            32805
+          ],
+          "board": "0008183838181002000001020707050800000000200000000000010000000002000000020100110000080000000000080000080000020400000010381e1d0000",
+          "action": 33021,
+          "fired": true,
+          "score": 0.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 24,
+            "offers": 20,
+            "ends": 0,
+            "always": false,
+            "without_royal": false,
+            "any": true,
+            "king_denied": false,
+            "can_block": true,
+            "can_keep_alive": true,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": true,
+            "missed_live": true,
+            "missed_secure": false,
+            "sites": 1,
+            "blocks": [
+              32790,
+              32982,
+              33046,
+              33110
+            ],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 24,
+            "offers": 24,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        },
+        "king_denied": {
+          "ref": [
+            "0-1-000-00.npz",
+            1833
+          ],
+          "seed": 680475,
+          "prefix": [
+            33050,
+            33106,
+            33043,
+            33122,
+            32938,
+            32925,
+            32917,
+            32939,
+            32778,
+            33105,
+            33104,
+            32844,
+            32835,
+            33029,
+            33004,
+            33049,
+            32984,
+            32993,
+            33099,
+            32969
+          ],
+          "board": "201e02260200000008002d191c1c00000004000000000000081000000000000000002020000c000000020001021000002000080600000000000807181c000000",
+          "action": 33096,
+          "fired": false,
+          "score": 1.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 10,
+            "offers": 7,
+            "ends": 0,
+            "always": false,
+            "without_royal": false,
+            "any": true,
+            "king_denied": true,
+            "can_block": true,
+            "can_keep_alive": true,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": false,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 3,
+            "blocks": [
+              33088,
+              33096,
+              33128
+            ],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 10,
+            "offers": 10,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        }
+      },
+      "groups": {
+        "0-0": {
+          "all": {
+            "n": 600,
+            "cut": 0,
+            "fired": 86,
+            "black": 0.49833333333333335,
+            "prefixes": 562,
+            "boards": 561
+          },
+          "reached": {
+            "n": 600,
+            "cut": 0,
+            "fired": 86,
+            "black": 0.49833333333333335,
+            "prefixes": 562,
+            "boards": 561
+          },
+          "always": {
+            "n": 70,
+            "cut": 0,
+            "fired": 30,
+            "black": 0.37142857142857144,
+            "prefixes": 68,
+            "boards": 68
+          },
+          "without_royal": {
+            "n": 70,
+            "cut": 0,
+            "fired": 30,
+            "black": 0.37142857142857144,
+            "prefixes": 68,
+            "boards": 68
+          },
+          "any": {
+            "n": 458,
+            "cut": 0,
+            "fired": 86,
+            "black": 0.47925764192139736,
+            "prefixes": 431,
+            "boards": 430
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 530,
+            "cut": 0,
+            "fired": 56,
+            "black": 0.5150943396226415,
+            "prefixes": 494,
+            "boards": 493
+          },
+          "can_keep_alive": {
+            "n": 530,
+            "cut": 0,
+            "fired": 56,
+            "black": 0.5150943396226415,
+            "prefixes": 494,
+            "boards": 493
+          },
+          "can_answer": {
+            "n": 302,
+            "cut": 0,
+            "fired": 25,
+            "black": 0.5016556291390728,
+            "prefixes": 272,
+            "boards": 271
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 219,
+            "cut": 0,
+            "fired": 86,
+            "black": 0.4269406392694064,
+            "prefixes": 212,
+            "boards": 212
+          },
+          "secured": {
+            "n": 159,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.5471698113207547,
+            "prefixes": 142,
+            "boards": 141
+          },
+          "missed": {
+            "n": 149,
+            "cut": 0,
+            "fired": 56,
+            "black": 0.45302013422818793,
+            "prefixes": 144,
+            "boards": 144
+          },
+          "missed_live": {
+            "n": 149,
+            "cut": 0,
+            "fired": 56,
+            "black": 0.45302013422818793,
+            "prefixes": 144,
+            "boards": 144
+          },
+          "missed_secure": {
+            "n": 74,
+            "cut": 0,
+            "fired": 25,
+            "black": 0.46621621621621623,
+            "prefixes": 70,
+            "boards": 70
+          },
+          "exposure_at_random": 0.44007216870819815
+        },
+        "0-1": {
+          "all": {
+            "n": 600,
+            "cut": 0,
+            "fired": 64,
+            "black": 0.5041666666666667,
+            "prefixes": 600,
+            "boards": 598
+          },
+          "reached": {
+            "n": 597,
+            "cut": 0,
+            "fired": 64,
+            "black": 0.5050251256281407,
+            "prefixes": 597,
+            "boards": 597
+          },
+          "always": {
+            "n": 71,
+            "cut": 0,
+            "fired": 25,
+            "black": 0.352112676056338,
+            "prefixes": 71,
+            "boards": 71
+          },
+          "without_royal": {
+            "n": 71,
+            "cut": 0,
+            "fired": 25,
+            "black": 0.352112676056338,
+            "prefixes": 71,
+            "boards": 71
+          },
+          "any": {
+            "n": 384,
+            "cut": 0,
+            "fired": 64,
+            "black": 0.4895833333333333,
+            "prefixes": 384,
+            "boards": 384
+          },
+          "king_denied": {
+            "n": 1,
+            "cut": 0,
+            "fired": 0,
+            "black": 1.0,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "can_block": {
+            "n": 526,
+            "cut": 0,
+            "fired": 39,
+            "black": 0.5256653992395437,
+            "prefixes": 526,
+            "boards": 526
+          },
+          "can_keep_alive": {
+            "n": 526,
+            "cut": 0,
+            "fired": 39,
+            "black": 0.5256653992395437,
+            "prefixes": 526,
+            "boards": 526
+          },
+          "can_answer": {
+            "n": 297,
+            "cut": 0,
+            "fired": 25,
+            "black": 0.5454545454545454,
+            "prefixes": 297,
+            "boards": 297
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 194,
+            "cut": 0,
+            "fired": 64,
+            "black": 0.39948453608247425,
+            "prefixes": 194,
+            "boards": 194
+          },
+          "secured": {
+            "n": 164,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.625,
+            "prefixes": 164,
+            "boards": 164
+          },
+          "missed": {
+            "n": 123,
+            "cut": 0,
+            "fired": 39,
+            "black": 0.4268292682926829,
+            "prefixes": 123,
+            "boards": 123
+          },
+          "missed_live": {
+            "n": 123,
+            "cut": 0,
+            "fired": 39,
+            "black": 0.4268292682926829,
+            "prefixes": 123,
+            "boards": 123
+          },
+          "missed_secure": {
+            "n": 70,
+            "cut": 0,
+            "fired": 25,
+            "black": 0.4142857142857143,
+            "prefixes": 70,
+            "boards": 70
+          },
+          "exposure_at_random": 0.34375395640914413
+        },
+        "1-1": {
+          "all": {
+            "n": 600,
+            "cut": 0,
+            "fired": 64,
+            "black": 0.5258333333333334,
+            "prefixes": 600,
+            "boards": 600
+          },
+          "reached": {
+            "n": 599,
+            "cut": 0,
+            "fired": 64,
+            "black": 0.5250417362270451,
+            "prefixes": 599,
+            "boards": 599
+          },
+          "always": {
+            "n": 70,
+            "cut": 0,
+            "fired": 19,
+            "black": 0.4,
+            "prefixes": 70,
+            "boards": 70
+          },
+          "without_royal": {
+            "n": 70,
+            "cut": 0,
+            "fired": 19,
+            "black": 0.4,
+            "prefixes": 70,
+            "boards": 70
+          },
+          "any": {
+            "n": 377,
+            "cut": 0,
+            "fired": 64,
+            "black": 0.5172413793103449,
+            "prefixes": 377,
+            "boards": 377
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 529,
+            "cut": 0,
+            "fired": 45,
+            "black": 0.5415879017013232,
+            "prefixes": 529,
+            "boards": 529
+          },
+          "can_keep_alive": {
+            "n": 529,
+            "cut": 0,
+            "fired": 45,
+            "black": 0.5415879017013232,
+            "prefixes": 529,
+            "boards": 529
+          },
+          "can_answer": {
+            "n": 268,
+            "cut": 0,
+            "fired": 20,
+            "black": 0.5839552238805971,
+            "prefixes": 268,
+            "boards": 268
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 214,
+            "cut": 0,
+            "fired": 64,
+            "black": 0.4742990654205608,
+            "prefixes": 214,
+            "boards": 214
+          },
+          "secured": {
+            "n": 138,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.6014492753623188,
+            "prefixes": 138,
+            "boards": 138
+          },
+          "missed": {
+            "n": 144,
+            "cut": 0,
+            "fired": 45,
+            "black": 0.5104166666666666,
+            "prefixes": 144,
+            "boards": 144
+          },
+          "missed_live": {
+            "n": 144,
+            "cut": 0,
+            "fired": 45,
+            "black": 0.5104166666666666,
+            "prefixes": 144,
+            "boards": 144
+          },
+          "missed_secure": {
+            "n": 70,
+            "cut": 0,
+            "fired": 20,
+            "black": 0.5428571428571428,
+            "prefixes": 70,
+            "boards": 70
+          },
+          "exposure_at_random": 0.35329112890121434
+        }
+      }
+    }
+  }
+}

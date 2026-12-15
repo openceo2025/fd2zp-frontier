@@ -23,9 +23,10 @@ const CaptureScreen = lazy(() => import('./CaptureScreen').then(m => ({default:m
 const DoubleScreen = lazy(() => import('./DoubleScreen').then(m => ({default:m.DoubleScreen})));
 const FindScreen = lazy(() => import('./FindScreen').then(m => ({default:m.FindScreen})));
 const ShoreScreen = lazy(() => import('./ShoreScreen').then(m => ({default:m.ShoreScreen})));
+const ForkScreen = lazy(() => import('./ForkScreen').then(m => ({default:m.ForkScreen})));
 
 // 公開した番号と問題番号の組は配信後も固定する。
-const exercises=['duel','deadline','puzzles','tempo','branches','initial','five','guard','capture','double','find','versus','shore'] as const;
+const exercises=['duel','deadline','puzzles','tempo','branches','initial','five','guard','capture','double','find','versus','shore','both'] as const;
 export type StudyExercise=(typeof exercises)[number];
 export function studyExercise(raw:string|null) {
   return raw && /^[1-9]\d*$/.test(raw) ? exercises[Number(raw)-1] : undefined;
@@ -96,7 +97,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   }
   if (section==='deadline') return <DeadlineScreen onBack={backToStudy} />;
   if (section!=='duel' && section!=='branches') {
-    const Component={initial:InitialScreen,guard:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen,capture:CaptureScreen,double:DoubleScreen,find:FindScreen,versus:DoubleScreen,shore:ShoreScreen}[section];
+    const Component={initial:InitialScreen,guard:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen,capture:CaptureScreen,double:DoubleScreen,find:FindScreen,versus:DoubleScreen,shore:ShoreScreen,both:ForkScreen}[section];
     return <Suspense fallback={<div className="page"><PageHead title={t('切り札の研究')} onBack={backToStudy} /></div>}>
       <Component profiles={profiles} onBack={backToStudy} problem={number} defend={section==='guard'} versus={section==='versus'} />
     </Suspense>;
@@ -127,6 +128,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
         <button className="study-five-link" onClick={() => setSection('double')}>{t('切り札の二択　15問')}</button>
         <button className="study-find-link" onClick={() => setSection('find')}>{t('AIと5手勝負　20問')}</button>
         <button className="study-duel-link" onClick={() => setSection('versus')}>{t('AIと二択勝負　20問')}</button>
+        <button className="study-tempo-link" onClick={() => setSection('both')}>{t('両にらみの5手　8問')}</button>
       </div>
       <div className="study-nav">
         <button aria-label={t('前の局面')} onClick={() => switchExample((index+pack.cases.length-1)%pack.cases.length)}>‹</button>

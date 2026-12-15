@@ -51,6 +51,7 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
       ...(beta?.evenFrom ? [
         t('ただし、2番目のルールの{n}手目からは、指したあとに盤上の自分の駒が相手と同数以下なら、早く切り返せます。次のルールに入れる形が必要です。',{n:beta.evenFrom}),
       ] : []),
+      ...(beta?.quietKing ? [t('2番目がリバーシなら、3手目以降にちょうど1枚だけ返した手でも早く切り返せます。')] : []),
       ...(beta?.counter === 1 ? [
         t('研究案Rでは、囲碁からリバーシに変えるとき、相手が最初の1手でチェスに変えられる手を最低1つ残します。'),
         t('その1手だけは待ち時間と駒数の条件を免除します。王の安全と、勝負が続く形は必要です。'),
@@ -107,7 +108,9 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
       </div>
     ),
     text: beta ? [
-      beta.evenFrom
+      beta.quietKing
+        ? t('通常は白黒ともに{n}個以上。2番目のリバーシで同数以下か1枚返しの条件を満たすと、各色1個以上で王を継げます。',{n:beta.chessMinimum})
+        : beta.evenFrom
         ? t('通常は白黒ともに{n}個以上の駒が必要です。同数以下で切り返せるときは、各色1個以上で王を継げます。',{n:beta.chessMinimum})
         : beta.counter === 1
         ? t('リバーシで切り返す1手を除き、白黒ともに{n}個以上の駒が必要です。キングが消えたり隣り合ったりしたときは盤上の別の駒が王冠を継ぎます。',{n:beta.chessMinimum})
@@ -115,6 +118,9 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
         ? t('今のキングで始められないとき、白黒ともに{n}個以上の駒があれば、別の駒が王冠を継げます。', { n: beta.chessMinimum })
         : t('白黒ともに{n}個以上の駒が必要です。キングが消えたり隣り合ったりしたときは、盤上の別の駒が王冠を継ぎます。', { n: beta.chessMinimum }),
       t('王冠を譲った駒はポーンになります。位置と色はそのままです。変更前に両方のキングの位置を確認できます。'),
+      ...(beta.quietKing ? [
+        t('囲碁→リバーシ→チェスのときだけ、自分の王を次の候補に替えられます。その組で王手になる場合は通常の王だけです。相手の王の位置も変わる場合があります。'),
+      ] : []),
       beta.bothSafe ? t('両方のキングが安全で、勝負が続く配置だけを使います。') : t('変える人のキングが安全で、勝負が続く配置だけを使います。'),
     ] : [
       t('盤の上に、白と黒のキングが1個ずつ必要です。'),

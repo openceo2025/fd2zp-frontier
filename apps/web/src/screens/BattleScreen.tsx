@@ -28,6 +28,7 @@ interface Props {
   /** いま行われている対局を観戦する */
   onLive: () => void;
   onStudy: () => void;
+  onTrial: () => void;
   onBack: () => void;
 }
 
@@ -45,7 +46,7 @@ const SEATS: [Seat, string][] = [
 
 const LEVEL_LABEL: Record<CpuLevel, string> = { easy: t('やさしい'), normal: t('ふつう'), hard: t('つよい') };
 
-export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onStudy, onBack, beta, invite, onBeta, onRules }: Props) {
+export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onStudy, onTrial, onBack, beta, invite, onBeta, onRules }: Props) {
   const aiLink = beta && new URLSearchParams(location.search).get('ai');
   const directAI = aiLink === '1' || aiLink === '2';
   const [model, setModel] = useState<LocalModel>(aiLink === '2' ? WEB_LARGE : WEB_OPPONENT);
@@ -149,6 +150,13 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
             <button className="trial-study-link" onClick={onStudy}>
               <strong>{t('切り札の研究')}</strong>
               <span>{t('AIの実戦から出題')}</span>
+              <b aria-hidden>›</b>
+            </button>
+          )}
+          {beta && tab === 'cpu' && (
+            <button className="trial-study-link" onClick={onTrial}>
+              <strong>{t('試案で一局')}</strong>
+              <span>{t('王の二択・応答15')}</span>
               <b aria-hidden>›</b>
             </button>
           )}

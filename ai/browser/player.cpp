@@ -13,6 +13,12 @@ static bool ready=false;
 EXPORT(weights) void* weights() { return &model; }
 EXPORT(size) int size() { return sizeof(model)/sizeof(float); }
 EXPORT(prepare) void prepare() { mobile::prepare(); ready=true; }
+#ifdef FRONTIER_TWIN
+EXPORT(quietKing) int quietKing() { return 1; }
+static constexpr int lastOption=3;
+#else
+static constexpr int lastOption=2;
+#endif
 #ifdef FRONTIER_REPLIES
 EXPORT(replyRules) int replyRules() { return 1; }
 #ifdef FRONTIER_SINGLE_FLIP
@@ -23,7 +29,9 @@ EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first
 #ifdef FRONTIER_REPLIES
   // frontier.even_build と同じ符号。初手での切り返し、または枚数差による例外。
   if (response<0 || response>2) {
-#ifdef FRONTIER_SINGLE_FLIP
+#ifdef FRONTIER_TWIN
+    const bool extra=response==-603 && least==13 && first==0 && second==23 && !safe && spots==5 && komi==2.5f;
+#elif defined(FRONTIER_SINGLE_FLIP)
     const bool extra=response<=-401 && response>=-431;
 #else
     const bool extra=false;
@@ -42,6 +50,9 @@ EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first
   trial.v[ORDER]=1; trial.v[KPASS]=1; trial.v[CROWN]=least;
   trial.v[SPARK]=flips; trial.v[NOCHECK]=!!safe; trial.v[HEIRS]=!!natural;
   trial.v[RESPONSE]=response;
+#ifdef FRONTIER_TWIN
+  if(response==-603)trial.v[KPASS]=2;
+#endif
 #ifdef FRONTIER_LARGE
   trial.v[LEGACY_INPUT]=2; // cycle-2。従来のB40はcycle-1のまま再現できるようにする。
 #endif
@@ -49,7 +60,7 @@ EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first
   return 1;
 }
 static int apply(int move) {
-  if (state.stage==OVER || move<0 || move>TO+2) return -1;
+  if (state.stage==OVER || move<0 || move>TO+lastOption) return -1;
   u16 legal[MAXMOVES];
   int n=state.moves(legal);
   if (std::find(legal,legal+n,move)==legal+n) {
@@ -62,7 +73,7 @@ static int apply(int move) {
   return state.stage;
 }
 EXPORT(put) int put(int move,int to) {
-  if (!ready || state.stage!=MOVE || move>PASS || to < -2 || to>2) return -1;
+  if (!ready || state.stage!=MOVE || move>PASS || to < -2 || to>lastOption) return -1;
   const int stage=apply(move);
   if (to==-2) return stage; // 照合時だけ、宣言直前に止める
   if (stage==CHANGE) return apply(to==-1 ? KEEP : TO+to);
@@ -88,6 +99,6 @@ EXPORT(reply) int reply(int sims) {
   if (stage!=CHANGE) return first;
   int answer=choose(sims);
   if (answer==KEEP) return first;
-  if (answer<TO || answer>TO+2) return -1;
+  if (answer<TO || answer>TO+lastOption) return -1;
   return first|((answer-TO+1)<<16);
 }

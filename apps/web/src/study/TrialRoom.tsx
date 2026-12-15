@@ -1,0 +1,143 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { MODES, opposite, type Mode, type GameState } from '@three-rules/engine';
+import { TIME_CONTROLS } from '@three-rules/protocol';
+import { PageHead } from '../components/PageHead';
+import { Board } from '../game/Board';
+import { LocalGame } from '../game/LocalGame';
+import type { Challenge } from '../game/lab';
+import { WEB_LARGE, WEB_OPPONENT, type LocalModel } from '../game/portable';
+import { t } from '../i18n';
+import { COLOR_LABEL, MODE_LABEL } from '../labels';
+import type { Profiles } from '../profile';
+import { RulesScreen } from '../screens/RulesScreen';
+import { options } from './even';
+import { plans, positions, trialStart, type Variant } from './trial-room';
+import { useDuel } from './useDuel';
+import './trial-room.css';
+
+const tc = TIME_CONTROLS[1]!.tc;
+
+function labels() {
+  return [
+    t('初手から指す'), t('69手目　黒王の行方'), t('2手目　黒のRc4を受ける'),
+    t('6手目　白の分岐点'), t('17手目　4枚返された直後'), t('16手目　駒を取られた直後'),
+    t('34手目　二人の王が変わる'),
+  ];
+}
+
+function advice(index: number, plan: Variant) {
+  switch (index) {
+    case 1: return t('チェスへの変更を予約して、ポーンをg4に。黒王をどちらに置きますか？');
+    case 2: return t('黒のルークにどう応じる？　白の置き場所は3か所。種類を替えると18通りです。');
+    case 3: return t('Rc4、Pc3、Kc2、Qb2、Pd3。黒の攻めが続く前に白で流れを変えよう。');
+    case 4: return plan==='answer'
+      ? t('白が4枚返しました。次の黒の手でチェスに変えるか、まだ待つか。')
+      : t('応答15なら、4枚返された今が切り返すチャンス。この版ではどうでしょう？');
+    case 5: return t('黒に駒を取られました。囲碁への変更を予約すると、変えられる手に印が付きます。');
+    case 6: return t('チェスへの変更を予約してポーンをb5に。自分の王を替えると黒王も変わります。');
+    default: return '';
+  }
+}
+
+function End({game,store,swap}:{game:GameState;store:(s:GameState)=>void;swap:()=>void}) {
+  useEffect(()=>store(game),[game,store]);
+  return <button className="btn" onClick={swap}>{t('白黒を入れ替えて再戦')}</button>;
+}
+
+interface Props {profiles: Profiles; onBack:()=>void; problem?:string|null}
+
+export function TrialRoom({profiles,onBack,problem}:Props) {
+  const [index,pick] = useState(()=>positions[Number(problem)-1] ? Number(problem)-1 : 0);
+  const position = positions[index]!;
+  const [plan,select] = useState<Variant>(position.recommended);
+  const [start,choose] = useState<Mode>(position.start);
+  const [opposing,swap] = useState(false);
+  const [model,chooseModel] = useState<LocalModel|'pair'>(WEB_LARGE);
+  const [sims,chooseDepth] = useState<Challenge['sims']>(64);
+  const [help,rules] = useState(false);
+  const [results,record] = useState<Record<string,string>>({});
+  const names = {twin:t('王の二択'),answer:t('応答15'),beta:'β1'};
+  const descriptions = {
+    twin:t('2番目の3手目から、自分の駒が同数以下か、1枚だけ返した手で早く変更。チェスに切り返すときは王を選べる場合があります。'),
+    answer:t('2番目は15手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
+    beta:t('β1は2番目の23手目から変更できます。チェスに入るには白黒それぞれ13個以上が必要です。'),
+  };
+  const from = useMemo(()=>trialStart(index,plan,start),[index,plan,start]);
+  const mark = useMemo(()=>options(from),[from]);
+  const near = opposing ? opposite(from.turn) : from.turn;
+  const cpu = model!=='pair';
+  const challenge = {id:model,sims};
+  const {seq,setSeq,status,begin} = useDuel(challenge,plan==='twin' ? 'twin' : false);
+  const waiting = status==='waiting';
+  const key = [index,from.modes[0],model,cpu?sims:0,near].join('/');
+  const remember = useCallback((s: GameState)=>{
+    if (!s.result) return;
+    const w=s.result.winner;
+    const score = w ? cpu ? w===near ? t('勝ち') : t('負け') : t('{color}の勝ち',{color:COLOR_LABEL[w]}) : t('引き分け');
+    record(r=>({...r,[key+plan]:score}));
+  },[cpu,near,key,plan]);
+  function open(i:number) {
+    pick(i);
+    select(positions[i]!.recommended);
+    swap(false);
+  }
+  const guide = help && <RulesScreen edition={from.edition} onClose={()=>rules(false)}/>;
+  if (seq) return <>
+    <LocalGame key={seq} profiles={profiles} practice cpu={cpu} tc={tc} challenge={cpu ? challenge : undefined} edition={from.edition}
+      resume={{game:from,cpu,near,tc,challenge:cpu ? challenge : undefined,clocks:{W:tc.base,B:tc.base}}}
+      onRules={()=>rules(true)} onRestart={()=>setSeq(n=>n+1)} onExit={()=>setSeq(0)}
+      studyResult={game=><End game={game} store={remember} swap={()=>{swap(v=>!v);setSeq(n=>n+1);}}/>}/>
+    {guide}
+  </>;
+  return <div className="page trial-study trial-fork trial-even trial-room">
+    <PageHead title={t('試案で一局')} onBack={onBack}/>
+    <fieldset disabled={waiting} className="even-desk">
+      <div className="study-nav">
+        <button disabled={!index} aria-label={t('前の局面')} onClick={()=>open(index-1)}>‹</button>
+        <select aria-label={t('指し始める局面')} value={index} onChange={e=>open(Number(e.target.value))}>
+          {labels().map((label,i)=><option value={i} key={i}>{label}</option>)}
+        </select>
+        <button disabled={index+1===positions.length} aria-label={t('次の局面')} onClick={()=>open(index+1)}>›</button>
+      </div>
+      <div className="room-controls" role="group" aria-label={t('指し比べるルール')}>
+        {plans.map(id=><button key={id} type="button" aria-pressed={plan===id} disabled={!!position.only && position.only!==id}
+          onClick={()=>select(id)}>
+          {names[id]}
+          {results[key+id]&&<small>{t('前の対局　{score}',{score:results[key+id]!})}</small>}
+        </button>)}
+      </div>
+      {index===0 ? <div className="room-controls room-starts" role="group" aria-label={t('最初のルール')}>
+        {MODES.map(m=><button type="button" key={m} aria-pressed={start===m} onClick={()=>choose(m)}>{MODE_LABEL[m]}</button>)}
+      </div> : null}
+      <div className="even-turn" aria-live="polite">
+        <span>{t('{color}番',{color:COLOR_LABEL[from.turn]})}</span>
+        <b>{index ? t('変更できる手　{n}通り',{n:mark.turns.length}) : t('{mode}の初期配置',{mode:MODE_LABEL[start]})}</b>
+        <button onClick={()=>rules(true)}>{t('遊び方')}</button>
+      </div>
+      <div className="study-board" inert aria-hidden>
+        <Board board={from.board} mode={from.mode} flip={near==='B'}
+          marks={{selected:null,targets:mark.at,showTargets:index>0,last:from.log.at(-1)?.squares??[],check:null}}
+          onTap={()=>{}} />
+      </div>
+      <p className="even-condition" aria-live="polite">{index ? advice(index,plan) : descriptions[plan]}</p>
+      <div className="even-settings">
+        <button onClick={()=>swap(!opposing)}>{cpu?t('あなたは{color}',{color:COLOR_LABEL[near]}):t('手前は{color}',{color:COLOR_LABEL[near]})} ⇄</button>
+        <select aria-label={t('対局相手')} value={model} onChange={e=>chooseModel(e.target.value as typeof model)}>
+          {[WEB_LARGE,WEB_OPPONENT].map(m=><option key={m}>{m}</option>)}
+          <option value="pair">{t('2人')}</option>
+        </select>
+        <select aria-label={t('AIの読み')} disabled={!cpu} value={sims} onChange={e=>chooseDepth(Number(e.target.value) as Challenge['sims'])}>
+          {[8,64,256].map(n=><option key={n} value={n}>{cpu?t('{n}回探索',{n}):'—'}</option>)}
+        </select>
+      </div>
+      <button className="btn gold even-start" onClick={()=>cpu ? void begin() : setSeq(1)}>
+        {waiting?t('AIを準備しています'):cpu?t('{version}で{model}と指す',{version:names[plan],model}):t('この端末で2人で指す')}
+      </button>
+      {cpu && status==='error'&&<p role="alert" className="hint">{t('AIを準備できませんでした')}</p>}
+      <p className="hint">{t('5分＋毎手5秒。練習用です。成績に残らず、棋譜は送信しません。')}</p>
+      {index>0&&<p className="hint">{descriptions[plan]} {mark.pass&&t('この局面はパスでも変更できます。')}</p>}
+      {cpu&&<p className="hint">{t('初回に約{size}MBを読み込み、AIはこの端末で考えます。',{size:model===WEB_LARGE?'6.1':'2.8'})}</p>}
+    </fieldset>
+    {guide}
+  </div>;
+}

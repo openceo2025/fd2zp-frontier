@@ -89,7 +89,7 @@ export interface LogEntry {
   /** リバーシで反転したマス */
   flipped: Square[];
   /** この手の直後に宣言されたルールチェンジ */
-  change?: { to: Mode; removed: Square[]; crown?: { retired: Square[]; crowned: Square[]; kings: Record<Color, Square> } };
+  change?: { to: Mode; removed: Square[]; crown?: { retired: Square[]; crowned: Square[]; kings: Record<Color, Square>; alternate?: true } };
 }
 
 /**

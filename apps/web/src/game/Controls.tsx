@@ -81,19 +81,22 @@ interface ChangeProps {
   opens: number;
   early: number;
   evenIn: number;
+  single?: boolean;
+  answer?: boolean;
   onToggle: () => void;
 }
 
 /** ルールチェンジの予約。押しておくと、次の着手と同時にルールが変わる */
-export function RuleChange({ option, reserved, due, forced, some, deadline, opens, early, evenIn, onToggle }: ChangeProps) {
+export function RuleChange({ option, reserved, due, forced, some, deadline, opens, early, evenIn, single, answer, onToggle }: ChangeProps) {
   const { mode, available } = option;
   const on = reserved || forced;
   return (
     <div className={`rc${on ? ' armed' : ''}`}>
       <span className="rc-head">
         <ChangeIcon />
-        {opens>1 && evenIn>0 && !reserved
-          ? evenIn>1 ? t('あと{n}手で条件つき解禁',{n:evenIn}) : t('着手後に同数以下なら変更可')
+        {answer && !reserved ? t('今なら手数を待たずに変更可')
+          : opens>1 && evenIn>0 && !reserved
+          ? evenIn>1 ? t('あと{n}手で条件つき解禁',{n:evenIn}) : single ? t('同数以下か1枚返しで変更可') : t('着手後に同数以下なら変更可')
           : opens>1 && early>0 && !reserved
           ? mode==='chess' ? t('{k}枚返すか、あと{n}手', { k: early, n: opens }) : t('駒を取るか、あと{n}手', { n: opens })
           : opens > 1 && !early && !evenIn ? t('あと{n}手で解禁', { n: opens }) : forced

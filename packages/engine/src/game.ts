@@ -561,7 +561,7 @@ function enter(s: GameState, mode: Mode, by: Color, record: boolean,
       ns.kingPlaced[color] = true;
       ns.reserves[color].K = 0;
     }
-    crown = { kings: pair.kings, retired: pair.retired, crowned: pair.crowned };
+    crown = { kings: pair.kings, retired: pair.retired, crowned: pair.crowned, ...(chosen && { alternate: true as const }) };
   }
   if (mode === 'go') {
     // 同一の元盤面から呼吸点0の全集団を抽出し、同時に除去（第9.1節）
@@ -590,6 +590,13 @@ export function declineChange(s: GameState): GameState {
   if (s.stage !== 'change') throw new RuleError('wrongStage', 'ルールチェンジの判断待ちではありません');
   if (mustChange(s)) throw new RuleError('changeRequired', `2番目のルールは、${CHANGE_BY}手目までに変えなければなりません`);
   return { ...s, turn: opposite(s.turn), stage: 'move' };
+}
+
+/** 研究対局の追加選択。対象外の対戦・局面では常に拒否する。 */
+export function playQuietKing(s: GameState, move: Move): GameState {
+  const next = tryQuietChange(applyMove(s, move));
+  if (!next) throw new RuleError('changeNotAllowed', '次の王は選べません');
+  return next;
 }
 
 /** 一手と、その直後のルールチェンジをまとめて処理する。変える期限の手では、change がなくても変える。 */

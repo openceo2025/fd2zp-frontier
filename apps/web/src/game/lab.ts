@@ -1,6 +1,6 @@
-import { trialSettings, legalMoves, MODES, playTurn, type GameState, type Move } from '@three-rules/engine';
+import { trialSettings, legalMoves, MODES, playQuietKing, playTurn, type GameState, type Move } from '@three-rules/engine';
 import type { CpuLevel } from './cpu';
-import { compute, ready, WEB_OPPONENT, isLocalModel, type LocalModel } from './portable';
+import { compute, ready, WEB_OPPONENT, isLocalModel, type LocalModel, type PortableRules } from './portable';
 
 export interface Challenge { id: string; sims: 8 | 64 | 256 }
 const depth: Record<CpuLevel, Challenge['sims']> = { easy: 8, normal: 64, hard: 256 };
@@ -22,7 +22,7 @@ async function ask(challenge: Challenge, args: object, signal: AbortSignal) {
   return await response.json();
 }
 
-export async function warm(challenge: Challenge, signal: AbortSignal, expanded = false) {
+export async function warm(challenge: Challenge, signal: AbortSignal, expanded: PortableRules = false) {
   if (isLocalModel(challenge.id)) {
     await ready(challenge.id,signal,expanded);
     return;
@@ -41,11 +41,12 @@ export async function challengeMove(challenge: Challenge, s: GameState, signal: 
   const rule = trialSettings(s.edition);
   if (!rule) throw Error('Trial only');
   const start = MODES.indexOf(s.modes[0]!);
-  const turns = s.log.map((x): [number,number|null] => [encode(x.move), x.change ? MODES.indexOf(x.change.to) : null]);
+  const turns = s.log.map((x): [number,number|null] => [encode(x.move), x.change?.crown?.alternate ? 3 : x.change ? MODES.indexOf(x.change.to) : null]);
   const { move, to } = isLocalModel(challenge.id)
     ? await compute(challenge.id, rule, start, turns, challenge.sims, signal)
     : await ask(challenge, { edition:s.edition, start, turns }, signal);
   const m = legalMoves(s).find((x) => encode(x) === move);
+  if (to === 3 && rule.quietKing && m) return playQuietKing(s, m);
   if (!m || ![0,1,2,null].includes(to)) throw Error('Invalid reply');
   return playTurn(s,m,to == null ? undefined : MODES[to]);
 }

@@ -8,6 +8,7 @@ interface ModuleAPI {
   prepare: () => void;
   replyRules?: () => number;
   singleFlip?: () => number;
+  quietKing?: () => number;
   openGame: (...args: number[]) => number;
   put: (move: number, to: number) => number;
   view: () => number;
@@ -43,7 +44,7 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
   decode(model, new Float32Array(api.memory.buffer, api.weights(), api.size()));
   api.prepare();
   return {
-    load(rule: TrialSettings, start: number, moves: [number, number | null][]) {
+    load(rule: TrialSettings, start: number, moves: [number, number | null][], ended = false) {
       const supportsReply = api.replyRules?.() === 1;
       if (rule.evenFrom && !supportsReply) throw Error('This study requires the piece-count engine');
       if (rule.counter && !supportsReply) {
@@ -56,17 +57,24 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
         rule = { ...rule, chessMinimum: 1, secondFrom: 1 };
       }
       if (rule.evenFrom && rule.counter) throw Error('Incompatible reply options');
-      if (rule.singleFrom && (!supportsReply || api.singleFlip?.()!==1 || rule.evenFrom || rule.counter ||
+      const twin = !!rule.quietKing;
+      if (twin && (api.quietKing?.() !== 1 || rule.evenFrom !== 3 || rule.singleFrom !== 3 ||
+        rule.counter || rule.earlyFlip || rule.earlyResponse)) throw Error('Incompatible king choice');
+      if (rule.singleFrom && !twin && (!supportsReply || api.singleFlip?.()!==1 || rule.evenFrom || rule.counter ||
         !Number.isInteger(rule.singleFrom) || rule.singleFrom<1 || rule.singleFrom>31 || !(rule.singleFrom % 2))) {
         throw Error('Incompatible single-flip study');
       }
-      const response = rule.singleFrom ? -400-rule.singleFrom : rule.evenFrom ? -rule.evenFrom : rule.counter && supportsReply
+      const response = twin ? -603 : rule.singleFrom ? -400-rule.singleFrom : rule.evenFrom ? -rule.evenFrom : rule.counter && supportsReply
         ? rule.counter+3 : rule.earlyResponse ?? 0;
       const ok = api.openGame(start, rule.chessMinimum, +rule.bothSafe, +rule.natural,
         rule.firstFrom, rule.secondFrom, rule.earlyFlip, rule.reversiPoints, rule.komi, response);
       if (!ok) throw Error('Invalid trial');
+      // 通常は次を指せる盤を要求。照合用の終局棋譜に限り、末尾でOVER(2)を要求する。
+      if (ended && !moves.length) throw Error('Missing terminal move');
+      let i=0;
       for (const [move, to] of moves) {
-        if (api.put(move, to ?? -1) !== 0) throw Error('Position mismatch');
+        const expected = ended && ++i===moves.length ? 2 : 0;
+        if ((to === 3 && !twin) || api.put(move, to ?? -1) !== expected) throw Error('Position mismatch');
       }
     },
     reply(sims: number) {

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { warm, type Challenge } from '../game/lab';
 
+import type { PortableRules } from '../game/portable';
+
 /** 読み込み中に研究を閉じることも、別の練習に移ることもできる。 */
-export function useDuel(challenge: Challenge, expanded = false) {
+export function useDuel(challenge: Challenge, expanded: PortableRules = false) {
   const [seq,setSeq] = useState(0);
   const [status,setStatus] = useState<'ready'|'waiting'|'error'>('ready');
   const job = useRef<AbortController | null>(null);

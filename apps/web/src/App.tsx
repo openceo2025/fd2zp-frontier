@@ -124,6 +124,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
         onOnline={(w) => enter(edition ? { ...w, edition } : w)}
         onLive={open('live')}
         onStudy={open('study')}
+        onTrial={()=>setScreen({name:'study',exercise:'trialRoom'})}
         onBack={open('home')}
       />
     );

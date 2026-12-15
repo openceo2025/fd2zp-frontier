@@ -66,6 +66,7 @@ export function StudyIndex({ position, actor, version, current, last, open, onBa
     <section className="study-against">
       <h2>{t('AIに挑む')}</h2>
       <div className="study-exercises">
+        {link('trialRoom', t('試案で一局'), t('王の二択と応答15。初手から、または実戦の途中から'))}
         {link('course', t('同じ序盤でAIに挑む'), t('32局の7手目から。終局後に5手読みと比べる'))}
         {link('even', t('切り返しを指し比べる'), t('同じ盤からβ1と試案E3で指す'))}
         {link('d7', t('A50が逃した受け'), t('同じ一局を、詰みから2手さかのぼる'))}

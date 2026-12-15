@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import type { Color, GameState, Mode, Move } from '@three-rules/engine';
-import { FIRST_COLOR, MODES, loseOnTime, newGame, opposite, playTurn, resign } from '@three-rules/engine';
+import { FIRST_COLOR, MODES, loseOnTime, newGame, opposite, playQuietKing, playTurn, resign } from '@three-rules/engine';
 import type { Profile, TimeControl } from '@three-rules/protocol';
 import { clockAfterTurn, outOfTime } from '@three-rules/protocol';
 import { type LocalSession, saveSession } from '../hot';
@@ -134,8 +134,8 @@ function Play({
   }, [state, practice]);
   useEffect(() => () => { if (!practice) saveSession(null); }, [practice]);
 
-  function play(move: Move, change?: Mode) {
-    setState(playTurn(state, move, change));
+  function play(move: Move, change?: Mode, alternate?: boolean) {
+    setState(alternate && practice && change === 'chess' ? playQuietKing(state, move) : playTurn(state, move, change));
     setClocks((c) => ({ ...c, [state.turn]: clockAfterTurn(tc, c[state.turn]) }));
   }
   useEffect(() => {

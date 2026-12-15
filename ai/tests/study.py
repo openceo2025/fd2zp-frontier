@@ -1388,5 +1388,69 @@ class Intro(unittest.TestCase):
         self.assertEqual((r["mate"],r["force"]),(0,r["disc"]))
 
 
+class NetworkContest(unittest.TestCase):
+    def test_each_player_once(self):
+        from frontier.entitlement import summary,K,C,PERIODS
+        x=np.zeros((2,len(C)))
+        a=np.zeros((2,2,len(K)),int)
+        p=np.zeros((2,2,2,3,3,len(PERIODS)),int)
+        x[:,[C["who1"],C["who2"],C["len1"],C["len2"],C["phases"],C["plies"],C["result"]]]=[
+            [1,-1,5,3,3,28,-1],[-1,0,6,5,2,11,1]]
+        a[:,:,K["user"]]=[[1,-1],[-1,0]]
+        a[:,:,K["who"]]=[[1,-1],[1,0]]
+        a[:,:,K["first"]]=[[1,3],[1,0]]
+        a[:,:,K["switched"]]=[[5,3],[6,0]]
+        p[:,0,0,0,1,:2]=1
+        p[0,0,0,0,1,2:4]=1
+        p[0,1,1,0,0,:4]=1
+        p[1,0,1,0,1,:4]=1
+        p[1,1,0,0,0,0]=1
+        r=summary(x,a,p)
+        self.assertEqual(r["seats"][0]["optional"],2)
+        self.assertEqual(r["seats"][0]["offered"],1)
+        self.assertEqual(r["seats"][1]["chose"],2)
+        self.assertEqual(r["seats"][0]["no_return"],1)
+        self.assertEqual(r["after"][0]["wdls"],[0,0,2])
+        self.assertEqual(r["after"][0]["windows"],[[0,0,0],[1,1,0],[1,1,1]])
+        a[0,1,K["user"]]=1
+        with self.assertRaises(ValueError):
+            summary(x,a,p)
+
+    def test_two_sided_web_game(self):
+        from frontier.web_pressure import panel, trace
+        from frontier.core import rules, PASS
+        from frontier.arena import V13
+        start=dict(start=1,turns=[[PASS,None]])
+        row=dict(start=1,seat=0,ply=2,score=0,reason="goScore",end="go",i=6,line=[[PASS,None]])
+        spec=rules(**V13)
+        a=trace(spec,row,start)
+        b=trace(spec,dict(row,seat=1,score=1),start)
+        stats=panel([a,b])
+        self.assertEqual(stats["a50"]["mean"],.5)
+        self.assertEqual(stats["first"]["mean"],0)
+        with self.assertRaises(ValueError):
+            trace(spec,dict(row,seat=1),start)
+        with self.assertRaises(ValueError):
+            trace(spec,dict(row,line=[[PASS,2]]),start)
+        with self.assertRaises(ValueError):
+            panel([a,a])
+
+    def test_opposite_defenses(self):
+        from frontier.safe_replies import estimates,expand
+        r=dict(safe=[[6],[3]],branches=dict(S=[1],R=[1,6]))
+        v=expand([r])[0]
+        self.assertEqual(v["old"],1)
+        self.assertEqual(v["branches"],{"0":[1,3],"1":[1,6]})
+        result=estimates([[.5,1],[1,0]],1)
+        self.assertEqual(result["R"].tolist(),[1,0])
+        self.assertEqual(result["uniform"].tolist(),[.75,.5])
+        self.assertEqual(result["transfer"].tolist(),[1,1])
+        self.assertEqual(result["oracle"].tolist(),[.5,0])
+        with self.assertRaises(ValueError):
+            estimates([[0,1],[1,2]],1)
+        with self.assertRaises(ValueError):
+            expand([dict(r,safe=[[3]])])
+
+
 if __name__=="__main__":
     unittest.main()

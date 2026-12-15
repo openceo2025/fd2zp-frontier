@@ -2244,5 +2244,29 @@ class WaitExperiment(unittest.TestCase):
             classify(29,31)
 
 
+class ThirdTurnGate(unittest.TestCase):
+    def test_order_of_quantifiers(self):
+        from frontier.gate import verify,count
+        # 乙の選択肢を減らして不利になった結果は認めない。複合条件は枝ごとに調べる。
+        cell=[2,2,0,2,0,2]
+        v=np.array([cell*5+[0,-4,6,0,0,1,12,110,1400,5200]])
+        a=count(v)
+        self.assertEqual(a["bothLost"],1)
+        self.assertEqual((a["all"]["one"],a["all"]["either"],a["all"]["threshold80"]),(0,1,2))
+        v[0,19]+=1
+        with self.assertRaises(ValueError):
+            verify(v)
+
+    def test_entrance(self):
+        from frontier.core import EVEN
+        if not EVEN:self.skipTest("切り返しの独立版")
+        from frontier.gate import ROOT,test
+        doc=json.loads((ROOT/"reports/frontier-next/gate-checks-pure.json").read_text(encoding="utf8"))
+        for r in doc["checks"][:4]:
+            self.assertEqual(test(r["line"])[:-1].tolist(),r["want"])
+        with self.assertRaises(ValueError):
+            test(r["line"][:-1])
+
+
 if __name__=="__main__":
     unittest.main()

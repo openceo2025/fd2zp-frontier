@@ -39,7 +39,7 @@ def proof_library(name,digest):
     src=ROOT/("proof/"+name+".cpp")
     if WINDOW:
         if name not in ("reader","force","mate","capture","continuation","fortress","intro","joker",
-                        "race","shore","reserve","rights","after","threat","glance","cues"):
+                        "race","shore","reserve","rights","after","threat","glance","cues","gate"):
             raise ValueError("この集計は切り返し版に未対応です "+name)
         data=src.read_bytes()
         extra={"reserve":"force.cpp","threat":"after.cpp"}.get(name)

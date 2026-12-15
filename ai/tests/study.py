@@ -1019,6 +1019,34 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             rescore(x,V13,2.5,0,0)
 
+    def test_commitment_alternatives(self):
+        from frontier.commitment import actions,cell
+        from frontier.core import KEEP,TO
+        a=np.array([8,9,TO+1],np.uint16)
+        b=np.array([8,12,KEEP],np.uint16)
+        paths=actions(a,b,1)
+        self.assertEqual([list(v) for v in paths],
+                         [[8,9,TO+1],[8,9,KEEP],[8,12,KEEP],[8,12,TO+1]])
+        for other in ([8,12,14],[8,12]):
+            self.assertIsNone(actions(a,np.array(other,np.uint16),1)[3])
+        with self.assertRaises(ValueError):
+            actions(a,np.array([8,9,12],np.uint16),1)
+        with self.assertRaises(ValueError):
+            actions(a,np.array([7,9,KEEP],np.uint16),1)
+        played=np.array([[[1,.5,0,0],[1,0,0,.5]],[[.5,.5,1,np.nan],[1,0,.5,0]]])
+        ids=np.array([[[0,1,2,3],[0,1,2,3]],[[4,5,6,-1],[4,5,6,7]]])
+        out=cell(played,played[:,:,[0,2,2,1]],ids,np.array(["a","b"]))
+        self.assertEqual((out["used"],out["with_x"]),(2,1))
+        self.assertEqual(out["primary"]["gross"]["value"],.5)
+        self.assertEqual(out["primary"]["declare"]["value"],.625)
+        self.assertEqual(out["primary"]["move"]["value"],-.125)
+        self.assertEqual(out["both_legal"]["at_b"]["value"],.25)
+        self.assertEqual(out["both_legal"]["interaction"]["value"],.5)
+        self.assertEqual(out["common"]["a_equal"]["value"],1)
+        self.assertEqual(out["common"]["control"]["value"],0)
+        played[1,1,1]=np.nan
+        self.assertEqual(cell(played,played,ids,np.array(["a","b"]))["omitted"],1)
+
     def test_pawn_order_transfer(self):
         from frontier.pawn_orders import score,transfer
         # 先の2系列を入れ替えると、他の順から選んだ手だけが外れる。

@@ -1,0 +1,579 @@
+{
+  "input": "c8f842bb4365b87326263248c7fbbb71286125ee8767211d71ee3d0e4bcbbbfe",
+  "result": [
+    {
+      "index": 421,
+      "name": "one3",
+      "owner": "W",
+      "ply": 75,
+      "empty": 10,
+      "first": [
+        [
+          "Pg3",
+          "Pf6"
+        ],
+        [
+          "Pa4",
+          "Pg3"
+        ],
+        [
+          "Pe4",
+          "Pf6"
+        ],
+        [
+          "Pf5",
+          "Pf6"
+        ],
+        [
+          "Pf6",
+          "Pg3"
+        ]
+      ],
+      "stats": {
+        "moves": 235,
+        "mates": 1,
+        "ended": 43,
+        "max": 12,
+        "min": 10,
+        "sample": [
+          33116,
+          33133,
+          33112,
+          33106,
+          33107,
+          33110,
+          33113,
+          787
+        ],
+        "line": [
+          "Pe4",
+          "Pf6",
+          "Pa4",
+          "Pc3",
+          "Pd3",
+          "Pg3",
+          "Pb4",
+          "d3–e2"
+        ]
+      },
+      "work": 1674,
+      "fingerprint": "4dcb2b4676991b5f3087eb299d42c561f36f9a090ad8d139ce89ea3343b3c058"
+    },
+    {
+      "index": 1003,
+      "name": "one3",
+      "owner": "B",
+      "ply": 52,
+      "empty": 16,
+      "first": [
+        [
+          "Pd4",
+          "Pc1"
+        ],
+        [
+          "Pc8",
+          "Pc3"
+        ],
+        [
+          "Pe8",
+          "Pc3"
+        ],
+        [
+          "Pe7",
+          "Pc3"
+        ],
+        [
+          "Pf6",
+          "Pc3"
+        ],
+        [
+          "Pb8",
+          "Pc3"
+        ],
+        [
+          "Pd8",
+          "Pc3"
+        ]
+      ],
+      "stats": {
+        "moves": 188032,
+        "mates": 18829,
+        "ended": 37013,
+        "max": 22,
+        "min": 16,
+        "sample": [
+          33115,
+          33090,
+          33146,
+          855
+        ],
+        "line": [
+          "Pd4",
+          "Pc1",
+          "Pc8",
+          "h3–f2"
+        ]
+      },
+      "work": 2776988,
+      "fingerprint": "a8c49d64aa76d804d18dd97ae5d424490d652341992772bcf6cd1ba63d6ef595"
+    },
+    {
+      "index": 1123,
+      "name": "one3",
+      "owner": "B",
+      "ply": 56,
+      "empty": 20,
+      "first": [
+        [
+          "Pb3",
+          "Pb6"
+        ],
+        [
+          "Pf5",
+          "Pf6"
+        ],
+        [
+          "Pf7",
+          "Pf6"
+        ],
+        [
+          "Pe8",
+          "Pe1"
+        ],
+        [
+          "Pf6",
+          "Pb6"
+        ]
+      ],
+      "stats": {
+        "moves": 19747,
+        "mates": 1977,
+        "ended": 2681,
+        "max": 30,
+        "min": 20,
+        "sample": [
+          33125,
+          33133,
+          33134,
+          1122
+        ],
+        "line": [
+          "Pf5",
+          "Pf6",
+          "Pg6",
+          "c5–b3"
+        ]
+      },
+      "work": 271527,
+      "fingerprint": "034123c63c9c07469df14bf1632dc4e1fbb755142bdfc5c9100b83648d941b6d"
+    },
+    {
+      "index": 1123,
+      "name": "plus3",
+      "owner": "B",
+      "ply": 56,
+      "empty": 20,
+      "first": [
+        [
+          "Pb3",
+          "Pb6"
+        ],
+        [
+          "Pf5",
+          "Pf6"
+        ],
+        [
+          "Pf7",
+          "Pf6"
+        ],
+        [
+          "Pe8",
+          "Pe1"
+        ],
+        [
+          "Pf6",
+          "Pb6"
+        ]
+      ],
+      "stats": {
+        "moves": 19483,
+        "mates": 5078,
+        "ended": 2827,
+        "max": 28,
+        "min": 20,
+        "sample": [
+          33125,
+          33133,
+          33134,
+          1122
+        ],
+        "line": [
+          "Pf5",
+          "Pf6",
+          "Pg6",
+          "c5–b3"
+        ]
+      },
+      "work": 1092656,
+      "fingerprint": "e4f6994410d35342942f9cb32cedfb332fb87af0d583e99cedb42e13b00304a1"
+    },
+    {
+      "index": 1999,
+      "name": "one3",
+      "owner": "W",
+      "ply": 209,
+      "empty": 14,
+      "first": [
+        [
+          "Pf1",
+          "Pe5"
+        ],
+        [
+          "Pf3",
+          "Pe5"
+        ],
+        [
+          "Pg6",
+          "Pc3"
+        ],
+        [
+          "Pe1",
+          "Pc3"
+        ],
+        [
+          "Ph4",
+          "Pf3"
+        ]
+      ],
+      "stats": {
+        "moves": 2817,
+        "mates": 30,
+        "ended": 577,
+        "max": 18,
+        "min": 14,
+        "sample": [
+          33092,
+          33106,
+          33134,
+          4363
+        ],
+        "line": [
+          "Pe1",
+          "Pc3",
+          "Pg6",
+          "d2–e1=Q"
+        ]
+      },
+      "work": 10929,
+      "fingerprint": "ab28290dce89b3f74e60526b395d12822c9d4a4b68cb2a29b9ea9fe21a5fc16e"
+    },
+    {
+      "index": 2267,
+      "name": "one3",
+      "owner": "W",
+      "ply": 95,
+      "empty": 10,
+      "first": [
+        [
+          "Pb3",
+          "Pe3"
+        ],
+        [
+          "Pc4",
+          "Pe3"
+        ],
+        [
+          "Pd4",
+          "Pc4"
+        ],
+        [
+          "Pe7",
+          "Pb4"
+        ],
+        [
+          "Pg6",
+          "Pc4"
+        ]
+      ],
+      "stats": {
+        "moves": 712,
+        "mates": 55,
+        "ended": 169,
+        "max": 11,
+        "min": 10,
+        "sample": [
+          33115,
+          33114,
+          33113,
+          708
+        ],
+        "line": [
+          "Pd4",
+          "Pc4",
+          "Pb4",
+          "e1–d2"
+        ]
+      },
+      "work": 1514,
+      "fingerprint": "cd0ed822030b486185729c9b2fae4d220c4def638c2ec5f173df1376c0b69527"
+    },
+    {
+      "index": 2750,
+      "name": "one3",
+      "owner": "B",
+      "ply": 62,
+      "empty": 11,
+      "first": [
+        [
+          "Bb5",
+          "Pc3"
+        ],
+        [
+          "Bb6",
+          "Pf4"
+        ],
+        [
+          "Bc7",
+          "Pf5"
+        ],
+        [
+          "Pb5",
+          "Pc3"
+        ],
+        [
+          "Pb6",
+          "Pf4"
+        ],
+        [
+          "Pc7",
+          "Pf5"
+        ],
+        [
+          "Bf4",
+          "Pf5"
+        ],
+        [
+          "Bf5",
+          "Pb5"
+        ],
+        [
+          "Pf4",
+          "Pc3"
+        ],
+        [
+          "Pf5",
+          "Pb5"
+        ]
+      ],
+      "stats": {
+        "moves": 4219,
+        "mates": 278,
+        "ended": 918,
+        "max": 15,
+        "min": 11,
+        "sample": [
+          32993,
+          33106,
+          33117,
+          2266
+        ],
+        "line": [
+          "Bb5",
+          "Pc3",
+          "Pf4",
+          "c4–d5"
+        ]
+      },
+      "work": 12482,
+      "fingerprint": "ec3b24ec17d95502b458aab172b9c0baa11e97228fb9ee83fffa074248d80733"
+    },
+    {
+      "index": 3022,
+      "name": "one3",
+      "owner": "W",
+      "ply": 67,
+      "empty": 11,
+      "first": [
+        [
+          "Pd4",
+          "Pf4"
+        ],
+        [
+          "Pf4",
+          "Pd3"
+        ],
+        [
+          "Pe6",
+          "Pe5"
+        ],
+        [
+          "Pe5",
+          "Pd4"
+        ],
+        [
+          "Pd3",
+          "Pf4"
+        ]
+      ],
+      "stats": {
+        "moves": 606,
+        "mates": 69,
+        "ended": 112,
+        "max": 14,
+        "min": 11,
+        "sample": [
+          33124,
+          33115,
+          33117,
+          4363
+        ],
+        "line": [
+          "Pe5",
+          "Pd4",
+          "Pf4",
+          "d2–e1=Q"
+        ]
+      },
+      "work": 953,
+      "fingerprint": "8aad53ed1793cb0b1c11be21c7118f8772298dd118e568e247dae90cc443181a"
+    },
+    {
+      "index": 3167,
+      "name": "one3",
+      "owner": "W",
+      "ply": 59,
+      "empty": 10,
+      "first": [
+        [
+          "Pf8",
+          "Pe5"
+        ],
+        [
+          "Pb4",
+          "Pf8"
+        ],
+        [
+          "Pd8",
+          "Pe5"
+        ],
+        [
+          "Pg6",
+          "Pd8"
+        ],
+        [
+          "Pe5",
+          "Pb4"
+        ]
+      ],
+      "stats": {
+        "moves": 267,
+        "mates": 0,
+        "ended": 38,
+        "max": 16,
+        "min": 10
+      },
+      "work": 682,
+      "fingerprint": "235cccfd5a5a01a8f409b26c34d1c60e11bbbaf03c36eaa3a6ed1bed3577646d"
+    },
+    {
+      "index": 3207,
+      "name": "one3",
+      "owner": "W",
+      "ply": 69,
+      "empty": 16,
+      "first": [
+        [
+          "Pa3",
+          "Pd8"
+        ],
+        [
+          "Pc6",
+          "Pd6"
+        ],
+        [
+          "Pc7",
+          "Pd6"
+        ],
+        [
+          "Pc8",
+          "Pd6"
+        ],
+        [
+          "Pa2",
+          "Pd6"
+        ]
+      ],
+      "stats": {
+        "moves": 4120,
+        "mates": 354,
+        "ended": 650,
+        "max": 22,
+        "min": 16,
+        "sample": [
+          33104,
+          33147,
+          33146,
+          3452
+        ],
+        "line": [
+          "Pa3",
+          "Pd8",
+          "Pc8",
+          "e8–f7"
+        ]
+      },
+      "work": 21064,
+      "fingerprint": "9d1dedbec0b39150fa0a6c339eaf36e80aed58008b6d3bcb798ec5bace1df21a"
+    },
+    {
+      "index": 3207,
+      "name": "plus3",
+      "owner": "W",
+      "ply": 69,
+      "empty": 16,
+      "first": [
+        [
+          "Pa3",
+          "Pd8"
+        ],
+        [
+          "Pc6",
+          "Pd8"
+        ],
+        [
+          "Pc7",
+          "Pd6"
+        ],
+        [
+          "Pc8",
+          "Pd8"
+        ],
+        [
+          "Pa2",
+          "Pd8"
+        ]
+      ],
+      "stats": {
+        "moves": 787,
+        "mates": 306,
+        "ended": 139,
+        "max": 19,
+        "min": 16,
+        "sample": [
+          33104,
+          33147,
+          33146,
+          3452
+        ],
+        "line": [
+          "Pa3",
+          "Pd8",
+          "Pc8",
+          "e8–f7"
+        ]
+      },
+      "work": 71817,
+      "fingerprint": "c2f9c8977ad7fcb76390689c57ef097ef14850ea25fe687cb3bcdd4cd59ca67e"
+    }
+  ]
+}

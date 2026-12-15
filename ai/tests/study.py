@@ -2333,5 +2333,59 @@ class FifthTurnProof(unittest.TestCase):
             common=curr
 
 
+class ExitSearch(unittest.TestCase):
+    def test_unknown_horizons_and_goals(self):
+        from frontier.later import truth,summary
+        import numpy as np
+        x=np.array([[0,7,4,2,7,42,0,7,108,0,7,999,200]])
+        self.assertEqual(truth(x)[0].tolist(),[[-1,-1,-1],[1,1,1],[1,1,1],[1,1,1]])
+        b=np.array([[0,7,3]*3+[4,4,99,600]])
+        self.assertEqual(summary(b)["noOfferSaved"],1)
+        self.assertEqual(summary(b)["3"]["safe"],[0,1,0])
+        self.assertEqual(truth(b)[0,-1].tolist(),[0,0,1])
+        x[0,10]=1
+        with self.assertRaises(ValueError):truth(x)
+
+    def test_composite_and_validation(self):
+        import numpy as np
+        from frontier.later import cross,truth
+        from frontier.regent import WIDTH,parts
+        x=np.array([[7,7,1]*4+[1]])
+        y=np.array([[0,0,1]*4+[1]])
+        cross({"plus3":x,"one3":y})
+        with self.assertRaises(ValueError):cross({"plus3":y,"one3":x})
+        with self.assertRaises(ValueError):truth(x[:,:10])
+        base=np.zeros((1,WIDTH),dtype=int)
+        a,b=parts(base)
+        b[0,0]=1
+        a[0,3,0,0]=a[0,3,0,5]=1
+        with self.assertRaises(ValueError):parts(base)
+
+    def test_one_composite(self):
+        from frontier.core import ONE
+        if not ONE:self.skipTest("1枚返しの実験版")
+        from frontier.later import solve,truth,ROOT
+        r=json.loads((ROOT/"reports/frontier-next/later-witness.json").read_text(encoding="utf8"))
+        item=next(x for x in r["cases"] if x["index"]==3022)
+        for k in ("one3","even3","plus3","open3"):
+            result=truth(solve(k,item["line"],262144)[None,:])[0].tolist()
+            self.assertEqual(result,item["results"][k])
+        self.assertEqual(item["results"]["one3"][-1],[1,0,0])
+        self.assertEqual(item["results"]["even3"][0],[1,1,1])
+        with self.assertRaises(ValueError):solve("one3",item["line"][:-1],5)
+
+    def test_second_king(self):
+        from frontier.core import EVEN,ROOT
+        if not EVEN:self.skipTest("枚数比較実験")
+        from frontier.regent import solve,parts
+        r=json.loads((ROOT/"reports/frontier-next/later-witness.json").read_text(encoding="utf8"))
+        item=next(x for x in r["cases"] if x["index"]==2267)
+        a,b=parts(solve(item["line"])[None,:])
+        self.assertGreater(b[0,4],0)
+        self.assertFalse(a[0,2,0,0])
+        self.assertTrue(a[0,2,1,0])
+        with self.assertRaises(ValueError):solve(item["line"][:-1])
+
+
 if __name__=="__main__":
     unittest.main()

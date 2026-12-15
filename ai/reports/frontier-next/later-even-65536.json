@@ -1,0 +1,781 @@
+{
+  "inputs": {
+    "0-0-000-00.npz": "994f5c40b952ff33e456b413478d6a25c718cfe34e16a184569e93383e67c6e0",
+    "0-0-000-01.npz": "5251529fe8b319adca2bf6b10c65b262679f3d6ab99aede27e600d38c86e3072",
+    "1-1-000-00.npz": "98369e16090c16b4573d5472620e1a2b436aa77017b234ec6d671f87e700d3d0",
+    "1-1-000-01.npz": "d7ab7317a8747aa69eb019fd0d48035280b12c03a60e8b99fb36e6166b403c0d"
+  },
+  "source": "76693fe067c13e47a39a6ecf2439b0c0286fce850bf732767a889b95819c98ae",
+  "budget": 65536,
+  "results": {
+    "one3": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 4
+      },
+      "groups": {
+        "even3": {
+          "n": 226,
+          "plies": [
+            15415,
+            4901,
+            443,
+            886
+          ],
+          "answers": 147980,
+          "3": {
+            "legal": [
+              224,
+              2,
+              0
+            ],
+            "safe": [
+              216,
+              10,
+              0
+            ],
+            "save": [
+              216,
+              10,
+              0
+            ]
+          },
+          "5": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              225,
+              1,
+              0
+            ],
+            "save": [
+              225,
+              1,
+              0
+            ]
+          },
+          "7": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              225,
+              1,
+              0
+            ],
+            "save": [
+              225,
+              1,
+              0
+            ]
+          },
+          "full": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              225,
+              1,
+              0
+            ],
+            "save": [
+              226,
+              0,
+              0
+            ]
+          },
+          "noOfferSaved": 0,
+          "onlyUnsafe": 1,
+          "unsafeFirst": [
+            155
+          ],
+          "lostFirst": [],
+          "pendingFirst": []
+        }
+      },
+      "sha": "6888a1a4a72f775918ef57eeaedee36704e080460016a320747b2568f9242039"
+    },
+    "even3": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3
+      },
+      "groups": {
+        "even3": {
+          "n": 226,
+          "plies": [
+            38833,
+            607410,
+            3402574,
+            9878819
+          ],
+          "answers": 52681438,
+          "3": {
+            "legal": [
+              28,
+              198,
+              0
+            ],
+            "safe": [
+              28,
+              198,
+              0
+            ],
+            "save": [
+              28,
+              198,
+              0
+            ]
+          },
+          "5": {
+            "legal": [
+              47,
+              178,
+              1
+            ],
+            "safe": [
+              45,
+              180,
+              1
+            ],
+            "save": [
+              45,
+              180,
+              1
+            ]
+          },
+          "7": {
+            "legal": [
+              60,
+              136,
+              30
+            ],
+            "safe": [
+              60,
+              136,
+              30
+            ],
+            "save": [
+              61,
+              135,
+              30
+            ]
+          },
+          "full": {
+            "legal": [
+              65,
+              14,
+              147
+            ],
+            "safe": [
+              65,
+              14,
+              147
+            ],
+            "save": [
+              76,
+              4,
+              146
+            ]
+          },
+          "noOfferSaved": 10,
+          "onlyUnsafe": 0,
+          "unsafeFirst": [
+            61,
+            62,
+            137,
+            152,
+            155,
+            156,
+            173,
+            175,
+            176,
+            177,
+            193,
+            195
+          ],
+          "lostFirst": [
+            61,
+            137,
+            155,
+            199
+          ],
+          "pendingFirst": [
+            0,
+            1,
+            2,
+            4,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            19,
+            20
+          ]
+        }
+      },
+      "sha": "3cc60768302d76b4b717118d54abd3a9b2acd30a6c2aad0a427a2d2b66e610ab"
+    },
+    "plus3": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6
+      },
+      "groups": {
+        "even3": {
+          "n": 226,
+          "plies": [
+            11433,
+            1236,
+            0,
+            0
+          ],
+          "answers": 95341,
+          "3": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              222,
+              4,
+              0
+            ],
+            "save": [
+              222,
+              4,
+              0
+            ]
+          },
+          "5": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              226,
+              0,
+              0
+            ],
+            "save": [
+              226,
+              0,
+              0
+            ]
+          },
+          "7": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              226,
+              0,
+              0
+            ],
+            "save": [
+              226,
+              0,
+              0
+            ]
+          },
+          "full": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              226,
+              0,
+              0
+            ],
+            "save": [
+              226,
+              0,
+              0
+            ]
+          },
+          "noOfferSaved": 0,
+          "onlyUnsafe": 0,
+          "unsafeFirst": [],
+          "lostFirst": [],
+          "pendingFirst": []
+        }
+      },
+      "sha": "ee3cca0a67b0519f5dc75053d60af12ab21c287873b76c9c0bf788f1bb73e916"
+    },
+    "open3": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3
+      },
+      "groups": {
+        "even3": {
+          "n": 226,
+          "plies": [
+            7621,
+            0,
+            0,
+            0
+          ],
+          "answers": 63982,
+          "3": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              226,
+              0,
+              0
+            ],
+            "save": [
+              226,
+              0,
+              0
+            ]
+          },
+          "5": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              226,
+              0,
+              0
+            ],
+            "save": [
+              226,
+              0,
+              0
+            ]
+          },
+          "7": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              226,
+              0,
+              0
+            ],
+            "save": [
+              226,
+              0,
+              0
+            ]
+          },
+          "full": {
+            "legal": [
+              226,
+              0,
+              0
+            ],
+            "safe": [
+              226,
+              0,
+              0
+            ],
+            "save": [
+              226,
+              0,
+              0
+            ]
+          },
+          "noOfferSaved": 0,
+          "onlyUnsafe": 0,
+          "unsafeFirst": [],
+          "lostFirst": [],
+          "pendingFirst": []
+        }
+      },
+      "sha": "48694b8b9ad706f15aec820fbc20e97398833e021fb17d334ab1b1d62045c253"
+    },
+    "before3": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 9
+      },
+      "groups": {
+        "even3": {
+          "n": 226,
+          "plies": [
+            18299,
+            195327,
+            957097,
+            3404169
+          ],
+          "answers": 13249271,
+          "3": {
+            "legal": [
+              143,
+              83,
+              0
+            ],
+            "safe": [
+              143,
+              83,
+              0
+            ],
+            "save": [
+              143,
+              83,
+              0
+            ]
+          },
+          "5": {
+            "legal": [
+              157,
+              69,
+              0
+            ],
+            "safe": [
+              157,
+              69,
+              0
+            ],
+            "save": [
+              157,
+              69,
+              0
+            ]
+          },
+          "7": {
+            "legal": [
+              167,
+              51,
+              8
+            ],
+            "safe": [
+              166,
+              52,
+              8
+            ],
+            "save": [
+              166,
+              52,
+              8
+            ]
+          },
+          "full": {
+            "legal": [
+              173,
+              4,
+              49
+            ],
+            "safe": [
+              172,
+              4,
+              50
+            ],
+            "save": [
+              177,
+              0,
+              49
+            ]
+          },
+          "noOfferSaved": 4,
+          "onlyUnsafe": 0,
+          "unsafeFirst": [
+            176,
+            177,
+            196,
+            213
+          ],
+          "lostFirst": [],
+          "pendingFirst": [
+            0,
+            1,
+            2,
+            4,
+            7,
+            9,
+            26,
+            43,
+            44,
+            46,
+            50,
+            57
+          ]
+        }
+      },
+      "sha": "cbe43e715fbc96d1ab36c9f87d35549ef41429adc653948ecdee7cf49eb6b331"
+    },
+    "one5": {
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 5,
+        "count_test": 4
+      },
+      "groups": {
+        "even3": {
+          "n": 226,
+          "plies": [
+            42690,
+            521140,
+            384459,
+            569303
+          ],
+          "answers": 8009237,
+          "3": {
+            "legal": [
+              0,
+              226,
+              0
+            ],
+            "safe": [
+              0,
+              226,
+              0
+            ],
+            "save": [
+              0,
+              226,
+              0
+            ]
+          },
+          "5": {
+            "legal": [
+              198,
+              28,
+              0
+            ],
+            "safe": [
+              190,
+              36,
+              0
+            ],
+            "save": [
+              192,
+              34,
+              0
+            ]
+          },
+          "7": {
+            "legal": [
+              207,
+              18,
+              1
+            ],
+            "safe": [
+              207,
+              18,
+              1
+            ],
+            "save": [
+              209,
+              16,
+              1
+            ]
+          },
+          "full": {
+            "legal": [
+              210,
+              8,
+              8
+            ],
+            "safe": [
+              210,
+              8,
+              8
+            ],
+            "save": [
+              213,
+              5,
+              8
+            ]
+          },
+          "noOfferSaved": 3,
+          "onlyUnsafe": 0,
+          "unsafeFirst": [
+            21,
+            38,
+            71,
+            152,
+            155,
+            189,
+            218,
+            225
+          ],
+          "lostFirst": [
+            38,
+            155,
+            189,
+            218,
+            225
+          ],
+          "pendingFirst": [
+            4,
+            18,
+            55,
+            123,
+            159,
+            172,
+            191,
+            206
+          ]
+        }
+      },
+      "sha": "56dcf4ea63f7bf7b251c6ca5b6aef3a03e4379102f153ff2fec636c7f68b356d"
+    }
+  },
+  "order": [
+    "yes",
+    "no",
+    "unknown"
+  ]
+}

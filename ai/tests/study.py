@@ -1389,6 +1389,20 @@ class Intro(unittest.TestCase):
 
 
 class NetworkContest(unittest.TestCase):
+    def test_unspent_threat(self):
+        from frontier.reserve import C,masks
+        rows=np.zeros((5,len(C)),int)
+        rows[:,[C[k] for k in ("floor","pure","answers","mate","safe","least")]]=[
+            [-2,-2,2,1,1,4],[-2,0,2,1,1,4],[-2,-2,2,2,0,65],[-2,1,2,1,1,0],[0,0,2,1,1,4]]
+        r=masks(rows)
+        self.assertEqual(list(np.flatnonzero(r["double"])),[0,1])
+        self.assertEqual(list(np.flatnonzero(r["strict"])),[0])
+        self.assertEqual(list(np.flatnonzero(r["all_mate"])),[2])
+        self.assertEqual(list(np.flatnonzero(r["draw_only"])),[4])
+        rows[0,C["safe"]]=2
+        with self.assertRaises(ValueError):
+            masks(rows)
+
     def test_each_player_once(self):
         from frontier.entitlement import summary,K,C,PERIODS
         x=np.zeros((2,len(C)))

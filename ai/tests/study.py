@@ -2414,5 +2414,119 @@ class ExitSearch(unittest.TestCase):
         with self.assertRaises(ValueError):solve("even3",line(3207),5000)
 
 
+class ReadGraph(unittest.TestCase):
+    def test_logic_matches_network(self):
+        from frontier.graph_reads import raw,unpack
+        from frontier.net import Net,fast,BITS,evaluate
+        from frontier.core import NPL,NGL,NPOL
+        import torch
+        torch.set_num_threads(1)
+        generator=torch.Generator().manual_seed(4280)
+        with torch.inference_mode():
+            net=fast(Net(1,16))
+            a=torch.randint(-(1<<60),1<<60,(8,NPL),generator=generator)
+            b=torch.rand((8,NGL),generator=generator)
+            idx=torch.randint(0,NPOL,(8,79),generator=generator)
+            z=raw(net,a,b,BITS)
+            self.assertTrue(torch.equal(unpack(z,idx),evaluate(net,a,b,idx)))
+            self.assertTrue(torch.equal(unpack(z,idx[:,3:5]),evaluate(net,a,b,idx[:,3:5])))
+
+
+class TwinTrial(unittest.TestCase):
+    def test_rule_checks(self):
+        from frontier.core import TWIN,rules,rules_dict
+        from frontier.twin_build import encode,plan
+        sample=plan()["plus3-q"]
+        self.assertEqual(encode(sample)["kpass"],2)
+        for bad in (dict(again=1),dict(nocheck=1),dict(kpass=2),dict(quiet_king=1),dict(order=0)):
+            with self.assertRaises(ValueError):encode({**sample,**bad})
+        if not TWIN:
+            with self.assertRaises(ValueError):rules(**sample)
+            return
+        for v in plan().values():
+            encoded=rules(**v)
+            self.assertEqual(encoded.tolist(),rules(**rules_dict(encoded)).tolist())
+
+    def test_choice_position(self):
+        from frontier.core import TWIN,State,GO,TO,KEEP,rules
+        if not TWIN:self.skipTest("王二択での対局用")
+        from frontier.twin_build import plan
+        from frontier.twin_proof import apply
+        line=[32895,32888,33088,32903,32951,32953,32897,33094,32999,33112,33028,33093,32963,33055,32770,33047,33071,32783,33147,33018,33104,32992,33148,33136,33096,33116,33150,33128,33149,33115,33107,33118,33142,33102,33114,33122,33126,49153,33110,49153,33097,49153,33121,49153,33098,49156,33099,33100,33106]
+        for key in ("plus3","plus3-q"):
+            s=State(GO,rules(**plan()[key]))
+            for m in line:apply(s,m)
+            self.assertEqual(s.moves().tolist(),[KEEP,TO] if key=="plus3" else [KEEP,TO,TO+3])
+            for m in s.moves()[1:]:
+                t=s.copy()
+                t.apply(m)
+                b=t.board()
+                self.assertEqual((b.index("K"),b.index("k")),(15 if m==TO else 6,2))
+                self.assertEqual(t.info()["turn"],1)
+                mates=[]
+                for move in t.moves():
+                    u=t.copy()
+                    u.apply(move)
+                    if u.info()["reason"]==2:mates.append(int(move))
+                self.assertEqual(mates,[16716] if m==TO else [])
+
+    def test_routes(self):
+        import numpy as np
+        from frontier.routes import route
+        rows=np.zeros((4,40))
+        rows[:,7]=[1,2,3,1]
+        rows[:,3]=[1,1,-1,0]
+        rows[3,4]=9
+        rows[:,28]=[0,-1,1,0]
+        rows[2,31]=-1
+        rows[:,9]=5;rows[1:3,10]=[3,15];rows[2,11]=1
+        rows[:,8]=rows[:,9:12].sum(1)
+        k=route(rows)
+        self.assertEqual([k[j]for j in ("n","first","both","firstOwner","secondOwner")],[3,2,1,0.,1.])
+        self.assertEqual(k["last"][1],2)
+        self.assertEqual(k["brief"]["3"],1)
+        rows[2,31]=1
+        with self.assertRaises(ValueError):route(rows)
+
+
+class FirstChoice(unittest.TestCase):
+    def test_first_piece_and_player_roles(self):
+        from frontier.rook_queen import labels,token,factors,jobs
+        import numpy as np
+        self.assertEqual(sorted(c for g in range(3) for c in labels(g)),list(range(16)))
+        self.assertEqual(factors(15),["e5","R","B36","B36"])
+        self.assertEqual(token(0),0x8000+64+27)
+        self.assertEqual(token(15),0x8000+128+36)
+        for g in range(3):
+            for salt,(_,code,go,af) in jobs(np.zeros(24),g,100,3):
+                self.assertIn(salt,range(100,103))
+                self.assertEqual(go,1)
+                self.assertEqual(factors(code)[2],"A36" if af else "B36")
+                self.assertEqual((factors(code)[2]!=factors(code)[3]),g==2)
+
+    def test_allocation(self):
+        from frontier.rook_queen import compare
+        import numpy as np
+        scores=np.array([[.1*(k&1)+.3*bool(k&4)+.4*((k&10)==10) for k in range(16)]]*5)
+        d=compare(scores)
+        self.assertAlmostEqual(d["main"]["piece"]["value"],.3)
+        for name,v in zip(("spot","piece","black","white"),(.2,.3,.2,.1)):
+            self.assertAlmostEqual(d["shapley"][name]["value"],v)
+        scores[0,1]=np.nan
+        d=compare(scores)
+        self.assertEqual(d["cut"],1)
+        self.assertEqual(d["nComplete"],4)
+        self.assertLess(d["main"]["piece"]["worst"][0],.3)
+        self.assertGreater(d["main"]["piece"]["worst"][1],.3)
+
+    def test_branch_uncertainty(self):
+        from frontier.twin_play import contrast
+        d=contrast([0,.5,None],[1,.5,0])
+        self.assertEqual(d["delta"],.5)
+        self.assertEqual(d["used"],2)
+        self.assertAlmostEqual(d["worst"][0],0)
+        self.assertAlmostEqual(d["worst"][1],1/3)
+
+
 if __name__=="__main__":
     unittest.main()

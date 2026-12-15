@@ -64,6 +64,7 @@ class Domains:
 
 class Runner:
     domains=None
+    predict=staticmethod(evaluate)
 
     def __init__(self, games=4096, slots=2, threads=20, seed=1, cap=0):
         self.h = lib.fr_new(games, slots, threads, seed)
@@ -146,7 +147,7 @@ class Runner:
         nb = sel is None  # 抜き出した分は一時的なメモリなので、写し終わるまで待つ
         pl, g, idx = pl.cuda(non_blocking=nb), gl.cuda(non_blocking=nb), ix.cuda(non_blocking=nb).long()
         if len(nets) == 1:
-            out = evaluate(nets[0], pl, g, idx)
+            out = self.predict(nets[0], pl, g, idx)
         else:
             out = torch.empty(len(pl), m + 1, device="cuda")
             for k, net in enumerate(nets):
@@ -154,7 +155,7 @@ class Runner:
                 if len(ids):
                     # 既にCPU上にある番号を使い、GPUでのnonzeroと同期を避ける。
                     q = torch.from_numpy(np.resize(ids,1 << max(6,(len(ids)-1).bit_length()))).cuda()
-                    out[q] = evaluate(net, pl[q], g[q], idx[q])
+                    out[q] = self.predict(net, pl[q], g[q], idx[q])
         if sel is not None:
             full = torch.zeros(self.per, m + 1, device="cuda")
             full[sel.cuda()] = out

@@ -94,6 +94,9 @@ def run(nets, cfg, offset=0):
     else:
         r = Runner(2 * min(1536, max(96, (len(jobs) + 1)//2)), 2,
                    int(os.getenv("FRONTIER_THREADS", 12)), seed=seed)
+        if cfg.get("full_reads") and cfg["sims"]>=16:
+            from .graph_reads import eligible,predict
+            if eligible(cfg):r.predict=predict
     lib.fr_research(r.h, seed)
     if "domains" in cfg:
         from .play import Domains
@@ -122,6 +125,9 @@ def run(nets, cfg, offset=0):
         # 中間保存を挟んでも、対局ごとの乱数の種と席順を変えない。
         r.prefixes([()] * len(jobs), range(offset,offset+len(jobs)), [-1] * len(jobs))
     x = r.run_all(nets, log=120)
+    if "predict" in vars(r):
+        from .graph_reads import activity
+        print("graph activity (batch, calls, checks)",activity(),flush=True)
     if cfg["pro"]:
         x = r.verdicts(x, effort=cfg["judge"], play=cfg["pro"])
     else:

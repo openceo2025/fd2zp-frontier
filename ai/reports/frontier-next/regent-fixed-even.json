@@ -1,0 +1,174 @@
+{
+  "inputs": {
+    "0-0-000-00.npz": "994f5c40b952ff33e456b413478d6a25c718cfe34e16a184569e93383e67c6e0",
+    "0-0-000-01.npz": "5251529fe8b319adca2bf6b10c65b262679f3d6ab99aede27e600d38c86e3072",
+    "1-1-000-00.npz": "98369e16090c16b4573d5472620e1a2b436aa77017b234ec6d671f87e700d3d0",
+    "1-1-000-01.npz": "d7ab7317a8747aa69eb019fd0d48035280b12c03a60e8b99fb36e6166b403c0d"
+  },
+  "source": "f18041af3512813f69b6f2927eb33b6c1252b209379a4b83a935e2dd4e8461d4",
+  "rule": {
+    "komi": 2.5,
+    "komi_to": 0,
+    "hold1": 0,
+    "hold2": 23,
+    "limit1": 0,
+    "limit2": 0,
+    "right1": 2,
+    "right2": 3,
+    "changes": 2,
+    "again": 0,
+    "kingp": 8,
+    "nocheck": 0,
+    "cdraw": 0,
+    "revkomi": 0,
+    "safe": 6,
+    "order": 1,
+    "kpass": 1,
+    "free2": 0,
+    "kingback": 0,
+    "crown": 13,
+    "spark": 0,
+    "heirs": 0,
+    "response": 0,
+    "even_from": 3,
+    "count_test": 3
+  },
+  "results": {
+    "even3": {
+      "n": 226,
+      "work": {
+        "first": 2841,
+        "second": 49070,
+        "third": 734519,
+        "legal": 733602,
+        "alternate": 253360,
+        "escapeOnly": 19522,
+        "mateOnly": 482
+      },
+      "even3": {
+        "safe": [
+          28,
+          28
+        ],
+        "safeFirst": [],
+        "won": [
+          0,
+          0
+        ],
+        "wonFirst": [],
+        "mate": [
+          0,
+          0
+        ],
+        "mateFirst": [],
+        "tightOrWon": [
+          2,
+          2
+        ],
+        "tightOrWonFirst": [],
+        "possible": [
+          82,
+          82
+        ],
+        "possibleFirst": []
+      },
+      "one3": {
+        "safe": [
+          216,
+          222
+        ],
+        "safeFirst": [
+          26,
+          94,
+          123,
+          155,
+          198,
+          211
+        ],
+        "won": [
+          2,
+          2
+        ],
+        "wonFirst": [],
+        "mate": [
+          2,
+          2
+        ],
+        "mateFirst": [],
+        "tightOrWon": [
+          13,
+          13
+        ],
+        "tightOrWonFirst": [],
+        "possible": [
+          134,
+          134
+        ],
+        "possibleFirst": []
+      },
+      "plus3": {
+        "safe": [
+          222,
+          225
+        ],
+        "safeFirst": [
+          26,
+          198,
+          211
+        ],
+        "won": [
+          2,
+          2
+        ],
+        "wonFirst": [],
+        "mate": [
+          2,
+          2
+        ],
+        "mateFirst": [],
+        "tightOrWon": [
+          14,
+          14
+        ],
+        "tightOrWonFirst": [],
+        "possible": [
+          138,
+          138
+        ],
+        "possibleFirst": []
+      },
+      "open3": {
+        "safe": [
+          226,
+          226
+        ],
+        "safeFirst": [],
+        "won": [
+          11,
+          11
+        ],
+        "wonFirst": [],
+        "mate": [
+          11,
+          11
+        ],
+        "mateFirst": [],
+        "tightOrWon": [
+          30,
+          30
+        ],
+        "tightOrWonFirst": [],
+        "possible": [
+          143,
+          143
+        ],
+        "possibleFirst": []
+      }
+    }
+  },
+  "order": [
+    "usual",
+    "either"
+  ],
+  "sha": "9bb8338a1fed44a93f71e3c5d873d523d0e6f4dc457db30f5102726411aaa3f1"
+}

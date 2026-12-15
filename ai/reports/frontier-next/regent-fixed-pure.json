@@ -1,0 +1,440 @@
+{
+  "inputs": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "source": "f18041af3512813f69b6f2927eb33b6c1252b209379a4b83a935e2dd4e8461d4",
+  "rule": {
+    "komi": 2.5,
+    "komi_to": 0,
+    "hold1": 0,
+    "hold2": 23,
+    "limit1": 0,
+    "limit2": 0,
+    "right1": 2,
+    "right2": 3,
+    "changes": 2,
+    "again": 0,
+    "kingp": 8,
+    "nocheck": 0,
+    "cdraw": 0,
+    "revkomi": 0,
+    "safe": 6,
+    "order": 1,
+    "kpass": 1,
+    "free2": 0,
+    "kingback": 0,
+    "crown": 13,
+    "spark": 0,
+    "heirs": 0,
+    "response": 0,
+    "even_from": 3,
+    "count_test": 3
+  },
+  "results": {
+    "wave": {
+      "n": 1728,
+      "work": {
+        "first": 17633,
+        "second": 251303,
+        "third": 3149412,
+        "legal": 3144593,
+        "alternate": 979407,
+        "escapeOnly": 59219,
+        "mateOnly": 2022
+      },
+      "even3": {
+        "safe": [
+          334,
+          341
+        ],
+        "safeFirst": [
+          219,
+          674,
+          2302,
+          2315,
+          2522,
+          3080,
+          3081
+        ],
+        "won": [
+          9,
+          9
+        ],
+        "wonFirst": [],
+        "mate": [
+          9,
+          9
+        ],
+        "mateFirst": [],
+        "tightOrWon": [
+          28,
+          28
+        ],
+        "tightOrWonFirst": [],
+        "possible": [
+          801,
+          805
+        ],
+        "possibleFirst": [
+          0,
+          202,
+          622,
+          842
+        ]
+      },
+      "one3": {
+        "safe": [
+          1672,
+          1695
+        ],
+        "safeFirst": [
+          55,
+          68,
+          188,
+          253,
+          782,
+          1283,
+          1375,
+          1806,
+          1818,
+          1915,
+          1960,
+          1999
+        ],
+        "won": [
+          24,
+          26
+        ],
+        "wonFirst": [
+          249,
+          2885
+        ],
+        "mate": [
+          23,
+          25
+        ],
+        "mateFirst": [
+          249,
+          2885
+        ],
+        "tightOrWon": [
+          94,
+          99
+        ],
+        "tightOrWonFirst": [
+          153,
+          1395,
+          1996,
+          2919,
+          2940
+        ],
+        "possible": [
+          1143,
+          1145
+        ],
+        "possibleFirst": [
+          622,
+          842
+        ]
+      },
+      "plus3": {
+        "safe": [
+          1704,
+          1719
+        ],
+        "safeFirst": [
+          55,
+          68,
+          188,
+          219,
+          253,
+          782,
+          1375,
+          1411,
+          2281,
+          2302,
+          2326,
+          2522
+        ],
+        "won": [
+          32,
+          35
+        ],
+        "wonFirst": [
+          249,
+          2428,
+          2885
+        ],
+        "mate": [
+          31,
+          34
+        ],
+        "mateFirst": [
+          249,
+          2428,
+          2885
+        ],
+        "tightOrWon": [
+          121,
+          126
+        ],
+        "tightOrWonFirst": [
+          153,
+          1395,
+          1996,
+          2919,
+          2940
+        ],
+        "possible": [
+          1170,
+          1172
+        ],
+        "possibleFirst": [
+          622,
+          842
+        ]
+      },
+      "open3": {
+        "safe": [
+          1720,
+          1726
+        ],
+        "safeFirst": [
+          55,
+          68,
+          188,
+          219,
+          2522,
+          3080
+        ],
+        "won": [
+          121,
+          124
+        ],
+        "wonFirst": [
+          2480,
+          2919,
+          2940
+        ],
+        "mate": [
+          120,
+          123
+        ],
+        "mateFirst": [
+          2480,
+          2919,
+          2940
+        ],
+        "tightOrWon": [
+          256,
+          259
+        ],
+        "tightOrWonFirst": [
+          153,
+          1395,
+          2283
+        ],
+        "possible": [
+          1202,
+          1205
+        ],
+        "possibleFirst": [
+          622,
+          842,
+          2397
+        ]
+      }
+    },
+    "v13": {
+      "n": 1621,
+      "work": {
+        "first": 20169,
+        "second": 346717,
+        "third": 6682011,
+        "legal": 6674613,
+        "alternate": 1934353,
+        "escapeOnly": 128955,
+        "mateOnly": 6062
+      },
+      "even3": {
+        "safe": [
+          201,
+          204
+        ],
+        "safeFirst": [
+          2267,
+          3208,
+          3264
+        ],
+        "won": [
+          3,
+          3
+        ],
+        "wonFirst": [],
+        "mate": [
+          0,
+          0
+        ],
+        "mateFirst": [],
+        "tightOrWon": [
+          16,
+          16
+        ],
+        "tightOrWonFirst": [],
+        "possible": [
+          895,
+          896
+        ],
+        "possibleFirst": [
+          2173
+        ]
+      },
+      "one3": {
+        "safe": [
+          1566,
+          1584
+        ],
+        "safeFirst": [
+          409,
+          475,
+          515,
+          927,
+          946,
+          1003,
+          1544,
+          2005,
+          2040,
+          2098,
+          2235,
+          2241
+        ],
+        "won": [
+          45,
+          45
+        ],
+        "wonFirst": [],
+        "mate": [
+          41,
+          41
+        ],
+        "mateFirst": [],
+        "tightOrWon": [
+          117,
+          118
+        ],
+        "tightOrWonFirst": [
+          2199
+        ],
+        "possible": [
+          1239,
+          1242
+        ],
+        "possibleFirst": [
+          920,
+          2767,
+          2776
+        ]
+      },
+      "plus3": {
+        "safe": [
+          1585,
+          1599
+        ],
+        "safeFirst": [
+          409,
+          475,
+          515,
+          927,
+          946,
+          1003,
+          2005,
+          2040,
+          2241,
+          2267,
+          2655,
+          2792
+        ],
+        "won": [
+          51,
+          51
+        ],
+        "wonFirst": [],
+        "mate": [
+          47,
+          47
+        ],
+        "mateFirst": [],
+        "tightOrWon": [
+          140,
+          141
+        ],
+        "tightOrWonFirst": [
+          2199
+        ],
+        "possible": [
+          1258,
+          1261
+        ],
+        "possibleFirst": [
+          920,
+          2767,
+          2776
+        ]
+      },
+      "open3": {
+        "safe": [
+          1617,
+          1619
+        ],
+        "safeFirst": [
+          515,
+          2267
+        ],
+        "won": [
+          140,
+          142
+        ],
+        "wonFirst": [
+          3172,
+          3309
+        ],
+        "mate": [
+          137,
+          139
+        ],
+        "mateFirst": [
+          3172,
+          3309
+        ],
+        "tightOrWon": [
+          307,
+          311
+        ],
+        "tightOrWonFirst": [
+          1506,
+          2199,
+          2629,
+          3285
+        ],
+        "possible": [
+          1298,
+          1300
+        ],
+        "possibleFirst": [
+          920,
+          2674
+        ]
+      }
+    }
+  },
+  "order": [
+    "usual",
+    "either"
+  ],
+  "sha": "247d3071c1eaa6eca386f08de9655220c7f10738cb9bccdbb4ce7c43d9241123"
+}

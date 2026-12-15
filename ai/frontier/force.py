@@ -37,7 +37,7 @@ def fingerprint():
 def proof_library(name,digest,*,replacement=None):
     # 独立の検算用DLL。対局中の探索本体や再開時のハッシュは変更しない。
     src=ROOT/("proof/"+name+".cpp")
-    if replacement and not (WINDOW and name=="regent"):raise ValueError("検算版の条件")
+    if replacement and not (WINDOW and name in ("regent","guarded")):raise ValueError("検算版の条件")
     if WINDOW:
         if name not in ("reader","force","mate","capture","continuation","fortress","intro","joker",
                         "race","shore","reserve","rights","after","threat","glance","cues","gate","fifth","later","regent","guarded"):

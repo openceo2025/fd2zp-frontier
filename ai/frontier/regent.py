@@ -31,10 +31,15 @@ QUIET=(b"if(alternative(t,base,alt)){",b"if(alternative(t,base,alt) && !alt.inCh
 GUARD=hashlib.sha256(SRC.encode("ascii")+b"".join(QUIET)).hexdigest()
 
 
-@lru_cache(maxsize=2)
+FIXED=(QUIET[0],b"if(alternative(t,base,alt) && !alt.inCheck(alt.turn) && alt.kingSq(alt.turn)==base.kingSq(alt.turn)){")
+ANCHOR=hashlib.sha256(SRC.encode("ascii")+b"".join(FIXED)).hexdigest()
+
+
+@lru_cache(maxsize=3)
 def compiled(guard=False):
     if not EVEN:raise ValueError("FRONTIER_EVEN=1")
-    lib=proof_library("regent",GUARD if guard else SRC,replacement=QUIET if guard else None)
+    if guard=="fixed":lib=proof_library("regent",ANCHOR,replacement=FIXED)
+    else:lib=proof_library("regent",GUARD if guard else SRC,replacement=QUIET if guard else None)
     if lib.regent_size()!=WIDTH:raise ValueError("項目の数")
     p,i=ct.c_void_p,ct.c_int
     lib.regent_solve.argtypes=[p,p,i,p]
@@ -107,10 +112,12 @@ def table(x,records):
     return out
 
 
-def guard_check(tag,x):
-    unbounded=json.loads((ROOT/f"reports/frontier-next/regent-{tag}.json").read_text(encoding="utf8"))
+def guard_check(tag,x,fixed=False):
+    reference="regent-quiet" if fixed else "regent"
+    base=GUARD if fixed else SRC
+    unbounded=json.loads((ROOT/f"reports/frontier-next/{reference}-{tag}.json").read_text(encoding="utf8"))
     parts0=[]
-    for path in sorted((ROOT/"data/regent"/tag/SRC[:12]).glob("*.npz")):
+    for path in sorted((ROOT/"data/regent"/tag/base[:12]).glob("*.npz")):
         with np.load(path,allow_pickle=False) as prev:parts0.append(prev["x"])
     y=np.concatenate(parts0)
     if hashlib.sha256(y.tobytes()).hexdigest()!=unbounded["sha"]:raise ValueError("二択対照")
@@ -124,7 +131,7 @@ def guard_check(tag,x):
 def run(tag,threads=2,report=False,guard=False):
     meta,_,records=sources(tag,GROUPS[tag])
     g,f=compare(tag,meta,records)
-    source=GUARD if guard else SRC
+    source=ANCHOR if guard=="fixed" else GUARD if guard else SRC
     cfg=dict(inputs=meta,source=source,rule=even()["open3"])
     if not 1<=threads<=4:raise ValueError("並列数")
     compiled(guard)
@@ -146,9 +153,9 @@ def run(tag,threads=2,report=False,guard=False):
             if j%100==0:print(tag,len(rows),round(time.monotonic()-begin,1),flush=True)
     x=np.stack(rows)
     verify(x,g,f)
-    if guard:guard_check(tag,x)
+    if guard:guard_check(tag,x,guard=="fixed")
     results=table(x,records)
-    if report:store(("regent-quiet-" if guard else "regent-")+tag,dict(cfg,results=results,order=["usual","either"],
+    if report:store(("regent-fixed-" if guard=="fixed" else "regent-quiet-" if guard else "regent-")+tag,dict(cfg,results=results,order=["usual","either"],
                                        sha=hashlib.sha256(x.tobytes()).hexdigest()))
     return x,records
 
@@ -158,7 +165,9 @@ if __name__=="__main__":
     p.add_argument("tags",nargs="+",choices=list(GROUPS))
     p.add_argument("--threads",type=int,default=2)
     p.add_argument("--report",action="store_true")
-    p.add_argument("--guard",action="store_true")
+    choices=p.add_mutually_exclusive_group()
+    choices.add_argument("--guard",action="store_true")
+    choices.add_argument("--fixed",dest="guard",action="store_const",const="fixed")
     opt=p.parse_args()
     low_priority()
     for tag in opt.tags:run(tag,opt.threads,opt.report,opt.guard)

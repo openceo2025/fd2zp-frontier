@@ -23,22 +23,27 @@ SRC=hashlib.sha256(b"".join(p.read_bytes() for p in (ROOT/"proof/guarded.cpp",RO
                                                      ROOT/"proof/force.cpp",HEADER))).hexdigest()
 
 
-@lru_cache(maxsize=1)
-def compiled():
+FIXED=(b"if(!choice.alternative(s,base,alt)||alt.inCheck(owner^1))return false;",
+       b"if(!choice.alternative(s,base,alt)||alt.inCheck(owner^1)||alt.kingSq(owner^1)!=base.kingSq(owner^1))return false;")
+ANCHOR=hashlib.sha256(SRC.encode("ascii")+b"".join(FIXED)).hexdigest()
+
+
+@lru_cache(maxsize=2)
+def compiled(fixed=False):
     if not ONE:raise ValueError("FRONTIER_ONE=1")
-    lib=proof_library("guarded",SRC)
+    lib=proof_library("guarded",ANCHOR,replacement=FIXED) if fixed else proof_library("guarded",SRC)
     p,i=ct.c_void_p,ct.c_int
     lib.guarded_solve.argtypes=[p,p,i,i,i,p]
     lib.guarded_solve.restype=i
     return lib
 
 
-def solve(k,line,budget,choice=True):
+def solve(k,line,budget,choice=True,fixed=False):
     if not len(line) or np.ndim(line)!=1 or np.min(line)<0 or np.max(line)>KEEP+3:raise ValueError("指し手")
     if k not in KEYS or not 1<=budget<=20000000:raise ValueError("規則・上限")
     x=np.empty((len(HORIZONS),5),np.int64)
     a=np.ascontiguousarray(line,dtype=np.uint16)
-    rc=compiled().guarded_solve(ptr(params(k)),ptr(a),len(a),budget,int(bool(choice)),ptr(x))
+    rc=compiled(fixed).guarded_solve(ptr(params(k)),ptr(a),len(a),budget,int(bool(choice)),ptr(x))
     if rc!=1:raise ValueError(("手順",rc))
     return x
 
@@ -69,11 +74,11 @@ def combine(a,b):
     return tighten(np.stack([lo,hi],axis=-1))
 
 
-def reference(tag):
+def reference(tag,fixed=False):
     def report(name):
         return json.loads((ROOT/f"reports/frontier-next/{name}-{tag}.json").read_text(encoding="utf8"))
     extended=report("later-extended")
-    early=report("regent-quiet")
+    early=report("regent-fixed" if fixed else "regent-quiet")
     info,_,records=sources(tag,GROUPS[tag])
     if extended["inputs"]!=info or early["inputs"]!=info:raise ValueError("対局の入力")
     def raw(sub):
@@ -94,7 +99,7 @@ def reference(tag):
         if len(v)!=len(records) or hashlib.sha256(v.tobytes()).hexdigest()!=p["sha"]:raise ValueError(k)
         prior[k]=interval(truth(v))
         if not np.array_equal(prior[k][:,0,0]==2,t[:,i,0]>0):raise ValueError("旧版の3手")
-    return records,t,prior,dict(inputs=info,base=extended["source"],early=early["source"],src=SRC)
+    return records,t,prior,dict(inputs=info,base=extended["source"],early=early["source"],src=ANCHOR if fixed else SRC)
 
 
 def describe(a,rows):
@@ -110,8 +115,9 @@ def describe(a,rows):
     return out
 
 
-def run(tag,report=False,budget=131072):
-    records,t,prior,config=reference(tag)
+def run(tag,report=False,budget=131072,fixed=False):
+    records,t,prior,config=reference(tag,fixed)
+    label="guarded-fixed" if fixed else "guarded"
     begin=time.monotonic()
     all_results={}
     full={}
@@ -126,9 +132,9 @@ def run(tag,report=False,budget=131072):
         for i in np.flatnonzero(~easy):
             check_stop()
             info=dict(config,key=k,index=int(i),line=records[i][3].tolist(),budget=budget)
-            path=ROOT/"data/guarded"/tag/SRC[:12]/str(budget)/k/f"{i:05d}.npz"
+            path=ROOT/"data/guarded"/tag/config["src"][:12]/str(budget)/k/f"{i:05d}.npz"
             if not path.exists():
-                v=solve(k,records[i][3],budget)
+                v=solve(k,records[i][3],budget,fixed=fixed)
                 normal=solve(k,records[i][3],min(budget,16384),False)
                 save(path,cfg=json.dumps(info),v=v,normal=normal)
             with np.load(path,allow_pickle=False) as f:
@@ -150,7 +156,15 @@ def run(tag,report=False,budget=131072):
         all_results[k]=dict(summary=first,rows=rows)
     for k,n in zip(KEYS,KEYS[1:]):
         if (full[k][:,:,0]>full[n][:,:,1]).any():raise ValueError("案の包含")
-    if report:store(f"guarded-{tag}-{budget}",dict(config,budget=budget,results=all_results))
+    if fixed:
+        twin=json.loads((ROOT/f"reports/frontier-next/guarded-{tag}-{budget}.json").read_text(encoding="utf8"))
+        if twin["inputs"]!=config["inputs"]:raise ValueError("二択比較の入力")
+        for k in KEYS:
+            for sample in twin["results"][k]["rows"]:
+                i=sample["index"]
+                if (full[k][i,:,0]>np.asarray(sample["bound"])[:,1]).any():
+                    raise ValueError("相手の王を替える二択との包含")
+    if report:store(f"{label}-{tag}-{budget}",dict(config,budget=budget,results=all_results))
     return full
 
 
@@ -159,6 +173,7 @@ if __name__=="__main__":
     p.add_argument("tag",choices=GROUPS)
     p.add_argument("--report",action="store_true")
     p.add_argument("--budget",type=int,default=131072)
+    p.add_argument("--fixed",action="store_true")
     opt=p.parse_args()
     low_priority()
-    run(opt.tag,opt.report,opt.budget)
+    run(opt.tag,opt.report,opt.budget,opt.fixed)

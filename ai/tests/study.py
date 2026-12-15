@@ -1637,6 +1637,19 @@ class NetworkContest(unittest.TestCase):
         self.assertEqual(status(dict(g,temp=84),{67},True),"heat")
         self.assertEqual(status(dict(g,standby=[]),{67},True),"other-compute")
 
+    def test_white_seal(self):
+        from frontier.fortress import review
+        p=review([309237645312,6994121636995661824,2165953248618348544,1<<56])
+        self.assertEqual(len(p["removed"]),11)
+        self.assertEqual(p["choices"],25)
+        self.assertEqual(len(p["defense"]),5)
+        self.assertNotIn(PASS,p["path"])
+        self.assertEqual(p["ceiling"],1)
+        for tag in ("k1h3","k3h3","k13h23","k5h0"):
+            self.assertFalse(p["tests"][tag]["first"])
+        for tag in ("k1h0","k2h0","k3h0","k4h0"):
+            self.assertEqual(len(p["tests"][tag]["first"]),25)
+
     def test_race(self):
         from frontier.race import earliest, inspect, F, flags
         from frontier.design import deuce

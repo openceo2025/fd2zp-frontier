@@ -1,0 +1,3146 @@
+{
+  "files": {
+    "0-0-000-00.npz": "5039c3e118e1c0667bce5175e0dfb7b7c6c19bd31c0e044ae4f6c7c8065e4e1e",
+    "0-0-000-01.npz": "2917e2e076c401d399611c7a92266a6bba82d1e67f6513c92148d9b0b431d20c",
+    "0-0-000-02.npz": "91f2c8fb2d54837e21d5ad898153c5c48a6bca24f750ac9efb853de616af50bd",
+    "0-0-000-03.npz": "64783dcbbb80a8b093b8a7a06a8c7016e3f2de152ec323e7460d884cc5874422",
+    "1-1-000-00.npz": "6af2471899a9e44026b606d066e12fbb53fbc5565dc7fa4e5521f192e99b0148",
+    "1-1-000-01.npz": "94f3608ac703f18045b7c7d4ec9ec0bd21b525fd4e871933852360c292c4736a",
+    "1-1-000-02.npz": "d313bcb7e5725b9802e8e8ec4d1cbff3b06988c539a373b6aa094843bd4339ea",
+    "1-1-000-03.npz": "06d5499dbe38dd765e29931aa9bc343ece430cf7c782822eb2e08fe10869baa3"
+  },
+  "results": {
+    "h3a8": {
+      "0-0": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 8,
+            "top": 66,
+            "prob": 0.55,
+            "first": "R@c4",
+            "early": 0,
+            "score": 0.8181818181818182,
+            "cut": 0,
+            "identical": 0.37366946778711485
+          },
+          "3": {
+            "n": 120,
+            "distinct": 29,
+            "top": 36,
+            "prob": 0.3,
+            "first": "R@c4 P@c5 P@c6",
+            "early": 0,
+            "score": 0.8333333333333334,
+            "cut": 0,
+            "identical": 0.11988795518207283
+          },
+          "5": {
+            "n": 120,
+            "distinct": 55,
+            "top": 16,
+            "prob": 0.13333333333333333,
+            "first": "R@c4 P@c5 P@c6 P@b5 R@a6",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.03753501400560224
+          },
+          "8": {
+            "n": 120,
+            "distinct": 99,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "R@c4 P@c5 P@c6 P@b5 R@a6 R@c3 K@c2 R@b2",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.004341736694677871
+          },
+          "0": {
+            "n": 120,
+            "distinct": 119,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.00014005602240896358
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 81,
+            "prob": 0.675,
+            "first": "c2c4",
+            "early": 0,
+            "score": 0.5617283950617284,
+            "cut": 0,
+            "identical": 0.5240896358543418
+          },
+          "3": {
+            "n": 120,
+            "distinct": 28,
+            "top": 21,
+            "prob": 0.175,
+            "first": "c2c4 b8c6 d2d4",
+            "early": 0,
+            "score": 0.5714285714285714,
+            "cut": 0,
+            "identical": 0.06568627450980392
+          },
+          "5": {
+            "n": 120,
+            "distinct": 76,
+            "top": 12,
+            "prob": 0.1,
+            "first": "d2d4 d7d5 c1f4 e7e6 g1f3",
+            "early": 0,
+            "score": 0.7083333333333334,
+            "cut": 0,
+            "identical": 0.016666666666666666
+          },
+          "8": {
+            "n": 120,
+            "distinct": 112,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "c2c4 g8f6 b1c3 c7c5 g1f3 g7g6 h2h4 a7a5",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0011204481792717086
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 7,
+            "top": 72,
+            "prob": 0.6,
+            "first": "Q@g1",
+            "early": 0,
+            "score": 0.6111111111111112,
+            "cut": 0,
+            "identical": 0.43935574229691876
+          },
+          "3": {
+            "n": 120,
+            "distinct": 34,
+            "top": 41,
+            "prob": 0.3416666666666667,
+            "first": "Q@g1 Q@a8 R@g8",
+            "early": 0,
+            "score": 0.5365853658536586,
+            "cut": 0,
+            "identical": 0.14453781512605043
+          },
+          "5": {
+            "n": 120,
+            "distinct": 69,
+            "top": 17,
+            "prob": 0.14166666666666666,
+            "first": "Q@g1 Q@a8 R@g8 R@b8 R@f1",
+            "early": 0,
+            "score": 0.35294117647058826,
+            "cut": 0,
+            "identical": 0.03053221288515406
+          },
+          "8": {
+            "n": 120,
+            "distinct": 109,
+            "top": 3,
+            "prob": 0.025,
+            "first": "Q@g1 Q@g8 R@a7 P@b6 R@b7 P@c6 P@c7 P@d7",
+            "early": 0,
+            "score": 0.6666666666666666,
+            "cut": 0,
+            "identical": 0.00196078431372549
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 11,
+            "top": 83,
+            "prob": 0.6916666666666667,
+            "first": "N@d3",
+            "early": 0,
+            "score": 0.3795180722891566,
+            "cut": 0,
+            "identical": 0.48935574229691875
+          },
+          "3": {
+            "n": 120,
+            "distinct": 41,
+            "top": 37,
+            "prob": 0.30833333333333335,
+            "first": "N@d3 Q@c5 R@c6",
+            "early": 0,
+            "score": 0.25675675675675674,
+            "cut": 0,
+            "identical": 0.11876750700280111
+          },
+          "5": {
+            "n": 120,
+            "distinct": 85,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "N@d3 Q@c5 R@c6 R@c7 R@b6",
+            "early": 0,
+            "score": 0.75,
+            "cut": 0,
+            "identical": 0.00742296918767507
+          },
+          "8": {
+            "n": 120,
+            "distinct": 115,
+            "top": 3,
+            "prob": 0.025,
+            "first": "N@d3 Q@c5 R@b6 B@b5 Q@c6 R@d7 R@a5 R@c4→chess",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0008403361344537816
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 14,
+            "top": 47,
+            "prob": 0.39166666666666666,
+            "first": "g1f3",
+            "early": 0,
+            "score": 0.44680851063829785,
+            "cut": 0,
+            "identical": 0.2061624649859944
+          },
+          "3": {
+            "n": 120,
+            "distinct": 70,
+            "top": 10,
+            "prob": 0.08333333333333333,
+            "first": "g1f3 d7d6 a2a3",
+            "early": 0,
+            "score": 0.35,
+            "cut": 0,
+            "identical": 0.018207282913165267
+          },
+          "5": {
+            "n": 120,
+            "distinct": 116,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "a2a4 a7a6 g1f3 d7d6 d2d3",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0005602240896358543
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "a2a4 g8f6 g1f3 h7h6 d2d3 d7d6 b1d2 a7a6",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 12,
+            "top": 71,
+            "prob": 0.5916666666666667,
+            "first": "R@e5",
+            "early": 0,
+            "score": 0.5915492957746479,
+            "cut": 0,
+            "identical": 0.3927170868347339
+          },
+          "3": {
+            "n": 120,
+            "distinct": 37,
+            "top": 25,
+            "prob": 0.20833333333333334,
+            "first": "R@e5 K@d5 R@d4",
+            "early": 0,
+            "score": 0.6,
+            "cut": 0,
+            "identical": 0.08627450980392157
+          },
+          "5": {
+            "n": 120,
+            "distinct": 81,
+            "top": 6,
+            "prob": 0.05,
+            "first": "R@e5 K@d5 K@d4 R@e6 R@c5",
+            "early": 0,
+            "score": 0.3333333333333333,
+            "cut": 0,
+            "identical": 0.009103641456582634
+          },
+          "8": {
+            "n": 120,
+            "distinct": 119,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "R@e5 K@d5 R@d4 R@e4 P@c4 R@c5 N@e6 Q@e3",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.00014005602240896358
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    },
+    "k8h3": {
+      "0-0": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 102,
+            "prob": 0.85,
+            "first": "P@e6",
+            "early": 0,
+            "score": 0.3137254901960784,
+            "cut": 0,
+            "identical": 0.7284313725490196
+          },
+          "3": {
+            "n": 120,
+            "distinct": 7,
+            "top": 97,
+            "prob": 0.8083333333333333,
+            "first": "P@e6 P@f4 P@e3",
+            "early": 0,
+            "score": 0.32989690721649484,
+            "cut": 0,
+            "identical": 0.6596638655462185
+          },
+          "5": {
+            "n": 120,
+            "distinct": 18,
+            "top": 67,
+            "prob": 0.5583333333333333,
+            "first": "P@e6 P@f4 P@e3 P@d6 P@c5",
+            "early": 0,
+            "score": 0.23134328358208955,
+            "cut": 0,
+            "identical": 0.34411764705882353
+          },
+          "8": {
+            "n": 120,
+            "distinct": 36,
+            "top": 44,
+            "prob": 0.36666666666666664,
+            "first": "P@e6 P@f4 P@e3 P@d6 P@c5 R@e7 R@g4 R@b5",
+            "early": 0,
+            "score": 0.056818181818181816,
+            "cut": 0,
+            "identical": 0.16064425770308124
+          },
+          "0": {
+            "n": 120,
+            "distinct": 84,
+            "top": 21,
+            "prob": 0.175,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.038795518207282914
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 56,
+            "prob": 0.4666666666666667,
+            "first": "Q@a1",
+            "early": 0,
+            "score": 0.4642857142857143,
+            "cut": 0,
+            "identical": 0.33123249299719887
+          },
+          "3": {
+            "n": 120,
+            "distinct": 45,
+            "top": 23,
+            "prob": 0.19166666666666668,
+            "first": "Q@a1 Q@h8 P@g8",
+            "early": 0,
+            "score": 0.5652173913043478,
+            "cut": 0,
+            "identical": 0.06526610644257703
+          },
+          "5": {
+            "n": 120,
+            "distinct": 75,
+            "top": 12,
+            "prob": 0.1,
+            "first": "Q@a1 Q@h8 P@g8 P@g7 P@h7",
+            "early": 0,
+            "score": 0.5833333333333334,
+            "cut": 0,
+            "identical": 0.02142857142857143
+          },
+          "8": {
+            "n": 120,
+            "distinct": 107,
+            "top": 6,
+            "prob": 0.05,
+            "first": "Q@a1 Q@h8 P@g8 P@g7 P@h7 P@h6 B@f7 N@h8",
+            "early": 0,
+            "score": 0.6666666666666666,
+            "cut": 0,
+            "identical": 0.0033613445378151263
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 3,
+            "top": 115,
+            "prob": 0.9583333333333334,
+            "first": "c2c4",
+            "early": 0,
+            "score": 0.5347826086956522,
+            "cut": 0,
+            "identical": 0.9186274509803921
+          },
+          "3": {
+            "n": 120,
+            "distinct": 23,
+            "top": 21,
+            "prob": 0.175,
+            "first": "c2c4 c7c5 b1c3",
+            "early": 0,
+            "score": 0.5238095238095238,
+            "cut": 0,
+            "identical": 0.09817927170868347
+          },
+          "5": {
+            "n": 120,
+            "distinct": 73,
+            "top": 9,
+            "prob": 0.075,
+            "first": "c2c4 c7c5 d2d4 c5d4 d1d4",
+            "early": 0,
+            "score": 0.7777777777777778,
+            "cut": 0,
+            "identical": 0.016526610644257703
+          },
+          "8": {
+            "n": 120,
+            "distinct": 114,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "c2c4 c7c5 e2e3 a7a5 d2d4 d7d6 g1f3 g8f6",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0008403361344537816
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 9,
+            "top": 62,
+            "prob": 0.5166666666666667,
+            "first": "N@d3",
+            "early": 0,
+            "score": 0.5806451612903226,
+            "cut": 0,
+            "identical": 0.32591036414565827
+          },
+          "3": {
+            "n": 120,
+            "distinct": 31,
+            "top": 17,
+            "prob": 0.14166666666666666,
+            "first": "N@d3 R@c3 N@c4",
+            "early": 0,
+            "score": 0.7352941176470589,
+            "cut": 0,
+            "identical": 0.06834733893557422
+          },
+          "5": {
+            "n": 120,
+            "distinct": 71,
+            "top": 14,
+            "prob": 0.11666666666666667,
+            "first": "N@d3 R@c3 N@c4 N@c5 R@f6",
+            "early": 0,
+            "score": 0.7142857142857143,
+            "cut": 0,
+            "identical": 0.028711484593837534
+          },
+          "8": {
+            "n": 120,
+            "distinct": 108,
+            "top": 3,
+            "prob": 0.025,
+            "first": "N@c4 R@c3 R@d3 N@c5 N@c6 R@e2 P@c2 P@b5",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0021008403361344537
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 14,
+            "top": 64,
+            "prob": 0.5333333333333333,
+            "first": "d2d3",
+            "early": 0,
+            "score": 0.5546875,
+            "cut": 0,
+            "identical": 0.32492997198879553
+          },
+          "3": {
+            "n": 120,
+            "distinct": 70,
+            "top": 15,
+            "prob": 0.125,
+            "first": "d2d3 a7a6 g1f3",
+            "early": 0,
+            "score": 0.5333333333333333,
+            "cut": 0,
+            "identical": 0.02619047619047619
+          },
+          "5": {
+            "n": 120,
+            "distinct": 107,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "d2d3 a7a6 g1f3 d7d6 a2a3",
+            "early": 0,
+            "score": 0.625,
+            "cut": 0,
+            "identical": 0.002240896358543417
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "d2d3 d7d6 g1f3 g7g6 b1c3 f8g7 a2a3 a7a6",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 11,
+            "top": 53,
+            "prob": 0.44166666666666665,
+            "first": "R@e5",
+            "early": 0,
+            "score": 0.5094339622641509,
+            "cut": 0,
+            "identical": 0.38011204481792715
+          },
+          "3": {
+            "n": 120,
+            "distinct": 37,
+            "top": 38,
+            "prob": 0.31666666666666665,
+            "first": "Q@d5 K@d7 R@e5",
+            "early": 0,
+            "score": 0.5131578947368421,
+            "cut": 0,
+            "identical": 0.13711484593837536
+          },
+          "5": {
+            "n": 120,
+            "distinct": 78,
+            "top": 19,
+            "prob": 0.15833333333333333,
+            "first": "Q@d5 K@d7 R@e5 P@c6 R@c5",
+            "early": 0,
+            "score": 0.3157894736842105,
+            "cut": 0,
+            "identical": 0.029551820728291316
+          },
+          "8": {
+            "n": 120,
+            "distinct": 111,
+            "top": 6,
+            "prob": 0.05,
+            "first": "R@e5 K@d5 K@d4 R@e6 R@c5 R@d6 Q@e4 P@c6",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.002661064425770308
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    },
+    "h3a3": {
+      "0-0": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 6,
+            "top": 78,
+            "prob": 0.65,
+            "first": "R@c4",
+            "early": 0,
+            "score": 0.7756410256410257,
+            "cut": 0,
+            "identical": 0.46218487394957986
+          },
+          "3": {
+            "n": 120,
+            "distinct": 41,
+            "top": 16,
+            "prob": 0.13333333333333333,
+            "first": "R@c4 P@c5 R@c6",
+            "early": 0,
+            "score": 0.9375,
+            "cut": 0,
+            "identical": 0.056442577030812326
+          },
+          "5": {
+            "n": 120,
+            "distinct": 68,
+            "top": 11,
+            "prob": 0.09166666666666666,
+            "first": "K@d3 Q@c5 Q@b6 R@b5→chess b6c5",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0226890756302521
+          },
+          "8": {
+            "n": 120,
+            "distinct": 86,
+            "top": 11,
+            "prob": 0.09166666666666666,
+            "first": "K@d3 Q@c5 Q@b6 R@b5→chess b6c5 b5c5 e4e3 d5d6",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.01288515406162465
+          },
+          "0": {
+            "n": 120,
+            "distinct": 118,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.00028011204481792715
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 60,
+            "prob": 0.5,
+            "first": "Q@g1",
+            "early": 0,
+            "score": 0.44166666666666665,
+            "cut": 0,
+            "identical": 0.3802521008403361
+          },
+          "3": {
+            "n": 120,
+            "distinct": 39,
+            "top": 13,
+            "prob": 0.10833333333333334,
+            "first": "Q@g1 Q@a8 P@b8",
+            "early": 0,
+            "score": 0.3076923076923077,
+            "cut": 0,
+            "identical": 0.04145658263305322
+          },
+          "5": {
+            "n": 120,
+            "distinct": 85,
+            "top": 9,
+            "prob": 0.075,
+            "first": "Q@g1 Q@a8 P@b8 P@b7 P@a7",
+            "early": 0,
+            "score": 0.2222222222222222,
+            "cut": 0,
+            "identical": 0.012324929971988795
+          },
+          "8": {
+            "n": 120,
+            "distinct": 108,
+            "top": 8,
+            "prob": 0.06666666666666667,
+            "first": "Q@g1 Q@a8 P@b8 P@b7 P@a7 R@a6 B@c7 N@a8",
+            "early": 0,
+            "score": 0.25,
+            "cut": 0,
+            "identical": 0.004761904761904762
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 4,
+            "top": 110,
+            "prob": 0.9166666666666666,
+            "first": "c2c4",
+            "early": 0,
+            "score": 0.4954545454545455,
+            "cut": 0,
+            "identical": 0.842156862745098
+          },
+          "3": {
+            "n": 120,
+            "distinct": 30,
+            "top": 18,
+            "prob": 0.15,
+            "first": "c2c4 g8f6 d2d4",
+            "early": 0,
+            "score": 0.4444444444444444,
+            "cut": 0,
+            "identical": 0.06638655462184874
+          },
+          "5": {
+            "n": 120,
+            "distinct": 95,
+            "top": 8,
+            "prob": 0.06666666666666667,
+            "first": "c2c4 c7c5 d2d4 c5d4 d1d4",
+            "early": 0,
+            "score": 0.875,
+            "cut": 0,
+            "identical": 0.007282913165266107
+          },
+          "8": {
+            "n": 120,
+            "distinct": 117,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "c2c4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 a7a5",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0004201680672268908
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 12,
+            "top": 69,
+            "prob": 0.575,
+            "first": "N@d3",
+            "early": 0,
+            "score": 0.13768115942028986,
+            "cut": 0,
+            "identical": 0.35406162464985996
+          },
+          "3": {
+            "n": 120,
+            "distinct": 45,
+            "top": 19,
+            "prob": 0.15833333333333333,
+            "first": "N@d3 Q@c5 R@c6",
+            "early": 0,
+            "score": 0.10526315789473684,
+            "cut": 0,
+            "identical": 0.062324929971988796
+          },
+          "5": {
+            "n": 120,
+            "distinct": 67,
+            "top": 18,
+            "prob": 0.15,
+            "first": "N@d3 Q@c5 R@b6 R@b5→chess b6b5",
+            "early": 0,
+            "score": 0.05555555555555555,
+            "cut": 0,
+            "identical": 0.031932773109243695
+          },
+          "8": {
+            "n": 120,
+            "distinct": 104,
+            "top": 5,
+            "prob": 0.041666666666666664,
+            "first": "N@d3 Q@c5 R@b6 R@b5→chess b6b5 c5b5 d3e3 b5c4",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.004481792717086834
+          },
+          "0": {
+            "n": 120,
+            "distinct": 118,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.00028011204481792715
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 12,
+            "top": 69,
+            "prob": 0.575,
+            "first": "R@e5",
+            "early": 0,
+            "score": 0.5507246376811594,
+            "cut": 0,
+            "identical": 0.3831932773109244
+          },
+          "3": {
+            "n": 120,
+            "distinct": 39,
+            "top": 25,
+            "prob": 0.20833333333333334,
+            "first": "R@e5 K@d5 R@d4",
+            "early": 0,
+            "score": 0.56,
+            "cut": 0,
+            "identical": 0.08067226890756303
+          },
+          "5": {
+            "n": 120,
+            "distinct": 86,
+            "top": 5,
+            "prob": 0.041666666666666664,
+            "first": "R@e5 K@d5 R@d4 R@e4 P@c4",
+            "early": 0,
+            "score": 0.4,
+            "cut": 0,
+            "identical": 0.007142857142857143
+          },
+          "8": {
+            "n": 120,
+            "distinct": 119,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "R@e5 K@d4 R@e4 P@e3 K@f3 R@d5 N@d3 P@c3",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.00014005602240896358
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 14,
+            "top": 40,
+            "prob": 0.3333333333333333,
+            "first": "g1f3",
+            "early": 0,
+            "score": 0.5375,
+            "cut": 0,
+            "identical": 0.17212885154061625
+          },
+          "3": {
+            "n": 120,
+            "distinct": 76,
+            "top": 10,
+            "prob": 0.08333333333333333,
+            "first": "g1f3 d7d6 e2e4",
+            "early": 0,
+            "score": 0.45,
+            "cut": 0,
+            "identical": 0.015826330532212884
+          },
+          "5": {
+            "n": 120,
+            "distinct": 115,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "g1f3 d7d6 e2e4 e7e6 d2d4",
+            "early": 0,
+            "score": 0.875,
+            "cut": 0,
+            "identical": 0.0011204481792717086
+          },
+          "8": {
+            "n": 120,
+            "distinct": 119,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "g1f3 d7d6 e2e4 e7e6 d2d4 d6d5 e4d5 e6d5",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.00014005602240896358
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    },
+    "k3h3": {
+      "0-0": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 90,
+            "prob": 0.75,
+            "first": "R@c4",
+            "early": 0,
+            "score": 0.7555555555555555,
+            "cut": 0,
+            "identical": 0.5850140056022409
+          },
+          "3": {
+            "n": 120,
+            "distinct": 35,
+            "top": 21,
+            "prob": 0.175,
+            "first": "R@c4 P@c5 R@c6",
+            "early": 0,
+            "score": 0.9523809523809523,
+            "cut": 0,
+            "identical": 0.07913165266106442
+          },
+          "5": {
+            "n": 120,
+            "distinct": 62,
+            "top": 11,
+            "prob": 0.09166666666666666,
+            "first": "R@c4 P@c5 R@c6 P@b5 K@a4→chess",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.025630252100840335
+          },
+          "8": {
+            "n": 120,
+            "distinct": 86,
+            "top": 7,
+            "prob": 0.058333333333333334,
+            "first": "R@c4 P@c5 R@c6 P@b5 K@a4→chess d5c6 c4c5 e5d4",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.009523809523809525
+          },
+          "0": {
+            "n": 120,
+            "distinct": 119,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": null,
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.00014005602240896358
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 3,
+            "top": 115,
+            "prob": 0.9583333333333334,
+            "first": "c2c4",
+            "early": 0,
+            "score": 0.5347826086956522,
+            "cut": 0,
+            "identical": 0.9186274509803921
+          },
+          "3": {
+            "n": 120,
+            "distinct": 23,
+            "top": 21,
+            "prob": 0.175,
+            "first": "c2c4 c7c5 b1c3",
+            "early": 0,
+            "score": 0.5238095238095238,
+            "cut": 0,
+            "identical": 0.09817927170868347
+          },
+          "5": {
+            "n": 120,
+            "distinct": 73,
+            "top": 9,
+            "prob": 0.075,
+            "first": "c2c4 c7c5 d2d4 c5d4 d1d4",
+            "early": 0,
+            "score": 0.7777777777777778,
+            "cut": 0,
+            "identical": 0.016526610644257703
+          },
+          "8": {
+            "n": 120,
+            "distinct": 114,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "c2c4 c7c5 e2e3 a7a5 d2d4 d7d6 g1f3 g8f6",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0008403361344537816
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 55,
+            "prob": 0.4583333333333333,
+            "first": "Q@a1",
+            "early": 0,
+            "score": 0.44545454545454544,
+            "cut": 0,
+            "identical": 0.32703081232493
+          },
+          "3": {
+            "n": 120,
+            "distinct": 42,
+            "top": 19,
+            "prob": 0.15833333333333333,
+            "first": "Q@a1 Q@h8 P@g8",
+            "early": 0,
+            "score": 0.47368421052631576,
+            "cut": 0,
+            "identical": 0.05966386554621849
+          },
+          "5": {
+            "n": 120,
+            "distinct": 77,
+            "top": 11,
+            "prob": 0.09166666666666666,
+            "first": "Q@a1 Q@h8 P@g8 P@g7 P@h7",
+            "early": 0,
+            "score": 0.36363636363636365,
+            "cut": 0,
+            "identical": 0.021848739495798318
+          },
+          "8": {
+            "n": 120,
+            "distinct": 110,
+            "top": 3,
+            "prob": 0.025,
+            "first": "Q@a1 Q@h8 P@g8 P@g7 P@h7 P@h6 P@f7 N@h8",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0016806722689075631
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 13,
+            "top": 59,
+            "prob": 0.49166666666666664,
+            "first": "N@d3",
+            "early": 0,
+            "score": 0.05084745762711865,
+            "cut": 0,
+            "identical": 0.2700280112044818
+          },
+          "3": {
+            "n": 120,
+            "distinct": 31,
+            "top": 29,
+            "prob": 0.24166666666666667,
+            "first": "N@d3 Q@c5→chess d3e3",
+            "early": 0,
+            "score": 0.034482758620689655,
+            "cut": 0,
+            "identical": 0.0938375350140056
+          },
+          "5": {
+            "n": 120,
+            "distinct": 70,
+            "top": 17,
+            "prob": 0.14166666666666666,
+            "first": "N@d3 Q@c5→chess d3e3 c5d4 e3f3",
+            "early": 0,
+            "score": 0.058823529411764705,
+            "cut": 0,
+            "identical": 0.029411764705882353
+          },
+          "8": {
+            "n": 120,
+            "distinct": 110,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "R@c4 R@c3 R@d3 Q@c5→chess d3c3 c4b5 c3c5 b5c5",
+            "early": 0,
+            "score": 0.25,
+            "cut": 0,
+            "identical": 0.0018207282913165266
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 14,
+            "top": 64,
+            "prob": 0.5333333333333333,
+            "first": "d2d3",
+            "early": 0,
+            "score": 0.5546875,
+            "cut": 0,
+            "identical": 0.32492997198879553
+          },
+          "3": {
+            "n": 120,
+            "distinct": 70,
+            "top": 15,
+            "prob": 0.125,
+            "first": "d2d3 a7a6 g1f3",
+            "early": 0,
+            "score": 0.5333333333333333,
+            "cut": 0,
+            "identical": 0.02619047619047619
+          },
+          "5": {
+            "n": 120,
+            "distinct": 107,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "d2d3 a7a6 g1f3 d7d6 a2a3",
+            "early": 0,
+            "score": 0.625,
+            "cut": 0,
+            "identical": 0.002240896358543417
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "d2d3 d7d6 g1f3 g7g6 b1c3 f8g7 a2a3 a7a6",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 12,
+            "top": 71,
+            "prob": 0.5916666666666667,
+            "first": "R@e5",
+            "early": 0,
+            "score": 0.5352112676056338,
+            "cut": 0,
+            "identical": 0.39551820728291315
+          },
+          "3": {
+            "n": 120,
+            "distinct": 40,
+            "top": 25,
+            "prob": 0.20833333333333334,
+            "first": "R@e5 K@d5 R@d4",
+            "early": 0,
+            "score": 0.56,
+            "cut": 0,
+            "identical": 0.07815126050420168
+          },
+          "5": {
+            "n": 120,
+            "distinct": 87,
+            "top": 5,
+            "prob": 0.041666666666666664,
+            "first": "R@e5 K@d5 R@d4 R@e4 P@c4",
+            "early": 0,
+            "score": 0.4,
+            "cut": 0,
+            "identical": 0.0065826330532212885
+          },
+          "8": {
+            "n": 120,
+            "distinct": 119,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "R@e5 K@d4 R@e4 P@e3 K@f3 R@d5 N@d3 P@c3",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.00014005602240896358
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    },
+    "both": {
+      "0-0": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 7,
+            "top": 74,
+            "prob": 0.6166666666666667,
+            "first": "R@c4",
+            "early": 0,
+            "score": 0.8783783783783784,
+            "cut": 0,
+            "identical": 0.42128851540616247
+          },
+          "3": {
+            "n": 120,
+            "distinct": 31,
+            "top": 20,
+            "prob": 0.16666666666666666,
+            "first": "R@c4 R@c5 R@c6",
+            "early": 0,
+            "score": 0.975,
+            "cut": 0,
+            "identical": 0.07549019607843137
+          },
+          "5": {
+            "n": 120,
+            "distinct": 79,
+            "top": 11,
+            "prob": 0.09166666666666666,
+            "first": "K@d3 Q@c5→chess e4e3 c5d4 d3e2",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.018067226890756304
+          },
+          "8": {
+            "n": 120,
+            "distinct": 106,
+            "top": 5,
+            "prob": 0.041666666666666664,
+            "first": "R@c4 R@c5 P@c6 P@b5 R@b6→chess b5c6 e4e3 e5e4",
+            "early": 0,
+            "score": 0.9,
+            "cut": 0,
+            "identical": 0.0028011204481792717
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 3,
+            "top": 115,
+            "prob": 0.9583333333333334,
+            "first": "c2c4",
+            "early": 0,
+            "score": 0.5347826086956522,
+            "cut": 0,
+            "identical": 0.9186274509803921
+          },
+          "3": {
+            "n": 120,
+            "distinct": 23,
+            "top": 21,
+            "prob": 0.175,
+            "first": "c2c4 c7c5 b1c3",
+            "early": 0,
+            "score": 0.5238095238095238,
+            "cut": 0,
+            "identical": 0.09817927170868347
+          },
+          "5": {
+            "n": 120,
+            "distinct": 73,
+            "top": 9,
+            "prob": 0.075,
+            "first": "c2c4 c7c5 d2d4 c5d4 d1d4",
+            "early": 0,
+            "score": 0.7777777777777778,
+            "cut": 0,
+            "identical": 0.016526610644257703
+          },
+          "8": {
+            "n": 120,
+            "distinct": 114,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "c2c4 c7c5 e2e3 a7a5 d2d4 d7d6 g1f3 g8f6",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0008403361344537816
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 49,
+            "prob": 0.4083333333333333,
+            "first": "Q@a1",
+            "early": 0,
+            "score": 0.5714285714285714,
+            "cut": 0,
+            "identical": 0.3134453781512605
+          },
+          "3": {
+            "n": 120,
+            "distinct": 41,
+            "top": 14,
+            "prob": 0.11666666666666667,
+            "first": "Q@h1 Q@a8 R@g1",
+            "early": 0,
+            "score": 0.5714285714285714,
+            "cut": 0,
+            "identical": 0.04775910364145658
+          },
+          "5": {
+            "n": 120,
+            "distinct": 79,
+            "top": 8,
+            "prob": 0.06666666666666667,
+            "first": "Q@a1 Q@h8 P@g8 R@b1 R@h7",
+            "early": 0,
+            "score": 0.25,
+            "cut": 0,
+            "identical": 0.016526610644257703
+          },
+          "8": {
+            "n": 120,
+            "distinct": 114,
+            "top": 3,
+            "prob": 0.025,
+            "first": "Q@g1 Q@h8 R@g8 P@g7 P@h7 R@f8 B@f7 N@h8",
+            "early": 0,
+            "score": 0.3333333333333333,
+            "cut": 0,
+            "identical": 0.000980392156862745
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 11,
+            "top": 26,
+            "prob": 0.21666666666666667,
+            "first": "N@d3",
+            "early": 0,
+            "score": 0.07692307692307693,
+            "cut": 0,
+            "identical": 0.14705882352941177
+          },
+          "3": {
+            "n": 120,
+            "distinct": 48,
+            "top": 19,
+            "prob": 0.15833333333333333,
+            "first": "R@c4 R@c3 N@d3",
+            "early": 0,
+            "score": 0.13157894736842105,
+            "cut": 0,
+            "identical": 0.04873949579831933
+          },
+          "5": {
+            "n": 120,
+            "distinct": 78,
+            "top": 16,
+            "prob": 0.13333333333333333,
+            "first": "R@c4 R@c3 N@d3 Q@c5→chess d3c5",
+            "early": 0,
+            "score": 0.09375,
+            "cut": 0,
+            "identical": 0.024789915966386553
+          },
+          "8": {
+            "n": 120,
+            "distinct": 101,
+            "top": 8,
+            "prob": 0.06666666666666667,
+            "first": "R@c4 R@c3 N@d3 Q@c5→chess d3c5 c3g3 e4e5→go P@d6",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0063025210084033615
+          },
+          "0": {
+            "n": 120,
+            "distinct": 113,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0015406162464985994
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 14,
+            "top": 64,
+            "prob": 0.5333333333333333,
+            "first": "d2d3",
+            "early": 0,
+            "score": 0.5546875,
+            "cut": 0,
+            "identical": 0.32492997198879553
+          },
+          "3": {
+            "n": 120,
+            "distinct": 70,
+            "top": 15,
+            "prob": 0.125,
+            "first": "d2d3 a7a6 g1f3",
+            "early": 0,
+            "score": 0.5333333333333333,
+            "cut": 0,
+            "identical": 0.02619047619047619
+          },
+          "5": {
+            "n": 120,
+            "distinct": 107,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "d2d3 a7a6 g1f3 d7d6 a2a3",
+            "early": 0,
+            "score": 0.625,
+            "cut": 0,
+            "identical": 0.002240896358543417
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "d2d3 d7d6 g1f3 g7g6 b1c3 f8g7 a2a3 a7a6",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 7,
+            "top": 86,
+            "prob": 0.7166666666666667,
+            "first": "R@e5",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.542016806722689
+          },
+          "3": {
+            "n": 120,
+            "distinct": 36,
+            "top": 28,
+            "prob": 0.23333333333333334,
+            "first": "R@e5 K@d5 K@d4",
+            "early": 0,
+            "score": 0.5535714285714286,
+            "cut": 0,
+            "identical": 0.09943977591036414
+          },
+          "5": {
+            "n": 120,
+            "distinct": 74,
+            "top": 7,
+            "prob": 0.058333333333333334,
+            "first": "R@e5 K@d5 K@d4 R@e4 R@c4",
+            "early": 0,
+            "score": 0.42857142857142855,
+            "cut": 0,
+            "identical": 0.014145658263305322
+          },
+          "8": {
+            "n": 120,
+            "distinct": 114,
+            "top": 3,
+            "prob": 0.025,
+            "first": "R@e5 R@d3 K@d4 P@c4 R@c5 R@e4 N@d5 Q@f4",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.000980392156862745
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    },
+    "k4h3": {
+      "0-0": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 99,
+            "prob": 0.825,
+            "first": "R@c4",
+            "early": 0,
+            "score": 0.08080808080808081,
+            "cut": 0,
+            "identical": 0.6903361344537815
+          },
+          "3": {
+            "n": 120,
+            "distinct": 7,
+            "top": 93,
+            "prob": 0.775,
+            "first": "R@c4 P@c5 P@c6",
+            "early": 0,
+            "score": 0.04838709677419355,
+            "cut": 0,
+            "identical": 0.6109243697478992
+          },
+          "5": {
+            "n": 120,
+            "distinct": 21,
+            "top": 74,
+            "prob": 0.6166666666666667,
+            "first": "R@c4 P@c5 P@c6 P@b5 R@a6",
+            "early": 0,
+            "score": 0.013513513513513514,
+            "cut": 0,
+            "identical": 0.3949579831932773
+          },
+          "8": {
+            "n": 120,
+            "distinct": 31,
+            "top": 58,
+            "prob": 0.48333333333333334,
+            "first": "R@c4 P@c5 P@c6 P@b5 R@a6 Q@c7→chess c4c5 e5d4",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.2529411764705882
+          },
+          "0": {
+            "n": 120,
+            "distinct": 58,
+            "top": 24,
+            "prob": 0.2,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0680672268907563
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 3,
+            "top": 115,
+            "prob": 0.9583333333333334,
+            "first": "c2c4",
+            "early": 0,
+            "score": 0.5347826086956522,
+            "cut": 0,
+            "identical": 0.9186274509803921
+          },
+          "3": {
+            "n": 120,
+            "distinct": 23,
+            "top": 21,
+            "prob": 0.175,
+            "first": "c2c4 c7c5 b1c3",
+            "early": 0,
+            "score": 0.5238095238095238,
+            "cut": 0,
+            "identical": 0.09817927170868347
+          },
+          "5": {
+            "n": 120,
+            "distinct": 73,
+            "top": 9,
+            "prob": 0.075,
+            "first": "c2c4 c7c5 d2d4 c5d4 d1d4",
+            "early": 0,
+            "score": 0.7777777777777778,
+            "cut": 0,
+            "identical": 0.016526610644257703
+          },
+          "8": {
+            "n": 120,
+            "distinct": 114,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "c2c4 c7c5 e2e3 a7a5 d2d4 d7d6 g1f3 g8f6",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0008403361344537816
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 55,
+            "prob": 0.4583333333333333,
+            "first": "Q@a1",
+            "early": 0,
+            "score": 0.5545454545454546,
+            "cut": 0,
+            "identical": 0.32759103641456583
+          },
+          "3": {
+            "n": 120,
+            "distinct": 42,
+            "top": 21,
+            "prob": 0.175,
+            "first": "Q@a1 Q@h8 P@g8",
+            "early": 0,
+            "score": 0.2857142857142857,
+            "cut": 0,
+            "identical": 0.06428571428571428
+          },
+          "5": {
+            "n": 120,
+            "distinct": 77,
+            "top": 12,
+            "prob": 0.1,
+            "first": "Q@a1 Q@h8 P@g8 P@g7 P@h7",
+            "early": 0,
+            "score": 0.25,
+            "cut": 0,
+            "identical": 0.021988795518207285
+          },
+          "8": {
+            "n": 120,
+            "distinct": 109,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "Q@a1 Q@h8 P@g8 P@g7 P@h7 P@h6 B@f7 N@h8",
+            "early": 0,
+            "score": 0.25,
+            "cut": 0,
+            "identical": 0.00196078431372549
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 13,
+            "top": 68,
+            "prob": 0.5666666666666667,
+            "first": "N@d3",
+            "early": 0,
+            "score": 0.5073529411764706,
+            "cut": 0,
+            "identical": 0.3445378151260504
+          },
+          "3": {
+            "n": 120,
+            "distinct": 52,
+            "top": 10,
+            "prob": 0.08333333333333333,
+            "first": "N@d3 N@c5 N@c6",
+            "early": 0,
+            "score": 0.3,
+            "cut": 0,
+            "identical": 0.032913165266106444
+          },
+          "5": {
+            "n": 120,
+            "distinct": 88,
+            "top": 7,
+            "prob": 0.058333333333333334,
+            "first": "N@d3 R@c5 N@c6 R@c7→chess d3e3",
+            "early": 0,
+            "score": 0.35714285714285715,
+            "cut": 0,
+            "identical": 0.008683473389355743
+          },
+          "8": {
+            "n": 120,
+            "distinct": 112,
+            "top": 3,
+            "prob": 0.025,
+            "first": "N@d3 R@c5 N@c6 R@c7→chess d3e3 c6d4 e3d3 c5d5",
+            "early": 1,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0012605042016806723
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 14,
+            "top": 64,
+            "prob": 0.5333333333333333,
+            "first": "d2d3",
+            "early": 0,
+            "score": 0.5546875,
+            "cut": 0,
+            "identical": 0.32492997198879553
+          },
+          "3": {
+            "n": 120,
+            "distinct": 70,
+            "top": 15,
+            "prob": 0.125,
+            "first": "d2d3 a7a6 g1f3",
+            "early": 0,
+            "score": 0.5333333333333333,
+            "cut": 0,
+            "identical": 0.02619047619047619
+          },
+          "5": {
+            "n": 120,
+            "distinct": 107,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "d2d3 a7a6 g1f3 d7d6 a2a3",
+            "early": 0,
+            "score": 0.625,
+            "cut": 0,
+            "identical": 0.002240896358543417
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "d2d3 d7d6 g1f3 g7g6 b1c3 f8g7 a2a3 a7a6",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 10,
+            "top": 69,
+            "prob": 0.575,
+            "first": "R@e5",
+            "early": 0,
+            "score": 0.5217391304347826,
+            "cut": 0,
+            "identical": 0.39481792717086833
+          },
+          "3": {
+            "n": 120,
+            "distinct": 39,
+            "top": 21,
+            "prob": 0.175,
+            "first": "R@e5 K@d5 R@d4",
+            "early": 0,
+            "score": 0.47619047619047616,
+            "cut": 0,
+            "identical": 0.07969187675070027
+          },
+          "5": {
+            "n": 120,
+            "distinct": 86,
+            "top": 6,
+            "prob": 0.05,
+            "first": "Q@d5 K@d7 R@e5 P@c6 R@c5",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.007983193277310924
+          },
+          "8": {
+            "n": 120,
+            "distinct": 116,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "R@e5 K@d5 K@d4 R@e4 P@c5 R@d6 R@c4 N@e3",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0005602240896358543
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    },
+    "k1h3": {
+      "0-0": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 4,
+            "top": 112,
+            "prob": 0.9333333333333333,
+            "first": "K@d3→chess",
+            "early": 0,
+            "score": 0.9508928571428571,
+            "cut": 0,
+            "identical": 0.8721288515406163
+          },
+          "3": {
+            "n": 120,
+            "distinct": 12,
+            "top": 105,
+            "prob": 0.875,
+            "first": "K@d3→chess e5d5 e4e3",
+            "early": 0,
+            "score": 0.9476190476190476,
+            "cut": 0,
+            "identical": 0.765686274509804
+          },
+          "5": {
+            "n": 120,
+            "distinct": 24,
+            "top": 45,
+            "prob": 0.375,
+            "first": "K@d3→chess e5d5 e4e3 d5e5 e3e2",
+            "early": 0,
+            "score": 0.9666666666666667,
+            "cut": 0,
+            "identical": 0.2508403361344538
+          },
+          "8": {
+            "n": 120,
+            "distinct": 67,
+            "top": 17,
+            "prob": 0.14166666666666666,
+            "first": "K@d3→chess e5d5 e4e3 d5c5 e3e2 c5d5 e2e1 d5c5",
+            "early": 0,
+            "score": 0.8235294117647058,
+            "cut": 0,
+            "identical": 0.037815126050420166
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 3,
+            "top": 115,
+            "prob": 0.9583333333333334,
+            "first": "c2c4",
+            "early": 0,
+            "score": 0.5347826086956522,
+            "cut": 0,
+            "identical": 0.9186274509803921
+          },
+          "3": {
+            "n": 120,
+            "distinct": 23,
+            "top": 21,
+            "prob": 0.175,
+            "first": "c2c4 c7c5 b1c3",
+            "early": 0,
+            "score": 0.5238095238095238,
+            "cut": 0,
+            "identical": 0.09817927170868347
+          },
+          "5": {
+            "n": 120,
+            "distinct": 73,
+            "top": 9,
+            "prob": 0.075,
+            "first": "c2c4 c7c5 d2d4 c5d4 d1d4",
+            "early": 0,
+            "score": 0.7777777777777778,
+            "cut": 0,
+            "identical": 0.016526610644257703
+          },
+          "8": {
+            "n": 120,
+            "distinct": 114,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "c2c4 c7c5 e2e3 a7a5 d2d4 d7d6 g1f3 g8f6",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0008403361344537816
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 6,
+            "top": 53,
+            "prob": 0.44166666666666665,
+            "first": "Q@a1",
+            "early": 0,
+            "score": 0.46226415094339623,
+            "cut": 0,
+            "identical": 0.31596638655462184
+          },
+          "3": {
+            "n": 120,
+            "distinct": 44,
+            "top": 15,
+            "prob": 0.125,
+            "first": "Q@a1 Q@h8 R@g8",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0438375350140056
+          },
+          "5": {
+            "n": 120,
+            "distinct": 82,
+            "top": 8,
+            "prob": 0.06666666666666667,
+            "first": "Q@a1 Q@h8 R@g8 P@g7 P@h7",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.011204481792717087
+          },
+          "8": {
+            "n": 120,
+            "distinct": 111,
+            "top": 6,
+            "prob": 0.05,
+            "first": "Q@a1 Q@h8 R@g8 P@g7 P@h7 R@f8 B@f7 N@h8",
+            "early": 0,
+            "score": 0.6666666666666666,
+            "cut": 0,
+            "identical": 0.002661064425770308
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 11,
+            "top": 58,
+            "prob": 0.48333333333333334,
+            "first": "N@e6→chess",
+            "early": 0,
+            "score": 0.9137931034482759,
+            "cut": 0,
+            "identical": 0.2777310924369748
+          },
+          "3": {
+            "n": 120,
+            "distinct": 28,
+            "top": 28,
+            "prob": 0.23333333333333334,
+            "first": "N@e6→chess d4e3 e6f5",
+            "early": 0,
+            "score": 0.9107142857142857,
+            "cut": 0,
+            "identical": 0.09607843137254903
+          },
+          "5": {
+            "n": 120,
+            "distinct": 60,
+            "top": 13,
+            "prob": 0.10833333333333334,
+            "first": "N@e6→chess d4e3 e6f5 e3d2 d5d4",
+            "early": 0,
+            "score": 0.9230769230769231,
+            "cut": 0,
+            "identical": 0.025210084033613446
+          },
+          "8": {
+            "n": 120,
+            "distinct": 109,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "N@e6→chess d4e3 e6f5 e3d2 d5d4 d2e2 d4d3 e2e3",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.002240896358543417
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 14,
+            "top": 64,
+            "prob": 0.5333333333333333,
+            "first": "d2d3",
+            "early": 0,
+            "score": 0.5546875,
+            "cut": 0,
+            "identical": 0.32492997198879553
+          },
+          "3": {
+            "n": 120,
+            "distinct": 70,
+            "top": 15,
+            "prob": 0.125,
+            "first": "d2d3 a7a6 g1f3",
+            "early": 0,
+            "score": 0.5333333333333333,
+            "cut": 0,
+            "identical": 0.02619047619047619
+          },
+          "5": {
+            "n": 120,
+            "distinct": 107,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "d2d3 a7a6 g1f3 d7d6 a2a3",
+            "early": 0,
+            "score": 0.625,
+            "cut": 0,
+            "identical": 0.002240896358543417
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "d2d3 d7d6 g1f3 g7g6 b1c3 f8g7 a2a3 a7a6",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 13,
+            "top": 67,
+            "prob": 0.5583333333333333,
+            "first": "R@e5",
+            "early": 0,
+            "score": 0.664179104477612,
+            "cut": 0,
+            "identical": 0.35182072829131655
+          },
+          "3": {
+            "n": 120,
+            "distinct": 53,
+            "top": 28,
+            "prob": 0.23333333333333334,
+            "first": "R@e5 K@d5 R@d4",
+            "early": 0,
+            "score": 0.6964285714285714,
+            "cut": 0,
+            "identical": 0.06708683473389356
+          },
+          "5": {
+            "n": 120,
+            "distinct": 97,
+            "top": 7,
+            "prob": 0.058333333333333334,
+            "first": "R@e5 K@d5 R@d4 R@e4 Q@c4",
+            "early": 0,
+            "score": 0.8571428571428571,
+            "cut": 0,
+            "identical": 0.007142857142857143
+          },
+          "8": {
+            "n": 120,
+            "distinct": 118,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "R@e5 K@d5 R@d4 R@e4 Q@c4 R@e3 N@c5 P@d6",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.00028011204481792715
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    },
+    "wave": {
+      "0-0": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 106,
+            "prob": 0.8833333333333333,
+            "first": "P@e6",
+            "early": 0,
+            "score": 0.6367924528301887,
+            "cut": 0,
+            "identical": 0.7871148459383753
+          },
+          "3": {
+            "n": 120,
+            "distinct": 9,
+            "top": 101,
+            "prob": 0.8416666666666667,
+            "first": "P@e6 P@f4 P@e3",
+            "early": 0,
+            "score": 0.6485148514851485,
+            "cut": 0,
+            "identical": 0.7151260504201681
+          },
+          "5": {
+            "n": 120,
+            "distinct": 17,
+            "top": 93,
+            "prob": 0.775,
+            "first": "P@e6 P@f4 P@e3 P@d6 P@c5",
+            "early": 0,
+            "score": 0.6505376344086021,
+            "cut": 0,
+            "identical": 0.6029411764705882
+          },
+          "8": {
+            "n": 120,
+            "distinct": 45,
+            "top": 34,
+            "prob": 0.2833333333333333,
+            "first": "P@e6 P@f4 P@e3 P@d6 P@c5 R@e7 P@c6 P@b6",
+            "early": 0,
+            "score": 0.8088235294117647,
+            "cut": 0,
+            "identical": 0.11554621848739496
+          },
+          "0": {
+            "n": 120,
+            "distinct": 111,
+            "top": 6,
+            "prob": 0.05,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0028011204481792717
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 5,
+            "top": 52,
+            "prob": 0.43333333333333335,
+            "first": "Q@a1",
+            "early": 0,
+            "score": 0.5384615384615384,
+            "cut": 0,
+            "identical": 0.35056022408963583
+          },
+          "3": {
+            "n": 120,
+            "distinct": 46,
+            "top": 14,
+            "prob": 0.11666666666666667,
+            "first": "Q@a1 Q@h8 P@g8",
+            "early": 0,
+            "score": 0.5714285714285714,
+            "cut": 0,
+            "identical": 0.039355742296918766
+          },
+          "5": {
+            "n": 120,
+            "distinct": 94,
+            "top": 5,
+            "prob": 0.041666666666666664,
+            "first": "Q@a1 Q@h8 P@g8 R@b1 R@h7",
+            "early": 0,
+            "score": 0.6,
+            "cut": 0,
+            "identical": 0.0058823529411764705
+          },
+          "8": {
+            "n": 120,
+            "distinct": 113,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "Q@a1 Q@h8 P@g8 P@h7 R@g7 R@b1 R@h6 R@a2",
+            "early": 0,
+            "score": 0.75,
+            "cut": 0,
+            "identical": 0.0014005602240896359
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 2,
+            "top": 112,
+            "prob": 0.9333333333333333,
+            "first": "f2f4",
+            "early": 0,
+            "score": 0.5178571428571429,
+            "cut": 0,
+            "identical": 0.8745098039215686
+          },
+          "3": {
+            "n": 120,
+            "distinct": 27,
+            "top": 38,
+            "prob": 0.31666666666666665,
+            "first": "f2f4 d7d5 d2d4",
+            "early": 0,
+            "score": 0.631578947368421,
+            "cut": 0,
+            "identical": 0.12675070028011204
+          },
+          "5": {
+            "n": 120,
+            "distinct": 65,
+            "top": 22,
+            "prob": 0.18333333333333332,
+            "first": "f2f4 d7d5 d2d4 e7e5 f4e5",
+            "early": 0,
+            "score": 0.5681818181818182,
+            "cut": 0,
+            "identical": 0.04677871148459384
+          },
+          "8": {
+            "n": 120,
+            "distinct": 87,
+            "top": 18,
+            "prob": 0.15,
+            "first": "f2f4 d7d5 d2d4 e7e5 f4e5 c7c5 c2c3 d8h4",
+            "early": 0,
+            "score": 0.6388888888888888,
+            "cut": 0,
+            "identical": 0.026330532212885154
+          },
+          "0": {
+            "n": 120,
+            "distinct": 117,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0004201680672268908
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 12,
+            "top": 30,
+            "prob": 0.25,
+            "first": "N@d3",
+            "early": 0,
+            "score": 0.6,
+            "cut": 0,
+            "identical": 0.16134453781512606
+          },
+          "3": {
+            "n": 120,
+            "distinct": 36,
+            "top": 24,
+            "prob": 0.2,
+            "first": "N@c4 R@c3 N@d3",
+            "early": 0,
+            "score": 0.5625,
+            "cut": 0,
+            "identical": 0.07338935574229692
+          },
+          "5": {
+            "n": 120,
+            "distinct": 60,
+            "top": 14,
+            "prob": 0.11666666666666667,
+            "first": "N@c4 R@c3 N@d3 N@c5 R@c6",
+            "early": 0,
+            "score": 0.6785714285714286,
+            "cut": 0,
+            "identical": 0.03123249299719888
+          },
+          "8": {
+            "n": 120,
+            "distinct": 101,
+            "top": 8,
+            "prob": 0.06666666666666667,
+            "first": "N@c4 R@c3 N@d3 N@c5 R@c6 R@e2 P@c2 P@b5",
+            "early": 0,
+            "score": 0.6875,
+            "cut": 0,
+            "identical": 0.0061624649859943975
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 13,
+            "top": 68,
+            "prob": 0.5666666666666667,
+            "first": "d2d4→go",
+            "early": 0,
+            "score": 0.47058823529411764,
+            "cut": 0,
+            "identical": 0.3684873949579832
+          },
+          "3": {
+            "n": 120,
+            "distinct": 43,
+            "top": 24,
+            "prob": 0.2,
+            "first": "d2d4→go P@e4 P@g4",
+            "early": 0,
+            "score": 0.5833333333333334,
+            "cut": 0,
+            "identical": 0.056022408963585436
+          },
+          "5": {
+            "n": 120,
+            "distinct": 70,
+            "top": 23,
+            "prob": 0.19166666666666668,
+            "first": "d2d4→go P@e4 P@g4 P@d3 P@c4",
+            "early": 0,
+            "score": 0.6086956521739131,
+            "cut": 0,
+            "identical": 0.043697478991596636
+          },
+          "8": {
+            "n": 120,
+            "distinct": 94,
+            "top": 9,
+            "prob": 0.075,
+            "first": "d2d4→go P@e4 P@g4 P@d3 P@c4 P@c3 P@e3 P@f4",
+            "early": 0,
+            "score": 0.8888888888888888,
+            "cut": 0,
+            "identical": 0.008123249299719889
+          },
+          "0": {
+            "n": 120,
+            "distinct": 117,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0004201680672268908
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 15,
+            "top": 38,
+            "prob": 0.31666666666666665,
+            "first": "K@a1",
+            "early": 0,
+            "score": 0.5263157894736842,
+            "cut": 0,
+            "identical": 0.19145658263305323
+          },
+          "3": {
+            "n": 120,
+            "distinct": 57,
+            "top": 18,
+            "prob": 0.15,
+            "first": "K@a1 K@a8 R@a2",
+            "early": 0,
+            "score": 0.5833333333333334,
+            "cut": 0,
+            "identical": 0.04971988795518207
+          },
+          "5": {
+            "n": 120,
+            "distinct": 103,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "K@a1 K@a8 R@a2 R@a7 R@b2",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0032212885154061623
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "P@a8 R@a1 P@a7 P@a2 P@b8 R@a3 R@a6 N@a4",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    },
+    "v13": {
+      "0-0": {
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 11,
+            "top": 35,
+            "prob": 0.2916666666666667,
+            "first": "Q@h1",
+            "early": 0,
+            "score": 0.2857142857142857,
+            "cut": 0,
+            "identical": 0.2180672268907563
+          },
+          "3": {
+            "n": 120,
+            "distinct": 52,
+            "top": 15,
+            "prob": 0.125,
+            "first": "Q@h1 R@g1 P@g2",
+            "early": 0,
+            "score": 0.3333333333333333,
+            "cut": 0,
+            "identical": 0.035854341736694675
+          },
+          "5": {
+            "n": 120,
+            "distinct": 85,
+            "top": 8,
+            "prob": 0.06666666666666667,
+            "first": "Q@a1 Q@h8 P@g8 R@b1 R@h7",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.011904761904761904
+          },
+          "8": {
+            "n": 120,
+            "distinct": 110,
+            "top": 3,
+            "prob": 0.025,
+            "first": "Q@h1 R@g1 P@g2 P@h2 P@h3 Q@f2 N@h1 P@f1",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0015406162464985994
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 3,
+            "top": 117,
+            "prob": 0.975,
+            "first": "P@e6",
+            "early": 0,
+            "score": 0.5128205128205128,
+            "cut": 0,
+            "identical": 0.9505602240896358
+          },
+          "3": {
+            "n": 120,
+            "distinct": 8,
+            "top": 108,
+            "prob": 0.9,
+            "first": "P@e6 P@f4 P@e3",
+            "early": 0,
+            "score": 0.5277777777777778,
+            "cut": 0,
+            "identical": 0.8102240896358543
+          },
+          "5": {
+            "n": 120,
+            "distinct": 13,
+            "top": 95,
+            "prob": 0.7916666666666666,
+            "first": "P@e6 P@f4 P@e3 P@d6 P@c5",
+            "early": 0,
+            "score": 0.5578947368421052,
+            "cut": 0,
+            "identical": 0.6302521008403361
+          },
+          "8": {
+            "n": 120,
+            "distinct": 52,
+            "top": 35,
+            "prob": 0.2916666666666667,
+            "first": "P@e6 P@f4 P@e3 P@d6 P@c5 R@e7 P@c6 P@b6",
+            "early": 0,
+            "score": 0.7142857142857143,
+            "cut": 0,
+            "identical": 0.09901960784313725
+          },
+          "0": {
+            "n": 120,
+            "distinct": 119,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.00014005602240896358
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 16,
+            "top": 37,
+            "prob": 0.30833333333333335,
+            "first": "d2d4",
+            "early": 0,
+            "score": 0.44594594594594594,
+            "cut": 0,
+            "identical": 0.17450980392156862
+          },
+          "3": {
+            "n": 120,
+            "distinct": 74,
+            "top": 9,
+            "prob": 0.075,
+            "first": "d2d4 d7d5 g1f3",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.017787114845938375
+          },
+          "5": {
+            "n": 120,
+            "distinct": 105,
+            "top": 4,
+            "prob": 0.03333333333333333,
+            "first": "d2d4 d7d5 b1c3 g8f6 g2g3",
+            "early": 0,
+            "score": 0.375,
+            "cut": 0,
+            "identical": 0.0028011204481792717
+          },
+          "8": {
+            "n": 120,
+            "distinct": 118,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "d2d4 d7d5 b1c3 g8f6 g2g3 g7g6 f1g2 f8g7",
+            "early": 0,
+            "score": 0.25,
+            "cut": 0,
+            "identical": 0.00028011204481792715
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      },
+      "1-1": {
+        "reversi": {
+          "1": {
+            "n": 120,
+            "distinct": 13,
+            "top": 53,
+            "prob": 0.44166666666666665,
+            "first": "R@d3",
+            "early": 0,
+            "score": 0.49056603773584906,
+            "cut": 0,
+            "identical": 0.25364145658263304
+          },
+          "3": {
+            "n": 120,
+            "distinct": 80,
+            "top": 7,
+            "prob": 0.058333333333333334,
+            "first": "R@d3 R@c5 R@d6",
+            "early": 0,
+            "score": 0.42857142857142855,
+            "cut": 0,
+            "identical": 0.012324929971988795
+          },
+          "5": {
+            "n": 120,
+            "distinct": 117,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "R@d3 N@c5 R@f6 R@d2 N@b5",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0004201680672268908
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "N@d3 B@c5 R@c6 Q@c3 R@f5 R@d6 B@c7 R@c8",
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "go": {
+          "1": {
+            "n": 120,
+            "distinct": 22,
+            "top": 36,
+            "prob": 0.3,
+            "first": "R@d4",
+            "early": 0,
+            "score": 0.5694444444444444,
+            "cut": 0,
+            "identical": 0.1623249299719888
+          },
+          "3": {
+            "n": 120,
+            "distinct": 114,
+            "top": 2,
+            "prob": 0.016666666666666666,
+            "first": "R@e4 R@f4 R@e5",
+            "early": 0,
+            "score": 0.5,
+            "cut": 0,
+            "identical": 0.0008403361344537816
+          },
+          "5": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "R@d4 R@e4 N@e5 R@c5 P@d5",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "8": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": "R@d4 R@e4 N@e5 R@c5 P@d5 P@b5 P@c7 K@a8",
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 0.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        },
+        "chess": {
+          "1": {
+            "n": 120,
+            "distinct": 13,
+            "top": 49,
+            "prob": 0.4083333333333333,
+            "first": "a2a3",
+            "early": 0,
+            "score": 0.3979591836734694,
+            "cut": 0,
+            "identical": 0.2946778711484594
+          },
+          "3": {
+            "n": 120,
+            "distinct": 59,
+            "top": 13,
+            "prob": 0.10833333333333334,
+            "first": "d2d3 a7a6 a2a3",
+            "early": 0,
+            "score": 0.5769230769230769,
+            "cut": 0,
+            "identical": 0.03851540616246499
+          },
+          "5": {
+            "n": 120,
+            "distinct": 95,
+            "top": 6,
+            "prob": 0.05,
+            "first": "d2d3 d7d6 a2a3 a7a6 e2e3",
+            "early": 0,
+            "score": 0.25,
+            "cut": 0,
+            "identical": 0.007563025210084034
+          },
+          "8": {
+            "n": 120,
+            "distinct": 114,
+            "top": 3,
+            "prob": 0.025,
+            "first": "d2d3 d7d6 a2a3 a7a6 e2e3 e7e6 h2h3 g8f6",
+            "early": 0,
+            "score": 0.3333333333333333,
+            "cut": 0,
+            "identical": 0.000980392156862745
+          },
+          "0": {
+            "n": 120,
+            "distinct": 120,
+            "top": 1,
+            "prob": 0.008333333333333333,
+            "first": null,
+            "early": 0,
+            "score": 1.0,
+            "cut": 0,
+            "identical": 0.0
+          }
+        }
+      }
+    }
+  }
+}

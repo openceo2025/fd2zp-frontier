@@ -622,7 +622,7 @@
 }
 
 /* 囲碁のa8からリバーシの1手、チェスへの切り返し。同じ幅で局面を送る。 */
-.trial-fort .fort-field {
+.trial-fort .fort-field, .trial-eleven .fort-field {
   min-width: 0;
   width: 100%;
   display: flex;
@@ -635,7 +635,7 @@
 .trial-fort .fort-field > * { flex-shrink:0; }
 .fort-field .study-board { width:100%; max-width:clamp(236px,45cqh,420px); margin-inline:auto; }
 .fort-field :disabled { opacity:.48; }
-.trial-fort .fort-heir, .trial-fort .fort-brief, .fort-table p {
+.trial-fort .fort-heir, .fort-field .fort-brief, .fort-table p {
   font-size:clamp(13px,3.8cqw,16px);
   line-height:1.6;
   text-align:center;
@@ -661,6 +661,17 @@
 .fort-table td button.fort-D { color:var(--gold); font-weight:800; }
 .fort-table td button:is(:hover,:focus-visible) { background:#2c3f54; }
 @container (max-height:735px) {
-  .trial-fort .fort-field { gap:5px; }
-  .trial-fort .fort-field > .study-board { max-width:clamp(226px,43cqh,320px); }
+  .trial-fort .fort-field, .trial-eleven .fort-field { gap:5px; }
+  .fort-field > .study-board { max-width:clamp(226px,43cqh,320px); }
 }
+.eleven-role button { font-size:15px; }
+.eleven-count { text-align:center; color:var(--gold); font:15px/1.5 var(--jp); }
+.eleven-practice { display:grid; gap:6px; }
+.trial-eleven button.btn { font-size:clamp(13px,4.4cqw,17px); }
+.eleven-report summary { cursor:pointer; padding:11px; color:var(--gold); }
+.eleven-report details button {
+  display:flex; width:100%; min-height:42px; align-items:center; justify-content:space-between;
+  padding:0 10px; border-top:1px solid #53617a; font-size:14px;
+}
+.eleven-report details button.tempo-good { color:var(--teal); }
+.eleven-report details button:is(:hover,:focus-visible) { background:#2c3f54; }

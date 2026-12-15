@@ -526,6 +526,43 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     await fort.getByText('チェスに変える',{exact:true}).waitFor();
     assert.equal(downloaded.length,6);
     console.log('OK 25 replies and both endings without loading weights');
+    await page.goto(url+'&challenge=17');
+    const elv=page.locator('.trial-eleven');
+    const trymove=async(from,to,promo=false)=>{
+      await elv.locator('[aria-label="'+from+'"]').click();
+      await elv.locator('[aria-label="'+to+'"]').click();
+      if(promo) await elv.locator('fieldset .study-stops button').first().click();
+      await elv.locator('.both-move').click();
+    };
+    await elv.locator('.study-title').waitFor();
+    assert.doesNotMatch(await elv.innerText(),/b5|c4/);
+    await trymove('d5','d4');
+    await elv.locator('.both-hint').waitFor();
+    await trymove('b7','b5');
+    await elv.getByText('白の応手を見る',{exact:true}).click();
+    await trymove('d5','c4');
+    await elv.locator('.eleven-report').waitFor();
+    assert.match(await elv.innerText(),/白の14通り/);
+    await elv.getByText('14通りの受けを試す',{exact:true}).click();
+    await trymove('a3','a2');
+    for(let j=0;j<10&&await elv.locator('.eleven-count').count();j++){
+      await elv.locator('fieldset .btn.gold').click();
+    }
+    assert.match(await elv.innerText(),/黒の勝ち・/);
+    await elv.locator('.eleven-role button').last().click();
+    await trymove('e7','e8',true);
+    assert.match(await elv.innerText(),/11手以内の詰み/);
+    await elv.getByText('最初から解き直す',{exact:true}).click();
+    await trymove('a4','b3');
+    assert.match(await elv.innerText(),/11手以内の詰みを避け/);
+    await elv.locator('summary').click();
+    assert.equal(await elv.locator('details button').count(),13);
+    assert.equal(await elv.locator('details button.tempo-good').count(),3);
+    await elv.locator('details button').filter({hasText:'a4–a5'}).click();
+    await elv.getByText('黒の次の一手を見る',{exact:true}).click();
+    assert.match(await elv.innerText(),/黒の勝ち・1手/);
+    assert.equal(downloaded.length,6);
+    console.log('OK White and Black problems, 14 defenses, 13 moves, no AI download');
     await page.goto(url+'&challenge=4');
     const tempo=page.locator('.trial-tempo');
     await tempo.getByText(/あなたは黒/).waitFor();

@@ -1258,5 +1258,22 @@ class FourthTurn(unittest.TestCase):
         self.assertEqual(a["contrasts"]["now"]["bounds"],[.25,.25])
         self.assertEqual(a["contrasts"]["later"]["bounds"],[-.5,0])
 
+class ShortDesign(unittest.TestCase):
+    def test_variants(self):
+        from frontier.design import adjacent,deuce,plain,academy
+        from frontier.core import rules
+        for n,fn in [(12,adjacent),(48,deuce),(48,plain)]:
+            specs=fn()
+            self.assertEqual(len(specs),n)
+            self.assertEqual(len({rules(**s).tobytes() for s in specs.values()}),n)
+        p=plain()
+        self.assertEqual(p["k3a3"],deuce()["h3a3"])
+        for k in range(2,22):
+            self.assertEqual((p[f"a{k}"]["hold1"],p[f"a{k}"]["hold2"],p[f"a{k}"]["crown"]),(k,3,1))
+        rows=academy()
+        self.assertEqual(len(rows),192)
+        self.assertEqual(rows,academy())
+        self.assertEqual(rows["plain-a3"],p["a3"])
+
 if __name__=="__main__":
     unittest.main()

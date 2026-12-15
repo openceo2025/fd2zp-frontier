@@ -182,6 +182,47 @@ def adjacent():
     return items
 
 
+def plain():
+    """枚数の但し書きをなくし、宣言できる手数で調整する。"""
+    d=deuce()
+    a=adjacent()
+    items={k:d[k] for k in ("v13","wave","k1h3","k2h3","k3h3")}
+    items["p044"]=a["p044"]
+    for m in range(2,22):
+        items[f"a{m}"]=dict(d["k1h3"],hold1=m)
+    for m in (3,4,7,8,11,12,15,16):
+        items[f"both{m}"]=dict(items[f"a{m}"],nocheck=1)
+    for h in (0,5,7,9,11,13):
+        items[f"same3h{h}"]=dict(items["a3"],hold2=h)
+    for m in (3,5,7,9,11,13,15):
+        items[f"k3a{m}"]=dict(d["k3h3"],hold1=m)
+    items["k2a3"]=dict(d["k2h3"],hold1=3)
+    return items
+
+
+def academy():
+    """小さい枚数で継承する設定を、2系統で追加学習する。"""
+    import random
+    g=random.Random(719238)
+    d=deuce()
+    p=plain()
+    c=crossing()
+    focus=[d[k] for k in ("v13","wave","k1h3","k2h3","k3h3","k3h0","k3h5","k8h3","h3a3")]
+    focus.extend(p[k] for k in ("a3","a5","a8","a9","a12","a15","p044"))
+    items={f"deuce-{k}":v for k,v in d.items()}
+    items.update({f"plain-{k}":v for k,v in p.items()})
+    for i in range(48):
+        items[f"focus-{i}"]=focus[i%len(focus)]
+    for i in range(16):
+        items[f"cross-{i}"]=g.choice(list(c.values()))
+    for i in range(32):
+        items[f"vary-{i}"]=dict(V13,limit2=0,hold1=g.choice([0,2,3,4,5,7,8,9,10,11,12,13,15,16,17,20]),
+                                   hold2=g.choice([0,3,3,3,5,7,9,11,15]),crown=g.choice([1,1,2,3,3,4,5,6,8]),
+                                   nocheck=g.choice([0,0,0,1]),safe=g.choice([5,6,6,6,7]),
+                                   komi=g.choice([1.5,2.,2.5,2.5,2.5,3.,3.5]))
+    return items
+
+
 def college():
     # 再学習の分布。対局試験とは種も記録も分ける。
     import random
@@ -211,7 +252,9 @@ def school():
 
 def main():
     name = sys.argv[1]
-    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing,deuce,adjacent)}[name]())
+    plans=(rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing,deuce,
+           adjacent,plain,academy)
+    plan(name, {fn.__name__:fn for fn in plans}[name]())
 
 
 if __name__ == "__main__":

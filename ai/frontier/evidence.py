@@ -30,9 +30,14 @@ def files(folder):
     return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(folder.glob("*.npz"))}
 
 
+def report_text(output):
+    """対局ブロックの組は JSON では配列。順番も含めて保存時の表現で照合する。"""
+    return json.dumps(output,ensure_ascii=False,allow_nan=False,indent=2)+"\n"
+
+
 def store(name,output):
     REPORT.mkdir(exist_ok=True,parents=True)
-    text=json.dumps(output,ensure_ascii=False,allow_nan=False,indent=2)+"\n"
+    text=report_text(output)
     path=REPORT/(name+".json")
     if path.exists() and path.read_text(encoding="utf8")!=text:
         raise ValueError(f"既存の集計が異なります {path}")

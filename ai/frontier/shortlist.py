@@ -13,7 +13,7 @@ from .core import ROOT,rules
 from .cup import MODELS,NEXT
 from .design import plan
 from .equivalent import effective
-from .evidence import store,files
+from .evidence import store,files,report_text
 from .precision import validate
 from .train import low_priority
 
@@ -218,7 +218,7 @@ def main():
     result=dict(sources=info,rules=opts,measurements=rows,selected=seats)
     if o.actual:
         dest=ROOT/"reports/frontier-next/shortlist.json"
-        if json.loads(dest.read_text(encoding="utf8"))!=result:raise ValueError("選考の変更")
+        if dest.read_text(encoding="utf8")!=report_text(result):raise ValueError("選考の変更")
         info,measured,actual=gather(("shortlist",),240,NEXT,20,seen)
         if list(measured)!=list(seats) or measured!={k:opts[k] for k in seats}:raise ValueError("候補の違い")
         result=dict(source=sha(dest),rules=measured,sources=info,measurements=actual,

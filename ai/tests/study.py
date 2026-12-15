@@ -2134,6 +2134,18 @@ class WaitExperiment(unittest.TestCase):
         self.assertAlmostEqual(est["minSE"],100/np.sqrt(8),places=3)
         self.assertEqual(value((vals,vals),[(members,1,2)])["maxSE"],0)
 
+    def test_selection_report_preserves_order_and_blocks(self):
+        from frontier.evidence import report_text
+        before={"selected":{"b":"正規","a":"対照"},"groups":{"1-1":{"blocks":[(975861,30)]}}}
+        saved=report_text(before)
+        import json
+        parsed=json.loads(saved)
+        self.assertEqual(saved,report_text(parsed))
+        parsed["groups"]["1-1"]["blocks"][0][0]+=1
+        self.assertNotEqual(saved,report_text(parsed))
+        changed=dict(before,selected={"a":"対照","b":"正規"})
+        self.assertNotEqual(saved,report_text(changed))
+
     def test_late_reader_decision(self):
         from frontier.late_stats import contrast
         from frontier.late_reader import choose,gained

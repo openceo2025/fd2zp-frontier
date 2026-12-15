@@ -1019,6 +1019,52 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             rescore(x,V13,2.5,0,0)
 
+    def test_shortlist_independent_units(self):
+        from frontier.shortlist import estimate,observations,outcome
+        x=np.zeros((2,4,3,6),np.int32)
+        x[:,:,:,3]=np.array([1,-1,1,-1])[None,:,None]
+        x[0,:,:,5]=np.array([0,1,2,2])[:,None]
+        x[1,:,:,5]=np.array([2,0,1,1])[:,None]
+        s=observations(x)
+        self.assertEqual(s.shape,(2,4,5))
+        mu,var,n=estimate([s])
+        self.assertEqual(n,4)
+        np.testing.assert_allclose(var[:,:2],1/12)
+        np.testing.assert_allclose(mu[:,:2],.5)
+        r=outcome([[s],[s,s],[s]])
+        self.assertEqual(r["allocations"],[4,8,4])
+        self.assertTrue(r["all_pass"])
+        self.assertGreater(r["max_risk"],0)
+        x[0,0,:,4]=9
+        r=outcome([[observations(x)],[s],[s]])
+        self.assertAlmostEqual(r["models"][0]["low"][0],.25)
+        self.assertAlmostEqual(r["models"][0]["high"][0],.5)
+        self.assertFalse(r["all_pass"])
+        self.assertAlmostEqual(sum(r["models"][0]["finals"]),11/12)
+        with self.assertRaises(ValueError):
+            estimate([s[:,:1]])
+
+    def test_shortlist_limits_and_reservations(self):
+        from frontier.design import openhand,crossing,deuce,plain
+        from frontier.shortlist import risk,select,signature,CONTROL
+        a=np.array([[p,p,.20,.5,.3] for p in (.5,.52,.53)])
+        self.assertTrue(risk(a,0*a)["point"])
+        a[0,:2]-=.001
+        self.assertFalse(risk(a,0*a)["point"])
+        opts={}
+        ids={}
+        for make in (openhand,crossing,deuce,plain):
+            for k,r in make().items():
+                if ids.setdefault(signature(k,r),k)==k:
+                    opts[k]=r
+        dummy=dict(max_risk=.08,pooled=dict(worst=.02),never=.5,floor=.25,gap=.01)
+        seats=select(opts,dict.fromkeys(opts,dummy))
+        self.assertEqual(len(seats),16)
+        self.assertEqual([k for k,v in seats.items() if v=="control"],list(CONTROL))
+        for reason in ("pooled","simple","access","timing"):
+            self.assertEqual(list(seats.values()).count(reason),2)
+        self.assertEqual(list(seats.values()).count("robust"),4)
+
     def test_checkline_minimax(self):
         from frontier.checkline import under,strategy,report_outcomes
         # 白2でAかB。Aは1通り高い点が出ても、黒がもう一つの手を選べる。

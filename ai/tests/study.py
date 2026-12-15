@@ -1650,6 +1650,27 @@ class NetworkContest(unittest.TestCase):
         self.assertAlmostEqual(a["paired"]["U-W"]["high"],.05)
         with self.assertRaises(ValueError):analyze(s,d[1:],groups)
 
+    def test_go_origin(self):
+        from frontier.go_origin import analyze, transplant, ORDER, plain
+        ru=rules(**V13)
+        a=tuple(0x8000|(k<<6)|p for p,k in zip([0,7,56,63,1],[1,1,2,2,5]))
+        b=tuple(0x8000|(k<<6)|p for p,k in zip([27,28,35,36,34],[2,0,1,2,2]))
+        self.assertTrue(plain(a))
+        self.assertFalse(plain(b+(TO,)))
+        self.assertEqual(transplant(ru,a,a),a)
+        self.assertEqual(transplant(ru,a,b),tuple((u&63)|(v&~63) for u,v in zip(a,b)))
+        self.assertIsNone(transplant(ru,a,(b[0],)*5))
+        sample=[dict(i=i,source=k) for i in range(4) for k in ORDER]
+        result=np.tile(np.array([[1,1],[0,0],[1,1],[0,0]],float),(4,1))
+        r=analyze(sample,result)
+        self.assertEqual(r["location"]["mean"]["value"],1.)
+        self.assertEqual(r["kind"]["mean"]["value"],0.)
+        result[2,0]=np.nan
+        r=analyze(sample,result)
+        self.assertEqual(r["subset"]["missing"],1)
+        self.assertEqual(r["primary"]["missing"],0)
+        with self.assertRaises(ValueError):analyze(sample[:-1],result[:-1])
+
     def test_opposite_defenses(self):
         from frontier.safe_replies import estimates,expand
         r=dict(safe=[[6],[3]],branches=dict(S=[1],R=[1,6]))

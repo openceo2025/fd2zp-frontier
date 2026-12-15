@@ -97,7 +97,7 @@ function feelings(v: Account[]) {
   };
 }
 
-function examine(row: Row) {
+function examine(row: Row, respondents:readonly Color[] = colors) {
   const {game,replies,time} = row;
   const {states,changes} = replay(game);
   const cache = new Map<number,Reading>();
@@ -121,7 +121,7 @@ function examine(row: Row) {
   const shifts = Array.from(changes, ([i,keep])=>{
     const actor = states[i-1]!.turn;
     const cut = at(i), wait = read(keep);
-    const accounts: Account[] = colors.map(c=>({
+    const accounts: Account[] = respondents.map(c=>({
       role:c===actor?'actor':'opponent', remaining:game.turns.length-i,
       vote:replies[c]?.changes.find(z=>z.ply===i),
     }));
@@ -133,7 +133,7 @@ function examine(row: Row) {
     };
   });
   const final = [...changes.keys()].at(-1) ?? 0;
-  const closing = colors.map(c=>{
+  const closing = respondents.map(c=>{
     // 宣言した側は、実際に相手の第一手を見た後。そこまで続かなかった局を分ける。
     const i = states[final]!.turn === c ? final : final+1;
     const r = replies[c];
@@ -192,7 +192,7 @@ function summary(games: Performance[]) {
 }
 
 export function betaEvidence(rows: Row[]) {
-  const games = rows.map(examine);
+  const games = rows.map(row=>examine(row));
   const chosen = games.filter(v=>!v.abandoned && v.kind==='free');
   return {
     nodeCap:cap, all:summary(games), chosenNoDisconnectOrTimeout:summary(chosen),
@@ -202,3 +202,9 @@ export function betaEvidence(rows: Row[]) {
 
 /** 氏名、時刻、ID、棋譜や個々の回答を出力しない。集計結果も調査担当者用。 */
 export const analyzeTrial = (file:string) => byEdition(file,betaEvidence);
+
+/** AIには感想の回答欄がない。人間1人の回答と5手以内の証明だけを照合する。 */
+export function aiPerception(rows:{row:Row;me:Color}[]) {
+  const { settled:_, ...rest } = summary(rows.map(({row,me})=>examine(row,[me])));
+  return rest;
+}

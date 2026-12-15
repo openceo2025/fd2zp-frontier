@@ -8,6 +8,7 @@ import type {
   Account,
   AdminData,
   AdminPlayer,
+  AiStudy,
   BetaReply,
   ContactKind,
   GameRecord,
@@ -21,6 +22,7 @@ import type {
 import type { BetaTiming } from './room';
 import { PLACEMENT_GAMES, STARTER_AVATARS, checkName, nameKey, seasonOf } from '@three-rules/protocol';
 import { FRESH, type Glicko, rate, rest } from './glicko';
+import { replayAiStudy } from './ai-study';
 
 /** 一度に返す対局の数 */
 const PAGE = 20;
@@ -48,6 +50,7 @@ export const LEFT_PROFILE: Profile = { name: '退会したプレイヤー', face
 const SCHEMA = `
   PRAGMA journal_mode = WAL;
   PRAGMA synchronous = NORMAL;
+  PRAGMA foreign_keys = ON;
   CREATE TABLE IF NOT EXISTS players (
     id INTEGER PRIMARY KEY,
     key TEXT NOT NULL UNIQUE,
@@ -78,6 +81,12 @@ const SCHEMA = `
     edition TEXT NOT NULL, start TEXT NOT NULL, reason TEXT NOT NULL, n INTEGER NOT NULL,
     PRIMARY KEY(edition,start,reason)
   ) STRICT, WITHOUT ROWID;
+  -- 本人が選んだ端末内AI戦。レーティング、観戦、対人の調査には利用しない。
+  CREATE TABLE IF NOT EXISTS beta_ai (
+    player INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+    id INTEGER NOT NULL, at INTEGER NOT NULL, study TEXT NOT NULL, PRIMARY KEY(player,id)
+  ) STRICT, WITHOUT ROWID;
+  CREATE INDEX IF NOT EXISTS beta_ai_age ON beta_ai(at);
   CREATE TABLE IF NOT EXISTS results (
     player INTEGER NOT NULL,
     at INTEGER NOT NULL,
@@ -185,6 +194,7 @@ export class Store {
       this.db.exec('COMMIT');
     }
     this.last = Number(this.one('SELECT max(at) AS at FROM games').at);
+    this.run('DELETE FROM beta_ai WHERE at < ?', this.now() - 90*DAY);
     this.run(
       'DELETE FROM players WHERE seen < ? AND google IS NULL AND id NOT IN (SELECT player FROM results)',
       this.now() - UNUSED_MS,
@@ -367,6 +377,15 @@ export class Store {
   shortBeta(edition: Edition, start: Mode, reason: string) {
     this.run('INSERT INTO beta_short VALUES (?, ?, ?, 1) ON CONFLICT(edition,start,reason) DO UPDATE SET n=n+1',
       edition, start, reason);
+  }
+
+  saveAiStudy(player:number, id:number, study:AiStudy) {
+    const data = JSON.stringify(study);
+    const old = this.db.prepare('SELECT study FROM beta_ai WHERE player=? AND id=?').get(player,id);
+    if (old) return old.study === data;
+    if (!replayAiStudy(study)) return false;
+    this.run('INSERT INTO beta_ai VALUES (?,?,?,?)',player,id,this.now(),data);
+    return true;
   }
 
   /** 回答は本人のものだけ、1色1回。対局の終了後にのみ呼ぶ。 */

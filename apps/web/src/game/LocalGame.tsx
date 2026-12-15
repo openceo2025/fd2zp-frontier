@@ -14,6 +14,9 @@ import { challengeMove, type Challenge } from './lab';
 import { t } from '../i18n';
 import { review } from '../study/review';
 import { ReviewScreen } from '../study/ReviewScreen';
+import { ReviewButton } from '../online/ReviewButton';
+import type { GameServer } from '../online/useServer';
+import { localStudy } from './share';
 
 /** CPUが指すまでの間。自分の指した手を見る時間をとる */
 const CPU_MS = 800;
@@ -23,6 +26,7 @@ const INTRO_MS = 2400;
 const CHOOSE_MS = 1400;
 
 interface Props {
+  studyServer?: GameServer;
   edition: GameState['edition'];
   practice?: boolean;
   studyResult?: (game: GameState) => ReactNode;
@@ -58,6 +62,7 @@ export function LocalGame(props: Props) {
 }
 
 function Play({
+  studyServer,
   start,
   edition,
   practice,
@@ -77,6 +82,21 @@ function Play({
   const [clocks, setClocks] = useState<Record<Color, number>>(resume?.clocks ?? { W: tc.base, B: tc.base });
   const over = state.stage === 'over';
   const [failed,setFailed] = useState(false);
+  const canReview = !!(studyServer && challenge && cpu && !practice && !resume && edition);
+  const [studyId] = useState(() => {
+    if (!canReview) return 0;
+    const bits = crypto.getRandomValues(new Uint16Array(3));
+    return bits.reduce((n,digit) => n * 65536 + digit, 0);
+  });
+  const elapsed = useRef<number[]>([]);
+  const interrupted = useRef(false);
+  useEffect(() => {
+    if (!canReview || over) return;
+    const mark = () => { if (document.hidden) interrupted.current = true; };
+    mark();
+    document.addEventListener('visibilitychange',mark);
+    return () => document.removeEventListener('visibilitychange',mark);
+  }, [canReview,over]);
 
   useEffect(() => {
     if (over || failed) return;
@@ -86,11 +106,16 @@ function Play({
       const now = performance.now();
       // 画面を閉じていた時間は引かない
       const dt = Math.min(1_000, now - last);
+      if (canReview) {
+        if (dt === 1000) interrupted.current = true;
+        const ply = state.log.length;
+        elapsed.current[ply] = (elapsed.current[ply] ?? 0) + dt;
+      }
       last = now;
       setClocks((c) => ({ ...c, [color]: c[color] - dt }));
     }, 100);
     return () => clearInterval(id);
-  }, [state.turn, over, failed]);
+  }, [state.turn, state.log.length, over, failed, canReview]);
 
   const flagged = !over && outOfTime(tc, clocks[state.turn]);
   useEffect(() => {
@@ -138,6 +163,9 @@ function Play({
   const players = { [near]: profiles.me, [opposite(near)]: far } as Record<Color, Profile>;
   useSaveRecord(state, players, near, !practice);
   const [studying, setStudying] = useState(false);
+  const study = useMemo(() => canReview && over && challenge
+    ? localStudy(state, near, challenge, tc, elapsed.current, interrupted.current)
+    : undefined, [canReview,over,challenge,state,near,tc]);
   const data = useMemo(() => over && !practice && state.edition
     ? review(state, near, state.log.map(e => ({ move:e.move, change:e.change?.to })))
     : null, [state, near, over, practice]);
@@ -157,6 +185,7 @@ function Play({
       {...rest}
     >
       {data && <button className="btn" onClick={() => setStudying(true)}>{t('切り札を振り返る')}</button>}
+      {study && studyServer && <ReviewButton study={study} server={studyServer} state={state} at={studyId} />}
       {practice && over && studyResult?.(state)}
       <button className="btn gold" onClick={onRestart}>
         {t('もう一度')}

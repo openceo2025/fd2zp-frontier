@@ -1,4 +1,6 @@
 import { analyzeTrial } from './beta-evidence';
+import { analyzeAi } from './ai-evidence';
 
-if (process.argv.length !== 3) throw new Error('Pass a read-only database path to beta:inspect');
-console.log(JSON.stringify(analyzeTrial(process.argv[2]!), null, 2));
+const ai = process.argv[2] === '--ai';
+if (process.argv.length !== (ai ? 4 : 3)) throw new Error('Pass a read-only database path');
+console.log(JSON.stringify((ai ? analyzeAi : analyzeTrial)(process.argv.at(-1)!), null, 2));

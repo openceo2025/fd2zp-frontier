@@ -11,6 +11,7 @@
     "beta:summary": "node src/beta-summary.ts",
     "build:inspect": "rolldown src/beta-inspect.ts --logLevel warn --platform node --format esm --file dist/beta-inspect.mjs",
     "beta:inspect": "npm run --silent build:inspect 1>&2 && node dist/beta-inspect.mjs",
+    "beta:ai": "npm run --silent build:inspect 1>&2 && node dist/beta-inspect.mjs --ai",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

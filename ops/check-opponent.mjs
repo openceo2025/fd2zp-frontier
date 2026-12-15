@@ -18,7 +18,7 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     page.on('worker',()=>{ seenWorker=true; });
     page.on('websocket',ws=>ws.on('framesent',({payload})=>{
       const msg=JSON.parse(String(payload));
-      if (msg.t==='play' || msg.move || msg.turns) sent.push(msg.t);
+      if (msg.t==='play' || msg.t==='shareAI' || msg.study || msg.move || msg.turns) sent.push(msg.t);
     }));
     page.on('response',res=>{
       if (/\/portable-worker-/.test(res.url())) workerCsp=res.headers()['content-security-policy'] || '';

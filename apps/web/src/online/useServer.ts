@@ -9,6 +9,7 @@ import type {
   AdminData,
   AdminOp,
   BetaReply,
+  AiStudy,
   ClientMessage,
   Clocks,
   ContactKind,
@@ -136,6 +137,7 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
   const [waiting, setWaiting] = useState<number[]>([]);
   const [betaWaiting, setBetaWaiting] = useState<number[]>([]);
   const [betaSaved, setBetaSaved] = useState<Extract<ServerMessage, { t: 'betaSaved' }> | null>(null);
+  const [aiSaved, setAiSaved] = useState<Extract<ServerMessage, { t: 'aiSaved' }> | null>(null);
   const [error, setError] = useState<ServerError | null>(null);
   /** ログインに使う Google のクライアントID。用意されていなければ null */
   const [googleId, setGoogleId] = useState<string | null>(null);
@@ -247,6 +249,8 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
         return setWaiting(m.waiting);
       case 'betaSaved':
         return setBetaSaved(m);
+      case 'aiSaved':
+        return setAiSaved(m);
       case 'error':
         if (m.code === 'bad') return console.warn(m.message);
         setWish(null);
@@ -350,6 +354,11 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
     waiting,
     betaWaiting,
     betaSaved,
+    aiSaved,
+    shareAI: (id: number, study: AiStudy) => {
+      setAiSaved(null);
+      send({ t: 'shareAI', id, study });
+    },
     betaReply: (at: number, reply: BetaReply) => {
       setBetaSaved(null);
       send({ t: 'betaReply', at, reply });

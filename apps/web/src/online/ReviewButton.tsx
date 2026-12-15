@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { GameState } from '@three-rules/engine';
-import type { BetaReply } from '@three-rules/protocol';
+import type { AiStudy, BetaReply } from '@three-rules/protocol';
 import { t } from '../i18n';
 import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import type { GameServer } from './useServer';
@@ -20,7 +20,7 @@ function Rating({ title, value, change }: { title: string; value: number | null;
 }
 
 /** 一つの棋譜に各色一つ。回答しない操作を 0 点や否定の回答として送らない。 */
-export function ReviewButton({ state, at, server }: { state: GameState; at: number; server: GameServer }) {
+export function ReviewButton({ state, at, server, study }: { state: GameState; at: number; server: GameServer; study?: AiStudy }) {
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [late, setLate] = useState(false);
@@ -28,7 +28,8 @@ export function ReviewButton({ state, at, server }: { state: GameState; at: numb
     settled: null, behind: null, enjoyed: null, options: null, specialty: null,
     changes: state.log.filter((l) => l.change).map(({ ply }) => ({ ply, surprise: null, clear: null })),
   }));
-  const saved = server.betaSaved?.at === at ? server.betaSaved : null;
+  const saved = study ? (server.aiSaved?.id === at ? server.aiSaved : null)
+    : server.betaSaved?.at === at ? server.betaSaved : null;
   useEffect(() => {
     if (saved || !server.ready) setSending(false);
     if (saved?.ok) setOpen(false);
@@ -36,20 +37,26 @@ export function ReviewButton({ state, at, server }: { state: GameState; at: numb
     const timer = setTimeout(() => { setSending(false); setLate(true); }, 6000);
     return () => clearTimeout(timer);
   }, [saved, server.ready, sending]);
-  if (saved?.ok) return <p className="muted" role="status">{t('感想を受け取りました。ありがとうございます')}</p>;
+  if (saved?.ok) return <p className="muted" role="status">{study
+    ? t('この1局を受け取りました。ありがとうございます') : t('感想を受け取りました。ありがとうございます')}</p>;
   const fill = (args: Partial<BetaReply>) => setReply((old) => ({ ...old, ...args }));
   const rate = (ply: number, key: 'clear' | 'surprise' | 'understood') => (v: number | null) => {
     fill({ changes: reply.changes.map((c) => c.ply === ply ? { ...c, [key]: v } : c) });
   };
-  const ready = server.ready && !sending && (reply.settled !== null || reply.behind !== null || reply.enjoyed !== null ||
-    reply.options !== null || reply.specialty !== null || reply.changes.some((c) => c.surprise !== null || c.clear !== null || c.understood != null));
+  const answered = reply.settled !== null || reply.behind !== null || reply.enjoyed !== null ||
+    reply.options !== null || reply.specialty !== null || reply.changes.some((c) => c.surprise !== null || c.clear !== null || c.understood != null);
+  const ready = server.ready && !sending && (study || answered);
   return <>
-    <button className="btn" onClick={() => setOpen(true)}>{t('感想を残す（任意）')}</button>
+    <button className="btn" onClick={() => setOpen(true)}>{study ? t('棋譜を提供（任意）') : t('感想を残す（任意）')}</button>
     {open && createPortal(
       <div className="backdrop top trial-overlay">
         <div className="panel sheet trial-review" role="dialog" aria-modal="true" aria-label={t('対局の振り返り')}>
           <h2>{t('対局の振り返り')}</h2>
-          <p className="hint">{t('一つだけでも送れます。相手には表示されません。')}</p>
+          {study ? <>
+            <strong>AI {study.model} · {study.sims}　{MODE_LABEL[study.start]}　{t('{n}手', {n:state.log.length})}</strong>
+            <p className="hint">{t('下の送信ボタンを押すと、この1局の棋譜と結果、手ごとの時間、中断の有無、対局条件をプレイヤー番号にひも付けて運営に送ります。ルールとAIの改善に使い、ほかの人には表示しません。')}</p>
+            <p className="hint">{t('感想は空欄でも送れます。閉じるだけなら何も送りません。')}</p>
+          </> : <p className="hint">{t('一つだけでも送れます。相手には表示されません。')}</p>}
           <p className="hint">{t('1 は「まったく」、5 は「とても」。もう一度押すと取り消せます。')}</p>
           <strong>{t('最後のルール　{mode}', { mode: MODE_LABEL[state.mode] })}</strong>
           <Rating title={t('最後のルールを指すのは楽しかった')} value={reply.enjoyed} change={(enjoyed) => fill({ enjoyed })} />
@@ -113,8 +120,10 @@ export function ReviewButton({ state, at, server }: { state: GameState; at: numb
           <div className="btn-row">
             <button className="btn" onClick={() => setOpen(false)}>{t('閉じる')}</button>
             <button className="btn gold" disabled={!ready} onClick={() => {
-              setSending(true); setLate(false); server.betaReply(at, reply);
-            }}>{sending ? t('送っています') : t('感想を送る')}</button>
+              setSending(true); setLate(false);
+              if (study) server.shareAI(at, answered ? { ...study, reply } : study);
+              else server.betaReply(at, reply);
+            }}>{sending ? t('送っています') : study ? t('この1局を送る') : t('感想を送る')}</button>
           </div>
         </div>
       </div>, document.getElementById('root')!,

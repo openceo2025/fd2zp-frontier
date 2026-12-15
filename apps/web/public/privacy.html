@@ -45,7 +45,12 @@
           サーバーのアクセス記録（IP アドレス、ブラウザの種類、日時、開いたページ）は、障害の調査と不正の対策のため 14 日間保存します。
         </li>
         <li>
-          <strong>端末の中だけに置くもの</strong>：言語、効果音、CPU の強さ、端末だけで遊んだ対局の記録は、ブラウザの保存領域に置き、運営には送りません。
+          <strong>端末内の対局</strong>　言語、効果音、CPU の設定、端末で遊んだ対局の記録はブラウザに保存します。対局の記録は自動送信しません。
+        </li>
+        <li>
+          <strong>開発版の AI 戦の提供（任意）</strong>　対局後に「この1局を送る」を押した場合だけ、その棋譜、結果、先後、AI と探索回数、
+          持ち時間、各手の経過時間、中断の有無と入力した感想（得意なゲームなど）をプレイヤー番号にひも付け、受信日時とともに保存します。
+          ルールと AI の改善に使い、対人成績に含めず、他の利用者にも表示しません。退会時または受信から90日を過ぎた後のサーバーの起動時に削除します。
         </li>
       </ol>
 
@@ -147,8 +152,13 @@
             prevention.
           </li>
           <li>
-            <strong>Kept only on your device</strong>: language, sound, CPU strength and games played only on your device stay in browser storage and are not
-            sent to us.
+            <strong>Local games</strong> remain in browser storage along with language, sound and CPU settings. We never upload local games automatically.
+          </li>
+          <li>
+            <strong>Optional AI game contributions</strong> in the beta are sent only when you press “Send this game” after a game.
+            We link its moves, result, seat, AI model and search budget, clock settings, per-move times, interruption flag and any feedback
+            (including your preferred game) to your player number and record the receipt time. We use these records to improve the rules
+            and AI. They stay private and do not count toward ratings. We remove them on account deletion or the first server startup over 90 days after receipt.
           </li>
         </ol>
 

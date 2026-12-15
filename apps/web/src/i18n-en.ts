@@ -6,6 +6,13 @@ import { TRIALS, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engin
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "この1局を受け取りました。ありがとうございます": "Game received. Thank you!",
+  "棋譜を提供（任意）": "Share game (optional)",
+  "下の送信ボタンを押すと、この1局の棋譜と結果、手ごとの時間、中断の有無、対局条件をプレイヤー番号にひも付けて運営に送ります。ルールとAIの改善に使い、ほかの人には表示しません。": "Sending shares just this game, its result, move times, interruption flag and settings with our team, linked to your player number. We use it to improve the rules and AI. Other players cannot see it.",
+  "感想は空欄でも送れます。閉じるだけなら何も送りません。": "Feedback is optional. Closing without sending shares nothing.",
+  "この1局を送る": "Send this game",
+  "自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は自動送信しません。": "The self-play AI downloads about 2.8 MB once and runs on this device. No games are sent automatically.",
+  "大型AIは初回に約6.1MBを読み込み、この端末で考えます。棋譜は自動送信しません。": "The larger AI downloads about 6.1 MB once and runs on this device. No games are sent automatically.",
   "別の受け": "Other reply",
   "{n}手目の変更へ": "Switch on move {n}",
   "変更後の受けは{n}通り。全て次の一手で詰み。": "All {n} replies after the switch allow mate in one.",

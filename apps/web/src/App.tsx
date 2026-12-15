@@ -7,7 +7,7 @@ import { LocalGame } from './game/LocalGame';
 import type { Challenge } from './game/lab';
 import type { LocalSession } from './hot';
 import { OnlineGame, OnlineOpening, WatchGame } from './online/OnlineGame';
-import { type Wish, betaLink, inviteCode, useServer } from './online/useServer';
+import { type Wish, betaLink, inviteCode, useServer, ONLINE } from './online/useServer';
 import './trial.css';
 import { WaitingScreen } from './online/WaitingScreen';
 import { useProfiles } from './profile';
@@ -97,6 +97,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
   } else if (screen.name === 'game') {
     page = (
       <LocalGame
+        studyServer={ONLINE ? server : undefined}
         edition={localEdition}
         key={screen.seq}
         tc={screen.tc}

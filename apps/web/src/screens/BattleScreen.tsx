@@ -124,8 +124,8 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
             {beta && (
               <p>{tab === 'seek' || tab === 'create'
                 ? t('レート対象外。棋譜と手ごとの経過時間をルール改善に利用します。感想の送信は任意です。')
-                : available?.id === WEB_OPPONENT ? t('自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は送信しません。')
-                : available?.id === WEB_LARGE ? t('大型AIは初回に約6.1MBを読み込み、この端末で考えます。棋譜は送信しません。')
+                : available?.id === WEB_OPPONENT ? t('自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は自動送信しません。')
+                : available?.id === WEB_LARGE ? t('大型AIは初回に約6.1MBを読み込み、この端末で考えます。棋譜は自動送信しません。')
                 : challenge ? t('このPC内のAIに手順だけを渡します。棋譜は外部へ送りません。')
                   : t('この端末で試せます。棋譜と感想は送信しません。')}</p>
             )}

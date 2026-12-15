@@ -3,12 +3,14 @@
 
 import type { Color, Edition, GameResult, Mode, Move } from '@three-rules/engine';
 import { BETA_ID, KINDS, MODES } from '@three-rules/engine';
+import { type AiStudy, MAX_TICKS, unpackStudy } from './ai-study';
 
 export * from './name';
 export * from './tier';
+export * from './ai-study';
 
 /** 通信形式かルールを変えたら増やす。古い画面を開いている人には、読み込み直してもらう */
-export const PROTOCOL_VERSION = 8;
+export const PROTOCOL_VERSION = 9;
 
 /** 持ち時間（ミリ秒） */
 export interface TimeControl {
@@ -219,6 +221,7 @@ export type ClientMessage =
   | { t: 'create'; time: number; edition?: Edition }
   | { t: 'join'; code: string; edition?: Edition }
   | { t: 'betaReply'; at: number; reply: BetaReply }
+  | { t: 'shareAI'; id: number; study: AiStudy }
   | { t: 'betaAgain'; at: number; style: 'choose' | 'reverse' | 'cancel' }
   /** 先手が最初のルールを選ぶ */
   | { t: 'choose'; start: Mode }
@@ -266,6 +269,7 @@ export type ServerMessage =
   /** 対局が終わった。me は更新後の自分（観戦では null） */
   | { t: 'end'; ended: Snapshot['ended']; clocks: Clocks; me: Account | null; studyAt?: number }
   | { t: 'betaSaved'; at: number; ok: boolean }
+  | { t: 'aiSaved'; id: number; ok: boolean }
   /** 相手が決まった言葉を送った */
   | { t: 'said'; color: Color; phrase: number }
   /** 途中で抜けた対局が続いたので、left ミリ秒のあいだ相手を探せない */
@@ -314,6 +318,29 @@ function parseMove(v: unknown): Move | null {
 }
 
 /** 受信データを検査して型のついたメッセージにする。不正なら null */
+function parseBetaReply(reply: unknown): BetaReply | null {
+  if (!isObj(reply)) return null;
+  const { settled, prediction, behind, enjoyed, options, specialty, changes } = reply;
+  if (behind !== null && typeof behind !== 'boolean') return null;
+  const rating = (x: unknown): x is number | null => x === null || (isCount(x, 6) && x > 0);
+  if (settled !== null && !isCount(settled, 1e5)) return null;
+  if (prediction !== undefined && (!settled || (prediction !== 'W' && prediction !== 'B' && prediction !== 'draw'))) return null;
+  if (!rating(enjoyed) || !rating(options)) return null;
+  if (specialty !== null && specialty !== 'new' && specialty !== 'mixed' && !isMode(specialty)) return null;
+  if (!Array.isArray(changes) || changes.length > 2) return null;
+  const turns: BetaReply['changes'] = [];
+  for (const entry of changes) {
+    if (!isObj(entry) || !isCount(entry.ply, 1e5) || entry.ply < 1 || !rating(entry.surprise) || !rating(entry.clear)) return null;
+    if (turns.some((c) => c.ply === entry.ply)) return null;
+    const u = entry.understood;
+    if (u != null && u !== -1 && !isCount(u, 7)) return null;
+    turns.push({ ply: entry.ply, surprise: entry.surprise, clear: entry.clear, ...(u != null && { understood: u }) });
+  }
+  if (settled === null && behind === null && enjoyed === null && options === null && specialty === null &&
+    !turns.some((v) => v.surprise !== null || v.clear !== null || v.understood != null)) return null;
+  return { settled, behind, enjoyed, options, specialty, changes: turns, ...(prediction && { prediction }) };
+}
+
 export function parseClientMessage(text: string): ClientMessage | null {
   let v: unknown;
   try {
@@ -347,26 +374,22 @@ export function parseClientMessage(text: string): ClientMessage | null {
         (v.style === 'choose' || v.style === 'reverse' || v.style === 'cancel')
         ? { t: 'betaAgain', at: v.at, style: v.style } : null;
     case 'betaReply': {
-      if (!isCount(v.at, Number.MAX_SAFE_INTEGER) || !isObj(v.reply)) return null;
-      const { settled, prediction, behind, enjoyed, options, specialty, changes } = v.reply;
-      if (behind !== null && typeof behind !== 'boolean') return null;
-      const rating = (x: unknown): x is number | null => x === null || (isCount(x, 6) && x > 0);
-      if (settled !== null && !isCount(settled, 1e5)) return null;
-      if (prediction !== undefined && (!settled || (prediction !== 'W' && prediction !== 'B' && prediction !== 'draw'))) return null;
-      if (!rating(enjoyed) || !rating(options)) return null;
-      if (specialty !== null && specialty !== 'new' && specialty !== 'mixed' && !isMode(specialty)) return null;
-      if (!Array.isArray(changes) || changes.length > 2) return null;
-      const turns: BetaReply['changes'] = [];
-      for (const entry of changes) {
-        if (!isObj(entry) || !isCount(entry.ply, 1e5) || entry.ply < 1 || !rating(entry.surprise) || !rating(entry.clear)) return null;
-        if (turns.some((c) => c.ply === entry.ply)) return null;
-        const u = entry.understood;
-        if (u != null && u !== -1 && !isCount(u, 7)) return null;
-        turns.push({ ply: entry.ply, surprise: entry.surprise, clear: entry.clear, ...(u != null && { understood: u }) });
-      }
-      if (settled === null && behind === null && enjoyed === null && options === null && specialty === null &&
-        !turns.some((v) => v.surprise !== null || v.clear !== null || v.understood != null)) return null;
-      return { t: 'betaReply', at: v.at, reply: { settled, behind, enjoyed, options, specialty, changes: turns, ...(prediction && { prediction }) } };
+      const reply = parseBetaReply(v.reply);
+      return isCount(v.at, Number.MAX_SAFE_INTEGER) && reply ? { t: 'betaReply', at:v.at, reply } : null;
+    }
+    case 'shareAI': {
+      if (!isCount(v.id, Number.MAX_SAFE_INTEGER) || !isObj(v.study)) return null;
+      const { edition, start, me, model, sims, time, line, ending, tail, interrupted } = v.study;
+      if (edition !== BETA_ID || !isMode(start) || (me !== 'W' && me !== 'B') ||
+        (model !== 'A50' && model !== 'B40') || (sims !== 8 && sims !== 64 && sims !== 256) ||
+        !isCount(time, TIME_CONTROLS.length) || typeof line !== 'string' || !unpackStudy(line) ||
+        (ending !== 'board' && ending !== 'timeout' && ending !== 'resign') ||
+        !isCount(tail, MAX_TICKS + 1) || (ending === 'board' && tail !== 0) ||
+        typeof interrupted !== 'boolean') return null;
+      const reply = parseBetaReply(v.study.reply);
+      if (v.study.reply !== undefined && !reply) return null;
+      return { t: 'shareAI', id:v.id, study:{ edition, start, me, model, sims, time, line, ending, tail,
+        interrupted, ...(reply && { reply }) } };
     }
     case 'turn': {
       const move = parseMove(v.move);

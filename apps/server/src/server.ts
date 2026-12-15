@@ -59,6 +59,7 @@ interface Conn {
   /** 応答のない ping の回数。携帯回線の瞬断では切らない */
   missed: number;
   budget: number;
+  lastStudy?: number;
   /** 観戦している対局 */
   watching: Table | null;
   /** 運営の画面で、最後に探した名前 */
@@ -493,6 +494,12 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     switch (m.t) {
       case 'hello':
         return hello(c, m);
+      case 'shareAI': {
+        const accept = !t && (c.lastStudy === undefined || now()-c.lastStudy >= 3000);
+        if (accept) c.lastStudy = now();
+        const ok = accept && store.saveAiStudy(c.player,m.id,m.study);
+        return send(c, { t:'aiSaved', id:m.id, ok });
+      }
       case 'betaReply': {
         const ok = !!t && !!color && t.room.over && t.studyAt === m.at && store.saveBetaReply(c.player, m.at, color, m.reply);
         return send(c, { t: 'betaSaved', at: m.at, ok });
@@ -749,7 +756,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
           handle(c, m);
         } catch (e) {
           // ほかの対局を止めないよう、この接続だけを切る
-          console.error(m, e);
+          console.error(m.t, e);
           ws.close(1011);
         }
       });

@@ -608,3 +608,15 @@
   .page.trial-hold { gap:5px; }
   .trial-hold > .study-board { max-width:clamp(230px,44cqh,350px); }
 }
+
+.trial-short .page-head h1 { font-size:clamp(18px,5.85cqw,23px); }
+.trial-short > .study-board { max-width:clamp(220px,48cqh,460px); }
+.short-options button b { display:block; margin:3px 0 0; line-height:1.4; font-size:clamp(12px,3.7cqw,16px); }
+.trial-short .double-controls select { flex:1; min-width:0; }
+.trial-short .double-controls span { flex:1; }
+.trial-short .hint { line-height:1.45; }
+.trial-study > .short-start { min-height:44px; height:auto; padding:8px; white-space:normal; line-height:1.35; }
+@container (max-height:710px) {
+  .page.trial-short { gap:5px; }
+  .trial-short > .study-board { max-width:clamp(216px,44cqh,340px); }
+}

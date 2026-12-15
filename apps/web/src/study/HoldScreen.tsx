@@ -5,6 +5,7 @@ import { t } from '../i18n';
 import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import { branch, choose, guide, make, record, solved, start, type Attempt } from './hold';
 import { StudyTurn } from './StudyTurn';
+import { ShortWinScreen } from './ShortWinScreen';
 import { notation, token } from './study-move';
 
 type Route = 'start'|'cut'|'wait';
@@ -51,6 +52,7 @@ export function HoldScreen({onBack}:{onBack:()=>void}) {
   const [past,view]=useState<number>();
   const [miss,say]=useState('');
   const [assisted,help]=useState(false);
+  const [verify,setVerify]=useState(false);
   const trial=answers[second];
   const wait=route==='wait';
   const run=useMemo(()=>branch(root.hold,second,trial,reply),[root,second,trial,reply]);
@@ -63,6 +65,7 @@ export function HoldScreen({onBack}:{onBack:()=>void}) {
   const step=run.stage;
   const canPlay=wait&&!read&&(step==='place'||step==='mate');
   const done=record.proof.every((_,i)=>solved(answers[i]));
+  if (verify && done) return <ShortWinScreen s={root.s} near="B" initial="keep" onBack={()=>setVerify(false)} />;
   const complete=solved(trial);
   const replies=trial?.action.replies;
   const next=replies?.findIndex(r=>!r.won && trial!.mates[r.move]===undefined)??-1;
@@ -150,6 +153,9 @@ export function HoldScreen({onBack}:{onBack:()=>void}) {
       {wait&&step==='retry'&&!board.result&&<p className="hint">
         {t('これで負けと決まったわけではありません。今回の目標は4手以内の勝ちです。')}</p>}
       {wait&&done&&<Afterword/>}
+      {wait&&done&&typeof Worker!=='undefined'&&<button className="btn short-start" onClick={()=>setVerify(true)}>
+        {t('両方の勝ち筋を5手まで調べる')}
+      </button>}
       <div className="hold-other">
         <button className="both-guide" onClick={()=>open('start')}>{t('65手目に戻る')}</button>
         {wait&&!complete&&!read&&<button className="both-guide" onClick={()=>{help(true);update(guide(second),reply);}}>

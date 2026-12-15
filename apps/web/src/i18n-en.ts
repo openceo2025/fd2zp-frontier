@@ -6,6 +6,21 @@ import { TRIALS, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engin
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "{n}手以内に{side}の勝ち": "{side} wins in ≤{n} plies",
+  "{n}手まで確認": "Checked {n} plies",
+  "判定保留": "Unresolved",
+  "{n}手目を確認中": "Checking ply {n}",
+  "5手では決め切れない": "No win in 5 plies",
+  "5手以内に勝てる？": "Win in five plies?",
+  "この端末で読み切りを続けられませんでした。": "The search could not finish on this device.",
+  "直後へ": "Restart",
+  "どの受けを試しても勝てる手順があります。": "Try any defense. There is a winning reply to each.",
+  "勝つ側は一例。受ける側は合法な手から選べます。": "One winning line is shown. You can choose any legal defense.",
+  "{n}手以内なら、どちらも相手の勝ちを防げます。": "Both players can avoid losing within {n} plies.",
+  "計算の上限に達しました。残りは未判定です。": " The search limit was reached. Further play is unresolved.",
+  "6手以降の勝敗は未判定です。": " The result after that is unknown.",
+  "相手の次の手を1手目と数えます。投了と時間切れは含めません。": "The opponent moves first. One ply is one player's turn. Resignation and timeouts are excluded.",
+  "両方の勝ち筋を5手まで調べる": "Check both choices for wins in 5 plies",
   "再戦の方法": "Rematch options",
   "相手は先後を替えて再戦を希望しています": "Your opponent wants to swap sides.",
   "相手は通常の再戦を希望しています": "Your opponent wants a regular rematch.",

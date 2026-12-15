@@ -9,6 +9,7 @@ import { t } from '../i18n';
 import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
 import { alternatives, compareLines, firstDifference, nearest, LIMIT, type Review, type Lines } from './review';
 import { RetryScreen, type Practice } from './RetryScreen';
+import { ShortWinScreen } from './ShortWinScreen';
 
 const none = new Set<number>();
 const actions = ['actual','change','keep'] as const;
@@ -23,6 +24,7 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
   const [error,setError] = useState(false);
   const [complete,setComplete] = useState(false);
   const [retry,setRetry] = useState(false);
+  const [verify,setVerify] = useState(false);
   const [model,setModel] = useState<LocalModel>(WEB_OPPONENT);
   const cache = useRef(new Map<string, Lines>());
   const job = useRef<AbortController | null>(null);
@@ -78,6 +80,8 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
   }
   if (retry) return <RetryScreen Game={Game} profiles={profiles} frame={frame} before={data.actual[fork.ply-1]!}
     near={data.near} initialModel={model} onBack={() => setRetry(false)} />;
+  if (verify) return <ShortWinScreen s={fork.position} near={data.near}
+    initial={choice === 'actual' ? fork.changed ? 'change' : 'keep' : choice} onBack={()=>setVerify(false)} />;
   return <div className="page trial-study trial-fork">
     <PageHead title={t('切り札を振り返る')} onBack={onBack} />
     <nav className="study-nav">
@@ -109,6 +113,8 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
         : choice==='actual' && fork.ply+n===data.actual.length-1 ? <p>{t('本譜はここまで')}</p>
         : <p>{t('次は{side}', {side: COLOR_LABEL[frame.turn]})}</p>}
     </div>
+    {typeof Worker !== 'undefined' && <button className="btn short-start" disabled={busy}
+      onClick={()=>setVerify(true)}>{t('両方の勝ち筋を5手まで調べる')}</button>}
     {possible && <ModelPicker model={model} disabled={busy} onChange={value=>select(index,value)} />}
     {paired && (difference!==null ? <button className="btn" onClick={()=>setDepth(difference)}>
       {t('2つのAIが初めて違う手を選んだ{n}手後へ',{n:difference})}

@@ -183,6 +183,29 @@ function experience(rows: Row[]) {
     })) };
 }
 
+/** 劣勢だと答えた人の低評価を、同じ組が何度遊んでも各組1票で点検する。 */
+export function endingWatch(rows:Row[]) {
+  const candidate = rows.filter(x=>freelyChosen(x) && finished(x)).flatMap(x=>colors.flatMap(c=>{
+    const r=x.replies[c];
+    if (r?.behind!==true) return [];
+    const pair = x.seats.W && x.seats.B && x.seats.W!==x.seats.B ? pairKey(x) : undefined;
+    return [{pair, r}];
+  }));
+  function inspect(k:'options'|'enjoyed') {
+    const known = candidate.filter(x=>x.r[k]!=null);
+    const observed = known.filter(x=>x.pair!=null);
+    const pairs = Object.values(group(observed,x=>x.pair!));
+    const low = (v:typeof known)=>v.filter(x=>x.r[k]!<=2).length;
+    const average = pairs.length ? pairs.reduce((s,v)=>s+low(v)/v.length,0)/pairs.length : null;
+    const ready = observed.length>=30 && pairs.length>=15;
+    return { replies:known.length, missing:candidate.length-known.length, low:low(known),
+      noPair:known.length-observed.length, pairs:pairs.length, pairAverageLow:average,
+      review:ready ? average! >= 1/3 : null };
+  }
+  return { behind:candidate.length, options:inspect('options'), enjoyed:inspect('enjoyed') };
+}
+
+
 export function pace(rows: Row[]) {
   return modes.map((mode) => {
     const games = rows.filter((x) => x.game.modes[0] === mode && x.time.tc.base === 300000 &&
@@ -237,6 +260,7 @@ function summarize(rows: Row[], short: Short[]) {
     matchedStarts: matchedStarts(rows), reversePairs: reversePairs(rows),
     reversed: outcomes(rows.filter(x => x.time.reverseOf != null)),
     byTimeControl: by(chosen, (x) => JSON.stringify(x.time.tc), outcomes), pace: pace(chosen),
+    endingWatch:endingWatch(played), endingWatchByMode:by(played,x=>x.game.result.mode,endingWatch),
     byMatch: by(chosen, (x) => x.time.seek ? 'queue' : 'invitation', outcomes),
     byEnd: by(rows, (x) => x.time.abandoned ? 'abandoned' : x.game.result.reason, (xs) => xs.length),
     switches: by(rows, (x) => x.game.modes.join('>'), (xs) => xs.length),

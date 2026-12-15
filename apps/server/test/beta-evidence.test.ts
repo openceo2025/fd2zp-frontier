@@ -4,7 +4,7 @@ import {
 } from '@three-rules/engine';
 import type { BetaReply } from '@three-rules/protocol';
 import { betaEvidence, defenses } from '../src/beta-evidence';
-import type { Row } from '../src/beta-summary';
+import { endingWatch, type Row } from '../src/beta-summary';
 
 // 65手目のジョーカー。白の出番を残したまま黒がチェスへ移る枝を試す。
 function prepare() {
@@ -55,6 +55,9 @@ test('65手目の宣言でどちらの勝ちになるか、読みの深さと実
   const late=r.changeByRoute['reversi>chess']!['1-2']!;
   expect(late.byRole.actor!.surprise.mean).toBe(5);
   expect(late.byRole.actor!.atDepth[0]!.eligible).toBe(0);
+  expect(late.byRole.actor!.discovery.after[0]).toMatchObject({shorter:1,nextChange:0,eligible:0});
+  expect(r.experienceByRole.actor!.surprisedAndUnderstood).toMatchObject({yes:1,missing:1});
+  expect(r.final.behind!.optionsAndJoy.histogram[1]![3]).toBe(1);
   expect(late.byRole.opponent!.clear.n).toBe(0);
   expect(late.proofWinnerWon.mean).toBe(1);
   expect(r.final.behind!.defenses.noTurn!.seats).toBe(1);
@@ -78,4 +81,18 @@ test('相手が勝ち切れない応手をまとめ、読めないときは0手�
   expect(defenses(f1,60000,true)).toBe('none');
   expect(defenses(e3)).toBe('multiple');
   expect(defenses(e3,60000,true)).toBe('one');
+});
+
+test('終盤の見直しは少数の常連だけで発火させない',()=>{
+  const x=sample(prepare().mate);
+  const game=(p:number):Row=>({...x,seats:{B:p,W:99},replies:{B:{...x.replies.B!,options:p<=5?1:5}}});
+  const repeated=Array.from({length:60},()=>game(1));
+  expect(endingWatch(repeated).options.review).toBeNull();
+  const more=Array.from({length:30},(_,j)=>game(1+j%15));
+  expect(endingWatch(more).options).toMatchObject({low:10,pairs:15,review:true});
+  const z=endingWatch([...more,...repeated,x,{...game(16),time:{...x.time,abandoned:true}}]);
+  expect(z.behind).toBe(91);
+  expect(z.options).toMatchObject({noPair:1,pairs:15,pairAverageLow:1/3,review:true});
+  expect(z.enjoyed).toMatchObject({low:0,pairs:15,review:false});
+  expect(endingWatch(more.slice(0,29)).options.review).toBeNull();
 });

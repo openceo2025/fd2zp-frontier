@@ -4,7 +4,7 @@ import {
   type Color, type GameState, type Move,
 } from '@three-rules/engine';
 import { deepen, initialReading, type Reading } from '@three-rules/engine/reading';
-import type { BetaReply } from '@three-rules/protocol';
+import { discovery, optionsAndJoy, type Reaction } from './beta-experience';
 import { by, byEdition, ratings, stat, together, type Row } from './beta-summary';
 
 const colors = ['W','B'] as const;
@@ -78,14 +78,10 @@ function strength(v: Reading, actor: Color, h = 5) {
   return v.clear >= h ? 'open' : 'unresolved';
 }
 
-interface Account {
-  role: 'actor' | 'opponent';
-  vote?: BetaReply['changes'][number];
-  remaining: number;
-}
-function feelings(v: Account[]) {
+function feelings(v: Reaction[]) {
   return {
     seats:v.length,
+    discovery:discovery(v),
     surprise:ratings(v.map(x=>x.vote?.surprise)), clear:ratings(v.map(x=>x.vote?.clear)),
     understood:by(v,x=>String(x.vote?.understood ?? 'missing'),a=>a.length),
     atDepth:[2,3,5].map(h=>{
@@ -121,8 +117,10 @@ function examine(row: Row, respondents:readonly Color[] = colors) {
   const shifts = Array.from(changes, ([i,keep])=>{
     const actor = states[i-1]!.turn;
     const cut = at(i), wait = read(keep);
-    const accounts: Account[] = respondents.map(c=>({
+    const next = [...changes.keys()].find(ply=>ply>i);
+    const accounts: Reaction[] = respondents.map(c=>({
       role:c===actor?'actor':'opponent', remaining:game.turns.length-i,
+      uninterrupted:next==null?game.turns.length-i:next-i-1,
       vote:replies[c]?.changes.find(z=>z.ply===i),
     }));
     const distance = cut.win?.plies;
@@ -163,6 +161,7 @@ function summary(games: Performance[]) {
   const ending = games.map(a=>a.settled);
   const people = (v: Performance['closing'])=>({
     seats:v.length, options:ratings(v.map(x=>x.options)), enjoyed:ratings(v.map(x=>x.enjoyed)),
+    optionsAndJoy:optionsAndJoy(v),
   });
   const perception = (v:Performance['shifts'])=>({
     decisions:v.length, proofWinnerWon:stat(v.map(q=>q.result)),
@@ -170,6 +169,7 @@ function summary(games: Performance[]) {
   });
   return {
     games:games.length, changes:shifts.length, lastPlies:stat(games.map(x=>x.plies)),
+    experienceByRole:by(shifts.flatMap(s=>s.accounts),a=>a.role,discovery),
     settled:by(ending,x=>x.key,v=>({
       games:v.length, seconds:stat(v.map(x=>x.seconds)), remaining:stat(v.map(x=>x.moves)),
       expectation:by(v,x=>x.expectation ?? 'unavailable',a=>a.length),

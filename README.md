@@ -10,7 +10,7 @@
 - [一手でAIに挑む](https://play.mind-atlas.org/?beta=1&challenge=18) では、最初の一手を自分で選ぶ。AIだけの対局と、自分の一手からAIに任せた対局。5手後にどちらが勝ちそうか予想して、両方を最後まで見られる。自分の試験対局の棋譜からも試せる。
 - [切るか、待つか](https://play.mind-atlas.org/?beta=1&challenge=4) · [初手からA50に挑む](https://play.mind-atlas.org/?beta=1&challenge=6) · [5手詰めの第13問](https://play.mind-atlas.org/?beta=1&challenge=7&problem=13)
 - [黒番を指し継いでB40に挑む](https://play.mind-atlas.org/?beta=1&challenge=1) · [一枚の盤に、どれだけの続きがあるか](docs/FRONTIER_BREADTH.md)
-- [自己対局AIに挑戦する](https://play.mind-atlas.org/?beta=1&ai=1) を開き、「自己対局AIに挑む」にチェック。棋譜は端末にだけ残る。
+- [自己対局AIに挑戦する](https://play.mind-atlas.org/?beta=1&ai=1) を開き、「自己対局AIに挑む」にチェック。AI対局の検証への参加は任意。終局後に送信を選んだ場合に限り、棋譜・時間・任意の感想を保存する。
 - [v1.3 の独立検証](docs/FRONTIER_REVIEW.md) · [測定の定義と合格条件](docs/FRONTIER_EXPERIMENT.md) · [得られた棋譜と結果](docs/FRONTIER_FINDINGS.md)
 
 通常版と同じサイトで試験版を選べる。先手は勝ち1、引分0.5、負け0で測り、各開始47〜53%かつ開始間の最高と最低の差3ポイント以内が目標。試験版は選抜の途中でも体験できる。ネット対局はレーティング対象外。正式リリースには別の独自ドメインを使う予定。

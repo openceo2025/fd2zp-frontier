@@ -1,0 +1,3378 @@
+{
+  "tag": "pure",
+  "key": "wave",
+  "size": 51,
+  "results": {
+    "actual": {
+      "count": {
+        "other_open": 11,
+        "other_win": 12,
+        "question_win": 26,
+        "other_loss": 2
+      },
+      "cases": [
+        {
+          "indices": [
+            0
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            4
+          ],
+          "move": 33133,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            5
+          ],
+          "move": 33113,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            6
+          ],
+          "move": 33115,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            7,
+            8
+          ],
+          "move": 33110,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            9,
+            10
+          ],
+          "move": 33094,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            11,
+            12
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            13
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            14
+          ],
+          "move": 33139,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            15
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            16
+          ],
+          "move": 33135,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            17
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "loss",
+          "question": false
+        },
+        {
+          "indices": [
+            18
+          ],
+          "move": 33145,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            19
+          ],
+          "move": 33139,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            20
+          ],
+          "move": 33143,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            21
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            22
+          ],
+          "move": 33102,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            23
+          ],
+          "move": 33114,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            24,
+            25
+          ],
+          "move": 33099,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            26
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            31
+          ],
+          "move": 33149,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            32
+          ],
+          "move": 33108,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            33,
+            34
+          ],
+          "move": 33109,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            35,
+            36
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            37
+          ],
+          "move": 33142,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            38
+          ],
+          "move": 33126,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            39,
+            40
+          ],
+          "move": 33134,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            41
+          ],
+          "move": 33106,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            42
+          ],
+          "move": 49152,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            43
+          ],
+          "move": 33149,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            44
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            45,
+            46
+          ],
+          "move": 33151,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            47
+          ],
+          "move": 33121,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            48
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            49
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "loss",
+          "question": false
+        },
+        {
+          "indices": [
+            50
+          ],
+          "move": 33142,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            51
+          ],
+          "move": 33112,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            52
+          ],
+          "move": 33128,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            53
+          ],
+          "move": 33139,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            54
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            55
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            56
+          ],
+          "move": 33096,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            57
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            58
+          ],
+          "move": 33102,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            59
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            60
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            61
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            62
+          ],
+          "move": 33107,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            63
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "win",
+          "question": true
+        }
+      ]
+    },
+    "A50-8": {
+      "count": {
+        "other_open": 12,
+        "question_win": 27,
+        "other_win": 10,
+        "other_loss": 2
+      },
+      "cases": [
+        {
+          "indices": [
+            0
+          ],
+          "move": 33116,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "move": 33105,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            4
+          ],
+          "move": 33133,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            5
+          ],
+          "move": 33115,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            6
+          ],
+          "move": 33115,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            7,
+            8
+          ],
+          "move": 33110,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            9,
+            10
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            11,
+            12
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            13
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            14
+          ],
+          "move": 33114,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            15
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            16
+          ],
+          "move": 33139,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            17
+          ],
+          "move": 33149,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            18
+          ],
+          "move": 33145,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            19
+          ],
+          "move": 33140,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            20
+          ],
+          "move": 33135,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            21
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            22
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "loss",
+          "question": false
+        },
+        {
+          "indices": [
+            23
+          ],
+          "move": 33114,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            24,
+            25
+          ],
+          "move": 33099,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            26
+          ],
+          "move": 33133,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "move": 33132,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            31
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            32
+          ],
+          "move": 33108,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            33,
+            34
+          ],
+          "move": 33109,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            35,
+            36
+          ],
+          "move": 33111,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            37
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            38
+          ],
+          "move": 33142,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            39,
+            40
+          ],
+          "move": 33127,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            41
+          ],
+          "move": 33106,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            42
+          ],
+          "move": 49152,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            43
+          ],
+          "move": 33139,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            44
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            45,
+            46
+          ],
+          "move": 33151,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            47
+          ],
+          "move": 33121,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            48
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            49
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "loss",
+          "question": false
+        },
+        {
+          "indices": [
+            50
+          ],
+          "move": 33112,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            51
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            52
+          ],
+          "move": 33128,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            53
+          ],
+          "move": 33140,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            54
+          ],
+          "move": 33147,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            55
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            56
+          ],
+          "move": 33096,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            57
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            58
+          ],
+          "move": 33100,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            59
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            60
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            61
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            62
+          ],
+          "move": 33107,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            63
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "win",
+          "question": true
+        }
+      ]
+    },
+    "A50-64": {
+      "count": {
+        "other_open": 10,
+        "question_win": 31,
+        "other_win": 10
+      },
+      "cases": [
+        {
+          "indices": [
+            0
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            4
+          ],
+          "move": 33115,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            5
+          ],
+          "move": 33115,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            6
+          ],
+          "move": 33115,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            7,
+            8
+          ],
+          "move": 33110,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            9,
+            10
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            11,
+            12
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            13
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            14
+          ],
+          "move": 33114,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            15
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            16
+          ],
+          "move": 33133,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            17
+          ],
+          "move": 33149,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            18
+          ],
+          "move": 33145,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            19
+          ],
+          "move": 33139,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            20
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            21
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            22
+          ],
+          "move": 33102,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            23
+          ],
+          "move": 33114,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            24,
+            25
+          ],
+          "move": 33099,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            26
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            31
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            32
+          ],
+          "move": 33108,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            33,
+            34
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            35,
+            36
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            37
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            38
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            39,
+            40
+          ],
+          "move": 33127,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            41
+          ],
+          "move": 33106,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            42
+          ],
+          "move": 49152,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            43
+          ],
+          "move": 33149,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            44
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            45,
+            46
+          ],
+          "move": 33151,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            47
+          ],
+          "move": 33121,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            48
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            49
+          ],
+          "move": 33089,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            50
+          ],
+          "move": 33112,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            51
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            52
+          ],
+          "move": 33128,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            53
+          ],
+          "move": 33140,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            54
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            55
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            56
+          ],
+          "move": 33096,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            57
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            58
+          ],
+          "move": 33100,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            59
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            60
+          ],
+          "move": 33089,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            61
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            62
+          ],
+          "move": 33107,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            63
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "win",
+          "question": true
+        }
+      ]
+    },
+    "A50-256": {
+      "count": {
+        "question_win": 32,
+        "other_win": 14,
+        "other_open": 5
+      },
+      "cases": [
+        {
+          "indices": [
+            0
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            4
+          ],
+          "move": 33133,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            5
+          ],
+          "move": 33113,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            6
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            7,
+            8
+          ],
+          "move": 33100,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            9,
+            10
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            11,
+            12
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            13
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            14
+          ],
+          "move": 33129,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            15
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            16
+          ],
+          "move": 33133,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            17
+          ],
+          "move": 33149,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            18
+          ],
+          "move": 33145,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            19
+          ],
+          "move": 33139,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            20
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            21
+          ],
+          "move": 33127,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            22
+          ],
+          "move": 33102,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            23
+          ],
+          "move": 33116,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            24,
+            25
+          ],
+          "move": 33099,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            26
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            31
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            32
+          ],
+          "move": 33108,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            33,
+            34
+          ],
+          "move": 33109,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            35,
+            36
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            37
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            38
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            39,
+            40
+          ],
+          "move": 33127,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            41
+          ],
+          "move": 33106,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            42
+          ],
+          "move": 49152,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            43
+          ],
+          "move": 33149,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            44
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            45,
+            46
+          ],
+          "move": 33151,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            47
+          ],
+          "move": 33121,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            48
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            49
+          ],
+          "move": 33089,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            50
+          ],
+          "move": 33112,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            51
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            52
+          ],
+          "move": 33128,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            53
+          ],
+          "move": 33140,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            54
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            55
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            56
+          ],
+          "move": 33096,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            57
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            58
+          ],
+          "move": 33100,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            59
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            60
+          ],
+          "move": 33089,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            61
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            62
+          ],
+          "move": 33107,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            63
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "win",
+          "question": true
+        }
+      ]
+    },
+    "B40-8": {
+      "count": {
+        "question_win": 26,
+        "other_win": 14,
+        "other_open": 8,
+        "other_loss": 3
+      },
+      "cases": [
+        {
+          "indices": [
+            0
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            4
+          ],
+          "move": 33133,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            5
+          ],
+          "move": 33113,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            6
+          ],
+          "move": 33115,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            7,
+            8
+          ],
+          "move": 33110,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            9,
+            10
+          ],
+          "move": 33094,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            11,
+            12
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            13
+          ],
+          "move": 33143,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            14
+          ],
+          "move": 33139,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            15
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            16
+          ],
+          "move": 33135,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            17
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "loss",
+          "question": false
+        },
+        {
+          "indices": [
+            18
+          ],
+          "move": 33145,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            19
+          ],
+          "move": 33139,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            20
+          ],
+          "move": 33143,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            21
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            22
+          ],
+          "move": 33102,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            23
+          ],
+          "move": 33107,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            24,
+            25
+          ],
+          "move": 33099,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            26
+          ],
+          "move": 33146,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            31
+          ],
+          "move": 33149,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            32
+          ],
+          "move": 33108,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            33,
+            34
+          ],
+          "move": 33109,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            35,
+            36
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            37
+          ],
+          "move": 33094,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            38
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            39,
+            40
+          ],
+          "move": 33134,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            41
+          ],
+          "move": 33106,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            42
+          ],
+          "move": 49152,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            43
+          ],
+          "move": 33149,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            44
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            45,
+            46
+          ],
+          "move": 33151,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            47
+          ],
+          "move": 33121,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            48
+          ],
+          "move": 33135,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            49
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "loss",
+          "question": false
+        },
+        {
+          "indices": [
+            50
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            51
+          ],
+          "move": 33112,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            52
+          ],
+          "move": 33128,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            53
+          ],
+          "move": 33140,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            54
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            55
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            56
+          ],
+          "move": 33096,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            57
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            58
+          ],
+          "move": 33094,
+          "fire": false,
+          "status": "loss",
+          "question": false
+        },
+        {
+          "indices": [
+            59
+          ],
+          "move": 33138,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            60
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            61
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            62
+          ],
+          "move": 33107,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            63
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "win",
+          "question": true
+        }
+      ]
+    },
+    "B40-64": {
+      "count": {
+        "other_open": 4,
+        "other_win": 17,
+        "question_win": 29,
+        "other_loss": 1
+      },
+      "cases": [
+        {
+          "indices": [
+            0
+          ],
+          "move": 33116,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            4
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            5
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            6
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            7,
+            8
+          ],
+          "move": 33094,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            9,
+            10
+          ],
+          "move": 33094,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            11,
+            12
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            13
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            14
+          ],
+          "move": 33129,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            15
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            16
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            17
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "loss",
+          "question": false
+        },
+        {
+          "indices": [
+            18
+          ],
+          "move": 33145,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            19
+          ],
+          "move": 33140,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            20
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            21
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            22
+          ],
+          "move": 33102,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            23
+          ],
+          "move": 33116,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            24,
+            25
+          ],
+          "move": 33094,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            26
+          ],
+          "move": 33150,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            31
+          ],
+          "move": 33149,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            32
+          ],
+          "move": 33108,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            33,
+            34
+          ],
+          "move": 33109,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            35,
+            36
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            37
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            38
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            39,
+            40
+          ],
+          "move": 33134,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            41
+          ],
+          "move": 33106,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            42
+          ],
+          "move": 49152,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            43
+          ],
+          "move": 33149,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            44
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            45,
+            46
+          ],
+          "move": 33151,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            47
+          ],
+          "move": 33121,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            48
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            49
+          ],
+          "move": 33089,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            50
+          ],
+          "move": 33142,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            51
+          ],
+          "move": 33112,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            52
+          ],
+          "move": 33128,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            53
+          ],
+          "move": 33139,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            54
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            55
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            56
+          ],
+          "move": 33096,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            57
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            58
+          ],
+          "move": 33100,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            59
+          ],
+          "move": 33091,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            60
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            61
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            62
+          ],
+          "move": 33107,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            63
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "win",
+          "question": true
+        }
+      ]
+    },
+    "B40-256": {
+      "count": {
+        "question_win": 31,
+        "other_win": 17,
+        "other_open": 3
+      },
+      "cases": [
+        {
+          "indices": [
+            0
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "move": 33137,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            4
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            5
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            6
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            7,
+            8
+          ],
+          "move": 33100,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            9,
+            10
+          ],
+          "move": 33094,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            11,
+            12
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            13
+          ],
+          "move": 33143,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            14
+          ],
+          "move": 33129,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            15
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            16
+          ],
+          "move": 33133,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            17
+          ],
+          "move": 33149,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            18
+          ],
+          "move": 33145,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            19
+          ],
+          "move": 33139,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            20
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            21
+          ],
+          "move": 33092,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            22
+          ],
+          "move": 33102,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            23
+          ],
+          "move": 33116,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            24,
+            25
+          ],
+          "move": 33099,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            26
+          ],
+          "move": 33105,
+          "fire": false,
+          "status": "open",
+          "question": false
+        },
+        {
+          "indices": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "move": 33100,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            31
+          ],
+          "move": 33149,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            32
+          ],
+          "move": 33108,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            33,
+            34
+          ],
+          "move": 33109,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            35,
+            36
+          ],
+          "move": 33093,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            37
+          ],
+          "move": 33150,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            38
+          ],
+          "move": 33126,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            39,
+            40
+          ],
+          "move": 33134,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            41
+          ],
+          "move": 33106,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            42
+          ],
+          "move": 49152,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            43
+          ],
+          "move": 33149,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            44
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            45,
+            46
+          ],
+          "move": 33151,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            47
+          ],
+          "move": 33121,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            48
+          ],
+          "move": 33135,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            49
+          ],
+          "move": 33089,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            50
+          ],
+          "move": 33112,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            51
+          ],
+          "move": 33112,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            52
+          ],
+          "move": 33128,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            53
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            54
+          ],
+          "move": 33148,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            55
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            56
+          ],
+          "move": 33096,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            57
+          ],
+          "move": 33142,
+          "fire": true,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            58
+          ],
+          "move": 33100,
+          "fire": false,
+          "status": "win",
+          "question": true
+        },
+        {
+          "indices": [
+            59
+          ],
+          "move": 33138,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            60
+          ],
+          "move": 33103,
+          "fire": false,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            61
+          ],
+          "move": 33091,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            62
+          ],
+          "move": 33107,
+          "fire": true,
+          "status": "win",
+          "question": false
+        },
+        {
+          "indices": [
+            63
+          ],
+          "move": 33138,
+          "fire": true,
+          "status": "win",
+          "question": true
+        }
+      ]
+    }
+  }
+}

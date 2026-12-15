@@ -22,9 +22,10 @@ const FiveScreen = lazy(() => import('./FiveScreen').then(m => ({default:m.FiveS
 const CaptureScreen = lazy(() => import('./CaptureScreen').then(m => ({default:m.CaptureScreen})));
 const DoubleScreen = lazy(() => import('./DoubleScreen').then(m => ({default:m.DoubleScreen})));
 const FindScreen = lazy(() => import('./FindScreen').then(m => ({default:m.FindScreen})));
+const ShoreScreen = lazy(() => import('./ShoreScreen').then(m => ({default:m.ShoreScreen})));
 
 // 公開した番号と問題番号の組は配信後も固定する。
-const exercises=['duel','deadline','puzzles','tempo','branches','initial','five','guard','capture','double','find','versus'] as const;
+const exercises=['duel','deadline','puzzles','tempo','branches','initial','five','guard','capture','double','find','versus','shore'] as const;
 export type StudyExercise=(typeof exercises)[number];
 export function studyExercise(raw:string|null) {
   return raw && /^[1-9]\d*$/.test(raw) ? exercises[Number(raw)-1] : undefined;
@@ -94,8 +95,8 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
     setSeen(0);
   }
   if (section==='deadline') return <DeadlineScreen onBack={backToStudy} />;
-  if (section==='initial' || section==='guard' || section==='five' || section==='puzzles' || section==='tempo' || section==='capture' || section==='double' || section==='find' || section==='versus') {
-    const Component={initial:InitialScreen,guard:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen,capture:CaptureScreen,double:DoubleScreen,find:FindScreen,versus:DoubleScreen}[section];
+  if (section!=='duel' && section!=='branches') {
+    const Component={initial:InitialScreen,guard:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen,capture:CaptureScreen,double:DoubleScreen,find:FindScreen,versus:DoubleScreen,shore:ShoreScreen}[section];
     return <Suspense fallback={<div className="page"><PageHead title={t('切り札の研究')} onBack={backToStudy} /></div>}>
       <Component profiles={profiles} onBack={backToStudy} problem={number} defend={section==='guard'} versus={section==='versus'} />
     </Suspense>;
@@ -121,6 +122,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
         <button className="study-due-link" onClick={() => setSection('deadline')}>{t('35手目の罠')}</button>
         <button className="study-tempo-link" onClick={() => setSection('tempo')}>{t('切るか、待つか　18問')}</button>
         <button className="study-puzzle-link" onClick={() => setSection('capture')}>{t('チェスから囲碁へ　24問')}</button>
+        <button className="study-five-link" onClick={() => setSection('shore')}>{t('囲碁→リバーシ　17問')}</button>
         <button className="study-duel-link" onClick={() => setSection('guard')}>{t('一手前を白で守る　12局')}</button>
         <button className="study-five-link" onClick={() => setSection('double')}>{t('切り札の二択　15問')}</button>
         <button className="study-find-link" onClick={() => setSection('find')}>{t('AIと5手勝負　20問')}</button>

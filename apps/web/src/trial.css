@@ -450,3 +450,20 @@
 .trial-capture .capture-message { color: var(--gold); }
 .trial-capture select { min-width: 0; width: 100%; }
 .trial-capture .study-nav select { width: auto; }
+.trial-shore .page-head h1 { font-size:clamp(18px,5.95cqw,23px); }
+.trial-shore .study-nav select { font-size:clamp(13px,4.1cqw,16px); }
+.trial-shore > .study-path button { font-size:clamp(13px,4.1cqw,16px); }
+.trial-shore .shore-count {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 7px 0;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(13px,4.2cqw,16px);
+  color: var(--gold);
+}
+.trial-shore .study-stops button:disabled { opacity: .42; }
+.trial-shore .study-nav select { flex: 1; max-width: 56cqw; }
+.trial-shore > .study-stops button { line-height:1.3; min-height:40px; }
+.trial-shore .study-path .btn { min-width: 0; padding-inline: 8px; }
+.trial-shore .study-notes .btn { width: 100%; }

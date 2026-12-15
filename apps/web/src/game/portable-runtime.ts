@@ -42,6 +42,15 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
   api.prepare();
   return {
     load(rule: TrialSettings, start: number, moves: [number, number | null][]) {
+      if (rule.counter) {
+        // 試案Rのリバーシ初手に双方の権利が尽きた棋譜のみ。囲碁中には王を継がず、
+        // 宣言後のチェスにも必要枚数と解禁手数は影響しない。これ以外は試案非対応。
+        const i = moves.findIndex(t => t[1] !== null);
+        if (rule.counter !== 1 || start !== 1 || i < 0 || moves[i]![1] !== 2 || moves[i+1]?.[1] !== 0) {
+          throw Error('Only completed immediate replies in the Reversi study can be replayed');
+        }
+        rule = { ...rule, chessMinimum: 1, secondFrom: 1 };
+      }
       const ok = api.openGame(start, rule.chessMinimum, +rule.bothSafe, +rule.natural,
         rule.firstFrom, rule.secondFrom, rule.earlyFlip, rule.reversiPoints, rule.komi, rule.earlyResponse ?? 0);
       if (!ok) throw Error('Invalid trial');

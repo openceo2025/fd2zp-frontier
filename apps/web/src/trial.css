@@ -481,7 +481,7 @@
 }
 .trial-duel .initial-record button[aria-pressed=true] { color: var(--ink); background: var(--gold); }
 .trial-duel > .study-title p { font-size: clamp(14px, 4.15cqw, 18px); }
-.trial-guard .tray {
+.trial-guard .tray, .trial-hold .tray {
   --tray: clamp(40px, 13cqw, 68px);
   flex: 0 0 var(--tray);
   height: var(--tray);
@@ -619,4 +619,48 @@
 @container (max-height:710px) {
   .page.trial-short { gap:5px; }
   .trial-short > .study-board { max-width:clamp(216px,44cqh,340px); }
+}
+
+/* 囲碁のa8からリバーシの1手、チェスへの切り返し。同じ幅で局面を送る。 */
+.trial-fort .fort-field {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.trial-fort .fort-field > * { flex-shrink:0; }
+.fort-field .study-board { width:100%; max-width:clamp(236px,45cqh,420px); margin-inline:auto; }
+.fort-field :disabled { opacity:.48; }
+.trial-fort .fort-heir, .trial-fort .fort-brief, .fort-table p {
+  font-size:clamp(13px,3.8cqw,16px);
+  line-height:1.6;
+  text-align:center;
+  color: #cfdaea;
+}
+.fort-heir { display:grid; gap:6px; }
+.fort-label { text-align:center; font-size:15px; color:var(--teal); }
+.fort-depth button { display:grid; gap:2px; place-items:center; padding:6px 2px; }
+.fort-depth button small { font-size:clamp(10px,3.05cqw,14px); font-variant-numeric:tabular-nums; }
+.fort-play button { color:var(--teal); border-color:#558b89; }
+.fort-table { border:1px solid #776345; border-radius:8px; overflow:hidden; }
+.fort-table summary { cursor:pointer; padding:13px 6px; color:var(--gold); text-align:center; }
+.fort-table p { padding:6px; }
+.fort-table table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.fort-table td, .fort-table th { border-top:1px solid #80715561; text-align:center; font-size:14px; }
+.fort-table tr:nth-child(5n+1) th { color:var(--gold); }
+.fort-table tr:nth-child(5n+1) > * { border-top-color:#a78d60; }
+.fort-table tr.fort-active { background:#b680332b; }
+.fort-table th { padding:4px; }
+.fort-table thead th { font-size:clamp(10px,3cqw,14px); }
+.fort-table td button { display:block; min-height:40px; width:100%; color:#cdd7e5; }
+.fort-table td button.fort-B { color:var(--teal); font-weight:800; }
+.fort-table td button.fort-D { color:var(--gold); font-weight:800; }
+.fort-table td button:is(:hover,:focus-visible) { background:#2c3f54; }
+@container (max-height:735px) {
+  .trial-fort .fort-field { gap:5px; }
+  .trial-fort .fort-field > .study-board { max-width:clamp(226px,43cqh,320px); }
 }

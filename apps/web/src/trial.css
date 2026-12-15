@@ -822,3 +822,23 @@
 .even-desk:disabled :is(button,select) { opacity:.72; }
 :lang(en) .trial-even .study-nav select, :lang(en) .even-settings :is(button,select) { font-size:clamp(11px,3.25cqw,15px); }
 :lang(en) .even-settings { grid-template-columns:1.25fr .76fr 1.2fr; }
+
+.trial-spot .spot-feedback,.trial-spot .spot-outcome {
+  padding:8px 12px;
+  border:1px solid #bba26870;
+  border-radius:8px;
+  color:var(--ivory);
+  background:#0a1629c9;
+  font-size:clamp(13px,3.7cqw,16px);
+  line-height:1.55;
+  text-align:center;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.trial-spot .spot-outcome strong { color:var(--gold); }
+.trial-spot .spot-outcome p { margin:2px 0 0; }
+.trial-spot .double-controls { justify-content:space-between; }
+.trial-spot .double-controls button { min-width:48px; }
+.trial-spot .double-controls select { min-width:0; max-width:60%; }
+.trial-spot .one-intro strong { flex-shrink:0; }
+.trial-spot .hint { margin:0; }

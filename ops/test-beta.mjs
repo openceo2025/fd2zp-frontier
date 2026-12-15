@@ -46,7 +46,7 @@ try {
   assert.ok(!(await a.locator('.rules').innerText()).includes('35手目までに必ず'));
   await click(a,'戻る');
   await a.locator('.trial-study-link').click();
-  assert.equal(await a.locator('.study-index .study-exercises button').count(),20);
+  assert.equal(await a.locator('.study-index .study-exercises button').count(),21);
   await a.locator('.study-guard-link').click();
   await a.locator('.trial-guard').waitFor();
   await click(a,'戻る');
@@ -240,6 +240,18 @@ try {
   await c.getByRole('button',{name:'この棋譜で早い切り返しを試す'}).waitFor();
   assert.equal(await c.evaluate(()=>localStorage.getItem('three-rules.records')),saved);
   console.log('OK compare the third ply from a played game without changing the record');
+  await click(c,'着手前から3手勝ちを探す');
+  const spot=c.locator('.trial-spot');
+  await spot.getByLabel('3手勝ちを探す局面').waitFor();
+  await click(c,'検算結果と本譜を見る');
+  assert.match(await spot.locator('.spot-outcome').innerText(),/調べた手.*変更可能.*本譜/s);
+  await spot.getByLabel('3手勝ちを探す局面').selectOption('0');
+  await click(c,'検算結果と本譜を見る');
+  assert.match(await spot.locator('.spot-outcome').innerText(),/24\/24.*変更可能 0.*3手勝ち 0/s);
+  await click(c,'戻る');
+  await c.getByRole('button',{name:'着手前から3手勝ちを探す'}).waitFor();
+  assert.equal(await c.evaluate(()=>localStorage.getItem('three-rules.records')),saved);
+  console.log('OK search switches from a played position including turns without a switch');
   const local=await page(375,750);
   await local.addInitScript(() => { Math.random = () => .25; });
   await local.goto(app.url);

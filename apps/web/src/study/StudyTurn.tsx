@@ -15,10 +15,11 @@ interface TurnProps {
   canPlay:boolean;
   choose:boolean;
   compare?: boolean;
+  switchOnly?: boolean;
   focus?: Square;
   submit:(m:Move,change:boolean)=>void;
 }
-export function StudyTurn({state:s,owner,canPlay,choose,submit,compare,focus}:TurnProps) {
+export function StudyTurn({state:s,owner,canPlay,choose,submit,compare,focus,switchOnly}:TurnProps) {
   const moves=useMemo(()=>canPlay?legalMoves(s):[],[s,canPlay]);
   const chess=s.mode==='chess';
   const kinds=canPlay&&!chess?allowedKinds(s):[];
@@ -84,7 +85,9 @@ export function StudyTurn({state:s,owner,canPlay,choose,submit,compare,focus}:Tu
     {fire&&fire.mode!=='chess'&&<p className="both-hint" role="status">
       {t('変更後の盤　{mode}',{mode:MODE_LABEL[fire.mode]})}
     </p>}
-    {canPlay&&compare?<div className={'tempo-options double-routes one-options'+(next?'':' only')}>
+    {canPlay&&switchOnly?<button className="btn gold" disabled={!candidate?.fire} onClick={()=>go(true)}>
+      {t('この手で切り札を試す')}
+    </button>:canPlay&&compare?<div className={'tempo-options double-routes one-options'+(next?'':' only')}>
       {next&&<button disabled={!candidate?.fire} onClick={()=>go(true)}>{t('{mode}に変える',{mode:MODE_LABEL[next]})}</button>}
       <button disabled={!action} onClick={()=>go(false)}>{candidate?.stay.result?t('この手で終局'):
         candidate?.fire?t('温存する'):t('この一手で勝負')}</button>

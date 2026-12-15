@@ -8,6 +8,7 @@ import { WEB_LARGE, WEB_OPPONENT } from '../game/portable';
 import { t } from '../i18n';
 import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
 import { StudyTurn } from './StudyTurn';
+import { SpotScreen } from './SpotScreen';
 import { perform } from './read';
 import { notation, token } from './study-move';
 import samples from './frontier-b1.json';
@@ -61,6 +62,7 @@ interface Props {
 }
 
 export function OneScreen({source, cursor, problem, onBack}:Props) {
+  const [search,setSearch]=useState(false);
   const frames=useMemo(()=>source?source.slice(0,-1).filter(playable):examples(),[source]);
   const size=frames.length;
   const [ix,setIndex]=useState(()=>{
@@ -139,6 +141,7 @@ export function OneScreen({source, cursor, problem, onBack}:Props) {
   };
   const last=board.log.at(-1);
   const result=pair&&verdict(pair);
+  if (search&&source) return <SpotScreen source={source} cursor={root.log.length} onBack={()=>setSearch(false)}/>;
   return <div ref={page} className="page trial-study trial-one">
     <PageHead title={t('一手でAIに挑む')} onBack={onBack} />
     {!pair?<nav className="study-nav">
@@ -168,6 +171,8 @@ export function OneScreen({source, cursor, problem, onBack}:Props) {
       </select>
     </label>:<p role="alert">{t('この端末ではAIを使えません。')}</p>}
     <p className="hint">{t('あなたの一手とAIの一手。どちらの続きも同じAIで、まず5手先まで、次に終局まで指します。')}</p>
+    {source&&hasChange(root)&&typeof Worker!=='undefined'&&<button className="btn" onClick={()=>setSearch(true)}>
+      {t('着手前から3手勝ちを探す')}</button>}
     <details className="both-rules">
       <summary>{t('比べ方と通信量')}</summary>
       <p>{t('手番の側が勝てるかを比べます。両方の続きで先手と後手に同じAIと探索回数を使います。同じ一手なら続きも共通です。')}</p>

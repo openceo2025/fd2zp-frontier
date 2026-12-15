@@ -1,0 +1,937 @@
+{
+  "study": {
+    "64": {
+      "w24": {
+        "n": 24,
+        "safe": [
+          "Bf3",
+          "Rg4",
+          "Rg7",
+          "Ng7"
+        ],
+        "all": {
+          "Ra1": {
+            "legal": 54,
+            "allowed": 54,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Ba1": {
+            "legal": 54,
+            "allowed": 54,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Na1": {
+            "legal": 54,
+            "allowed": 54,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Pa1": {
+            "legal": 54,
+            "allowed": 54,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Ra2": {
+            "legal": 57,
+            "allowed": 57,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Ba2": {
+            "legal": 57,
+            "allowed": 57,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Na2": {
+            "legal": 57,
+            "allowed": 57,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Pa2": {
+            "legal": 57,
+            "allowed": 57,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Rf3": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Bf3": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {}
+          },
+          "Nf3": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Pf3": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Rg4": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {}
+          },
+          "Bg4": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5",
+                  "f6–h7"
+                ]
+              }
+            }
+          },
+          "Ng4": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5",
+                  "f6–h7"
+                ]
+              }
+            }
+          },
+          "Pg4": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5",
+                  "f6–h7"
+                ]
+              }
+            }
+          },
+          "Rd7": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Bd7": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Nd7": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Pd7": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Rg7": {
+            "legal": 42,
+            "allowed": 18,
+            "proofs": {}
+          },
+          "Bg7": {
+            "legal": 42,
+            "allowed": 18,
+            "proofs": {
+              "Rb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Pb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Rh5": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              }
+            }
+          },
+          "Ng7": {
+            "legal": 42,
+            "allowed": 18,
+            "proofs": {}
+          },
+          "Pg7": {
+            "legal": 42,
+            "allowed": 18,
+            "proofs": {
+              "Rb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Pb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Rh5": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "w26": {
+        "n": 6,
+        "safe": [
+          "Bf3",
+          "Nf3",
+          "Pf3",
+          "Bg4",
+          "Ng4",
+          "Pg4"
+        ],
+        "all": {
+          "Bf3": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Nf3": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Pf3": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Bg4": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Ng4": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Pg4": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          }
+        }
+      },
+      "w28": {
+        "n": 4,
+        "safe": [
+          "Bb6",
+          "Pb6",
+          "Bd7",
+          "Pd7"
+        ],
+        "all": {
+          "Bb6": {
+            "legal": 34,
+            "allowed": 34,
+            "proofs": {}
+          },
+          "Pb6": {
+            "legal": 34,
+            "allowed": 34,
+            "proofs": {}
+          },
+          "Bd7": {
+            "legal": 32,
+            "allowed": 32,
+            "proofs": {}
+          },
+          "Pd7": {
+            "legal": 32,
+            "allowed": 32,
+            "proofs": {}
+          }
+        }
+      }
+    },
+    "256": {
+      "w24": {
+        "n": 24,
+        "safe": [
+          "Bf3",
+          "Rg4",
+          "Rg7",
+          "Ng7"
+        ],
+        "all": {
+          "Ra1": {
+            "legal": 54,
+            "allowed": 54,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Ba1": {
+            "legal": 54,
+            "allowed": 54,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Na1": {
+            "legal": 54,
+            "allowed": 54,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Pa1": {
+            "legal": 54,
+            "allowed": 54,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Ra2": {
+            "legal": 57,
+            "allowed": 57,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Ba2": {
+            "legal": 57,
+            "allowed": 57,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Na2": {
+            "legal": 57,
+            "allowed": 57,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Pa2": {
+            "legal": 57,
+            "allowed": 57,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Rf3": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Bf3": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {}
+          },
+          "Nf3": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Pf3": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Rg4": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {}
+          },
+          "Bg4": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5",
+                  "f6–h7"
+                ]
+              }
+            }
+          },
+          "Ng4": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5",
+                  "f6–h7"
+                ]
+              }
+            }
+          },
+          "Pg4": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5",
+                  "f6–h7"
+                ]
+              }
+            }
+          },
+          "Rd7": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Bd7": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Nd7": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Pd7": {
+            "legal": 51,
+            "allowed": 51,
+            "proofs": {
+              "Rh4": {
+                "h6–g5": [
+                  "h4–h5"
+                ]
+              }
+            }
+          },
+          "Rg7": {
+            "legal": 42,
+            "allowed": 18,
+            "proofs": {}
+          },
+          "Bg7": {
+            "legal": 42,
+            "allowed": 18,
+            "proofs": {
+              "Kb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Rb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Pb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Rh5": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              }
+            }
+          },
+          "Ng7": {
+            "legal": 42,
+            "allowed": 18,
+            "proofs": {}
+          },
+          "Pg7": {
+            "legal": 42,
+            "allowed": 18,
+            "proofs": {
+              "Kb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Rb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Pb3": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              },
+              "Rh5": {
+                "d6–e7": [
+                  "d8–e7",
+                  "f8–e7"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "w26": {
+        "n": 8,
+        "safe": [
+          "Rf3",
+          "Bf3",
+          "Nf3",
+          "Pf3",
+          "Rg4",
+          "Bg4",
+          "Ng4",
+          "Pg4"
+        ],
+        "all": {
+          "Rf3": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Bf3": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Nf3": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Pf3": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Rg4": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Bg4": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Ng4": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          },
+          "Pg4": {
+            "legal": 16,
+            "allowed": 16,
+            "proofs": {}
+          }
+        }
+      },
+      "w28": {
+        "n": 6,
+        "safe": [
+          "Bh7",
+          "Nh7",
+          "Ph7"
+        ],
+        "all": {
+          "Bc6": {
+            "legal": 30,
+            "allowed": 30,
+            "proofs": {
+              "Rg4": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Pg4": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Rh5": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Ph5": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              }
+            }
+          },
+          "Nc6": {
+            "legal": 30,
+            "allowed": 30,
+            "proofs": {
+              "Rg4": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Pg4": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Rh5": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Ph5": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              }
+            }
+          },
+          "Pc6": {
+            "legal": 30,
+            "allowed": 30,
+            "proofs": {
+              "Rg4": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Pg4": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Rh5": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              },
+              "Ph5": {
+                "f6–e5": [
+                  "e7–f6"
+                ]
+              }
+            }
+          },
+          "Bh7": {
+            "legal": 32,
+            "allowed": 32,
+            "proofs": {}
+          },
+          "Nh7": {
+            "legal": 32,
+            "allowed": 32,
+            "proofs": {}
+          },
+          "Ph7": {
+            "legal": 32,
+            "allowed": 32,
+            "proofs": {}
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "Rc2": {
+      "responses": [
+        "Bf3",
+        "Nf3",
+        "Pf3",
+        "Bg4",
+        "Ng4",
+        "Pg4"
+      ],
+      "afterNg4": {
+        "legal": 34,
+        "allowed": 34,
+        "proofs": {}
+      },
+      "afterRf3": {
+        "blocked": "Rf3",
+        "ply": 26
+      }
+    },
+    "Bc2": {
+      "responses": [
+        "Rf3",
+        "Bf3",
+        "Nf3",
+        "Pf3",
+        "Rg4",
+        "Bg4",
+        "Ng4",
+        "Pg4"
+      ],
+      "afterNg4": {
+        "legal": 34,
+        "allowed": 34,
+        "proofs": {}
+      },
+      "afterRf3": {
+        "legal": 30,
+        "allowed": 30,
+        "proofs": {
+          "Rg4": {
+            "f6–e5": [
+              "e7–f6"
+            ]
+          },
+          "Pg4": {
+            "f6–e5": [
+              "e7–f6"
+            ]
+          },
+          "Rh5": {
+            "f6–e5": [
+              "e7–f6"
+            ]
+          },
+          "Ph5": {
+            "f6–e5": [
+              "e7–f6"
+            ]
+          }
+        }
+      }
+    },
+    "Nc2": {
+      "responses": [
+        "Rf3",
+        "Bf3",
+        "Pf3",
+        "Rg4",
+        "Bg4",
+        "Pg4"
+      ],
+      "afterNg4": {
+        "blocked": "Ng4",
+        "ply": 26
+      },
+      "afterRf3": {
+        "blocked": "Nc6",
+        "ply": 28
+      }
+    },
+    "Pc2": {
+      "responses": [
+        "Rf3",
+        "Bf3",
+        "Nf3",
+        "Pf3",
+        "Rg4",
+        "Bg4",
+        "Ng4",
+        "Pg4"
+      ],
+      "afterNg4": {
+        "legal": 34,
+        "allowed": 34,
+        "proofs": {}
+      },
+      "afterRf3": {
+        "legal": 30,
+        "allowed": 30,
+        "proofs": {
+          "Rg4": {
+            "f6–e5": [
+              "e7–f6"
+            ]
+          },
+          "Pg4": {
+            "f6–e5": [
+              "e7–f6"
+            ]
+          },
+          "Rh5": {
+            "f6–e5": [
+              "e7–f6"
+            ]
+          },
+          "Ph5": {
+            "f6–e5": [
+              "e7–f6"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

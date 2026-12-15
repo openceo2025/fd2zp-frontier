@@ -1275,5 +1275,65 @@ class ShortDesign(unittest.TestCase):
         self.assertEqual(rows,academy())
         self.assertEqual(rows["plain-a3"],p["a3"])
 
+class Precision(unittest.TestCase):
+    def test_unknown_opposite_ends(self):
+        from frontier.precision import ends
+        a=[0.,0.,1.,1.]
+        b=[0.,1.,1.,1.]
+        r=ends([(1,a,b),(-1,a,b)])
+        self.assertEqual((r["worst"],r["best"]),(-.25,.25))
+        self.assertTrue(r["lo"]<r["worst"]<r["hi"])
+        self.assertAlmostEqual(.25+np.sqrt(.25*np.log(20)),r["bounded_hi"])
+        with self.assertRaises(ValueError):
+            ends([(1,b,a)])
+
+    def block(self,n):
+        x=np.zeros((3*n,26))
+        x[:,1]=np.arange(len(x))%3
+        x[:,2]=(np.arange(len(x))//3)%2
+        x[:,3]=2*x[:,2]-1
+        x[:,4]=8
+        x[:,5]=x[:,1]
+        x[:,25]=np.arange(1,len(x)+1)
+        return x
+
+    def test_fixed_seats(self):
+        from frontier.precision import contrast
+        a=self.block(100)
+        r=contrast({"a":a})
+        for e in r["first"]:
+            self.assertEqual((e["worst"],e["best"],e["lo"],e["hi"]),(.5,.5,.5,.5))
+        self.assertTrue(r["check"]["normal"]["passed"])
+        self.assertFalse(r["check"]["bounded"]["passed"])
+        # 1つの組だけ、2開始で打切り。群が多い方を優先しないこと。
+        b=self.block(10)
+        b[[0,4],4]=9
+        b[[0,4],3]=np.nan
+        r=contrast({"a":a,"b":b})
+        self.assertEqual(r["cut"],[1,1,0])
+        self.assertAlmostEqual(r["diff"][0]["best"],.1)
+        self.assertAlmostEqual(r["diff"][0]["worst"],0)
+        self.assertAlmostEqual(r["final"][0]["worst"],1/3-1/60)
+        self.assertAlmostEqual(r["final"][2]["best"],1/3+2/60)
+        self.assertFalse(r["check"]["extreme"]["passed"])
+        with self.assertRaises(ValueError):
+            contrast({"a":a[1:]})
+
+    def test_missing_cell_seed(self):
+        from frontier.precision import validate
+        x={"a":self.block(4),"b":self.block(4)}
+        cfg={g:dict(settings={},blocks=[(n,4)]) for n,g in enumerate(x,11)}
+        validate(cfg,x,1,4)
+        with self.assertRaises(ValueError):
+            validate(cfg,x,1,8)
+        cfg["a"]["blocks"]=[(12+0x1234567,4)]
+        with self.assertRaises(ValueError):
+            validate(cfg,x,1,4)
+        cfg["a"]["blocks"]=[(11,4)]
+        x["a"][1,1]=2
+        with self.assertRaises(ValueError):
+            validate(cfg,x,1,4)
+
+
 if __name__=="__main__":
     unittest.main()

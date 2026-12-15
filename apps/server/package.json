@@ -9,6 +9,8 @@
     "start": "npm run build && node dist/server.mjs",
     "test": "vitest run",
     "beta:summary": "node src/beta-summary.ts",
+    "build:inspect": "rolldown src/beta-inspect.ts --logLevel warn --platform node --format esm --file dist/beta-inspect.mjs",
+    "beta:inspect": "npm run --silent build:inspect 1>&2 && node dist/beta-inspect.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

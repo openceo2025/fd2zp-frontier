@@ -5,7 +5,8 @@
   "description": "ルールエンジン（描画・通信から独立した純粋関数）",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./reading": "./src/reading.ts"
   },
   "scripts": {
     "test": "vitest run",

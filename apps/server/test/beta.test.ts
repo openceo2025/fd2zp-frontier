@@ -5,6 +5,7 @@ import { expect, test } from 'vitest';
 import { BETA_ID, parseSquare } from '@three-rules/engine';
 import { parseClientMessage, type BetaReply } from '@three-rules/protocol';
 import { betaSummary, matchedStarts, reversePairs, together } from '../src/beta-summary';
+import { analyzeTrial } from '../src/beta-evidence';
 import { Room } from '../src/room';
 import { Store } from '../src/store';
 
@@ -145,6 +146,16 @@ test('集計は試験版だけ。対戦者の名前と生の回答は公開せ�
     expect(x.experience.changes['chess>go/actor']!.followThrough[1]!.n).toBe(0);
     expect(x.experience.changes['chess>go/actor']!.surprise.mean).toBe(4);
     expect(x.experience.changes['chess>go/opponent']!.surprise.mean).toBeNull();
+    const analysis = analyzeTrial(db)[BETA_ID]!.all;
+    expect(analysis.games).toBe(1);
+    expect(analysis.changes).toBe(1);
+    expect(analysis.changeByDepth.open!.byRole.actor!.surprise.mean).toBe(4);
+    expect(analysis.changeByDepth.open!.byRole.opponent!.surprise.missing).toBe(1);
+    expect(analysis.settled.forced!.seconds.mean).toBe(3);
+    expect(analysis.settled.forced!.expectation.different).toBe(1);
+    expect(analysis.final.behind!.defenses.multiple!.seats).toBe(2);
+    expect(JSON.stringify(analysis)).not.toContain(game.players.W.name);
+    expect(JSON.stringify(analysis)).not.toContain(String(at));
     expect(x.reportedSpecialties['chess/go']!.n).toBe(1);
     expect(x.ownStartByPriorGames['1-5']!.fraction).toBe(1);
     expect(x.specialtiesByStart['chess/go']!.ownFirst['1-5']!.n).toBe(1);
@@ -153,8 +164,10 @@ test('集計は試験版だけ。対戦者の名前と生の回答は公開せ�
     store.deleteAccount(W);
     expect(summary().experience.withReply).toBe(1);
     expect(summary().experience.settled.counts.missing).toBe(1);
+    expect(analyzeTrial(db)[BETA_ID]!.all.settled.missing!.games).toBe(1);
     store.deleteAccount(B);
     expect(betaSummary(db)).toEqual({});
+    expect(analyzeTrial(db)).toEqual({});
     store.shortBeta(BETA_ID, 'chess', 'resign');
     expect(summary().shorterThanTwoMoves[0]!.n).toBe(1);
   } finally {

@@ -9,7 +9,7 @@ import type { BetaTiming } from './room';
 const modes = ['chess', 'go', 'reversi'] as const;
 const colors = ['W', 'B'] as const;
 type Timing = BetaTiming & { seek: boolean; abandoned: boolean; tc: TimeControl };
-type Row = {
+export type Row = {
   at?: number;
   game: Pick<GameRecord, 'modes'|'turns'|'result'|'edition'>;
   time: Timing;
@@ -20,7 +20,7 @@ type Row = {
 type Short = { edition: string; start: Mode; reason: string; n: number };
 type Nullable = number | null | undefined;
 
-function stat(values: Nullable[]) {
+export function stat(values: Nullable[]) {
   const v = values.filter((n): n is number => n != null && Number.isFinite(n)).sort((a,b) => a-b);
   const q = (f: number) => {
     if (!v.length) return null;
@@ -32,7 +32,7 @@ function stat(values: Nullable[]) {
     q10: q(.1), q25: q(.25), median: q(.5), q75: q(.75), q90: q(.9) };
 }
 
-function ratings(v: Nullable[]) {
+export function ratings(v: Nullable[]) {
   return { ...stat(v), histogram: [1,2,3,4,5].map((s) => v.filter((x) => x === s).length) };
 }
 
@@ -41,7 +41,7 @@ function group<T>(items: T[], key: (x: T) => string) {
   for (const item of items) (groups[key(item)] ??= []).push(item);
   return groups;
 }
-function by<T, R>(items: T[], key: (x: T) => string, fn: (items: T[]) => R): Record<string, R> {
+export function by<T, R>(items: T[], key: (x: T) => string, fn: (items: T[]) => R): Record<string, R> {
   return Object.fromEntries(Object.entries(group(items, key)).map(([k,x]) => [k,fn(x)]));
 }
 
@@ -255,12 +255,14 @@ function summarize(rows: Row[], short: Short[]) {
   };
 }
 
-export function betaSummary(path: string) {
+// 読み取り専用の集計処理。検討の間はDBの読み取りロックを保持しない。
+export function byEdition<R>(path: string, aggregate: (rows: Row[], short: Short[]) => R) {
   const db = new DatabaseSync(path, { readOnly: true });
+  const rows: Row[] = [];
+  let short: Short[];
   try {
     db.exec('BEGIN');
-    const short = db.prepare('SELECT edition,start,reason,n FROM beta_short').all() as Short[];
-    const rows: Row[] = [];
+    short = db.prepare('SELECT edition,start,reason,n FROM beta_short').all() as Short[];
     const query = db.prepare(`SELECT b.at, json_remove(g.record, '$.players', '$.at') AS game, b.timing,
       w.reply AS rw, k.reply AS rb, a.player AS pw, z.player AS pb
       FROM beta_games b JOIN games g USING(at)
@@ -276,13 +278,17 @@ export function betaSummary(path: string) {
         ...(r.rw && { W: JSON.parse(String(r.rw)) }), ...(r.rb && { B: JSON.parse(String(r.rb)) }),
       }, seats: { ...(r.pw && { W: Number(r.pw) }), ...(r.pb && { B: Number(r.pb) }) } });
     }
-    const versions = new Set([...rows.map((x) => x.game.edition!), ...short.map((x) => x.edition)]);
-    return Object.fromEntries([...versions].map((s) =>
-      [s, summarize(rows.filter((x) => x.game.edition === s), short.filter((x) => x.edition === s))]));
   } finally { db.close(); }
+  const versions = new Set([...rows.map((x) => x.game.edition!), ...short.map((x) => x.edition)]);
+  return Object.fromEntries([...versions].map((s) =>
+    [s, aggregate(rows.filter((x) => x.game.edition === s), short.filter((x) => x.edition === s))]));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+export function betaSummary(path:string) {
+  return byEdition(path,summarize);
+}
+
+if (process.argv[1] && import.meta.url.endsWith('/beta-summary.ts') && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   if (process.argv.length !== 3) throw new Error('Pass a database path to beta:summary');
   console.log(JSON.stringify(betaSummary(process.argv[2]!), null, 2));
 }

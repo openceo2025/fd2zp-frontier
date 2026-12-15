@@ -183,7 +183,11 @@ def resume(nets,cfg,path,budget):
         stamp=json.dumps(small,ensure_ascii=False)
         if not cache.exists():
             check_stop()
-            item=run(nets,small,offset)
+            if (path.parent/"subsets.json").exists():
+                from .subbatch import evaluate
+                item=evaluate(nets,small,offset,cache)
+            else:
+                item=run(nets,small,offset)
             save(cache,cfg=stamp,dll=Path(lib._name).name,**item)
             print(time.strftime("%F %T"),"piece",cache.name,flush=True)
         with np.load(cache,allow_pickle=False) as a:

@@ -2529,6 +2529,35 @@ class FirstChoice(unittest.TestCase):
 
 
 class MatchAssignmentTests(unittest.TestCase):
+    def test_partial_subset_resume(self):
+        from frontier.subbatch import assemble
+        from frontier.arena import pack
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory()as folder:
+            cache=Path(folder)/"piece.npz"
+            calls=[]
+            def execute(cfg,offset):
+                calls.append(offset)
+                if len(calls)==2:raise InterruptedError()
+                m=cfg["n"]*3
+                x=np.zeros((m,40))
+                x[:,25]=np.arange(offset+1,offset+m+1)
+                x[:,1]=np.arange(m)%3
+                x[:,2]=np.arange(m)//3%2
+                return dict(x=x,evals=1,calls=np.array([7,0],np.uint64),**pack([[1,2]for _ in x]))
+            def play(seed=9):
+                return assemble(dict(n=10,seed=seed),60,cache,12,"same",execute)
+            with self.assertRaises(InterruptedError):play()
+            data=play()
+            self.assertEqual(calls,[60,72,72,84])
+            self.assertEqual(data["calls"].tolist(),[21,0])
+            self.assertEqual(data["evals"],3)
+            self.assertEqual(data["x"][:,25].tolist(),list(range(61,91)))
+            self.assertEqual(data["offsets"].tolist(),list(range(0,61,2)))
+            with self.assertRaises(ValueError):play(seed=8)
+            play()
+            self.assertEqual(calls,[60,72,72,84])
+
     def test_same_lottery_in_each_opening(self):
         from frontier.matched import jobs,order
         arms={str(i):dict(start=m,prefix=[])for i,m in enumerate([2,0,1,2])}

@@ -1970,5 +1970,61 @@ class Cup(unittest.TestCase):
             with self.assertRaises(ValueError):progress('trial64',folder)
 
 
+class GlanceTests(unittest.TestCase):
+    def test_non_replacement(self):
+        from frontier.glance import chance,finish
+        from itertools import combinations
+        from math import prod
+        self.assertEqual(finish(0,0,3),0)
+        self.assertAlmostEqual(finish(5,2,2),.7)
+        self.assertAlmostEqual(finish(5,1,7),1)
+        for probs in [[],[1,0,.5,.25],[.25,.5,.75,.25,.1,.8]]:
+            for budget in range(8):
+                exact=[1-prod(1-p for p in picks)
+                       for picks in combinations(probs,min(budget,len(probs)))]
+                self.assertAlmostEqual(chance(probs,budget),sum(exact)/len(exact))
+        with self.assertRaises(ValueError):chance([-1],1)
+        with self.assertRaises(ValueError):finish(4,5,1)
+
+    def test_first_reply_limit(self):
+        from frontier.glance import probability,COLS
+        x=np.zeros((3,COLS),np.int32)
+        x[0,:12]=[1,1,2,1,10,4,3,1,11,5,2,1]
+        x[1,:8]=[2,0,1,1,12,2,1,1]
+        x[2,:4]=[3,1,1,0]
+        self.assertAlmostEqual(probability(x,1,False),1/6)
+        self.assertEqual(probability(x,1,True),0)
+        self.assertAlmostEqual(probability(x,2,True),2/3)
+        self.assertAlmostEqual(probability(x,2,False),(1+1+.5*.4)/3)
+
+    def test_tied_pairs(self):
+        from frontier.glance import ranked,discrimination
+        self.assertEqual(ranked([(.1,1),(.1,0),(.5,0)])['auc'],.25)
+        self.assertIsNone(ranked([(.1,1)])['auc'])
+        def case(p,y,style):
+            return dict(start=2,style=style,win=dict(options=10,wins=2,hit=y,p=[[p]*4,[p]*4]))
+        v=discrimination([case(.8,1,"a"),case(.7,0,"a"),case(.2,1,"b")])
+        self.assertEqual(v['density']['within'],.5)
+        self.assertEqual(v['check']['auc'],.5)
+        self.assertEqual(v['check']['within'],1)
+
+    def test_agrees_with_web_exact_replays(self):
+        from frontier.glance import REPORT,web
+        if not (REPORT/'cold.json').exists():
+            self.skipTest('No cold.json')
+        _,rows=web('cold')
+        self.assertEqual(len(rows),144)
+        a=next(r["win"] for r in rows if r["style"]=="reader3" and r["group"]==("A50",64,2)
+               and r["seat"]==0)
+        self.assertEqual([a[k] for k in ('ply','options','check','wins','hit')],[25,54,32,1,0])
+        self.assertAlmostEqual(a["p"][1][2],3/32*3/7)
+        self.assertAlmostEqual(a["p"][0][2],3/54*3/24)
+        self.assertEqual(a["examples"][0]["move"],32927)
+        b=next(r["win"] for r in rows if r["style"]=="reader5" and r["group"]==("A50",64,2)
+               and r["seat"]==1)
+        self.assertAlmostEqual(b["p"][1][2],1)
+        self.assertEqual(b["examples"][0]["move"],32819)
+
+
 if __name__=="__main__":
     unittest.main()

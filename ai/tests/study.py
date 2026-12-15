@@ -1019,6 +1019,24 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             rescore(x,V13,2.5,0,0)
 
+    def test_pawn_order_transfer(self):
+        from frontier.pawn_orders import score,transfer
+        # 先の2系列を入れ替えると、他の順から選んだ手だけが外れる。
+        p=np.array([[[1,0]]*4,[[0,1]]*4],float)
+        result=transfer(p)
+        np.testing.assert_array_equal(result["direct"],[1,1])
+        np.testing.assert_array_equal(result["other"],[0,0])
+        g={"X":{("a",):p[0],("b",):p[1]},"Y":{("c",):p[0]}}
+        out=score(g)
+        self.assertEqual(out["all"]["boards"],2)
+        self.assertEqual(out["all"]["orders"],3)
+        self.assertEqual(out["all"]["delta"],[.5]*4)
+        self.assertNotIn("other",out["all"])
+        self.assertEqual(out["repeated"]["other"]["over_stay"],[-.5]*2)
+        p[0,0,0]=np.nan
+        with self.assertRaises(ValueError):
+            transfer(p)
+
     def test_pawn_replies(self):
         rows,labels=enumerate_pawns({"wave":dict(V13,crown=13,hold2=23,limit2=0)})
         self.assertEqual(len(rows),1811)

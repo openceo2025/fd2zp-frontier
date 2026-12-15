@@ -1,0 +1,363 @@
+{
+ "input": "629c55aa832ffa2c7bfd68662137de611117324f743d7d2ea9182a7cb476438c",
+ "games": 75,
+ "plies": 1762,
+ "depths": [
+  5000,
+  50000,
+  200000
+ ],
+ "cap": 2000000,
+ "readings": [
+  {
+   "action": 32851,
+   "name": "Q@d3",
+   "clear": 5,
+   "checked": 3744,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "action": 32869,
+   "name": "Q@f5",
+   "clear": 5,
+   "checked": 6422,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 32881,
+   "name": "Q@b7",
+   "clear": 5,
+   "checked": 4147,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    null,
+    "B",
+    "B"
+   ]
+  },
+  {
+   "action": 32883,
+   "name": "Q@d7",
+   "clear": 5,
+   "checked": 5882,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 32885,
+   "name": "Q@f7",
+   "clear": 5,
+   "checked": 4477,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "B",
+    null
+   ]
+  },
+  {
+   "action": 32915,
+   "name": "R@d3",
+   "clear": 5,
+   "checked": 3070,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 32933,
+   "name": "R@f5",
+   "clear": 5,
+   "checked": 5779,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 32945,
+   "name": "R@b7",
+   "clear": 5,
+   "checked": 3947,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 32947,
+   "name": "R@d7",
+   "clear": 5,
+   "checked": 5702,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 32949,
+   "name": "R@f7",
+   "clear": 5,
+   "checked": 4187,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 32979,
+   "name": "B@d3",
+   "clear": 5,
+   "checked": 4253,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 32997,
+   "name": "B@f5",
+   "clear": 5,
+   "checked": 5823,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33009,
+   "name": "B@b7",
+   "clear": 5,
+   "checked": 3914,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33011,
+   "name": "B@d7",
+   "clear": 5,
+   "checked": 5557,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33013,
+   "name": "B@f7",
+   "clear": 5,
+   "checked": 3885,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33043,
+   "name": "N@d3",
+   "clear": 5,
+   "checked": 3912,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33061,
+   "name": "N@f5",
+   "clear": 5,
+   "checked": 5634,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33073,
+   "name": "N@b7",
+   "clear": 5,
+   "checked": 3449,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33075,
+   "name": "N@d7",
+   "clear": 5,
+   "checked": 5683,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33077,
+   "name": "N@f7",
+   "clear": 5,
+   "checked": 3919,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33107,
+   "name": "P@d3",
+   "clear": 5,
+   "checked": 2288,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33125,
+   "name": "P@f5",
+   "clear": 5,
+   "checked": 5439,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33137,
+   "name": "P@b7",
+   "clear": 5,
+   "checked": 3822,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33139,
+   "name": "P@d7",
+   "clear": 5,
+   "checked": 5535,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  {
+   "action": 33141,
+   "name": "P@f7",
+   "clear": 5,
+   "checked": 3771,
+   "won": null,
+   "plies": null,
+   "limited": false,
+   "outcomes": [
+    "W",
+    "W",
+    "W"
+   ]
+  }
+ ]
+}

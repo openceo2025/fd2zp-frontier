@@ -102,6 +102,15 @@ def guard(f, *a):
         print(e) if isinstance(e, SystemExit) else traceback.print_exc()
         sys.stdout.flush()
         sys.stderr.flush()
+        name=os.getenv("FRONTIER_ERROR")
+        if name and os.name=="nt":
+            # 異常終了時に他のスレッドが残っても監督側がこの実験のJobだけを回収できる。
+            import mmap
+            try:
+                with mmap.mmap(-1,1,tagname=name) as failed:
+                    failed[0]=1
+            except OSError:
+                pass
         os._exit(1)
 
 

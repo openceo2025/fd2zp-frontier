@@ -50,7 +50,22 @@ def sample():
     return parse_gpu(result.stdout.decode("utf8", errors="replace"))
 
 
+class MemoryEx(C.Structure):
+    _fields_=[("length",C.c_uint32),("load",C.c_uint32)]+[
+        (x,C.c_uint64) for x in ("total","available","limit","commit","virtual","free","extended")]
+
+
+def host_room():
+    """GPUの専用メモリが空いていても、Windows側で確保できない場合は待つ。"""
+    m=MemoryEx()
+    m.length=C.sizeof(m)
+    check(k.GlobalMemoryStatusEx(C.byref(m)))
+    return dict(ram=m.available//1048576,commit_free=m.commit//1048576)
+
+
 def status(g, foreign, running):
+    if g.get("ram",65536)<(5120 if running else 11264) or g.get("commit_free",65536)<(8192 if running else 16384):
+        return "host-memory"
     if g.get("standby"):
         if g["free"]<(6144 if running else 7168):
             return "memory"
@@ -83,7 +98,7 @@ def new_worker():
         limits = C.create_string_buffer(144)
         C.c_uint32.from_buffer(limits, 16).value = 0x2000
         check(k.SetInformationJobObject(H(job), 9, limits, C.sizeof(limits)))
-        return name, job, mmap.mmap(-1,1,tagname=name+"-budget")
+        return name, job, mmap.mmap(-1,1,tagname=name+"-budget"), mmap.mmap(-1,1,tagname=name+"-fault")
     except BaseException:
         k.CloseHandle(H(job))
         raise
@@ -98,6 +113,7 @@ def child(name, args):
     os.environ.setdefault("OMP_NUM_THREADS", "2")
     os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
     os.environ["FRONTIER_DUTY"] = name + "-budget"
+    os.environ["FRONTIER_ERROR"] = name + "-fault"
     sys.argv = args
     if args[0] in ("test", "test-restart"):
         print("GPU supervisor child", os.getpid(), flush=True)
@@ -115,7 +131,7 @@ def supervise(args):
     if C.get_last_error() == 183:
         raise SystemExit("別のフロンティア調査がGPUを使用しています")
     check(lock)
-    name, job, duty = new_worker()
+    name, job, duty, fault = new_worker()
     proc = None
     last = 0
     reason = None
@@ -132,13 +148,22 @@ def supervise(args):
     standby=Standby()
     try:
         while True:
-            if proc is not None and proc.poll() is not None:
-                if not proc.returncode:
+            if proc is not None and (fault[0] or proc.poll() is not None):
+                if not fault[0] and not proc.returncode:
                     return 0
+                # Cランタイムの終了処理が専用エンジンを待っている間も、例外を見逃さない。
+                # 関係のないプロセスは触らず、自分の子孫だけを解放してから再開する。
+                check(k.TerminateJobObject(H(job), 74))
+                proc.wait(timeout=30)
                 attempts += 1
                 print("worker exit", proc.returncode, "attempt", attempts, flush=True)
                 if attempts >= 3:
-                    return proc.returncode
+                    return proc.returncode or 74
+                previous,old,failed=job,duty,fault
+                name,job,duty,fault=new_worker()
+                old.close()
+                failed.close()
+                k.CloseHandle(H(previous))
                 proc = None
                 cool = time.monotonic()+30
             now = time.monotonic()
@@ -147,6 +172,7 @@ def supervise(args):
                 return 75
             try:
                 g, pids = sample()
+                g.update(host_room())
                 foreign = pids - members(job)
                 # 他のAIが計算を終えてもCUDAの接続を残す場合がある。
                 # 専用メモリに十分な空きがあり、全エンジンが静止中に限り再開する。
@@ -183,9 +209,10 @@ def supervise(args):
             if why and why!="render-pause" and proc is not None:
                 check(k.TerminateJobObject(H(job), 75))
                 proc.wait(timeout=30)
-                previous,old=job,duty
-                name,job,duty=new_worker()
+                previous,old,failed=job,duty,fault
+                name,job,duty,fault=new_worker()
                 old.close()
+                failed.close()
                 k.CloseHandle(H(previous))
                 proc = None
                 cool = now + (0 if why=="test-yield" else 25)
@@ -205,7 +232,7 @@ def supervise(args):
                 reason, last = why, now
             if proc is not None:
                 try:
-                    proc.wait(timeout=1 if g.get("standby") else 4)
+                    proc.wait(timeout=1 if g.get("standby") or g.get("commit_free",65536)<20480 else 4)
                 except sp.TimeoutExpired:
                     pass
             else:
@@ -214,6 +241,7 @@ def supervise(args):
         if query is not None:
             query.close()
         duty.close()
+        fault.close()
         k.CloseHandle(H(job))
         k.CloseHandle(H(lock))
 

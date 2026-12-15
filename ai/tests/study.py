@@ -1610,6 +1610,30 @@ class NetworkContest(unittest.TestCase):
         with self.assertRaises(ValueError):
             panel([a,a])
 
+    def test_windows_room_before_cuda(self):
+        from frontier.coexist import status,host_room
+        g=dict(free=10000,temp=48,ram=11264,commit_free=16384)
+        self.assertEqual(status(g,set(),False),"")
+        for key,limit in [("ram",5120),("commit_free",8192)]:
+            self.assertEqual(status(dict(g,**{key:limit}),set(),False),"host-memory")
+            self.assertEqual(status(dict(g,**{key:limit}),set(),True),"")
+            self.assertEqual(status(dict(g,**{key:limit-1}),set(),True),"host-memory")
+        if sys.platform=="win32":
+            self.assertGreater(host_room()["ram"],0)
+            self.assertGreater(host_room()["commit_free"],0)
+
+    @unittest.skipUnless(sys.platform=="win32","Windowsの監督プロセス用")
+    def test_worker_failure_notice(self):
+        import mmap,os,subprocess,uuid
+        key="Local\\FD2ZP-fault-test-"+uuid.uuid4().hex
+        with mmap.mmap(-1,1,tagname=key) as notice:
+            p=subprocess.run([sys.executable,"-B","-c","from frontier.core import guard; guard(int,'invalid')"],
+                             cwd=Path(__file__).resolve().parents[1],env=dict(os.environ,FRONTIER_ERROR=key),
+                             timeout=60,capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
+            self.assertEqual(p.returncode,1)
+            self.assertIn(b"ValueError",p.stderr)
+            self.assertEqual(notice[0],1)
+
     def test_gpu_standby_requires_repeated_evidence(self):
         from frontier.gpu_idle import Standby
         from frontier.coexist import status

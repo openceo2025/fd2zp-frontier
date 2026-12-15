@@ -1,0 +1,13 @@
+{
+  "n": 78,
+  "input": "3e6278550fdffb8090d3d22d3cf6c56b2e18be54b4c2748f26660b69ee862d08",
+  "output": "bb0e27f8e974e0b9bbfce28e03ad56998549a553449a7f85e75a921f147fc751",
+  "totals": {
+    "first": 1053,
+    "second": 14386,
+    "third": 256482,
+    "chess": 173847,
+    "fourth": 223126,
+    "fifth": 6713569
+  }
+}

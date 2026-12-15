@@ -7,6 +7,7 @@ interface ModuleAPI {
   size: () => number;
   prepare: () => void;
   replyRules?: () => number;
+  singleFlip?: () => number;
   openGame: (...args: number[]) => number;
   put: (move: number, to: number) => number;
   view: () => number;
@@ -55,7 +56,11 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
         rule = { ...rule, chessMinimum: 1, secondFrom: 1 };
       }
       if (rule.evenFrom && rule.counter) throw Error('Incompatible reply options');
-      const response = rule.evenFrom ? -rule.evenFrom : rule.counter && supportsReply
+      if (rule.singleFrom && (!supportsReply || api.singleFlip?.()!==1 || rule.evenFrom || rule.counter ||
+        !Number.isInteger(rule.singleFrom) || rule.singleFrom<1 || rule.singleFrom>31 || !(rule.singleFrom % 2))) {
+        throw Error('Incompatible single-flip study');
+      }
+      const response = rule.singleFrom ? -400-rule.singleFrom : rule.evenFrom ? -rule.evenFrom : rule.counter && supportsReply
         ? rule.counter+3 : rule.earlyResponse ?? 0;
       const ok = api.openGame(start, rule.chessMinimum, +rule.bothSafe, +rule.natural,
         rule.firstFrom, rule.secondFrom, rule.earlyFlip, rule.reversiPoints, rule.komi, response);

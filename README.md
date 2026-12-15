@@ -8,6 +8,7 @@
 
 - [試験版で遊ぶ](https://play.mind-atlas.org/?beta=1) · [遊び方とネットβの検証](docs/FRONTIER_BETA.md)
 - [同じ序盤でAIに挑む](https://play.mind-atlas.org/?beta=1&challenge=22) はリバーシの7手目から。同じ盤、同じ相手で5手先を読んだAIの棋譜と自分の一局を比べられる。
+- [50手目の一撃](https://play.mind-atlas.org/?beta=1&challenge=25) · [A50が逃した一手](https://play.mind-atlas.org/?beta=1&challenge=25&problem=3) で、囲碁の初手が50手目にどう働くかを体験。研究用2問。
 - [一手のすき](https://play.mind-atlas.org/?beta=1&challenge=24&problem=10) で白を持つ。黒が勝てる受けは一つだけ。解答後、配信中のA50と勝負を続けられる。
 - [駒の違いを読む](https://play.mind-atlas.org/?beta=1&challenge=23) · [2、3、5手と読んで選び直す](https://play.mind-atlas.org/?beta=1&challenge=5) · [開始と先後を抽選して再戦する](docs/FRONTIER_BETA.md#両方が希望した場合の開始種目と先後を抽選)
 - [一手でAIに挑む](https://play.mind-atlas.org/?beta=1&challenge=18) では、最初の一手を自分で選ぶ。AIだけの対局と、自分の一手からAIに任せた対局。5手後にどちらが勝ちそうか予想して、両方を最後まで見られる。自分の試験対局の棋譜からも試せる。

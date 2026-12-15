@@ -1,6 +1,6 @@
 # Zig 0.14.1 を使って自己対局AIの配布候補を作る。既存の配布物には上書きしない。
 [CmdletBinding()]
-param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50, [switch] $Replies)
+param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50, [switch] $Replies, [switch] $OneFlip)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 try {
@@ -13,7 +13,13 @@ try {
     $shape, $model, $name, $player = @('-DFRONTIER_LARGE'), 'lab/school-a/s050', 'a50', 'a50'
   }
   $headers = 'engine'
-  if ($Replies) {
+  if ($OneFlip) {
+    if ($Replies) { throw 'Select only one research engine' }
+    $headers = & .venv/Scripts/python.exe -B -c "from frontier.one_build import headers; print(headers())"
+    if ($LASTEXITCODE -or -not (Test-Path -LiteralPath "$headers/rules.hpp")) { throw 'Missing one-flip rules' }
+    $shape += @('-DFRONTIER_REPLIES','-DFRONTIER_SINGLE_FLIP')
+    $player = "one-$name"
+  } elseif ($Replies) {
     $headers = & .venv/Scripts/python.exe -B -c "from frontier.even_build import headers; print(headers())"
     if ($LASTEXITCODE -or -not (Test-Path -LiteralPath "$headers/rules.hpp")) { throw 'Missing reply rules' }
     $shape += '-DFRONTIER_REPLIES'

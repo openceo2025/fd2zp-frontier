@@ -195,10 +195,22 @@ export function evenReply(s: GameState, settings = trialSettings(s.edition)): bo
     countOnBoard(s.board, s.turn) <= countOnBoard(s.board, opposite(s.turn));
 }
 
+/** 置いた駒、パス、直前の相手の手は含めず、今回反転した1枚だけを数える。 */
+export function singleReply(s: GameState, settings = trialSettings(s.edition)): boolean {
+  if (!settings?.singleFrom || s.mode !== 'reversi' || s.modes.length !== 2 ||
+    s.stage !== 'change' || !hasChange(s) || phasePly(s) < settings.singleFrom) return false;
+  const m = s.log.at(-1);
+  return m?.mode === 'reversi' && !m.change && m.color === s.turn && m.flipped.length === 1;
+}
+
+function earlyReply(s: GameState, settings = trialSettings(s.edition)): boolean {
+  return immediateReply(s, settings) || evenReply(s, settings) || singleReply(s, settings);
+}
+
 /** 手数の制限だけを見る。早期解禁はその手または同じルールの返し手に限る。 */
 export function opensIn(s: GameState, settings = trialSettings(s.edition)): number {
   if (!s.edition || !settings || s.result || s.modes.length > 2) return 0;
-  if (immediateReply(s, settings) || evenReply(s, settings)) return 0;
+  if (earlyReply(s, settings)) return 0;
   if (settings.earlyFlip > 0) {
     const took = (e?: LogEntry) => e && !e.change && e.mode === s.mode &&
       (s.mode === 'reversi' ? e.flipped.length >= settings.earlyFlip : e.captured.length > 0);
@@ -253,7 +265,7 @@ function blockedChange(s: GameState, mode: Mode, by: Color): string | null {
     }
   }
   if (mode === 'chess' && rule) {
-    const needed = immediateReply(s, rule) || evenReply(s, rule) ? 1 : rule.chessMinimum;
+    const needed = earlyReply(s, rule) ? 1 : rule.chessMinimum;
     if (!succession(s.board, by, needed, rule.bothSafe, next, rule.natural)) {
       if (countOnBoard(s.board, 'B') < needed || countOnBoard(s.board, 'W') < needed)
         return rule.natural ? `王を継ぐには、白と黒それぞれ${needed}個以上の駒が必要です`
@@ -531,7 +543,7 @@ function enter(s: GameState, mode: Mode, by: Color, record: boolean): GameState 
   let crown: NonNullable<LogEntry['change']>['crown'];
   const rule = trialSettings(s.edition);
   if (mode === 'chess' && rule) {
-    const needed = immediateReply(s, rule) || evenReply(s, rule) ? 1 : rule.chessMinimum;
+    const needed = earlyReply(s, rule) ? 1 : rule.chessMinimum;
     const pair = succession(ns.board, by, needed, rule.bothSafe, opposite(by), rule.natural);
     if (!pair) throw new RuleError('changeNotAllowed', 'チェスを始められるキングの組み合わせがありません');
     ns.board = pair.board;

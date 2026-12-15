@@ -1,0 +1,520 @@
+{
+  "inputs": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "source": "19aed3ddab9f9ac9dd8d0e350c1ce5c0994882b226c23bab8acc66980293f050",
+  "rule": {
+    "komi": 2.5,
+    "komi_to": 0,
+    "hold1": 0,
+    "hold2": 23,
+    "limit1": 0,
+    "limit2": 0,
+    "right1": 2,
+    "right2": 3,
+    "changes": 2,
+    "again": 0,
+    "kingp": 8,
+    "nocheck": 0,
+    "cdraw": 0,
+    "revkomi": 0,
+    "safe": 6,
+    "order": 1,
+    "kpass": 1,
+    "free2": 0,
+    "kingback": 0,
+    "crown": 13,
+    "spark": 0,
+    "heirs": 0,
+    "response": 0,
+    "even_from": 3,
+    "count_test": 3
+  },
+  "shape": {
+    "test": [
+      "e3",
+      "one",
+      "two",
+      "before",
+      "either",
+      "any"
+    ],
+    "count": [
+      "won",
+      "mate",
+      "tight",
+      "possible",
+      "move",
+      "winMove",
+      "tightMove"
+    ],
+    "aux": [
+      "owner",
+      "initial",
+      "first",
+      "second",
+      "third",
+      "attack"
+    ]
+  },
+  "sha": "e6c66432fbfe63d7f102b5bdc0ea5c5a070b172e1e661532e0282954125ab29c",
+  "table": {
+    "wave": {
+      "all": {
+        "n": 1728,
+        "work": {
+          "first": 17633,
+          "second": 251303,
+          "third": 3060546,
+          "attack": 2656098
+        },
+        "e3": {
+          "won": 9,
+          "mate": 9,
+          "narrowOnly": 19,
+          "either": 28,
+          "possible": 801
+        },
+        "one": {
+          "won": 24,
+          "mate": 23,
+          "narrowOnly": 70,
+          "either": 94,
+          "possible": 1143
+        },
+        "two": {
+          "won": 62,
+          "mate": 61,
+          "narrowOnly": 113,
+          "either": 175,
+          "possible": 1188
+        },
+        "before": {
+          "won": 58,
+          "mate": 57,
+          "narrowOnly": 80,
+          "either": 138,
+          "possible": 1104
+        },
+        "either": {
+          "won": 32,
+          "mate": 31,
+          "narrowOnly": 89,
+          "either": 121,
+          "possible": 1170
+        },
+        "any": {
+          "won": 121,
+          "mate": 120,
+          "narrowOnly": 135,
+          "either": 256,
+          "possible": 1202
+        },
+        "compare": {
+          "both": 2,
+          "onlyOne": 22,
+          "onlyE3": 7
+        }
+      },
+      "unique": {
+        "n": 1726,
+        "work": {
+          "first": 17614,
+          "second": 251166,
+          "third": 3058980,
+          "attack": 2654532
+        },
+        "e3": {
+          "won": 9,
+          "mate": 9,
+          "narrowOnly": 19,
+          "either": 28,
+          "possible": 801
+        },
+        "one": {
+          "won": 24,
+          "mate": 23,
+          "narrowOnly": 70,
+          "either": 94,
+          "possible": 1143
+        },
+        "two": {
+          "won": 62,
+          "mate": 61,
+          "narrowOnly": 113,
+          "either": 175,
+          "possible": 1188
+        },
+        "before": {
+          "won": 58,
+          "mate": 57,
+          "narrowOnly": 80,
+          "either": 138,
+          "possible": 1104
+        },
+        "either": {
+          "won": 32,
+          "mate": 31,
+          "narrowOnly": 89,
+          "either": 121,
+          "possible": 1170
+        },
+        "any": {
+          "won": 121,
+          "mate": 120,
+          "narrowOnly": 135,
+          "either": 256,
+          "possible": 1202
+        },
+        "compare": {
+          "both": 2,
+          "onlyOne": 22,
+          "onlyE3": 7
+        }
+      },
+      "low": {
+        "n": 1275,
+        "work": {
+          "first": 13704,
+          "second": 201279,
+          "third": 2483419,
+          "attack": 2178862
+        },
+        "e3": {
+          "won": 9,
+          "mate": 9,
+          "narrowOnly": 19,
+          "either": 28,
+          "possible": 677
+        },
+        "one": {
+          "won": 14,
+          "mate": 13,
+          "narrowOnly": 48,
+          "either": 62,
+          "possible": 828
+        },
+        "two": {
+          "won": 36,
+          "mate": 35,
+          "narrowOnly": 79,
+          "either": 115,
+          "possible": 862
+        },
+        "before": {
+          "won": 56,
+          "mate": 55,
+          "narrowOnly": 76,
+          "either": 132,
+          "possible": 866
+        },
+        "either": {
+          "won": 22,
+          "mate": 21,
+          "narrowOnly": 64,
+          "either": 86,
+          "possible": 854
+        },
+        "any": {
+          "won": 69,
+          "mate": 68,
+          "narrowOnly": 90,
+          "either": 159,
+          "possible": 872
+        },
+        "compare": {
+          "both": 2,
+          "onlyOne": 12,
+          "onlyE3": 7
+        }
+      },
+      "high": {
+        "n": 453,
+        "work": {
+          "first": 3929,
+          "second": 50024,
+          "third": 577127,
+          "attack": 477236
+        },
+        "e3": {
+          "won": 0,
+          "mate": 0,
+          "narrowOnly": 0,
+          "either": 0,
+          "possible": 124
+        },
+        "one": {
+          "won": 10,
+          "mate": 10,
+          "narrowOnly": 22,
+          "either": 32,
+          "possible": 315
+        },
+        "two": {
+          "won": 26,
+          "mate": 26,
+          "narrowOnly": 34,
+          "either": 60,
+          "possible": 326
+        },
+        "before": {
+          "won": 2,
+          "mate": 2,
+          "narrowOnly": 4,
+          "either": 6,
+          "possible": 238
+        },
+        "either": {
+          "won": 10,
+          "mate": 10,
+          "narrowOnly": 25,
+          "either": 35,
+          "possible": 316
+        },
+        "any": {
+          "won": 52,
+          "mate": 52,
+          "narrowOnly": 45,
+          "either": 97,
+          "possible": 330
+        },
+        "compare": {
+          "both": 0,
+          "onlyOne": 10,
+          "onlyE3": 0
+        }
+      }
+    },
+    "v13": {
+      "all": {
+        "n": 1621,
+        "work": {
+          "first": 20169,
+          "second": 346717,
+          "third": 6533218,
+          "attack": 5297632
+        },
+        "e3": {
+          "won": 3,
+          "mate": 0,
+          "narrowOnly": 13,
+          "either": 16,
+          "possible": 895
+        },
+        "one": {
+          "won": 45,
+          "mate": 41,
+          "narrowOnly": 72,
+          "either": 117,
+          "possible": 1239
+        },
+        "two": {
+          "won": 89,
+          "mate": 85,
+          "narrowOnly": 133,
+          "either": 222,
+          "possible": 1277
+        },
+        "before": {
+          "won": 82,
+          "mate": 78,
+          "narrowOnly": 101,
+          "either": 183,
+          "possible": 1201
+        },
+        "either": {
+          "won": 51,
+          "mate": 47,
+          "narrowOnly": 89,
+          "either": 140,
+          "possible": 1258
+        },
+        "any": {
+          "won": 140,
+          "mate": 137,
+          "narrowOnly": 167,
+          "either": 307,
+          "possible": 1298
+        },
+        "compare": {
+          "both": 3,
+          "onlyOne": 42,
+          "onlyE3": 0
+        }
+      },
+      "unique": {
+        "n": 1617,
+        "work": {
+          "first": 20147,
+          "second": 346451,
+          "third": 6531854,
+          "attack": 5296268
+        },
+        "e3": {
+          "won": 3,
+          "mate": 0,
+          "narrowOnly": 13,
+          "either": 16,
+          "possible": 895
+        },
+        "one": {
+          "won": 45,
+          "mate": 41,
+          "narrowOnly": 72,
+          "either": 117,
+          "possible": 1239
+        },
+        "two": {
+          "won": 89,
+          "mate": 85,
+          "narrowOnly": 133,
+          "either": 222,
+          "possible": 1277
+        },
+        "before": {
+          "won": 82,
+          "mate": 78,
+          "narrowOnly": 101,
+          "either": 183,
+          "possible": 1201
+        },
+        "either": {
+          "won": 51,
+          "mate": 47,
+          "narrowOnly": 89,
+          "either": 140,
+          "possible": 1258
+        },
+        "any": {
+          "won": 140,
+          "mate": 137,
+          "narrowOnly": 167,
+          "either": 307,
+          "possible": 1298
+        },
+        "compare": {
+          "both": 3,
+          "onlyOne": 42,
+          "onlyE3": 0
+        }
+      },
+      "low": {
+        "n": 1215,
+        "work": {
+          "first": 16060,
+          "second": 284318,
+          "third": 5355760,
+          "attack": 4378880
+        },
+        "e3": {
+          "won": 1,
+          "mate": 0,
+          "narrowOnly": 10,
+          "either": 11,
+          "possible": 760
+        },
+        "one": {
+          "won": 32,
+          "mate": 30,
+          "narrowOnly": 49,
+          "either": 81,
+          "possible": 948
+        },
+        "two": {
+          "won": 64,
+          "mate": 62,
+          "narrowOnly": 94,
+          "either": 158,
+          "possible": 976
+        },
+        "before": {
+          "won": 79,
+          "mate": 77,
+          "narrowOnly": 95,
+          "either": 174,
+          "possible": 984
+        },
+        "either": {
+          "won": 36,
+          "mate": 34,
+          "narrowOnly": 64,
+          "either": 100,
+          "possible": 965
+        },
+        "any": {
+          "won": 99,
+          "mate": 97,
+          "narrowOnly": 110,
+          "either": 209,
+          "possible": 992
+        },
+        "compare": {
+          "both": 1,
+          "onlyOne": 31,
+          "onlyE3": 0
+        }
+      },
+      "high": {
+        "n": 406,
+        "work": {
+          "first": 4109,
+          "second": 62399,
+          "third": 1177458,
+          "attack": 918752
+        },
+        "e3": {
+          "won": 2,
+          "mate": 0,
+          "narrowOnly": 3,
+          "either": 5,
+          "possible": 135
+        },
+        "one": {
+          "won": 13,
+          "mate": 11,
+          "narrowOnly": 23,
+          "either": 36,
+          "possible": 291
+        },
+        "two": {
+          "won": 25,
+          "mate": 23,
+          "narrowOnly": 39,
+          "either": 64,
+          "possible": 301
+        },
+        "before": {
+          "won": 3,
+          "mate": 1,
+          "narrowOnly": 6,
+          "either": 9,
+          "possible": 217
+        },
+        "either": {
+          "won": 15,
+          "mate": 13,
+          "narrowOnly": 25,
+          "either": 40,
+          "possible": 293
+        },
+        "any": {
+          "won": 41,
+          "mate": 40,
+          "narrowOnly": 57,
+          "either": 98,
+          "possible": 306
+        },
+        "compare": {
+          "both": 2,
+          "onlyOne": 11,
+          "onlyE3": 0
+        }
+      }
+    }
+  }
+}

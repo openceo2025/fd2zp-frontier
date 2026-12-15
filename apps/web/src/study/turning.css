@@ -1,0 +1,41 @@
+.turning-tabs,.turning-history,.turning-choices {
+  display:flex; gap:6px; align-items:stretch;
+}
+.turning-tabs button,.turning-history button,.turning-choices select {
+  color:var(--ivory); font-size:clamp(13px,3.75cqw,16px); background:#0a1424;
+  min-height:42px; border:1px solid #7c755e9c; border-radius:7px; font-weight:700;
+}
+.turning-tabs button {
+  display:flex; align-items:center; gap:6px; flex:1; justify-content:space-between; padding:4px 9px;
+}
+.turning-tabs button span { font-variant-numeric:tabular-nums; color:var(--gold); font-size:13px; }
+.turning-tabs button small { color:#aebccd; font-size:11px; }
+.turning-tabs button[aria-pressed=true],.turning-history button[aria-pressed=true] {
+  background:#183438; border-color:var(--teal); color:var(--teal);
+}
+.turning-tabs button[aria-pressed=true] small { color:var(--teal); }
+.turning-history button { flex:1; padding:5px 3px; }
+.turning-history span,.turning-history b { display:block; font-size:clamp(11px,3.22cqw,14px); }
+.turning-history b { margin-top:5px; color:var(--gold); }
+.turning-choices { flex-wrap:wrap; align-items:end; }
+.turning-choices label { flex:1; font-size:13px; color:var(--ivory); }
+.turning-choices select { display:block; margin-top:4px; width:100%; min-width:95px; padding-left:8px; }
+.turning-choices .both-guide { flex:1; min-width:90px; }
+.turning-after { display:grid; gap:8px; }
+.turning table { width:100%; border-collapse:collapse; margin-top:7px; color:var(--ivory); }
+.turning :is(th,td) { text-align:center; font-size:13px; padding:6px 0; border-bottom:1px solid #cbb06e40; }
+.turning th { color:var(--gold); }
+.turning .turn-count { color:var(--ivory); }
+.turning .both-choice { flex-wrap:wrap; }
+.turning .both-choice button { flex-shrink:0; font-size:clamp(12px,3.7cqw,15px); }
+.turning .study-title strong { text-wrap:balance; }
+.turning .study-title p { line-height:1.4; }
+.turning .turning-challenge { color:var(--teal); min-height:44px; }
+@container (max-width:348px) {
+  .turning-tabs small { display:none; }
+  .turning-tabs button { font-size:12px; }
+}
+@container (max-height:735px) {
+  .turning .study-title p { font-size:12px; }
+  .turning .study-board { max-width:min(100%,48cqh); margin-inline:auto; width:100%; }
+}

@@ -39,10 +39,10 @@ def proof_library(name,digest):
     src=ROOT/("proof/"+name+".cpp")
     if WINDOW:
         if name not in ("reader","force","mate","capture","continuation","fortress","intro","joker",
-                        "race","shore","reserve","rights","after","threat","glance","cues","gate"):
+                        "race","shore","reserve","rights","after","threat","glance","cues","gate","fifth"):
             raise ValueError("この集計は切り返し版に未対応です "+name)
         data=src.read_bytes()
-        extra={"reserve":"force.cpp","threat":"after.cpp"}.get(name)
+        extra={"reserve":"force.cpp","threat":"after.cpp","fifth":"force.cpp"}.get(name)
         if extra:
             # 別の検算ファイルを経由しているときも同じ規則で構築。
             data=data.replace(f'#include "{extra}"'.encode(),(ROOT/"proof"/extra).read_bytes())

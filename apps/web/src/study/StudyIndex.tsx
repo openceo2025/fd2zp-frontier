@@ -52,6 +52,7 @@ export function StudyIndex({ position, actor, version, current, last, open, onBa
     <section>
       <h2>{t('ルールをまたぐ一手')}</h2>
       <div className="study-exercises">
+        {link('turning', t('50手目の一撃'), t('5手詰めのあと、最後の駒をたどる'))}
         {link('kindPair', t('駒の違いを読む'), t('同じ色で駒を替える3問。実戦から4問'))}
         {link('hold', t('65手目のジョーカー'), t('黒の切り札で4手勝負'))}
         {link('fortress', t('王の封鎖を破る'), t('切り返しと温存　25通り'))}

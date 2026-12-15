@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
-  allowedKinds, findKing, hasChange, inCheck, legalMoves, nextMode, opposite, squareName,
+  allowedKinds, countOnBoard, findKing, hasChange, inCheck, legalMoves, nextMode, opposite, squareName,
   type Color, type GameState, type Kind, type Move, type Square,
 } from '@three-rules/engine';
 import { t } from '../i18n';
@@ -17,9 +17,10 @@ interface TurnProps {
   compare?: boolean;
   switchOnly?: boolean;
   focus?: Square;
+  measurement?: 'flip' | 'balance';
   submit:(m:Move,change:boolean)=>void;
 }
-export function StudyTurn({state:s,owner,canPlay,choose,submit,compare,focus,switchOnly}:TurnProps) {
+export function StudyTurn({state:s,owner,canPlay,choose,submit,compare,focus,switchOnly,measurement}:TurnProps) {
   const moves=useMemo(()=>canPlay?legalMoves(s):[],[s,canPlay]);
   const chess=s.mode==='chess';
   const kinds=canPlay&&!chess?allowedKinds(s):[];
@@ -70,6 +71,10 @@ export function StudyTurn({state:s,owner,canPlay,choose,submit,compare,focus,swi
       <span>{pass?t('パス'):action?notation(token(action)):chess?
         sel===null?t('動かす駒を選ぶ'):to===null?t('行き先を選ぶ'):t('昇格先を選ぶ'):
         KIND_LABEL[piece]+'　'+t('置くマスを選ぶ')}</span>
+      {measurement && candidate && <span className="turn-count">
+        {measurement==='flip'?t('反転 {n}枚',{n:candidate.stay.log.at(-1)!.flipped.length}):
+          t('白{w} 黒{b}',{w:countOnBoard(candidate.stay.board,'W'),b:countOnBoard(candidate.stay.board,'B')})}
+      </span>}
       {passMove&&moves.length>1&&<button aria-pressed={!!pass} disabled={!!fire}
         onClick={()=>{select(null);passInstead(!passing)}}>{t('パス')}</button>}
       {candidate?.fire?<button aria-pressed={show} onClick={()=>reveal(!show)}>

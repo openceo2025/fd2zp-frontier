@@ -15,12 +15,20 @@ EXPORT(size) int size() { return sizeof(model)/sizeof(float); }
 EXPORT(prepare) void prepare() { mobile::prepare(); ready=true; }
 #ifdef FRONTIER_REPLIES
 EXPORT(replyRules) int replyRules() { return 1; }
+#ifdef FRONTIER_SINGLE_FLIP
+EXPORT(singleFlip) int singleFlip() { return 1; }
+#endif
 #endif
 EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first,int second,int flips,int spots,float komi,int response) {
 #ifdef FRONTIER_REPLIES
   // frontier.even_build と同じ符号。初手での切り返し、または枚数差による例外。
   if (response<0 || response>2) {
-    if (natural || flips || response < -331 || response==3 || response>7) return 0;
+#ifdef FRONTIER_SINGLE_FLIP
+    const bool extra=response<=-401 && response>=-431;
+#else
+    const bool extra=false;
+#endif
+    if (natural || flips || (response < -331 && !extra) || response==3 || response>7) return 0;
     if (response<0 && (!((-response)%2) || (-response)%100>31)) return 0;
   } else if (response && !flips) return 0;
 #else

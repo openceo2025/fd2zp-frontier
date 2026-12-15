@@ -1,0 +1,292 @@
+{
+  "inputs": {
+    "0-0-000-00.npz": "994f5c40b952ff33e456b413478d6a25c718cfe34e16a184569e93383e67c6e0",
+    "0-0-000-01.npz": "5251529fe8b319adca2bf6b10c65b262679f3d6ab99aede27e600d38c86e3072",
+    "1-1-000-00.npz": "98369e16090c16b4573d5472620e1a2b436aa77017b234ec6d671f87e700d3d0",
+    "1-1-000-01.npz": "d7ab7317a8747aa69eb019fd0d48035280b12c03a60e8b99fb36e6166b403c0d"
+  },
+  "source": "19aed3ddab9f9ac9dd8d0e350c1ce5c0994882b226c23bab8acc66980293f050",
+  "rule": {
+    "komi": 2.5,
+    "komi_to": 0,
+    "hold1": 0,
+    "hold2": 23,
+    "limit1": 0,
+    "limit2": 0,
+    "right1": 2,
+    "right2": 3,
+    "changes": 2,
+    "again": 0,
+    "kingp": 8,
+    "nocheck": 0,
+    "cdraw": 0,
+    "revkomi": 0,
+    "safe": 6,
+    "order": 1,
+    "kpass": 1,
+    "free2": 0,
+    "kingback": 0,
+    "crown": 13,
+    "spark": 0,
+    "heirs": 0,
+    "response": 0,
+    "even_from": 3,
+    "count_test": 3
+  },
+  "shape": {
+    "test": [
+      "e3",
+      "one",
+      "two",
+      "before",
+      "either",
+      "any"
+    ],
+    "count": [
+      "won",
+      "mate",
+      "tight",
+      "possible",
+      "move",
+      "winMove",
+      "tightMove"
+    ],
+    "aux": [
+      "owner",
+      "initial",
+      "first",
+      "second",
+      "third",
+      "attack"
+    ]
+  },
+  "sha": "6682e41ce10589403846824e6e6bbaadb2c5cd6c2d2f6e3d58c548107e1be137",
+  "table": {
+    "even3": {
+      "all": {
+        "n": 226,
+        "work": {
+          "first": 2841,
+          "second": 49070,
+          "third": 719203,
+          "attack": 625610
+        },
+        "e3": {
+          "won": 0,
+          "mate": 0,
+          "narrowOnly": 2,
+          "either": 2,
+          "possible": 82
+        },
+        "one": {
+          "won": 2,
+          "mate": 2,
+          "narrowOnly": 11,
+          "either": 13,
+          "possible": 134
+        },
+        "two": {
+          "won": 3,
+          "mate": 3,
+          "narrowOnly": 16,
+          "either": 19,
+          "possible": 141
+        },
+        "before": {
+          "won": 4,
+          "mate": 4,
+          "narrowOnly": 10,
+          "either": 14,
+          "possible": 117
+        },
+        "either": {
+          "won": 2,
+          "mate": 2,
+          "narrowOnly": 12,
+          "either": 14,
+          "possible": 138
+        },
+        "any": {
+          "won": 11,
+          "mate": 11,
+          "narrowOnly": 19,
+          "either": 30,
+          "possible": 143
+        },
+        "compare": {
+          "both": 0,
+          "onlyOne": 2,
+          "onlyE3": 0
+        }
+      },
+      "unique": {
+        "n": 226,
+        "work": {
+          "first": 2841,
+          "second": 49070,
+          "third": 719203,
+          "attack": 625610
+        },
+        "e3": {
+          "won": 0,
+          "mate": 0,
+          "narrowOnly": 2,
+          "either": 2,
+          "possible": 82
+        },
+        "one": {
+          "won": 2,
+          "mate": 2,
+          "narrowOnly": 11,
+          "either": 13,
+          "possible": 134
+        },
+        "two": {
+          "won": 3,
+          "mate": 3,
+          "narrowOnly": 16,
+          "either": 19,
+          "possible": 141
+        },
+        "before": {
+          "won": 4,
+          "mate": 4,
+          "narrowOnly": 10,
+          "either": 14,
+          "possible": 117
+        },
+        "either": {
+          "won": 2,
+          "mate": 2,
+          "narrowOnly": 12,
+          "either": 14,
+          "possible": 138
+        },
+        "any": {
+          "won": 11,
+          "mate": 11,
+          "narrowOnly": 19,
+          "either": 30,
+          "possible": 143
+        },
+        "compare": {
+          "both": 0,
+          "onlyOne": 2,
+          "onlyE3": 0
+        }
+      },
+      "low": {
+        "n": 133,
+        "work": {
+          "first": 1853,
+          "second": 33367,
+          "third": 476579,
+          "attack": 409024
+        },
+        "e3": {
+          "won": 0,
+          "mate": 0,
+          "narrowOnly": 1,
+          "either": 1,
+          "possible": 64
+        },
+        "one": {
+          "won": 2,
+          "mate": 2,
+          "narrowOnly": 5,
+          "either": 7,
+          "possible": 79
+        },
+        "two": {
+          "won": 2,
+          "mate": 2,
+          "narrowOnly": 9,
+          "either": 11,
+          "possible": 81
+        },
+        "before": {
+          "won": 4,
+          "mate": 4,
+          "narrowOnly": 9,
+          "either": 13,
+          "possible": 81
+        },
+        "either": {
+          "won": 2,
+          "mate": 2,
+          "narrowOnly": 6,
+          "either": 8,
+          "possible": 81
+        },
+        "any": {
+          "won": 7,
+          "mate": 7,
+          "narrowOnly": 11,
+          "either": 18,
+          "possible": 82
+        },
+        "compare": {
+          "both": 0,
+          "onlyOne": 2,
+          "onlyE3": 0
+        }
+      },
+      "high": {
+        "n": 93,
+        "work": {
+          "first": 988,
+          "second": 15703,
+          "third": 242624,
+          "attack": 216586
+        },
+        "e3": {
+          "won": 0,
+          "mate": 0,
+          "narrowOnly": 1,
+          "either": 1,
+          "possible": 18
+        },
+        "one": {
+          "won": 0,
+          "mate": 0,
+          "narrowOnly": 6,
+          "either": 6,
+          "possible": 55
+        },
+        "two": {
+          "won": 1,
+          "mate": 1,
+          "narrowOnly": 7,
+          "either": 8,
+          "possible": 60
+        },
+        "before": {
+          "won": 0,
+          "mate": 0,
+          "narrowOnly": 1,
+          "either": 1,
+          "possible": 36
+        },
+        "either": {
+          "won": 0,
+          "mate": 0,
+          "narrowOnly": 6,
+          "either": 6,
+          "possible": 57
+        },
+        "any": {
+          "won": 4,
+          "mate": 4,
+          "narrowOnly": 8,
+          "either": 12,
+          "possible": 61
+        },
+        "compare": {
+          "both": 0,
+          "onlyOne": 0,
+          "onlyE3": 0
+        }
+      }
+    }
+  }
+}

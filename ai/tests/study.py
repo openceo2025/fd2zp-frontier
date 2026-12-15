@@ -2297,5 +2297,41 @@ class OneFlipRules(unittest.TestCase):
         with self.assertRaises(ValueError):encode(dict(choices["one3"],spark=1))
 
 
+class FifthTurnProof(unittest.TestCase):
+    def test_proof_order_and_witness(self):
+        from frontier.fifth import AUX,CONDITIONS,VARS,WIDTH,overview
+        import numpy as np
+        data=np.zeros((1,WIDTH),dtype=np.int32)
+        mat=data[0,:-len(AUX)].reshape(len(CONDITIONS),len(VARS))
+        data[0,-len(AUX):]=[0,34,2,7,8,9]
+        for i in (1,2,4,5):mat[i]=[1,1,1,2,0x8001,0x8001,0x8002]
+        self.assertEqual(overview(data)["compare"],dict(both=0,onlyOne=1,onlyE3=0))
+        for i,j,value in ((1,0,0),(1,2,2),(4,1,0),(1,4,15),(1,5,0),(1,6,0xC000),(3,3,3)):
+            with self.subTest(i=i,j=j):
+                old=mat[i,j]
+                mat[i,j]=value
+                with self.assertRaises(ValueError):overview(data)
+                mat[i,j]=old
+
+    def test_same_attempts(self):
+        from frontier.core import ROOT
+        folder=ROOT/"reports/frontier-next"
+        checked=json.loads((folder/"fifth-checked.json").read_text(encoding="utf8"))
+        common=None
+        for key in ("reader","a50","b40"):
+            doc=json.loads((folder/f"fifth-{key}.json").read_text(encoding="utf8"))
+            self.assertEqual(checked["output"],doc["source"]["proof"])
+            trials=doc["trials"]
+            idx={(r["tag"],r["index"],r["label"],r["n"]) for r in trials}
+            self.assertEqual(len(idx),len(trials))
+            self.assertEqual({v for *_,v in idx},{2,3,5} if key=="reader" else {8,64,256})
+            self.assertTrue(all(r["correct"] or not r["success"] for r in trials))
+            curr={(t,i,m) for t,i,m,v in idx}
+            self.assertEqual(len({(t,i) for t,i,m in curr}),checked["n"])
+            self.assertEqual(len(trials),len(curr)*3)
+            if common is not None:self.assertEqual(curr,common)
+            common=curr
+
+
 if __name__=="__main__":
     unittest.main()

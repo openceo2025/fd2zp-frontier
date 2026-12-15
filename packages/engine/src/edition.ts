@@ -4,10 +4,12 @@ export const BETA1_ID = 'frontier-b1' as const;
 export const STUDY3_ID = 'frontier-study-3' as const;
 /** 第2種目の3手目以降、着手後に自色が相手以下のときだけ早く切り返せる研究用の版。 */
 export const EVEN3_ID = 'frontier-study-e3' as const;
+/** 2種目リバーシの3手目から、1枚だけ返した手で王冠を継ぐ研究盤。 */
+export const SINGLE3_ID = 'frontier-study-single3' as const;
 /** 初手の切り返しを調べる局面用。対局の受付やレーティングには使わない。 */
 export const REPLY_STUDY = ['frontier-study-r','frontier-study-j','frontier-study-a','frontier-study-u'] as const;
 export const BETA_ID = BETA1_ID;
-export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof REPLY_STUDY[number];
+export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof SINGLE3_ID | typeof REPLY_STUDY[number];
 
 export interface TrialSettings {
   id: Edition;
@@ -25,6 +27,8 @@ export interface TrialSettings {
   counter?: 1 | 2 | 3 | 4;
   /** 2回目、着手後に自色が相手以下ならこの手から待ち手数と王の継承枚数を免除。 */
   evenFrom?: number;
+  /** 2種目がリバーシのとき、この手数以降の1枚返しで通常の待ちと王の最低枚数を免除。 */
+  singleFrom?: number;
   reversiPoints: number;
   komi: number;
 }
@@ -54,6 +58,7 @@ export const STUDY3: Readonly<TrialSettings> = Object.freeze({
 export const TRIALS: Readonly<Record<Edition, Readonly<TrialSettings>>> = Object.freeze({
   [BETA1_ID]: BETA1,
   [STUDY3_ID]: STUDY3,
+  [SINGLE3_ID]: Object.freeze({ ...BETA1, id: SINGLE3_ID, singleFrom: 3 }),
   [EVEN3_ID]: Object.freeze({ ...BETA1, id: EVEN3_ID, evenFrom: 3 }),
   [REPLY_STUDY[0]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[0], counter: 1 }),
   [REPLY_STUDY[1]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[1], counter: 2 }),

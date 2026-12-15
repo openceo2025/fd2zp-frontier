@@ -1184,5 +1184,22 @@ class RevisitRights(unittest.TestCase):
         self.assertTrue(decision(a)["passes"])
         self.assertFalse(decision(a[:199])["passes"])
 
+class Shore(unittest.TestCase):
+    def test_early_finish(self):
+        from frontier.shore import scan,C,describe
+        # 対局から抜いた22手目。盤が埋まるより先に白が勝てる。
+        seq=[32833,32888,32960,32953,32951,32903,32898,32999,33103,33142,33134,
+             33135,33030,33086,33133,33087,33141,33102,32775,32823,33110,33097,49156]
+        a=scan(seq)
+        self.assertEqual(len(a),22*4)
+        b=a[a[:,C["threshold"]]==5]
+        self.assertEqual(b[-1,C["wins"]],1)
+        self.assertEqual(b[-1,C["empty"]],44)
+        self.assertEqual(b[-1,C["actual"]],1)
+        u=describe(np.column_stack((b,np.zeros(len(b),int))),1)
+        self.assertEqual((u["opportunities"],u["firstBlack"],u["avoid"]),(1,0,1))
+        self.assertTrue((a[-2:,C["wins"]]==0).all())
+        self.assertRaises(ValueError,scan,seq[:1]*2)
+
 if __name__=="__main__":
     unittest.main()

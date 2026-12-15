@@ -1,0 +1,271 @@
+{
+  "tag": "openhand",
+  "entries": 44,
+  "hash": "f524d92bc4cef057dd7eb7139df34be66e7a02d0b9f573ed8e0696babdbe89eb",
+  "summary": {
+    "4": {
+      "contexts": 44,
+      "actions": 121,
+      "escapeAll": 195,
+      "types": 195
+    },
+    "5": {
+      "contexts": 4,
+      "actions": 13,
+      "escapeAll": 23,
+      "types": 23
+    },
+    "6": {
+      "contexts": 2,
+      "actions": 3,
+      "escapeAll": 5,
+      "types": 5
+    },
+    "7": {
+      "contexts": 0,
+      "actions": 0,
+      "escapeAll": 0,
+      "types": 0
+    }
+  },
+  "tasks": [
+    {
+      "file": 3,
+      "row": 1963,
+      "key": "k18n0h5",
+      "history": [
+        32833,
+        32888,
+        32960,
+        32953,
+        32951,
+        32903,
+        32898,
+        32999,
+        33103,
+        33142,
+        33134,
+        33135,
+        33030,
+        33086,
+        33133,
+        33087,
+        33141,
+        33102,
+        32775,
+        32823,
+        33110
+      ],
+      "actor": "W",
+      "ply": 22,
+      "historical": false,
+      "options": 1,
+      "answers": [
+        {
+          "at": 9,
+          "width": 5,
+          "kinds": 2,
+          "withEscape": 2
+        }
+      ],
+      "notation": [
+        "b2"
+      ]
+    },
+    {
+      "file": 3,
+      "row": 1963,
+      "key": "k18n0h5",
+      "history": [
+        32833,
+        32888,
+        32960,
+        32953,
+        32951,
+        32903,
+        32898,
+        32999,
+        33103,
+        33142,
+        33134,
+        33135,
+        33030,
+        33086,
+        33133,
+        33087,
+        33141,
+        33102,
+        32775,
+        32823,
+        33110,
+        33021,
+        33111
+      ],
+      "actor": "W",
+      "ply": 24,
+      "historical": false,
+      "options": 8,
+      "answers": [
+        {
+          "at": 9,
+          "width": 6,
+          "kinds": 1,
+          "withEscape": 1
+        },
+        {
+          "at": 10,
+          "width": 5,
+          "kinds": 1,
+          "withEscape": 1
+        },
+        {
+          "at": 13,
+          "width": 5,
+          "kinds": 1,
+          "withEscape": 1
+        }
+      ],
+      "notation": [
+        "b2",
+        "c2",
+        "f2"
+      ]
+    },
+    {
+      "file": 3,
+      "row": 3340,
+      "key": "k16n0h5",
+      "history": [
+        32833,
+        32888,
+        32960,
+        32953,
+        32951,
+        32903,
+        32898,
+        32999,
+        33103,
+        33142,
+        33134,
+        33135,
+        33030,
+        33086,
+        33133,
+        33087,
+        33141,
+        33102,
+        32775,
+        32823,
+        33110
+      ],
+      "actor": "W",
+      "ply": 22,
+      "historical": true,
+      "options": 1,
+      "answers": [
+        {
+          "at": 9,
+          "width": 5,
+          "kinds": 2,
+          "withEscape": 2
+        }
+      ],
+      "notation": [
+        "b2"
+      ]
+    },
+    {
+      "file": 3,
+      "row": 3355,
+      "key": "k14n0h5",
+      "history": [
+        32833,
+        32888,
+        32960,
+        32953,
+        32951,
+        32903,
+        32898,
+        32999,
+        33103,
+        33142,
+        33134,
+        33135,
+        33030,
+        33086,
+        33133,
+        33087,
+        33141,
+        33102,
+        32775,
+        32823,
+        33029
+      ],
+      "actor": "W",
+      "ply": 22,
+      "historical": false,
+      "options": 14,
+      "answers": [
+        {
+          "at": 3,
+          "width": 5,
+          "kinds": 2,
+          "withEscape": 2
+        },
+        {
+          "at": 4,
+          "width": 5,
+          "kinds": 2,
+          "withEscape": 2
+        },
+        {
+          "at": 8,
+          "width": 5,
+          "kinds": 2,
+          "withEscape": 2
+        },
+        {
+          "at": 9,
+          "width": 6,
+          "kinds": 2,
+          "withEscape": 2
+        },
+        {
+          "at": 10,
+          "width": 6,
+          "kinds": 2,
+          "withEscape": 2
+        },
+        {
+          "at": 11,
+          "width": 5,
+          "kinds": 2,
+          "withEscape": 2
+        },
+        {
+          "at": 12,
+          "width": 5,
+          "kinds": 2,
+          "withEscape": 2
+        },
+        {
+          "at": 13,
+          "width": 5,
+          "kinds": 2,
+          "withEscape": 2
+        }
+      ],
+      "notation": [
+        "d1",
+        "e1",
+        "a2",
+        "b2",
+        "c2",
+        "d2",
+        "e2",
+        "f2"
+      ]
+    }
+  ],
+  "checked": 6207
+}

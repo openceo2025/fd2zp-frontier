@@ -1,0 +1,815 @@
+{
+  "tag": "forge",
+  "full": true,
+  "files": {
+    "0-0-000-00.npz": "8bc419f65e3030a2ff2ac473578bc49d899387bd2cf6948bb5652700d015f818",
+    "0-0-000-01.npz": "1af2d3b0936d3028273da906af7a1cf579df9696fdbf60ab944414eaa0ab7985",
+    "0-0-000-02.npz": "9b9494b19d057d8aca8767bd1826b27fdc30416c5d9ac2de4ec57d963cd36956",
+    "0-0-000-03.npz": "82259595a9a8cfc382ab65c5fdcf3040d1fdbfe319ef4bc08b9631ca027f00fd",
+    "1-1-000-00.npz": "2aab07a1b62cb9c4194b65863c3632517fd7ba4fb260973e14af4713398f74a5",
+    "1-1-000-01.npz": "51c320ee51d25b21d1ab64009c59ecb09b1677dccc30577f0f4176ec02b56838",
+    "1-1-000-02.npz": "b5355bef8e7a6a877c7064fb6670f0c3c7bb3459a91b0fda45d4e08158a89c95",
+    "1-1-000-03.npz": "1b18113a8ca9f98068f80d7f0c220ca2061f5b745406003ab7c371557e81225a"
+  },
+  "source": "103caccec227bd4528c23370220144cc11874c337043f356366a0bcdbe300c74",
+  "variants": {
+    "wave": {
+      "rules": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      },
+      "cut": 0,
+      "results": {
+        "start": {
+          "available": {
+            "positions": 602,
+            "games": 280
+          },
+          "used": 280,
+          "static": {
+            "positions": 82,
+            "games": 81
+          },
+          "forced": {
+            "positions": 82,
+            "games": 81
+          },
+          "quiet": {
+            "positions": 3,
+            "games": 3
+          },
+          "only_quiet": {
+            "positions": 3,
+            "games": 3
+          },
+          "prevented": {
+            "positions": 0,
+            "games": 0
+          },
+          "played": {
+            "positions": 56,
+            "games": 56
+          },
+          "missed": {
+            "positions": 26,
+            "games": 26
+          },
+          "lost_despite_chance": {
+            "positions": 4,
+            "games": 4
+          },
+          "missed_switch": {
+            "positions": 0,
+            "games": 0
+          },
+          "lost_after_playing": {
+            "positions": 0,
+            "games": 0
+          },
+          "immediate": {
+            "positions": 0,
+            "games": 0
+          },
+          "late": {
+            "positions": 8,
+            "games": 8
+          },
+          "one_square": {
+            "positions": 53,
+            "games": 52
+          },
+          "fewer_discs": {
+            "positions": 72,
+            "games": 71
+          },
+          "forced_actions": 258,
+          "legal_actions": 6041,
+          "actual_uses_static": 56,
+          "defense": {
+            "previous": {
+              "positions": 82,
+              "games": 81
+            },
+            "prevent_by_staying": {
+              "positions": 78,
+              "games": 77
+            },
+            "one_location": {
+              "positions": 10,
+              "games": 10
+            },
+            "only_preempt": {
+              "positions": 0,
+              "games": 0
+            },
+            "none": {
+              "positions": 4,
+              "games": 4
+            }
+          },
+          "games": 280
+        },
+        "second": {
+          "available": {
+            "positions": 722,
+            "games": 148
+          },
+          "used": 51,
+          "static": {
+            "positions": 22,
+            "games": 20
+          },
+          "forced": {
+            "positions": 22,
+            "games": 20
+          },
+          "quiet": {
+            "positions": 0,
+            "games": 0
+          },
+          "only_quiet": {
+            "positions": 0,
+            "games": 0
+          },
+          "prevented": {
+            "positions": 0,
+            "games": 0
+          },
+          "played": {
+            "positions": 16,
+            "games": 16
+          },
+          "missed": {
+            "positions": 6,
+            "games": 6
+          },
+          "lost_despite_chance": {
+            "positions": 1,
+            "games": 1
+          },
+          "missed_switch": {
+            "positions": 1,
+            "games": 1
+          },
+          "lost_after_playing": {
+            "positions": 0,
+            "games": 0
+          },
+          "immediate": {
+            "positions": 0,
+            "games": 0
+          },
+          "late": {
+            "positions": 4,
+            "games": 3
+          },
+          "one_square": {
+            "positions": 18,
+            "games": 16
+          },
+          "fewer_discs": {
+            "positions": 20,
+            "games": 18
+          },
+          "forced_actions": 32,
+          "legal_actions": 2358,
+          "actual_uses_static": 16,
+          "defense": {
+            "previous": {
+              "positions": 22,
+              "games": 20
+            },
+            "prevent_by_staying": {
+              "positions": 20,
+              "games": 18
+            },
+            "one_location": {
+              "positions": 3,
+              "games": 3
+            },
+            "only_preempt": {
+              "positions": 0,
+              "games": 0
+            },
+            "none": {
+              "positions": 2,
+              "games": 2
+            }
+          },
+          "games": 280
+        }
+      },
+      "examples": [
+        {
+          "file": "0-0-000-00.npz",
+          "id": 85,
+          "move": "N@f6",
+          "ply": 22,
+          "check": true,
+          "answers": 1
+        },
+        {
+          "file": "0-0-000-00.npz",
+          "id": 176,
+          "move": "R@g5",
+          "ply": 25,
+          "check": true,
+          "answers": 2
+        },
+        {
+          "file": "0-0-000-00.npz",
+          "id": 247,
+          "move": "N@c8",
+          "ply": 26,
+          "check": true,
+          "answers": 1
+        },
+        {
+          "file": "0-0-000-00.npz",
+          "id": 360,
+          "move": "K@f2",
+          "ply": 33,
+          "check": true,
+          "answers": 2
+        },
+        {
+          "file": "0-0-000-02.npz",
+          "id": 2943,
+          "move": "P@g1",
+          "ply": 32,
+          "check": false,
+          "answers": 22
+        },
+        {
+          "file": "0-0-000-03.npz",
+          "id": 2739,
+          "move": "N@c2",
+          "ply": 23,
+          "check": false,
+          "answers": 26
+        },
+        {
+          "file": "1-1-000-01.npz",
+          "id": 2748,
+          "move": "P@g6",
+          "ply": 27,
+          "check": false,
+          "answers": 37
+        }
+      ]
+    },
+    "p044": {
+      "rules": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 12,
+        "hold2": 21,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 1,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 1,
+        "response": 0
+      },
+      "cut": 0,
+      "results": {
+        "start": {
+          "available": {
+            "positions": 1181,
+            "games": 280
+          },
+          "used": 279,
+          "static": {
+            "positions": 6,
+            "games": 6
+          },
+          "forced": {
+            "positions": 0,
+            "games": 0
+          },
+          "quiet": {
+            "positions": 0,
+            "games": 0
+          },
+          "only_quiet": {
+            "positions": 0,
+            "games": 0
+          },
+          "prevented": {
+            "positions": 6,
+            "games": 6
+          },
+          "played": {
+            "positions": 0,
+            "games": 0
+          },
+          "missed": {
+            "positions": 0,
+            "games": 0
+          },
+          "lost_despite_chance": {
+            "positions": 0,
+            "games": 0
+          },
+          "missed_switch": {
+            "positions": 0,
+            "games": 0
+          },
+          "lost_after_playing": {
+            "positions": 0,
+            "games": 0
+          },
+          "immediate": {
+            "positions": 0,
+            "games": 0
+          },
+          "late": {
+            "positions": 0,
+            "games": 0
+          },
+          "one_square": {
+            "positions": 0,
+            "games": 0
+          },
+          "fewer_discs": {
+            "positions": 0,
+            "games": 0
+          },
+          "forced_actions": 0,
+          "legal_actions": 6926,
+          "actual_uses_static": 0,
+          "defense": {
+            "previous": {
+              "positions": 0,
+              "games": 0
+            },
+            "prevent_by_staying": {
+              "positions": 0,
+              "games": 0
+            },
+            "one_location": {
+              "positions": 0,
+              "games": 0
+            },
+            "only_preempt": {
+              "positions": 0,
+              "games": 0
+            },
+            "none": {
+              "positions": 0,
+              "games": 0
+            }
+          },
+          "games": 280
+        },
+        "second": {
+          "available": {
+            "positions": 1143,
+            "games": 228
+          },
+          "used": 130,
+          "static": {
+            "positions": 2,
+            "games": 2
+          },
+          "forced": {
+            "positions": 2,
+            "games": 2
+          },
+          "quiet": {
+            "positions": 2,
+            "games": 2
+          },
+          "only_quiet": {
+            "positions": 2,
+            "games": 2
+          },
+          "prevented": {
+            "positions": 0,
+            "games": 0
+          },
+          "played": {
+            "positions": 1,
+            "games": 1
+          },
+          "missed": {
+            "positions": 1,
+            "games": 1
+          },
+          "lost_despite_chance": {
+            "positions": 0,
+            "games": 0
+          },
+          "missed_switch": {
+            "positions": 0,
+            "games": 0
+          },
+          "lost_after_playing": {
+            "positions": 0,
+            "games": 0
+          },
+          "immediate": {
+            "positions": 1,
+            "games": 1
+          },
+          "late": {
+            "positions": 1,
+            "games": 1
+          },
+          "one_square": {
+            "positions": 1,
+            "games": 1
+          },
+          "fewer_discs": {
+            "positions": 1,
+            "games": 1
+          },
+          "forced_actions": 3,
+          "legal_actions": 3174,
+          "actual_uses_static": 1,
+          "defense": {
+            "previous": {
+              "positions": 2,
+              "games": 2
+            },
+            "prevent_by_staying": {
+              "positions": 1,
+              "games": 1
+            },
+            "one_location": {
+              "positions": 0,
+              "games": 0
+            },
+            "only_preempt": {
+              "positions": 0,
+              "games": 0
+            },
+            "none": {
+              "positions": 1,
+              "games": 1
+            }
+          },
+          "games": 280
+        }
+      },
+      "examples": [
+        {
+          "file": "0-0-000-01.npz",
+          "id": 2453,
+          "move": "P@g3",
+          "ply": 70,
+          "check": false,
+          "answers": 11
+        },
+        {
+          "file": "1-1-000-03.npz",
+          "id": 4078,
+          "move": "P@a3",
+          "ply": 69,
+          "check": false,
+          "answers": 16
+        }
+      ]
+    },
+    "p031": {
+      "rules": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 21,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 1,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 11,
+        "spark": 4,
+        "heirs": 1,
+        "response": 1
+      },
+      "cut": 0,
+      "results": {
+        "start": {
+          "available": {
+            "positions": 1303,
+            "games": 280
+          },
+          "used": 279,
+          "static": {
+            "positions": 9,
+            "games": 7
+          },
+          "forced": {
+            "positions": 9,
+            "games": 7
+          },
+          "quiet": {
+            "positions": 9,
+            "games": 7
+          },
+          "only_quiet": {
+            "positions": 9,
+            "games": 7
+          },
+          "prevented": {
+            "positions": 0,
+            "games": 0
+          },
+          "played": {
+            "positions": 2,
+            "games": 2
+          },
+          "missed": {
+            "positions": 7,
+            "games": 5
+          },
+          "lost_despite_chance": {
+            "positions": 2,
+            "games": 2
+          },
+          "missed_switch": {
+            "positions": 0,
+            "games": 0
+          },
+          "lost_after_playing": {
+            "positions": 0,
+            "games": 0
+          },
+          "immediate": {
+            "positions": 0,
+            "games": 0
+          },
+          "late": {
+            "positions": 1,
+            "games": 1
+          },
+          "one_square": {
+            "positions": 8,
+            "games": 6
+          },
+          "fewer_discs": {
+            "positions": 6,
+            "games": 5
+          },
+          "forced_actions": 17,
+          "legal_actions": 9402,
+          "actual_uses_static": 2,
+          "defense": {
+            "previous": {
+              "positions": 9,
+              "games": 7
+            },
+            "prevent_by_staying": {
+              "positions": 9,
+              "games": 7
+            },
+            "one_location": {
+              "positions": 2,
+              "games": 2
+            },
+            "only_preempt": {
+              "positions": 0,
+              "games": 0
+            },
+            "none": {
+              "positions": 0,
+              "games": 0
+            }
+          },
+          "games": 280
+        },
+        "second": {
+          "available": {
+            "positions": 1112,
+            "games": 237
+          },
+          "used": 118,
+          "static": {
+            "positions": 11,
+            "games": 7
+          },
+          "forced": {
+            "positions": 11,
+            "games": 7
+          },
+          "quiet": {
+            "positions": 11,
+            "games": 7
+          },
+          "only_quiet": {
+            "positions": 11,
+            "games": 7
+          },
+          "prevented": {
+            "positions": 0,
+            "games": 0
+          },
+          "played": {
+            "positions": 4,
+            "games": 4
+          },
+          "missed": {
+            "positions": 7,
+            "games": 3
+          },
+          "lost_despite_chance": {
+            "positions": 1,
+            "games": 1
+          },
+          "missed_switch": {
+            "positions": 0,
+            "games": 0
+          },
+          "lost_after_playing": {
+            "positions": 0,
+            "games": 0
+          },
+          "immediate": {
+            "positions": 3,
+            "games": 3
+          },
+          "late": {
+            "positions": 1,
+            "games": 1
+          },
+          "one_square": {
+            "positions": 8,
+            "games": 6
+          },
+          "fewer_discs": {
+            "positions": 10,
+            "games": 6
+          },
+          "forced_actions": 14,
+          "legal_actions": 4073,
+          "actual_uses_static": 4,
+          "defense": {
+            "previous": {
+              "positions": 11,
+              "games": 7
+            },
+            "prevent_by_staying": {
+              "positions": 11,
+              "games": 7
+            },
+            "one_location": {
+              "positions": 3,
+              "games": 1
+            },
+            "only_preempt": {
+              "positions": 0,
+              "games": 0
+            },
+            "none": {
+              "positions": 0,
+              "games": 0
+            }
+          },
+          "games": 280
+        }
+      },
+      "examples": [
+        {
+          "file": "0-0-000-00.npz",
+          "id": 671,
+          "move": "P@f6",
+          "ply": 46,
+          "check": false,
+          "answers": 29
+        },
+        {
+          "file": "0-0-000-00.npz",
+          "id": 5133,
+          "move": "P@g2",
+          "ply": 54,
+          "check": false,
+          "answers": 22
+        },
+        {
+          "file": "0-0-000-01.npz",
+          "id": 1728,
+          "move": "P@c7",
+          "ply": 77,
+          "check": false,
+          "answers": 26
+        },
+        {
+          "file": "0-0-000-01.npz",
+          "id": 2716,
+          "move": "P@f7",
+          "ply": 24,
+          "check": false,
+          "answers": 16
+        },
+        {
+          "file": "0-0-000-01.npz",
+          "id": 3144,
+          "move": "B@e8",
+          "ply": 21,
+          "check": false,
+          "answers": 29
+        },
+        {
+          "file": "0-0-000-01.npz",
+          "id": 4360,
+          "move": "P@c5",
+          "ply": 48,
+          "check": false,
+          "answers": 23
+        },
+        {
+          "file": "0-0-000-02.npz",
+          "id": 269,
+          "move": "R@e2",
+          "ply": 22,
+          "check": false,
+          "answers": 20
+        },
+        {
+          "file": "0-0-000-02.npz",
+          "id": 269,
+          "move": "N@b7",
+          "ply": 24,
+          "check": false,
+          "answers": 26
+        },
+        {
+          "file": "0-0-000-02.npz",
+          "id": 269,
+          "move": "N@b7",
+          "ply": 26,
+          "check": false,
+          "answers": 26
+        },
+        {
+          "file": "0-0-000-02.npz",
+          "id": 4134,
+          "move": "P@f3",
+          "ply": 50,
+          "check": false,
+          "answers": 9
+        },
+        {
+          "file": "0-0-000-03.npz",
+          "id": 586,
+          "move": "P@f8",
+          "ply": 30,
+          "check": false,
+          "answers": 32
+        },
+        {
+          "file": "1-1-000-00.npz",
+          "id": 1760,
+          "move": "N@g3",
+          "ply": 25,
+          "check": false,
+          "answers": 10
+        }
+      ]
+    }
+  }
+}

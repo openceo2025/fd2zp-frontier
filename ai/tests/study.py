@@ -1892,5 +1892,72 @@ class Confrontation(unittest.TestCase):
         self.assertEqual(sum('even_from' in v for v in opts.values()),2)
 
 
+class Cup(unittest.TestCase):
+    def test_slots_and_protocol(self):
+        from frontier.cup import RUNS,blocks,setup
+        expected=[(6,16,240),(4,24,120),(4,18,120),(6,8,200),
+                  (10,1,800),(10,1,400),(10,1,400)]
+        self.assertEqual(len(RUNS),len(expected))
+        seen=set()
+        games=0
+        for tag,(files,k,n) in zip(RUNS,expected):
+            args=setup(tag)
+            b=list(blocks(tag))
+            self.assertEqual(len(b),files)
+            count=sum(size for _,(size,_) in b)
+            self.assertEqual(count,n*len(RUNS[tag][1]))
+            games+=count*3*k
+            for _,(size,seed) in b:
+                self.assertEqual(size%2,0)
+                self.assertNotIn(seed%0x1234567,seen)
+                seen.add(seed%0x1234567)
+            if tag.startswith('trial'):
+                self.assertEqual(args[3],'data/arena/frozen.json')
+                self.assertIn('--full-reads',args)
+                self.assertNotIn('--judge',args)
+                self.assertNotIn('--pro',args)
+                self.assertEqual(args[args.index('--sims')+1],tag[5:])
+            elif tag!='bridge':
+                self.assertEqual(args[-8:],'--judge 12000 8 8 --pro 4000 7 3'.split())
+        self.assertEqual(games,130080)
+
+    def test_assignments(self):
+        from frontier.cup import assignments
+        a=np.zeros((2*3*4,26))
+        a[:,25]=np.arange(1,len(a)+1)
+        a[:,:3]=[(i,m,s) for s in range(2) for m in range(3) for i in range(4)]
+        assignments(a[::-1],2,4)
+        for col in (0,1,2,25):
+            x=a.copy()
+            x[-1,col]=x[0,col]
+            with self.assertRaises(ValueError):assignments(x,2,4)
+        with self.assertRaises(ValueError):assignments(a[1:],2,4)
+
+    def test_resume_guards(self):
+        import json,tempfile
+        from pathlib import Path
+        from frontier.cup import validate_plan,progress
+        with tempfile.TemporaryDirectory() as root:
+            p=Path(root)
+            folder=p/'data'/'arena'
+            reports=p/'reports'/'frontier-next'
+            reports.mkdir(parents=True)
+            (folder/'trial64').mkdir(parents=True)
+            plans={'v13':{},'b':{'crown':4}}
+            (reports/'bridge-result.json').write_text(json.dumps(
+                {'rules':plans,'selected':{'name':'b'}}),encoding='utf8')
+            f=folder/'frozen.json'
+            f.write_text(json.dumps({'b':plans['b']}),encoding='utf8')
+            for key in ('trial64','trial256','trial3'):validate_plan(key,p)
+            f.write_text(json.dumps({'v13':{}}),encoding='utf8')
+            with self.assertRaises(ValueError):validate_plan('trial3',p)
+            (folder/'trial64'/'0-0-000.pending').touch()
+            self.assertEqual(progress('trial64',folder),(0,10,0,24000))
+            (folder/'trial64'/'0-0-000.npz').touch()
+            self.assertEqual(progress('trial64',folder),(1,10,2400,24000))
+            (folder/'trial64'/'0-0-001.npz').touch()
+            with self.assertRaises(ValueError):progress('trial64',folder)
+
+
 if __name__=="__main__":
     unittest.main()

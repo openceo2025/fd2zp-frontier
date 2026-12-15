@@ -10,6 +10,7 @@ from .arena import STORE,V13,sha
 from .balance import FIRST_MIN,FIRST_MAX,FINAL_MIN,GAP
 from .contrast import read
 from .core import ROOT,rules
+from .cup import MODELS,NEXT
 from .design import plan
 from .equivalent import effective
 from .evidence import store,files
@@ -18,8 +19,6 @@ from .train import low_priority
 
 
 TRIALS=("openhand","crossing","deuce","plain")
-MODELS=("lab/school-a/s050","lab/school-b/s052")
-NEXT=("lab/academy-a/s036","lab/academy-b/s036")
 CONTROL=("v13","wave","k3h3","k1h3")
 
 

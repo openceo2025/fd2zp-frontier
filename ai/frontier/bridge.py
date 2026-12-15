@@ -13,24 +13,9 @@ from .core import ROOT, rules
 from .design import plan
 from .evidence import files, store, REPORT
 from .precision import validate
-from .shortlist import MODELS, NEXT, risk, access_cost
+from .shortlist import risk, access_cost
+from .cup import ALL, SCHOOL, ACADEMY, BRIDGE, TABLE, RUNS, plan_name
 from .train import low_priority
-
-
-ALL = MODELS + NEXT
-SCHOOL = ('0-0','1-1','0-1')
-ACADEMY = ('2-2','3-3','2-3')
-BRIDGE = ('0-0','1-1','2-2','3-3','0-1','2-3')
-TABLE = BRIDGE + ('0-2','0-3','1-2','1-3')
-RUNS = {
-    'shortlist': (NEXT,('0-0','1-1'),240,20,527681),
-    'windows': (MODELS,('0-0','1-1'),120,16,284708),
-    'even': (MODELS,('0-0','1-1'),120,16,361478),
-    'bridge': (ALL,BRIDGE,200,32,1621073),
-    'trial64': (ALL,TABLE,800,64,2715083),
-    'trial3': (ALL,TABLE,400,3,3512099),
-    'trial256': (ALL,TABLE,400,256,4510289),
-}
 
 
 def validate_sources(tag, prior):
@@ -56,7 +41,7 @@ def validate_sources(tag, prior):
             if s!=seed+q*100003+i*10000*1009 or s%0x1234567 in prior:
                 raise ValueError('乱数の重複または試験条件の変更')
             prior.add(s%0x1234567)
-    spec = json.loads((STORE/f'{tag}.json').read_text(encoding='utf8'))
+    spec = json.loads((STORE/f'{plan_name(tag)}.json').read_text(encoding='utf8'))
     if spec!=opts or list(spec)!=list(opts):
         raise ValueError('対局条件の違い')
     return opts,env,data

@@ -1,0 +1,290 @@
+{
+  "engine": "853b6b51dfbc5830a8f4e29ccd9eea3f5fd0bfb0bece95825c2bc25309b0dcf3",
+  "every": {
+    "n": 952,
+    "moves": 9106,
+    "without": 77,
+    "no_choice": 8,
+    "without_multiple_sites": 69,
+    "none_from_three": 62,
+    "one_from_three": 92,
+    "one_location": 100,
+    "multi_location": 775,
+    "by_kind": 62,
+    "pass_only": 2,
+    "wrong_piece_only": 0,
+    "varied_are_safe": 19,
+    "no_when_alternatives": 68,
+    "only_one_site": 8,
+    "distinct_examples": 952
+  },
+  "first": {
+    "n": 449,
+    "moves": 4693,
+    "without": 7,
+    "no_choice": 0,
+    "without_multiple_sites": 7,
+    "none_from_three": 5,
+    "one_from_three": 18,
+    "one_location": 23,
+    "multi_location": 419,
+    "by_kind": 42,
+    "pass_only": 0,
+    "wrong_piece_only": 0,
+    "varied_are_safe": 15,
+    "no_when_alternatives": 6,
+    "only_one_site": 0,
+    "distinct_examples": 449
+  },
+  "lost_first": {
+    "n": 320,
+    "moves": 3321,
+    "without": 5,
+    "no_choice": 0,
+    "without_multiple_sites": 5,
+    "none_from_three": 5,
+    "one_from_three": 11,
+    "one_location": 15,
+    "multi_location": 300,
+    "by_kind": 30,
+    "pass_only": 0,
+    "wrong_piece_only": 0,
+    "varied_are_safe": 11,
+    "no_when_alternatives": 5,
+    "only_one_site": 0,
+    "distinct_examples": 320
+  },
+  "step3": {
+    "n": 96,
+    "moves": 1254,
+    "without": 2,
+    "no_choice": 0,
+    "without_multiple_sites": 2,
+    "none_from_three": 2,
+    "one_from_three": 4,
+    "one_location": 4,
+    "multi_location": 90,
+    "by_kind": 17,
+    "pass_only": 0,
+    "wrong_piece_only": 0,
+    "varied_are_safe": 8,
+    "no_when_alternatives": 2,
+    "only_one_site": 0,
+    "distinct_examples": 96
+  },
+  "examples": {
+    "forced": {
+      "row": {
+        "game": 4049,
+        "start": 1,
+        "lost": true,
+        "ply": 36,
+        "step": 19,
+        "who": 0,
+        "move": 33140,
+        "line": [
+          32867,
+          32945,
+          32946,
+          32819,
+          32937,
+          33146,
+          33144,
+          32938,
+          33128,
+          33122,
+          33136,
+          33067,
+          33081,
+          33121,
+          33074,
+          32864,
+          49153,
+          32796,
+          49156,
+          33083,
+          33112,
+          32996,
+          33020,
+          33137,
+          33115,
+          32980,
+          32973,
+          33100,
+          33099,
+          33092,
+          33117,
+          33132,
+          33133,
+          33126,
+          33119,
+          33135,
+          33110
+        ]
+      },
+      "analysis": {
+        "total": 3,
+        "old": 3,
+        "saved": 0,
+        "sites": 3,
+        "old_sites": 3,
+        "saved_sites": 0,
+        "end": 0,
+        "mixed": 0,
+        "losing": 0,
+        "pass_only": false
+      },
+      "replies": [
+        [
+          33109,
+          33140,
+          -1,
+          0
+        ],
+        [
+          33110,
+          33140,
+          -1,
+          0
+        ],
+        [
+          33118,
+          33140,
+          -1,
+          0
+        ]
+      ]
+    },
+    "one": {
+      "row": {
+        "game": 749,
+        "start": 1,
+        "lost": true,
+        "ply": 30,
+        "step": 3,
+        "who": 0,
+        "move": 33059,
+        "line": [
+          32832,
+          32895,
+          33103,
+          33089,
+          33150,
+          32904,
+          32951,
+          32953,
+          32955,
+          32824,
+          33009,
+          33001,
+          32816,
+          33138,
+          33146,
+          33139,
+          33148,
+          33128,
+          33145,
+          33140,
+          33149,
+          33141,
+          33087,
+          33135,
+          33134,
+          33142,
+          33004,
+          49156,
+          33080,
+          33063
+        ]
+      },
+      "analysis": {
+        "total": 12,
+        "old": 12,
+        "saved": 2,
+        "sites": 6,
+        "old_sites": 6,
+        "saved_sites": 1,
+        "end": 0,
+        "mixed": 0,
+        "losing": 0,
+        "pass_only": false
+      },
+      "replies": [
+        [
+          33056,
+          33059,
+          -1,
+          0
+        ],
+        [
+          33120,
+          33059,
+          -1,
+          0
+        ],
+        [
+          33057,
+          33059,
+          -1,
+          0
+        ],
+        [
+          33121,
+          33059,
+          -1,
+          0
+        ],
+        [
+          33063,
+          33059,
+          -1,
+          0
+        ],
+        [
+          33127,
+          33059,
+          -1,
+          0
+        ],
+        [
+          33066,
+          32998,
+          -1,
+          0
+        ],
+        [
+          33130,
+          32998,
+          -1,
+          0
+        ],
+        [
+          33067,
+          -1,
+          -1,
+          0
+        ],
+        [
+          33131,
+          -1,
+          -1,
+          0
+        ],
+        [
+          33069,
+          33003,
+          -1,
+          0
+        ],
+        [
+          33133,
+          33067,
+          -1,
+          0
+        ]
+      ]
+    },
+    "kind": null
+  },
+  "input": "5bf0f33b4545236b7f983d407ef69935858bd4fd38999ac4e630479809daa4f5"
+}

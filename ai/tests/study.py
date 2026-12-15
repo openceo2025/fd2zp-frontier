@@ -1773,5 +1773,37 @@ class ReplyWindow(unittest.TestCase):
         with self.assertRaises(ValueError):decode(dict(response=3))
 
 
+class PieceCount(unittest.TestCase):
+    def test_experimental_engine(self):
+        from frontier.core import EVEN,rules,rules_dict
+        from frontier.design import even
+        from frontier.edition import edition,game_rules
+        from frontier.even_build import source,encode,decode
+        self.assertEqual(len(even()),18)
+        self.assertIn(b"evenNow",source()["rules.hpp"])
+        self.assertIn(b"earlyPossible",source()["observer.hpp"])
+        for name,spec in even().items():
+            if "even_from" not in spec:continue
+            restored=decode(encode(spec))
+            self.assertEqual(restored["even_from"],spec["even_from"])
+            self.assertEqual(restored["count_test"],spec.get("count_test",0))
+            if EVEN:
+                self.assertTrue(np.array_equal(rules(**spec),rules(**rules_dict(rules(**spec)))))
+            else:
+                with self.assertRaises(ValueError):rules(**spec)
+        spec=game_rules(edition("frontier-study-e3"))
+        self.assertEqual(encode(spec),encode(even()["even3"]))
+        for key,v in (("even_from",0),("count_test",5),("counter",3),("spark",2),("again",1)):
+            with self.assertRaises(ValueError):encode(dict(spec,**{key:v}))
+
+    def test_sites(self):
+        from frontier.backstep import analyze
+        x=np.array([[0x8004,123,-1,0],[0x8044,-1,-1,0],[0x8046,456,456,0],
+                    [0x8003,-1,-1,-1],[0x8007,-1,-1,2]])
+        y=analyze(x)
+        self.assertEqual([y[i] for i in ("sites","old_sites","saved_sites","saved","mixed")],
+                         [4,2,2,2,1])
+
+
 if __name__=="__main__":
     unittest.main()

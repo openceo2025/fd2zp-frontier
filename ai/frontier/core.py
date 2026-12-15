@@ -7,8 +7,11 @@ import traceback
 
 import numpy as np
 
-WINDOW = os.getenv("FRONTIER_WINDOW") == "1"
-if WINDOW:
+EVEN = os.getenv("FRONTIER_EVEN") == "1"
+WINDOW = EVEN or os.getenv("FRONTIER_WINDOW") == "1"
+if EVEN:
+    from .even_build import build, encode, decode
+elif WINDOW:
     from .window_build import build, encode, decode
 else:
     from .build import build
@@ -28,7 +31,10 @@ _KEYS = list(RULES)
 
 
 def rules(**kw):
-    if "counter" in kw:
+    if "even_from" in kw:
+        if not EVEN:raise ValueError("枚数の試験には FRONTIER_EVEN=1 が必要です")
+        kw=encode(kw)
+    elif "counter" in kw:
         if not WINDOW:raise ValueError("切り返し試験は FRONTIER_WINDOW=1 が必要です")
         kw=encode(kw)
     elif kw.get("response",0) not in (0,1,2):

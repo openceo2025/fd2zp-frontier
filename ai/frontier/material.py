@@ -90,7 +90,7 @@ def data(threads,check):
     return sha,src,np.stack([v for v,_ in rows]),x,sizes
 
 
-def cases(x,field):
+def cases(x,field,starts=(1,3,5)):
     """列0..3は変更可能、4..7は相手の次の一手で負けない宣言。前者のビット1は実際の着手後。"""
     idx,bit={"possible":(6,1),"played":(6,2),"safe":(10,1)}[field]
     fewer,tied,more,enough=(x[:,idx:idx+4]&bit).T!=0
@@ -100,7 +100,7 @@ def cases(x,field):
     # 遅い手でも盤面が条件を満たしたら枚数の必要条件は免除する。
     plans={"regular":regular,"min13":enough,"free":any_move}
     if np.any(enough&~any_move):raise ValueError("枚数免除の逆転")
-    for j in (1,3,5):
+    for j in starts:
         for key,eligible in (("after",fewer),("before",(x[:,2]<0)&any_move),("even",fewer|tied),
                              ("lead",more),("open",any_move)):
             plans[key+str(j)]=regular|((pos>=j)&eligible)

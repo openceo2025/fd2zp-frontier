@@ -270,10 +270,26 @@ def windows():
     return out
 
 
+def even():
+    """主比較はβ1対E3。自分の手の後の駒数、手数、枚数条件の違いも測る。"""
+    t=crossing()
+    base=t["wave"]
+    out=dict(v13=V13,wave=base,k3h3=deuce()["k3h3"])
+    for n in (1,3,5,9,13):
+        out[f"even{n}"]=dict(base,even_from=n)
+    for j,name in enumerate(("after3","lead3","open3"),1):
+        out[name]=dict(base,even_from=3,count_test=j)
+    out["strict5"]=dict(base,even_from=5,count_test=1)
+    for key in ("c8h21","c10h21","draw13h25"):
+        out[key]=t[key]
+        out[key+"e"]=dict(t[key],even_from=3)
+    return out
+
+
 def main():
     name = sys.argv[1]
     plans=(rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing,deuce,
-           adjacent,plain,academy,window,windows)
+           adjacent,plain,academy,window,windows,even)
     plan(name, {fn.__name__:fn for fn in plans}[name]())
 
 

@@ -42,6 +42,7 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
   api.prepare();
   return {
     load(rule: TrialSettings, start: number, moves: [number, number | null][]) {
+      if (rule.evenFrom) throw Error('This study requires the piece-count engine');
       if (rule.counter) {
         // 試案Rのリバーシ初手に双方の権利が尽きた棋譜のみ。囲碁中には王を継がず、
         // 宣言後のチェスにも必要枚数と解禁手数は影響しない。これ以外は試案非対応。

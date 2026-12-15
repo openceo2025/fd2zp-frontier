@@ -163,6 +163,8 @@ def measure(e,x,decisions,groups,folds):
                        vs_mode=contrast(y-points["per_mode"]),
                        vs_recorded=contrast(y-points["recorded"]))
     result["deep_minus_static"]=contrast(points["5"]-points["0"])
+    result["horizons"]={f"{a}-{b}":contrast(points[a]-points[b])
+                        for a,b in (("2","0"),("3","0"),("3","2"),("5","2"),("5","3"))}
     result["by_phase"]=[]
     for phase in (1,2):
         for mode in range(3):
@@ -228,7 +230,9 @@ def main():
         for tag,rows in model["eval"].items():
             print(trained,"=>",tag,{k:round(100*v["score"]["value"],2) for k,v in rows.items() if "score" in v})
     if o.report:
+        extra={k:{j:rec.pop("horizons") for j,rec in m["eval"].items()} for k,m in r["models"].items()}
         store("timing-"+"-".join(o.tags),r)
+        store("horizons-"+"-".join(o.tags),dict(sources=r["sources"],models=extra))
 
 
 if __name__=="__main__":

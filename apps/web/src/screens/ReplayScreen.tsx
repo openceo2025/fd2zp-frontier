@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { countOnBoard, opposite } from '@three-rules/engine';
 import type { Account, GameRecord } from '@three-rules/protocol';
 import { LocalGame } from '../game/LocalGame';
@@ -9,8 +9,12 @@ import { PlayerBar, changeState } from '../game/PlayerBar';
 import { COLOR_LABEL, MODE_LABEL, REASON_LABEL } from '../labels';
 import { replay } from '../records';
 import { t } from '../i18n';
-import { review } from '../study/review';
+import { replayTrial } from '../study/review';
 import { ReviewScreen } from '../study/ReviewScreen';
+import { playable } from '../study/one';
+import { PageHead } from '../components/PageHead';
+
+const OneScreen=lazy(()=>import('../study/OneScreen').then(m=>({default:m.OneScreen})));
 
 const NONE: ReadonlySet<number> = new Set();
 
@@ -20,7 +24,13 @@ export function ReplayScreen({ record, profile, onBack }: { record: GameRecord; 
   const last = states.length - 1;
   const [n, setN] = useState(last);
   const [studying, setStudying] = useState(false);
-  const data = useMemo(() => review(record,record.me,record.turns), [record]);
+  const validated = useMemo(() => replayTrial(record,record.me,record.turns), [record]);
+  const data=validated?.forks.length ? validated : null;
+  const allowOne=!data&&validated&&last>0&&playable(validated.actual[0]!);
+  if (studying&&allowOne) return <Suspense fallback={<div className="page">
+    <PageHead title={t('一手でAIに挑む')} onBack={()=>setStudying(false)}/></div>}>
+    <OneScreen source={validated.actual} cursor={Math.max(n-1,0)} onBack={()=>setStudying(false)}/>
+  </Suspense>;
   if (studying && data) return <ReviewScreen data={data} cursor={n} Game={LocalGame}
     profiles={{ ...DEFAULT_PROFILES, me:profile }} onBack={() => setStudying(false)} />;
   const state = states[n]!;
@@ -41,7 +51,7 @@ export function ReplayScreen({ record, profile, onBack }: { record: GameRecord; 
   return (
     <div className="game">
       <div className="area-far">{bar(opposite(record.me))}</div>
-      <div className={'area-actions' + (data ? ' with-forks' : '')}>
+      <div className={'area-actions' + (data||allowOne ? ' with-forks' : '')}>
         <ModeTrail state={state} />
         <p className="replay-move" aria-live="polite">
           {move ? `${t('{n}手目', { n })} ${t(move.text)}` : t('開始')}
@@ -54,6 +64,7 @@ export function ReplayScreen({ record, profile, onBack }: { record: GameRecord; 
           </small>
         </p>
         {data && <button className="pass" onClick={() => setStudying(true)}>{t('検討')}</button>}
+        {allowOne&&<button className="pass" onClick={()=>setStudying(true)}>{t('一手勝負')}</button>}
         <button className="pass" onClick={onBack}>
           {t('閉じる')}
         </button>

@@ -19,7 +19,7 @@ export interface Review {
 type Turn = { move: Move; change?: Mode };
 
 /** 終局済みの現行試験版を厳密に再生する。読み替えた旧棋譜や強制変更を反実仮想に混ぜない。 */
-export function review(game: Pick<GameState, 'edition' | 'result' | 'modes'>, near: Color, turns: Turn[]): Review | null {
+export function replayTrial(game: Pick<GameState, 'edition' | 'result' | 'modes'>, near: Color, turns: Turn[]): Review | null {
   if (!isEdition(game.edition) || !game.result || !game.modes.length) return null;
   try {
     const forks: Fork[] = [];
@@ -32,10 +32,15 @@ export function review(game: Pick<GameState, 'edition' | 'result' | 'modes'>, ne
       actual.push(change ? declareChange(s, change) : s.stage === 'change' ? declineChange(s) : s);
     }
     if (actual.at(-1)!.mode !== game.result.mode) return null;
-    return forks.length ? { near, forks, actual } : null;
+    return { near, forks, actual };
   } catch {
     return null;
   }
+}
+
+export function review(game: Pick<GameState, 'edition' | 'result' | 'modes'>, near: Color, turns: Turn[]): Review | null {
+  const data=replayTrial(game,near,turns);
+  return data?.forks.length ? data : null;
 }
 
 export function nearest(review: Review, cursor?: number) {

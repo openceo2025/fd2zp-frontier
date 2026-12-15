@@ -1,5 +1,5 @@
 import {
-  applyMove, declareChange, declineChange, squareName,
+  applyMove, declareChange, declineChange, nextMode, squareName,
   type GameState, type Move,
 } from '@three-rules/engine';
 
@@ -16,6 +16,6 @@ export function notation(code:number) {
 
 export function preview(s:GameState,m:Move) {
   const after=applyMove(s,m);
-  if(after.stage==='change')return {stay:declineChange(after),fire:declareChange(after,'chess')};
+  if(after.stage==='change')return {stay:declineChange(after),fire:declareChange(after,nextMode(after)!)};
   return {stay:after};
 }

@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import {
-  allowedKinds, findKing, inCheck, legalMoves, opposite, squareName,
+  allowedKinds, findKing, hasChange, inCheck, legalMoves, nextMode, opposite, squareName,
   type Color, type GameState, type Kind, type Move, type Square,
 } from '@three-rules/engine';
 import { t } from '../i18n';
 import { Board } from '../game/Board';
 import { PieceTray } from '../game/Controls';
-import { COLOR_LABEL, KIND_LABEL } from '../labels';
+import { COLOR_LABEL, KIND_LABEL, MODE_LABEL } from '../labels';
 import { token, notation, preview } from './study-move';
 
 interface TurnProps {
@@ -14,9 +14,10 @@ interface TurnProps {
   owner:Color;
   canPlay:boolean;
   choose:boolean;
+  compare?: boolean;
   submit:(m:Move,change:boolean)=>void;
 }
-export function StudyTurn({state:s,owner,canPlay,choose,submit}:TurnProps) {
+export function StudyTurn({state:s,owner,canPlay,choose,submit,compare}:TurnProps) {
   const moves=useMemo(()=>canPlay?legalMoves(s):[],[s,canPlay]);
   const chess=s.mode==='chess';
   const kinds=canPlay&&!chess?allowedKinds(s):[];
@@ -25,7 +26,9 @@ export function StudyTurn({state:s,owner,canPlay,choose,submit}:TurnProps) {
   const [to,dest]=useState<Square|null>(null);
   const [promotion,promote]=useState<Kind>();
   const [show,reveal]=useState(false);
-  const pass=moves.find(m=>m.type==='pass');
+  const [passing,passInstead]=useState(false);
+  const passMove=moves.find(m=>m.type==='pass');
+  const pass=passing||moves.length===1?passMove:undefined;
   const origins=new Set(moves.flatMap(m=>m.type==='move'?[m.from]:[]));
   const targets=new Set(moves.flatMap(m=>m.type==='move'?m.from===sel?[m.to]:[]:m.type==='place'?[m.at]:[]));
   const moving=moves.filter(m=>m.type==='move'&&m.from===sel&&m.to===to);
@@ -44,17 +47,18 @@ export function StudyTurn({state:s,owner,canPlay,choose,submit}:TurnProps) {
       } else if(origins.has(a)||sel===a){
         select(sel===a?null:a);dest(null);promote(undefined);
       }
-    } else if(targets.has(a)) select(sel===a?null:a);
+    } else if(targets.has(a)) { passInstead(false);select(sel===a?null:a); }
   }
   const go=(switching:boolean)=>{ if(action)submit(action,switching); };
+  const next=choose&&hasChange(s)?nextMode(s):null;
   return <>
     <div className={'study-board'+(fire?' both-preview':'')} inert={!canPlay||!!fire}>
       <Board key={shown.mode} board={shown.board} mode={shown.mode} flip={owner==='B'} onTap={tap}
         marks={{selected:fire?null:sel,targets:chess&&sel===null?origins:targets,showTargets:canPlay&&!fire,
           last:shown.log.at(-1)?.squares??[],check}}/>
     </div>
-    {canPlay&&!chess&&!pass&&kinds.length>1&&<PieceTray state={s} color={s.turn} selected={piece} allowed={kinds}
-      onSelect={k=>{pick(k);reveal(false)}}/>}
+    {canPlay&&!chess&&targets.size>0&&kinds.length>1&&<PieceTray state={s} color={s.turn} selected={piece} allowed={kinds}
+      onSelect={k=>{pick(k);reveal(false);passInstead(false)}}/>}
     {canPlay&&moving.length>1&&<div className="study-stops">
       {moving.map(m=>m.type==='move'&&m.promotion?
         <button key={m.promotion} aria-pressed={m.promotion===promotion} onClick={()=>promote(m.promotion)}>
@@ -64,17 +68,26 @@ export function StudyTurn({state:s,owner,canPlay,choose,submit}:TurnProps) {
       <span>{pass?t('パス'):action?notation(token(action)):chess?
         sel===null?t('動かす駒を選ぶ'):to===null?t('行き先を選ぶ'):t('昇格先を選ぶ'):
         KIND_LABEL[piece]+'　'+t('置くマスを選ぶ')}</span>
+      {passMove&&moves.length>1&&<button aria-pressed={!!pass} disabled={!!fire}
+        onClick={()=>{select(null);passInstead(!passing)}}>{t('パス')}</button>}
       {candidate?.fire?<button aria-pressed={show} onClick={()=>reveal(!show)}>
-        {show?t('置く前に戻る'):t('チェスの盤を見る')}</button>:candidate&&
-        <span>{candidate.stay.result?t('石数で決着'):t('今は切れません')}</span>}
+        {show?compare?t('元の盤に戻る'):t('置く前に戻る'):compare?t('変更後を見る'):t('チェスの盤を見る')}</button>:candidate&&
+        <span>{candidate.stay.result?compare?t('この手で終局'):t('石数で決着'):t('今は切れません')}</span>}
     </div>}
-    {fire&&<p className="both-hint both-kings" role="status">
+    {fire&&fire.mode==='chess'&&<p className="both-hint both-kings" role="status">
       <b>{t('変更後の王')}</b>
       <span>{COLOR_LABEL.B} {squareName(findKing(fire.board,'B')!)}</span>
       <span>{COLOR_LABEL.W} {squareName(findKing(fire.board,'W')!)}</span>
       {check!==null&&<span>{t('王手')}</span>}
     </p>}
-    {canPlay&&(choose?<div className="tempo-options double-routes">
+    {fire&&fire.mode!=='chess'&&<p className="both-hint" role="status">
+      {t('変更後の盤　{mode}',{mode:MODE_LABEL[fire.mode]})}
+    </p>}
+    {canPlay&&compare?<div className={'tempo-options double-routes one-options'+(next?'':' only')}>
+      {next&&<button disabled={!candidate?.fire} onClick={()=>go(true)}>{t('{mode}に変える',{mode:MODE_LABEL[next]})}</button>}
+      <button disabled={!action} onClick={()=>go(false)}>{candidate?.stay.result?t('この手で終局'):
+        candidate?.fire?t('温存する'):t('この一手で勝負')}</button>
+    </div>:canPlay&&(choose?<div className="tempo-options double-routes">
       <button disabled={!candidate?.fire} onClick={()=>go(true)}>{t('チェスに変える')}</button>
       <button disabled={!action} onClick={()=>go(false)}>{candidate?.stay.result?t('石数で決着'):t('リバーシを続ける')}</button>
     </div>:<button className="btn both-move" disabled={!action} onClick={()=>go(false)}>

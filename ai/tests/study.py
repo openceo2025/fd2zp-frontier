@@ -1940,6 +1940,7 @@ class Cup(unittest.TestCase):
             self.assertNotIn("frontier.arena",tools)
             self.assertEqual("frontier.access" in tools,trial)
             self.assertEqual("frontier.trump" in tools,trial)
+            self.assertEqual("frontier.agency" in tools,trial or tag=="bridge")
             if trial:
                 self.assertLess(tools.index("frontier.force"),tools.index("frontier.trump"))
                 self.assertLess(tools.index("frontier.force"),tools.index("frontier.glance"))
@@ -2172,6 +2173,37 @@ class WaitExperiment(unittest.TestCase):
         a,b = pool([([0,1],[1,1]),([.5,0],[.5,0])])
         np.testing.assert_equal(a,[.25,.5])
         np.testing.assert_equal(b,[.75,.5])
+
+    def test_agency_in_reversi(self):
+        from frontier.agency import check,labels
+        def record(n,r,p=True,behind=True):
+            return dict(possible=n,rescue=r,legal=3,passed=False,proxy=p,behind=behind,left=5)
+        self.assertEqual(labels(record(0,2)), (False,False,True))
+        self.assertEqual(labels(record(2,2)), (True,True,True))
+        self.assertEqual(labels(record(3,3)), (True,False,True))
+        with self.assertRaises(ValueError):
+            labels(record(3,1))
+        games=[[record(1,2),record(0,1),dict(record(2,3),passed=True)],
+               [record(3,3)],[record(2,3,False,False)],[]]
+        v=check(games)
+        self.assertEqual((v["finished"],v["fixed"]),(4,3))
+        self.assertEqual(v["other"]["all"]["nonloss"]["recall"],0)
+        self.assertIsNone(v["behind"]["near"]["nonloss"]["precision"])
+        b=v["behind"]["all"]
+        self.assertEqual(b["nonloss"]["matrix"],[[0,0],[2,1]])
+        self.assertEqual(b["nonloss"]["precision"],1/3)
+        self.assertEqual(b["nonloss"]["gameWeighted"]["precision"],.5)
+        self.assertEqual(b["oneReply"]["precision"],2/3)
+        self.assertEqual(b["alsoLoss"]["precision"],0)
+        self.assertEqual(b["games"],2)
+
+    def test_agency_excludes_ambiguous_denominator(self):
+        from frontier.agency import block
+        rows=[dict(possible=0,rescue=1,legal=2,proxy=True)]*30
+        good=dict(possible=2,rescue=2,legal=3,proxy=True)
+        self.assertFalse(block([rows+[good]*29])["rejectAlone"])
+        self.assertTrue(block([rows+[good]*30])["rejectAlone"])
+        self.assertFalse(block([rows+[good]*31])["rejectAlone"])
 
     def test_late_bounds(self):
         from frontier.late_stats import contrast,classify,value

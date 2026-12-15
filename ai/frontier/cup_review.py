@@ -18,6 +18,8 @@ def steps(tag,threads,key=None):
         yield ["frontier.access",tag,*pool]
     yield ["frontier.precision",*dims,"--report"]
     yield ["frontier.middle",tag,"--report"]
+    if trial or tag=="bridge":
+        yield ["frontier.agency",tag,*pool,"--report"]
     yield ["frontier.entitlement",tag,*pool,"--report"]
     yield ["frontier.scorecard",tag,"--width","2",*pool]
     yield ["frontier.selection",tag,"--width","2","--show","3"]

@@ -38,9 +38,9 @@ def position(moves,chosen):
                 chosen_threat=saved>0,reply_n=n,save_n=saved,win_n=won,dropped=sign(v)<sign(best))
 
 
-def replay(rule,row,line,left):
+def replay(rule,row,line,left,*,calibrate=False):
     p=rules(**rule)
-    a=view(p,row,line,False)
+    a=view(p,row,line,calibrate)
     if not a[-1,V["fixed"]]:
         return []
     s=State(int(row[C["start"]]),p)
@@ -54,6 +54,13 @@ def replay(rule,row,line,left):
                     side=int(a[j,V["side"]])
                     chosen=64 if m==PASS else int(m&63)
                     cur=dict(left=blanks,side=side,ply=int(a[j,V["ply"]]),passed=m==PASS,**position(moves,chosen))
+                    if calibrate:
+                        if len(moves)!=a[j,V["unique"]]:
+                            raise ValueError("観測と完全読みの着手点が違います")
+                        q=float(a[j,V["positional"]])
+                        own=q if side==a[j,V["first"]] else 1-q
+                        cur.update(behind=own<=.35,proxy=int(a[j,V["good"]])>=2,
+                                   rescue=sum(v>=0 or count>0 for v,n,count,w in moves.values()))
                     if records and records[-1]["played"]!=-cur["best"]:
                         raise ValueError("応手と次の局面の完全読みが一致しません")
                     records.append(cur)

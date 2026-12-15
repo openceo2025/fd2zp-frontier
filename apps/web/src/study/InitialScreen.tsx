@@ -51,12 +51,13 @@ function explanation(index:number, ply:number, pawn:boolean, record:ReturnType<t
 interface Props { profiles:Profiles; onBack:()=>void; problem?:string|null; defend?:boolean }
 
 export function InitialScreen({problem,profiles,onBack,defend=false}:Props) {
-  const [white,setWhite]=useState(defend);
+  const [white,setWhite]=useState<'direct'|boolean>(defend?'direct':false);
   const [index,setIndex]=useState(()=>{
     const n=Number(problem);
     return Number.isInteger(n) && n>0 && n<=records.length ? n-1 : 0;
   });
-  if (white) return <GuardScreen key={index} index={index} setIndex={setIndex} profiles={profiles} onBack={()=>setWhite(false)}/>;
+  if (white) return <GuardScreen key={index} index={index} setIndex={setIndex} profiles={profiles}
+    onBack={white==='direct' ? onBack : ()=>setWhite(false)} onAttack={()=>setWhite(false)}/>;
   return <RecordScreen key={index} index={index} setIndex={setIndex} guard={()=>setWhite(true)} profiles={profiles} onBack={onBack}/>;
 }
 

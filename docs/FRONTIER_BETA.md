@@ -6,6 +6,8 @@
 
 [試験対局を開く](https://play.mind-atlas.org/?beta=1)。「対戦」でも試験版を選べる。知り合いがいなくてもCPUと指したり「切り札の研究」に挑戦したりできる。人との対局はオンラインで相手を探すか、招待リンクを送って始める。通常版と試験版の対局待ちは別。
 
+[切り札の研究を開く](https://play.mind-atlas.org/?beta=1&study=1)。最初の盤から「今、変える？　温存する？」を開くと、二つの続きを2手・3手・5手の順で比べられる。ルールをまたぐ一手、AIに挑む、攻めと受けを読み切る、の3つからも選べる。対局を中断しているときは復帰が優先される。
+
 ### 両にらみの5手　8問
 
 [白で第1問](https://play.mind-atlas.org/?beta=1&challenge=14&problem=1)　[黒で第7問](https://play.mind-atlas.org/?beta=1&challenge=14&problem=7)

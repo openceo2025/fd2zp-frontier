@@ -19,12 +19,13 @@ interface Props {
   setIndex:(index:number)=>void;
   profiles:Profiles;
   onBack:()=>void;
+  onAttack:()=>void;
 }
 const tc=TIME_CONTROLS[1]!.tc;
 const challenge={id:WEB_LARGE,sims:256} as const;
 const name=(frame:GameState)=>frame.log.at(-1)!.text;
 
-export function GuardScreen({index,setIndex,profiles,onBack}:Props) {
+export function GuardScreen({index,setIndex,profiles,onBack,onAttack}:Props) {
   const {frames,pivot}=useMemo(()=>openingLine(index),[index]);
   const before=frames[pivot-2]!;
   const actual=frames[pivot-1]!;
@@ -158,7 +159,7 @@ export function GuardScreen({index,setIndex,profiles,onBack}:Props) {
         </div>}
       </div>}
       {status==='error' && <p role="alert" className="hint">{t('AIの準備ができません。解説だけでも試せます。')}</p>}
-      <button className="btn" disabled={locked} onClick={onBack}>{t('黒の挑戦に戻る')}</button>
+      <button className="btn" disabled={locked} onClick={onAttack}>{t('黒の挑戦に戻る')}</button>
       <p className="hint">{t('白も自分の手で変えられる場合があります。この問題ではリバーシを続ける手だけを調べます。')}</p>
     </div>
     {rules}

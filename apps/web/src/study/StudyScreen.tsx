@@ -11,6 +11,7 @@ import { RulesScreen } from '../screens/RulesScreen';
 import { tree, type Example } from './read';
 import reference from './reference.json';
 import trialOne from './frontier-b1.json';
+import { StudyIndex, type StudyTarget } from './StudyIndex';
 import { MateScreen } from './MateScreen';
 import { DuelScreen } from './DuelScreen';
 import { DeadlineScreen } from './DeadlineScreen';
@@ -34,7 +35,7 @@ export function studyExercise(raw:string|null) {
 
 interface Props {
   profiles: Profiles;
-  exercise?: StudyExercise;
+  exercise?: StudyExercise | 'index';
   problem?: string|null;
   onBack: () => void;
 }
@@ -62,9 +63,12 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   const [training,setTraining] = useState(0);
   const [rules,setRules] = useState(false);
   const [mate,setMate] = useState(false);
-  const [takeOver,setTakeOver] = useState(exercise==='duel');
-  const [section,setSection] = useState<StudyExercise>(exercise??'branches');
-  const backToStudy = () => setSection('branches');
+  const [section,setSection] = useState<StudyTarget|'index'>(exercise??'index');
+  const [previous,remember] = useState<StudyTarget>();
+  const backToStudy = () => {
+    if (section!=='index') remember(section);
+    setSection('index');
+  };
   const number = exercise===section ? problem : undefined;
   const pack = packs[group]!;
   const sample = pack.cases[index]!;
@@ -95,6 +99,9 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
     setGuesses({});
     setSeen(0);
   }
+  if (section==='index') return <StudyIndex position={position} actor={actor} version={version}
+    current={index+1} open={setSection} last={previous} onBack={onBack} />;
+  if (section==='mate') return <MateScreen onBack={backToStudy} />;
   if (section==='deadline') return <DeadlineScreen onBack={backToStudy} />;
   if (section!=='duel' && section!=='branches') {
     const Component={initial:InitialScreen,guard:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen,capture:CaptureScreen,double:DoubleScreen,find:FindScreen,versus:DoubleScreen,shore:ShoreScreen,both:ForkScreen}[section];
@@ -103,7 +110,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
     </Suspense>;
   }
   if (mate) return <MateScreen onBack={() => setMate(false)} />;
-  if (takeOver) return <DuelScreen profiles={profiles} onBack={() => setTakeOver(false)} onAnswer={() => setMate(true)} />;
+  if (section==='duel') return <DuelScreen profiles={profiles} onBack={backToStudy} onAnswer={() => setMate(true)} />;
   const help=rules && <RulesScreen edition={pack.edition} onClose={() => setRules(false)} />;
   if (training) return <>
     <LocalGame key={training} edition={pack.edition} tc={tc} profiles={profiles} cpu practice
@@ -113,23 +120,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
   </>;
   return <>
     <div className="page trial-study" inert={rules} aria-hidden={rules}>
-      <PageHead title={t('切り札の研究')} onBack={onBack} />
-      <div className="study-exercises">
-        <button className="study-puzzle-link" onClick={() => setSection('puzzles')}>{t('実戦の3手詰め　100問')}</button>
-        <button className="study-five-link" onClick={() => setSection('five')}>{t('実戦の5手詰め　35問')}</button>
-        <button className="study-duel-link" onClick={() => setTakeOver(true)}>{t('黒でAIに挑む')}</button>
-        <button className="study-tempo-link" onClick={() => setSection('initial')}>{t('初手からA50に挑む')}</button>
-        <button className="study-mate-link" onClick={() => setMate(true)}>{t('王を継ぐ3手詰め')}</button>
-        <button className="study-due-link" onClick={() => setSection('deadline')}>{t('35手目の罠')}</button>
-        <button className="study-tempo-link" onClick={() => setSection('tempo')}>{t('切るか、待つか　18問')}</button>
-        <button className="study-puzzle-link" onClick={() => setSection('capture')}>{t('チェスから囲碁へ　24問')}</button>
-        <button className="study-five-link" onClick={() => setSection('shore')}>{t('囲碁→リバーシ　17問')}</button>
-        <button className="study-duel-link" onClick={() => setSection('guard')}>{t('一手前を白で守る　12局')}</button>
-        <button className="study-five-link" onClick={() => setSection('double')}>{t('切り札の二択　15問')}</button>
-        <button className="study-find-link" onClick={() => setSection('find')}>{t('AIと5手勝負　20問')}</button>
-        <button className="study-duel-link" onClick={() => setSection('versus')}>{t('AIと二択勝負　20問')}</button>
-        <button className="study-tempo-link" onClick={() => setSection('both')}>{t('両にらみの5手　8問')}</button>
-      </div>
+      <PageHead title={t('切り札の研究')} onBack={backToStudy} />
       <div className="study-nav">
         <button aria-label={t('前の局面')} onClick={() => switchExample((index+pack.cases.length-1)%pack.cases.length)}>‹</button>
         <span>{version}　{index+1} / {pack.cases.length}</span>

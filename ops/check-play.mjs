@@ -50,6 +50,11 @@ try {
   assert.ok(guide.includes(BETA.secondFrom+'手目') && guide.includes(BETA.chessMinimum+'個以上'));
   await click('戻る');
   await page.locator('.trial-study-link').click();
+  await page.locator('.study-branches-link').click();
+  await page.locator('.study-path').waitFor();
+  assert.equal(await page.locator('.study-exercises').count(),0);
+  await click('戻る');
+  assert.equal(await page.locator('.study-index .study-exercises button').count(),14);
   await page.locator('.study-mate-link').click();
   await click('f2');
   await click('白 e1–f1');

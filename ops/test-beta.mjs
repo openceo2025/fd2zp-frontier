@@ -46,6 +46,12 @@ try {
   assert.ok(!(await a.locator('.rules').innerText()).includes('35手目までに必ず'));
   await click(a,'戻る');
   await a.locator('.trial-study-link').click();
+  assert.equal(await a.locator('.study-index .study-exercises button').count(),14);
+  await a.locator('.study-guard-link').click();
+  await a.locator('.trial-guard').waitFor();
+  await click(a,'戻る');
+  await a.locator('.study-index').waitFor();
+  assert.equal(await a.evaluate(()=>document.activeElement.classList.contains('study-guard-link')),true);
   await fits(a);
   await shot(a,'study-start');
   await a.locator('.study-due-link').click();
@@ -90,7 +96,10 @@ try {
   await text(a,'詰みの手順');
   await click(a,'戻る');
   console.log('OK prototype mate, both replies and promotion');
+  await a.locator('.study-branches-link').click();
   await text(a, 'β1　1 / 6');
+  assert.equal(await a.locator('.study-exercises').count(),0);
+  assert.ok((await a.locator('.study-path').boundingBox()).y+48<=800);
   await click(a,'温存する');
   await click(a,'2手');
   await a.locator('.study-guess button').first().click();
@@ -114,6 +123,8 @@ try {
   await a.locator('.switch-study').click();
   await text(a,'v1.3　1 / 6');
   assert.equal(await a.locator('.study-reading').count(),0);
+  await click(a,'戻る');
+  await a.locator('.study-branches-link').waitFor();
   await click(a,'戻る');
   console.log('OK study, compare moves, play from branch');
   await tab(a,'友だち');

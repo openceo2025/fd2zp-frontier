@@ -23,11 +23,12 @@ import { TutorialScreen } from './screens/TutorialScreen';
 import { t } from './i18n';
 
 type Page = 'home' | 'battle' | 'record' | 'settings' | 'admin' | 'live' | 'tutorial' | 'study';
-type Screen = { name: Page; exercise?: StudyExercise; problem?: string|null } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
+type Screen = { name: Page; exercise?: StudyExercise | 'index'; problem?: string|null } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
 
 export function App({ resume }: { resume: LocalSession | null }) {
   const query = new URLSearchParams(location.search);
-  const exercise = betaLink && !inviteCode && studyExercise(query.get('challenge'));
+  const exercise = betaLink && !inviteCode &&
+    (studyExercise(query.get('challenge')) ?? (query.get('study')==='1' ? 'index' : undefined));
   const [screen, setScreen] = useState<Screen>(
     resume ? { name: 'game', tc: resume.tc, cpu: resume.cpu, seq: 0, resume, challenge: resume.challenge }
       : exercise ? { name:'study', exercise, problem:query.get('problem') }

@@ -3,7 +3,7 @@
 import { randomBytes, randomInt } from 'node:crypto';
 import { type IncomingMessage, type Server, type ServerResponse, createServer } from 'node:http';
 import type { Color, Edition, Mode } from '@three-rules/engine';
-import { BETA_ID, isEdition, MODES, opposite, STUDY3_ID } from '@three-rules/engine';
+import { BETA_ID, isMatchEdition, MODES, opposite } from '@three-rules/engine';
 import type {
   AdminOp,
   ClientMessage,
@@ -813,7 +813,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
 
   for (const s of store.takeTables() as SavedTable[]) {
     if (s.v !== PROTOCOL_VERSION && !(s.v === 7 && !s.edition)) continue;
-    if (s.edition !== undefined && (!isEdition(s.edition) || s.edition === STUDY3_ID || s.rated)) continue;
+    if (s.edition !== undefined && (!isMatchEdition(s.edition) || s.rated)) continue;
     let room;
     try {
       room = new Room(s.start, s.tc, s.turns, s.clocks, s.edition, s.timing);

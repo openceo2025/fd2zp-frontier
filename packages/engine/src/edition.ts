@@ -2,8 +2,10 @@
 export const BETA1_ID = 'frontier-b1' as const;
 /** 囲碁からリバーシへ変わった直後の5手を調べる研究用の版。対局の受付には使わない。 */
 export const STUDY3_ID = 'frontier-study-3' as const;
+/** 初手の切り返しを調べる局面用。対局の受付やレーティングには使わない。 */
+export const REPLY_STUDY = ['frontier-study-r','frontier-study-j','frontier-study-a','frontier-study-u'] as const;
 export const BETA_ID = BETA1_ID;
-export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID;
+export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof REPLY_STUDY[number];
 
 export interface TrialSettings {
   id: Edition;
@@ -17,6 +19,8 @@ export interface TrialSettings {
   earlyFlip: number;
   /** 早めるのは 0=取った手、1=取られた直後の手、2=両方。 */
   earlyResponse: 0 | 1 | 2;
+  /** 1 リバーシ直後のみ、2 全て、3 全てで機会を保証、4 機会の保証なし。1,2 はリバーシ直後のみ保証。 */
+  counter?: 1 | 2 | 3 | 4;
   reversiPoints: number;
   komi: number;
 }
@@ -46,7 +50,16 @@ export const STUDY3: Readonly<TrialSettings> = Object.freeze({
 export const TRIALS: Readonly<Record<Edition, Readonly<TrialSettings>>> = Object.freeze({
   [BETA1_ID]: BETA1,
   [STUDY3_ID]: STUDY3,
+  [REPLY_STUDY[0]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[0], counter: 1 }),
+  [REPLY_STUDY[1]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[1], counter: 2 }),
+  [REPLY_STUDY[2]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[2], counter: 3 }),
+  [REPLY_STUDY[3]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[3], counter: 4 }),
 });
+
+/** 保存済みの対戦を再開できる版だけを許可。研究用の版を増やしても開放しない。 */
+export function isMatchEdition(value: unknown): value is Edition {
+  return value === BETA1_ID || value === BETA_ID;
+}
 
 export function isEdition(value: unknown): value is Edition {
   return typeof value === 'string' && Object.hasOwn(TRIALS, value);

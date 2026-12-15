@@ -13,7 +13,7 @@ import numpy as np
 from .arena import read, save, sha, STORE
 from .core import KEEP, TO, ROOT, State, ptr, rules
 from .evidence import store
-from .force import K, proof_library, scan
+from .force import HEADER, K, proof_library, scan
 from .train import low_priority, check_stop
 
 DATA = ROOT/"data"/"reader"
@@ -25,7 +25,7 @@ WIDTH = 6
 
 def fingerprint():
     return hashlib.sha256(b"".join(p.read_bytes() for p in (
-        ROOT/"proof/reader.cpp", ROOT/"engine/rules.hpp"))).hexdigest()
+        ROOT/"proof/reader.cpp", HEADER))).hexdigest()
 
 
 @lru_cache(maxsize=1)

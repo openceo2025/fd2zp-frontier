@@ -1728,5 +1728,26 @@ class NetworkContest(unittest.TestCase):
             expand([dict(r,safe=[[3]])])
 
 
+class ReplyWindow(unittest.TestCase):
+    def test_separate_rules(self):
+        from frontier.core import WINDOW,rules,rules_dict
+        from frontier.design import window,windows
+        from frontier.window_build import source,encode,decode
+        self.assertEqual(len(windows()),24)
+        self.assertIn(b"mayReplyNow",source()["rules.hpp"])
+        for label in "rjau":
+            spec=window()[label]
+            compact=encode(spec)
+            self.assertEqual(decode(compact),spec)
+            with self.assertRaises(ValueError):rules(**compact)
+            if WINDOW:
+                self.assertEqual(rules_dict(rules(**spec)),spec)
+            else:
+                with self.assertRaises(ValueError):rules(**spec)
+        for key,v in (("spark",2),("again",1),("counter",5),("limit2",35),("crown",0)):
+            with self.assertRaises(ValueError):encode(dict(spec,**{key:v}))
+        with self.assertRaises(ValueError):decode(dict(response=3))
+
+
 if __name__=="__main__":
     unittest.main()

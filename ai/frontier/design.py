@@ -250,10 +250,30 @@ def school():
     return items
 
 
+def window():
+    """β1の最初の1手に対する例外だけを比較。"""
+    b=dict(V13,limit2=0,hold2=23,crown=13)
+    return dict(v13=V13,wave=b,**{k:dict(b,counter=j) for j,k in enumerate(("r","j","a","u"),1)})
+
+
+def windows():
+    """前の候補と早い切り返しを同じ種で実測する。"""
+    initial=window()
+    table=crossing()
+    out=initial.copy()
+    for name in ("c8h21","c10h21","draw13h25"):
+        out[name]=table[name]
+        for k in ("r","j","a","u"):
+            out[f"{name}-{k}"]=dict(table[name],counter=initial[k]["counter"])
+    for k in ("r","j","a"):
+        out["c13h9-"+k]=dict(table["c13h9"],counter=initial[k]["counter"])
+    return out
+
+
 def main():
     name = sys.argv[1]
     plans=(rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing,deuce,
-           adjacent,plain,academy)
+           adjacent,plain,academy,window,windows)
     plan(name, {fn.__name__:fn for fn in plans}[name]())
 
 

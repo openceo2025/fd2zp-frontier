@@ -181,9 +181,17 @@ export const komiFor = (s: Pick<GameState, 'edition'>) => trialSettings(s.editio
 /** 最後の変更からの着手数。宣言自体では進まない。 */
 export const phasePly = (s: GameState) => s.log.length - 1 - s.log.findLastIndex((e) => e.change);
 
+/** 相手の変更直後、着手前の予告と着手直後の宣言を同じ1手として扱う。 */
+export function immediateReply(s: GameState, settings = trialSettings(s.edition)): boolean {
+  if (!settings?.counter || s.result || s.modes.length !== 2) return false;
+  if (settings.counter === 1 && s.mode !== 'reversi') return false;
+  return phasePly(s) === (s.stage === 'change' ? 1 : 0);
+}
+
 /** 手数の制限だけを見る。早期解禁はその手または同じルールの返し手に限る。 */
 export function opensIn(s: GameState, settings = trialSettings(s.edition)): number {
   if (!s.edition || !settings || s.result || s.modes.length > 2) return 0;
+  if (immediateReply(s, settings)) return 0;
   if (settings.earlyFlip > 0) {
     const took = (e?: LogEntry) => e && !e.change && e.mode === s.mode &&
       (s.mode === 'reversi' ? e.flipped.length >= settings.earlyFlip : e.captured.length > 0);
@@ -237,17 +245,26 @@ function blockedChange(s: GameState, mode: Mode, by: Color): string | null {
       return `2人とも${entry}か所以上置ける形でないと、リバーシに変えられません`;
     }
   }
-  if (mode === 'chess') {
-    if (rule) {
-      if (succession(s.board, by, rule.chessMinimum, rule.bothSafe, next, rule.natural)) return null;
-      if (countOnBoard(s.board, 'B') < rule.chessMinimum || countOnBoard(s.board, 'W') < rule.chessMinimum)
-        return rule.natural ? `王を継ぐには、白と黒それぞれ${rule.chessMinimum}個以上の駒が必要です`
-          : `チェスに変えるには、白と黒それぞれ${rule.chessMinimum}個以上の駒が必要です`;
+  if (mode === 'chess' && rule) {
+    const needed = immediateReply(s, rule) ? 1 : rule.chessMinimum;
+    if (!succession(s.board, by, needed, rule.bothSafe, next, rule.natural)) {
+      if (countOnBoard(s.board, 'B') < needed || countOnBoard(s.board, 'W') < needed)
+        return rule.natural ? `王を継ぐには、白と黒それぞれ${needed}個以上の駒が必要です`
+          : `チェスに変えるには、白と黒それぞれ${needed}個以上の駒が必要です`;
       return 'チェスを始められるキングの組み合わせがありません';
     }
+  } else if (mode === 'chess') {
     if (!chessEntryReady(s.board)) return '白と黒のキングが盤に1個ずつないと、チェスに変えられません';
     if (isInCheck(s.board, by)) return 'チェスに変えると、すぐにキングを取られます';
     if (evaluateChess(s.board, next, chessStart(s.board, false))) return 'チェスに変えると、その場で終わってしまいます';
+  }
+  if (rule?.counter && s.modes.length === 1 && rule.counter !== 4 &&
+      (rule.counter === 3 || mode === 'reversi')) {
+    // 次の1手で相手が実際に再変更できるかを検査。2番目の手なので再帰しない。
+    // 仮の盤には第1ルールの着手履歴を付けず、宣言する側を明示する。
+    const t = enter(s, mode, by, false);
+    if (!legalMoves(t).some((m) => applyMove(t, m).stage === 'change'))
+      return '相手が次の1手で切り返せる形を残してください';
   }
   return null;
 }
@@ -495,7 +512,10 @@ export function declareChange(s: GameState, mode: Mode): GameState {
 
 /** 直前の着手者がルールを変えたことにする。変えてよいかは調べない（前の版のルールで指した棋譜の再生にも使う） */
 export function switchMode(s: GameState, mode: Mode): GameState {
-  const last = s.log.at(-1)!;
+  return enter(s, mode, s.log.at(-1)!.color, true);
+}
+
+function enter(s: GameState, mode: Mode, by: Color, record: boolean): GameState {
   const ns = cloneState(s);
   ns.mode = mode;
   ns.modes.push(mode);
@@ -504,7 +524,8 @@ export function switchMode(s: GameState, mode: Mode): GameState {
   let crown: NonNullable<LogEntry['change']>['crown'];
   const rule = trialSettings(s.edition);
   if (mode === 'chess' && rule) {
-    const pair = succession(ns.board, last.color, rule.chessMinimum, rule.bothSafe, opposite(last.color), rule.natural);
+    const needed = immediateReply(s, rule) ? 1 : rule.chessMinimum;
+    const pair = succession(ns.board, by, needed, rule.bothSafe, opposite(by), rule.natural);
     if (!pair) throw new RuleError('changeNotAllowed', 'チェスを始められるキングの組み合わせがありません');
     ns.board = pair.board;
     for (const color of ['W', 'B'] as const) {
@@ -521,10 +542,12 @@ export function switchMode(s: GameState, mode: Mode): GameState {
       ns.board[r] = null;
     }
   }
-  ns.turn = opposite(last.color);
+  ns.turn = opposite(by);
   ns.stage = 'move';
   initModeState(ns, false);
-  ns.log = [...s.log.slice(0, -1), { ...last, change: { to: mode, removed, ...(crown && { crown }) } }];
+  ns.log = record
+    ? [...s.log.slice(0, -1), { ...s.log.at(-1)!, change: { to: mode, removed, ...(crown && { crown }) } }]
+    : [];
 
   if (mode === 'chess') {
     ns.result = evaluateChess(ns.board, ns.turn, ns.chess!);

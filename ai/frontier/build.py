@@ -5,11 +5,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VS = pathlib.Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC")
 
 
-def build():
-    src = ROOT / "engine" / "api.cpp"
-    files = sorted((ROOT / "engine").glob("*.?pp"))
+def build(folder=None):
+    folder=folder if folder is not None else ROOT / "engine"
+    src = folder / "api.cpp"
+    files = sorted(folder.glob("*.?pp"))
     h = hashlib.md5(b"".join(p.read_bytes() for p in files)).hexdigest()[:8]
-    out = ROOT / "engine" / f"engine-{h}.dll"  # 中身ごとに別の名前にして、動いている学習のじゃまをしない
+    out = folder / f"engine-{h}.dll"  # 中身ごとに別の名前にして、動いている学習のじゃまをしない
     if out.exists():
         return out
     # 別の試験が使っているDLLや、旧ルールの再現に必要な版を消さない。

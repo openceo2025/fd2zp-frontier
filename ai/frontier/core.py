@@ -7,7 +7,11 @@ import traceback
 
 import numpy as np
 
-from .build import build
+WINDOW = os.getenv("FRONTIER_WINDOW") == "1"
+if WINDOW:
+    from .window_build import build, encode, decode
+else:
+    from .build import build
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NPL, NGL, NPOL, MAXL, NREC, NRULE, NTGT = 24, 64, 79 * 64 + 5, 448, 40, 24, 7
@@ -24,6 +28,11 @@ _KEYS = list(RULES)
 
 
 def rules(**kw):
+    if "counter" in kw:
+        if not WINDOW:raise ValueError("切り返し試験は FRONTIER_WINDOW=1 が必要です")
+        kw=encode(kw)
+    elif kw.get("response",0) not in (0,1,2):
+        raise ValueError("未定義の早期解禁")
     v = np.zeros(NRULE, np.float32)
     for i, k in enumerate(_KEYS):
         v[i] = kw.pop(k, RULES[k])
@@ -32,7 +41,8 @@ def rules(**kw):
 
 
 def rules_dict(v):
-    return {k: float(v[i]) for i, k in enumerate(_KEYS)}
+    info={k: float(v[i]) for i, k in enumerate(_KEYS)}
+    return decode(info) if WINDOW else info
 
 
 lib = C.CDLL(str(build()))

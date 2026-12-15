@@ -15,12 +15,13 @@ import numpy as np
 
 from .arena import read,save,sha,STORE
 from .build import VS
-from .core import ROOT,rules,ptr
+from .core import ROOT,rules,ptr,WINDOW,lib as engine
 from .debut import notation
 from .evidence import files,store
 from .train import low_priority,check_stop
 
 DIR=ROOT/"data"/"force"
+HEADER=Path(engine._name).parent/"rules.hpp"
 KEYS=("decision phase who ply step before opp moves legal static force quiet squares used used_static hit "
       "selected checked chosen answers prev options escape preempt escape_squares").split()
 K={name:i for i,name in enumerate(KEYS)}
@@ -30,19 +31,33 @@ K.update({v:i+len(KEYS) for i,v in enumerate(EXTRA)})
 
 def fingerprint():
     return hashlib.sha256(b"".join(path.read_bytes() for path in [
-        ROOT/"proof/force.cpp",ROOT/"engine/rules.hpp"])).hexdigest()
+        ROOT/"proof/force.cpp",HEADER])).hexdigest()
 
 
 def proof_library(name,digest):
     # 独立の検算用DLL。対局中の探索本体や再開時のハッシュは変更しない。
-    out=DIR/(name+"-"+digest[:12]+".dll")
+    src=ROOT/("proof/"+name+".cpp")
+    if WINDOW:
+        if name not in ("reader","force"):
+            raise ValueError("この集計は切り返し版に未対応です "+name)
+        data=src.read_bytes()
+        if data.count(b'../engine/rules.hpp')!=1:
+            raise ValueError("切り返し版の参照先")
+        out=HEADER.parent/(name+"-"+digest[:12]+".dll")
+        if not out.exists():
+            # 生成した検算用のソースはエンジン本体のソース一式に混ぜない。
+            folder=HEADER.parent/"proof"
+            folder.mkdir(exist_ok=True)
+            src=folder/(name+"-"+digest[:12]+".cpp")
+            src.write_bytes(data.replace(b'../engine/rules.hpp',b'../rules.hpp'))
+    else:
+        out=DIR/(name+"-"+digest[:12]+".dll")
     out.parent.mkdir(exist_ok=True,parents=True)
     if not out.exists():
         bat=VS/"Auxiliary/Build/vcvars64.bat"
-        src=ROOT/("proof/"+name+".cpp")
         cmd=(f'"{bat}" >nul && cl /nologo /std:c++20 /O2 /Ob3 /EHsc /MD /utf-8 /arch:AVX2 '
              f'/LD "{src}" /Fe:"{out}" /Fo:"{out.with_suffix(".obj")}"')
-        r=subprocess.run(f'cmd /s /c "{cmd}"',cwd=DIR,capture_output=True,text=True,encoding="cp932",errors="replace")
+        r=subprocess.run(f'cmd /s /c "{cmd}"',cwd=out.parent,capture_output=True,text=True,encoding="cp932",errors="replace")
         if r.returncode:
             raise RuntimeError(r.stdout+r.stderr)
     return ct.CDLL(str(out))

@@ -6,6 +6,7 @@ import { TRIALS, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engin
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "相手が次の1手で切り返せる形を残してください": "Leave your opponent a way to switch again on their next move.",
   "{n}手以内に{side}の勝ち": "{side} wins in ≤{n} plies",
   "{n}手まで確認": "Checked {n} plies",
   "判定保留": "Unresolved",

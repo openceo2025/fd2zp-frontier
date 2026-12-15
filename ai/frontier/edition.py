@@ -27,4 +27,5 @@ def game_rules(version):
     return dict(NOW,limit2=0,crown=version["chessMinimum"],nocheck=int(version["bothSafe"]),
                 hold1=version.get("firstFrom",0),hold2=version["secondFrom"],safe=version["reversiPoints"]+1,
                 komi=version["komi"],spark=version.get("earlyFlip",0),heirs=int(version.get("natural",False)),
-                response=version.get("earlyResponse",0))
+                response=version.get("earlyResponse",0),
+                **({"counter":version["counter"]} if "counter" in version else {}))

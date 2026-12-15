@@ -28,7 +28,7 @@ import {
   legalChessMoves,
   nextChessState,
 } from './chess';
-import { goArea, goLegalPoints, goPlace, zeroLibertyStones } from './go';
+import { goLegalPoints, goPlace, goResult, zeroLibertyStones } from './go';
 import { reversiFlips, reversiLegalPoints } from './reversi';
 import { trialSettings, type Edition } from './edition';
 import { succession } from './crown';
@@ -429,11 +429,7 @@ function playGo(ns: GameState, move: Move, entry: LogEntry): void {
   if (move.type === 'pass') {
     go.passes++;
     entry.text = 'パス';
-    if (go.passes >= 2) {
-      const area = goArea(ns.board);
-      const score = { B: area.B, W: area.W + komiFor(ns) };
-      ns.result = { winner: score.B > score.W ? 'B' : 'W', reason: 'goScore', mode: 'go', score };
-    }
+    if (go.passes >= 2) ns.result = goResult(ns.board, komiFor(ns));
     return;
   }
   if (move.type !== 'place') throw new RuleError('illegalMove', '囲碁では石を置くかパスしてください');

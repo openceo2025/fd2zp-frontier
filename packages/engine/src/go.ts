@@ -4,7 +4,7 @@
 //   - 反復はポジショナル・スーパーコウ（色配置のみで判定、フェーズ内）
 //   - 終局後の死石合意は行わず、盤上の石はすべて生きとして面積を数える（Tromp-Taylor式）
 
-import type { Board, Color, Piece, Square } from './types';
+import type { Board, Color, GameResult, Piece, Square } from './types';
 import { colorKey, neighbors4, opposite } from './board';
 
 export interface Group {
@@ -120,4 +120,12 @@ export function goArea(board: Board): { W: number; B: number } {
     if (borders.size === 1) score[[...borders][0]!] += region.length;
   }
   return score;
+}
+
+/** 整数コミを比較する研究局では、面積とコミの合計が同じ場合は持碁。 */
+export function goResult(board: Board, komi: number): GameResult {
+  const area = goArea(board);
+  const score = { B: area.B, W: area.W + komi };
+  const winner = score.B === score.W ? null : score.B > score.W ? 'B' : 'W';
+  return { winner, reason: 'goScore', mode: 'go', score };
 }

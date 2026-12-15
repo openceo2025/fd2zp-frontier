@@ -1,5 +1,6 @@
 // IMPLEMENTATION_NOTES.md 第4章「受け入れテスト案」T01〜T30 のうちエンジンで判定できるもの
 import { describe, expect, it } from 'vitest';
+import { goResult } from '../src/go';
 import {
   RuleError,
   allowedKinds,
@@ -27,6 +28,13 @@ const REVERSI_START = [E, E, E, '...pP...', '...Pp...', E, E, E];
 const CHESS_START = ['rnbqkbnr', 'pppppppp', E, E, E, E, 'PPPPPPPP', 'RNBQKBNR'];
 /** 囲碁の途中。どちらもリバーシで5か所以上に置けて、キングも1個ずつある */
 const GO_MIDDLE = ['.......k', E, E, E, E, 'pppp....', 'PPPP....', '.......K'];
+
+it('研究用の整数コミでは同点を持碁にする。半目の上下も確認する', () => {
+  const { board } = fromDiagram(['ppp.....', E, E, E, E, E, E, '.......P'], { mode: 'go', turn: 'W' });
+  expect(goResult(board, 2)).toEqual({ winner: null, reason: 'goScore', mode: 'go', score: { B: 3, W: 3 } });
+  expect(goResult(board, 1.5).winner).toBe('B');
+  expect(goResult(board, 2.5).winner).toBe('W');
+});
 
 describe('開始（T01〜T03）', () => {
   it('T01 チェス開始: 白先手、標準配置、ポーン以外の未配置なし', () => {

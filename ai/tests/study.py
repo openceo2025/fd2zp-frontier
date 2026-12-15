@@ -1893,6 +1893,17 @@ class Confrontation(unittest.TestCase):
 
 
 class Cup(unittest.TestCase):
+    def test_replay_cold(self):
+        from frontier.cold import normalize
+        raw={'tactics':dict(reader=[[1]],a50=[[3]])}
+        saved=normalize(raw)
+        self.assertEqual(saved,{'tactics':dict(reader=[[1]],web=[[3]])})
+        self.assertIn('a50',raw['tactics'])
+        self.assertEqual(normalize(saved),saved)
+        self.assertEqual(normalize({'tactics':{}}),{'tactics':{}})
+        with self.assertRaises(ValueError):
+            normalize(dict(tactics=dict(reader=[],a50=[],web=[])))
+
     def test_slots_and_protocol(self):
         from frontier.cup import RUNS,blocks,setup
         expected=[(6,16,240),(4,24,120),(4,18,120),(6,8,200),

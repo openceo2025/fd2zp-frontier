@@ -52,9 +52,10 @@ def schedule():
 
 def normalize(entry):
     t=entry['tactics']
-    if t:
-        t['web']=t.pop('a50')
-    return entry
+    if not t:return entry
+    if set(t) not in ({'reader','a50'},{'reader','web'}):
+        raise ValueError('戦術の対戦相手を識別できません')
+    return dict(entry,tactics=dict(reader=t['reader'],web=t['web'] if 'web' in t else t['a50']))
 
 
 def compare(rival,info,first,base,verify=False):
@@ -108,13 +109,29 @@ def summarize(rows):
                 added=cell(rows[18:]))
 
 
+def repeat(rival,info,results):
+    """得点のあった局だけを初手から両方とも再計算。前の指し手は入力しない。"""
+    ru=rules(**game_rules(info['edition']))
+    checked=[]
+    for i,row in enumerate(results):
+        if not row['entry']['score']: continue
+        rival.model,rival.sims=row['model'],row['sims']
+        v=normalize(play(rival,ru,dict(start=row['start'],turns=[]),row['depth'],row['seat']))
+        if v!=row['entry']:
+            raise ValueError(('再計算で違う手順',i))
+        print('repeated',i,len(v['line']),flush=True)
+        checked.append(dict(index=i,line=digest(json.dumps(v['line']).encode()),plies=len(v['line'])))
+    return checked
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--report',action='store_true')
     p.add_argument('--verify',action='store_true')
+    p.add_argument('--repeat',action='store_true')
     p.add_argument('--first',type=int,default=108)
     a=p.parse_args()
-    if not 0<a.first<=108 or (a.report and a.first!=108):
+    if not 0<a.first<=108 or ((a.report or a.repeat) and a.first!=108):
         p.error('試験の長さ')
     low_priority()
     DIR.mkdir(exist_ok=True,parents=True)
@@ -122,9 +139,13 @@ def main():
         reference,_,_=sample(check)
     with SetPlayer() as rival:
         info=spec(rival)
-        results=compare(rival,info,a.first,code(reference),a.verify)
+        results=compare(rival,info,a.first,code(reference),a.verify or a.repeat)
+        if a.repeat:
+            checked=repeat(rival,info,results)
     if a.report:
         store('cold',dict(spec=info,reference=code(reference),summary=summarize(results),games=results))
+        if a.repeat:
+            store('cold-repeated',dict(source=code(info),checked=checked))
 
 
 if __name__=='__main__':main()

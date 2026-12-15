@@ -17,6 +17,8 @@ export interface BetaTiming {
   autoStart: boolean;
   /** 両者が同じ開始で先後交替を選んだ場合だけ前局に対応づける。 */
   reverseOf?: number;
+  /** 開始を3通りから抽選し、先後も新たに抽選した試験再戦。 */
+  assigned?: true;
 }
 
 export class Room {

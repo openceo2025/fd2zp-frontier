@@ -215,7 +215,7 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
       case 'peer':
         return setMatch(
           (x) => x && { ...x, peer: { away: m.away, again: m.again, draw: m.draw, offered: m.offered,
-            requested: m.requested, reverse: m.reverse }, peerAt: at },
+            requested: m.requested, reverse: m.reverse, assign: m.assign }, peerAt: at },
         );
       case 'turn': {
         const advance = (x: Match | null) => {
@@ -398,7 +398,7 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
     },
     resign: () => send({ t: 'resign' }),
     again: () => send({ t: 'again' }),
-    betaAgain: (at: number, style: 'choose' | 'reverse' | 'cancel') => send({ t: 'betaAgain', at, style }),
+    betaAgain: (at: number, style: 'choose' | 'reverse' | 'assign' | 'cancel') => send({ t: 'betaAgain', at, style }),
     loadGames: (before?: number) => send({ t: 'games', ...(before && { before }) }),
     /** 引き分けを申し込む。相手が申し込んでいれば受ける */
     draw: () => send({ t: 'draw' }),

@@ -149,7 +149,7 @@ function examine(row: Row, respondents:readonly Color[] = colors) {
   return {
     mode:game.result.mode, settled, shifts, closing, plies:game.turns.length-final,
     abandoned:time.abandoned || game.result.reason==='timeout',
-    kind:time.reverseOf!=null ? 'reversed' : time.autoStart ? 'automatic' : 'free',
+    kind:time.assigned ? 'assigned' : time.reverseOf!=null ? 'reversed' : time.autoStart ? 'automatic' : 'free',
   };
 }
 
@@ -196,6 +196,7 @@ export function betaEvidence(rows: Row[]) {
   const chosen = games.filter(v=>!v.abandoned && v.kind==='free');
   return {
     nodeCap:cap, all:summary(games), chosenNoDisconnectOrTimeout:summary(chosen),
+    assignedNoDisconnectOrTimeout:summary(games.filter(g=>g.kind==='assigned' && !g.abandoned)),
     chosenByLast:by(chosen,x=>x.mode,summary), groups:by(games,x=>x.kind,a=>a.length),
   };
 }

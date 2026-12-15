@@ -33,6 +33,8 @@ export interface Options {
   chooseMs?: number;
   /** 先に来ていた人を先手にするか。なければ抽選 */
   toss?: () => boolean;
+  /** 試験用。通常運用は対局者に選ばせず、先後と独立に全3種から割り付ける。 */
+  assignedStart?: () => Mode;
   /** Googleでのログインに使うクライアントID。なければログインできない */
   googleClientId?: string;
   /** Googleの公開鍵の読み方（試験用） */
@@ -72,7 +74,7 @@ interface Seat {
   conn: Conn | null;
   /** 接続が切れたまま、この時刻になると負け */
   awayUntil: number;
-  again: boolean | 'reverse';
+  again: boolean | 'reverse' | 'assign';
   /** 引き分けを申し込んでいるか */
   draw: boolean;
   /** 最後に引き分けを申し込んだときの手数 */
@@ -194,7 +196,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
       away: rival?.conn ? null : Math.max(0, (rival?.awayUntil ?? 0) - now()),
       again: rival?.again === true,
       ...(rival?.again === 'reverse' && { reverse: true }),
-      ...(t.studyAt && own && { requested: own === true ? 'choose' as const : 'reverse' as const }),
+      ...(rival?.again === 'assign' && { assign: true }),
+      ...(t.studyAt && own && { requested: own === true ? 'choose' as const : own }),
       draw: rival?.draw ?? false,
       offered: t.seats[color]?.draw ?? false,
     };
@@ -633,27 +636,32 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
         if (!t.room.over || !rival?.player) return;
         if (m.t === 'betaAgain' && (!t.room.state.edition || t.rated || m.at !== t.studyAt)) return;
         const style = m.t === 'again' ? 'choose' : m.style;
-        me.again = style === 'reverse' ? 'reverse' : style === 'choose';
+        me.again = style === 'reverse' || style === 'assign' ? style : style === 'choose';
         if (!me.again || me.again !== rival.again) {
           if (t.studyAt) tellPeer(t, color);
           return tellPeer(t, opposite(color));
         }
         const previous = t.room;
         const reverse = style === 'reverse';
-        if (reverse && (!rival.conn || !t.studyAt)) return;
-        t.room = reverse
-          ? new Room(previous.start, previous.tc, [], undefined, previous.state.edition,
-            { movesMs: [], elapsedMs: 0, autoStart: false, reverseOf: t.studyAt })
-          : new Room('chess', previous.tc, [], undefined, previous.state.edition);
+        const assign = style === 'assign';
+        if (reverse || assign) {
+          if (!rival.conn || !t.studyAt || !previous.state.edition || t.rated) return;
+          const start = reverse ? previous.start : opts.assignedStart?.() ?? MODES[randomInt(MODES.length)]!;
+          t.room = new Room(start, previous.tc, [], undefined, previous.state.edition,
+            { movesMs: [], elapsedMs: 0, autoStart: false, ...(reverse ? {reverseOf:t.studyAt} : {assigned:true}) });
+          if (assign) store.assignBeta(previous.state.edition,start);
+        } else {
+          t.room = new Room('chess', previous.tc, [], undefined, previous.state.edition);
+        }
         delete t.studyAt;
         t.abandoned = null;
         for (const w of t.watchers) w.watching = null;
         t.watchers.clear();
-        // 再戦を受けた人の元の席に相手を座らせる。囲碁・リバーシでは黒が先手。
+        // 交替なら再戦を受けた人の元の席へ相手を移す。抽選では開始種目と独立に色を割り付ける。
         const seat = reverse ? color : toss();
         sit(t, seat, rival.player);
         sit(t, opposite(seat), c.player);
-        if (reverse) {
+        if (reverse || assign) {
           t.room.begin(now());
           return announce(t);
         }
@@ -819,7 +827,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   const forget = setInterval(() => errorsFrom.clear(), 3_600_000);
 
   for (const s of store.takeTables() as SavedTable[]) {
-    if (s.v !== PROTOCOL_VERSION && !(s.v === 7 && !s.edition)) continue;
+    // v10では試験再戦の種類だけが増えた。v9で開始済みの棋譜・時計はそのまま使える。
+    if (s.v !== PROTOCOL_VERSION && s.v !== 9 && !(s.v === 7 && !s.edition)) continue;
     if (s.edition !== undefined && (!isMatchEdition(s.edition) || s.rated)) continue;
     let room;
     try {

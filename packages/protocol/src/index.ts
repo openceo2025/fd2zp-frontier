@@ -10,7 +10,7 @@ export * from './tier';
 export * from './ai-study';
 
 /** 通信形式かルールを変えたら増やす。古い画面を開いている人には、読み込み直してもらう */
-export const PROTOCOL_VERSION = 9;
+export const PROTOCOL_VERSION = 10;
 
 /** 持ち時間（ミリ秒） */
 export interface TimeControl {
@@ -116,7 +116,9 @@ export interface Peer {
   again: boolean;
   /** βだけ。先後を交替し、同じ種目から始める再戦。 */
   reverse?: boolean;
-  requested?: 'choose' | 'reverse';
+  /** 両者が希望したときだけ、開始と先後を対局前に割り付ける。 */
+  assign?: boolean;
+  requested?: 'choose' | 'reverse' | 'assign';
   /** 相手が引き分けを申し込んでいるか */
   draw: boolean;
   /** 自分の引き分けの申し込みが、相手の返事を待っているか */
@@ -222,7 +224,7 @@ export type ClientMessage =
   | { t: 'join'; code: string; edition?: Edition }
   | { t: 'betaReply'; at: number; reply: BetaReply }
   | { t: 'shareAI'; id: number; study: AiStudy }
-  | { t: 'betaAgain'; at: number; style: 'choose' | 'reverse' | 'cancel' }
+  | { t: 'betaAgain'; at: number; style: 'choose' | 'reverse' | 'assign' | 'cancel' }
   /** 先手が最初のルールを選ぶ */
   | { t: 'choose'; start: Mode }
   /** 待つのをやめる。または、終わった対局から離れる */
@@ -371,7 +373,7 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return isText(v.code, 12) ? { t: 'join', code: v.code.toUpperCase(), ...version } : null;
     case 'betaAgain':
       return isCount(v.at, Number.MAX_SAFE_INTEGER) &&
-        (v.style === 'choose' || v.style === 'reverse' || v.style === 'cancel')
+        (v.style === 'choose' || v.style === 'reverse' || v.style === 'assign' || v.style === 'cancel')
         ? { t: 'betaAgain', at: v.at, style: v.style } : null;
     case 'betaReply': {
       const reply = parseBetaReply(v.reply);

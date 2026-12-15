@@ -32,11 +32,13 @@ def table(rows):
     mates = [int(ok and r["finish"]["reason"]=="checkmate") for ok,r in zip(wins,rows)]
     lower,upper = [np.nan_to_num(x,nan=v) for v in (0.,1.)]
     seat = [[float(v[j::2].mean()) for v in (lower,upper)] for j in (0,1)]
-    tip = [r["tactics"]["reader"] for r in rows]
+    # 上限到達時は勝敗も詰みの検査も未確定。完走分の検査欠けだけはエラーにする。
+    tip = [r["tactics"]["reader"] if r["score"] is not None else [] for r in rows]
     return dict(games=n,cut=int(np.isnan(x).sum()),wld=[int((x==v).sum()) for v in (1,0,.5)],
                 white=white,black=black,mates=sum(mates),win_boards=win_boards,
                 win_both=int(wins.reshape(-1,2).all(1).sum()),
                 both_seats=seat,lower=at(lower,"score"),upper=at(upper,"score"),
+                tactics_checked=int((~np.isnan(x)).sum()),
                 opportunities=sum(bool(t) for t in tip),found=sum(t[0][2] for t in tip if t),
                 won_by_hit=sum(t[0][2] for ok,t in zip(wins,tip) if t and ok),
                 replicated=win_boards>=8 and min(white,black)>0 and

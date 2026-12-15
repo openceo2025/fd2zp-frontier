@@ -1,5 +1,6 @@
 // オフライン集計専用。ファイルは読み取り専用で開く。プレイヤーの名前、回答原文、識別子は出力しない。
 import { DatabaseSync } from 'node:sqlite';
+import { assignedScores, type Allocation } from './assigned.ts';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Color, Mode } from '@three-rules/engine';
@@ -49,7 +50,7 @@ const first = (x: Row) => x.game.modes[0] === 'chess' ? 'W' : 'B';
 const score = (x: Row, c: Color = first(x)) => x.game.result.winner === null ? .5 : Number(x.game.result.winner === c);
 const pairKey = (x: Row) => Object.values(x.seats).sort((a,b) => a-b).join('/');
 const control = (x: Row) => [pairKey(x),x.time.tc.base,x.time.tc.inc,x.time.tc.byo,Number(x.time.seek)].join('/');
-const freelyChosen = (x: Row) => !x.time.autoStart && x.time.reverseOf == null;
+const freelyChosen = (x: Row) => !x.time.autoStart && x.time.reverseOf == null && !x.time.assigned;
 const finished = (x: Row) => !x.time.abandoned && x.game.result.reason !== 'timeout';
 
 /** 1局目が自由選択、2局目はその直後に両者が合意した先後交替。続けて交替した3局目は再利用しない。 */
@@ -67,7 +68,7 @@ export function reversePairs(rows: Row[]) {
       return [];
     }
     used.add(a);
-    if (a.time.reverseOf != null) { omitted.continuation++; return []; }
+    if (a.time.reverseOf != null || a.time.assigned) { omitted.continuation++; return []; }
     if (a.time.autoStart || b.time.autoStart) { omitted.automatic++; return []; }
     if (!finished(a) || !finished(b)) { omitted.timeoutOrDisconnect++; return []; }
     return [{ a, b, first:(score(a)+score(b))/2 }];
@@ -221,7 +222,7 @@ export function pace(rows: Row[]) {
   });
 }
 
-function summarize(rows: Row[], short: Short[]) {
+function summarize(rows: Row[], short: Short[], allocations: Allocation[]) {
   const chosen = rows.filter(freelyChosen);
   const played = chosen.filter(finished);
   // この版で過去に遊んだ対局数。外部ゲームの棋力や本人の実力とは別に見る。
@@ -259,6 +260,8 @@ function summarize(rows: Row[], short: Short[]) {
     chosenNoDisconnectOrTimeout: outcomes(played),
     matchedStarts: matchedStarts(rows), reversePairs: reversePairs(rows),
     reversed: outcomes(rows.filter(x => x.time.reverseOf != null)),
+    assigned: outcomes(rows.filter(x=>x.time.assigned)),
+    assignedScores: assignedScores(rows,allocations),
     byTimeControl: by(chosen, (x) => JSON.stringify(x.time.tc), outcomes), pace: pace(chosen),
     endingWatch:endingWatch(played), endingWatchByMode:by(played,x=>x.game.result.mode,endingWatch),
     byMatch: by(chosen, (x) => x.time.seek ? 'queue' : 'invitation', outcomes),
@@ -280,13 +283,17 @@ function summarize(rows: Row[], short: Short[]) {
 }
 
 // 読み取り専用の集計処理。検討の間はDBの読み取りロックを保持しない。
-export function byEdition<R>(path: string, aggregate: (rows: Row[], short: Short[]) => R) {
+export function byEdition<R>(path: string, aggregate: (rows: Row[], short: Short[], allocations: Allocation[]) => R) {
   const db = new DatabaseSync(path, { readOnly: true });
   const rows: Row[] = [];
   let short: Short[];
+  let allocations: Allocation[] = [];
   try {
     db.exec('BEGIN');
     short = db.prepare('SELECT edition,start,reason,n FROM beta_short').all() as Short[];
+    // 試験再戦を増やす前のDBも、スキーマを変更せずに読める。
+    if (db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='beta_assignments'").get())
+      allocations = db.prepare('SELECT edition,start,n FROM beta_assignments').all() as unknown as Allocation[];
     const query = db.prepare(`SELECT b.at, json_remove(g.record, '$.players', '$.at') AS game, b.timing,
       w.reply AS rw, k.reply AS rb, a.player AS pw, z.player AS pb
       FROM beta_games b JOIN games g USING(at)
@@ -303,9 +310,10 @@ export function byEdition<R>(path: string, aggregate: (rows: Row[], short: Short
       }, seats: { ...(r.pw && { W: Number(r.pw) }), ...(r.pb && { B: Number(r.pb) }) } });
     }
   } finally { db.close(); }
-  const versions = new Set([...rows.map((x) => x.game.edition!), ...short.map((x) => x.edition)]);
+  const versions = new Set([...rows.map((x) => x.game.edition!), ...short.map((x) => x.edition), ...allocations.map(x=>x.edition)]);
   return Object.fromEntries([...versions].map((s) =>
-    [s, aggregate(rows.filter((x) => x.game.edition === s), short.filter((x) => x.edition === s))]));
+    [s, aggregate(rows.filter((x) => x.game.edition === s), short.filter((x) => x.edition === s),
+      allocations.filter(x=>x.edition===s))]));
 }
 
 export function betaSummary(path:string) {

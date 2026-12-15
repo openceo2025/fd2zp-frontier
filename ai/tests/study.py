@@ -2096,8 +2096,11 @@ class WebCross(unittest.TestCase):
         sample=[game(int(i<8 and seat==i%2))for i in range(32)for seat in range(2)]
         good=table(sample)
         self.assertEqual([good[k] for k in ("win_boards","win_both","mates","replicated")],[8,0,8,True])
-        sample[0]=game(None)
+        sample[0]=dict(game(None),tactics={},finish=dict(reason="limit"))
         self.assertFalse(table(sample)["replicated"])
+        self.assertEqual(table(sample)["tactics_checked"],63)
+        with self.assertRaises(KeyError):
+            table([dict(game(1),tactics={})]+sample[1:])
         baseline=[game(0)]*64
         d=diff(sample,baseline)
         self.assertEqual((d["min"]["mean"],d["max"]["mean"]),(7/64,8/64))

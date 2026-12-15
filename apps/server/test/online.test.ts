@@ -1,5 +1,6 @@
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { rmSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -350,6 +351,12 @@ test('再起動をまたいでも試験版の手順と計時が一致し、終�
     await choose(a, b, 'chess');
     await play(a, b, 'e2e4 e7e5');
     server.close();
+    // v9 の試験版で中断した棋譜。v10 の変更は再戦の選択肢だけ。
+    const previous=new DatabaseSync(db);
+    try {
+      const kept=previous.prepare("UPDATE tables SET data=json_set(data,'$.v',9)").run();
+      expect(kept.changes).toBe(1);
+    } finally { previous.close(); }
     await start({ db });
     const [a2, b2] = [await client('a'), await client('b')];
     for (const c of [a2, b2]) {
@@ -667,3 +674,73 @@ test('アカウントを消すと、相手の棋譜には「退会したプレ�
   const fresh = await client('b', false);
   expect(fresh.welcome.me).toMatchObject({ kind: 'guest', games: 0 });
 });
+
+test('合意後だけ開始と先後を抽選。再起動で抽選し直さず、2手未満の離脱も割付母数に残す', async () => {
+  const db=join(tmpdir(),`frontier-assignment-${process.pid}-${Date.now()}.db`);
+  const req=(at:number)=>({ t:'betaAgain',at,style:'assign' } as const);
+  server.close();
+  let draws=0;
+  const assignedStart=():Mode=>(draws++===0?'go':'reversi');
+  await start({db,assignedStart});
+  try {
+    const [a,b]=[await client('a'),await client('b')];
+    const seek={t:'seek',time:1,edition:BETA_ID} as const;
+    a.send(seek); await a.next('waiting'); b.send(seek);
+    await choose(a,b,'chess');
+    await play(a,b,'e2e4 e7e5');
+    b.send({t:'resign'});
+    const at=(await a.next('end')).studyAt!;
+    await b.next('end');
+    a.send(req(at));
+    expect(await a.next('peer')).toMatchObject({requested:'assign'});
+    expect(await b.next('peer')).toMatchObject({assign:true});
+    b.send({...req(at),style:'reverse'});
+    expect(await a.next('peer')).toMatchObject({requested:'assign',reverse:true});
+    a.send({...req(at),style:'cancel'});
+    expect(await a.next('peer')).not.toHaveProperty('requested');
+    b.send(req(at+1));
+    expect(draws).toBe(0);
+    expect(betaSummary(db)[BETA_ID]?.assignedScores.allocated).toBe(0);
+    b.send(req(at));
+    await a.next('peer');
+    a.send(req(at));
+    const first=await a.next('match');
+    await b.next('match');
+    expect(first).toMatchObject({color:'B',snap:{start:'go',choose:null,rated:false,running:true,edition:BETA_ID}});
+    expect(draws).toBe(1);
+    expect(betaSummary(db)[BETA_ID]?.assignedScores).toMatchObject({allocated:1,recorded:0,unknown:1});
+    for (const [n,c] of [a,b].entries()) {
+      c.send({t:'turn',n,move:{type:'place',kind:'P',at:S(n===0?'c5':'e6')}});
+      await Promise.all([a.next('turn'),b.next('turn')]);
+    }
+    server.close();
+    await start({db,assignedStart});
+    const [c,d]=[await client('a'),await client('b')];
+    expect(c.welcome.game).toMatchObject({color:'B',snap:{start:'go',running:true}});
+    d.send({t:'resign'});
+    const at2=(await c.next('end')).studyAt!;
+    await d.next('end');
+    expect(draws).toBe(1);
+    const sum=betaSummary(db)[BETA_ID]!;
+    expect(sum).toMatchObject({chosen:{n:1},assigned:{n:1},reversed:{n:0},
+      assignedScores:{allocated:1,unknown:0,recorded:1}});
+    expect(sum.assignedScores.all.byStart[1]).toMatchObject({mode:'go',first:1,observed:{lo:1,hi:1}});
+    expect(sum.assignedScores.all.observedGap).toBeNull();
+    expect(sum.matchedStarts.eligibleGames).toBe(1);
+    c.send(req(at2)); await d.next('peer'); d.send(req(at2));
+    expect((await c.next('match')).snap.start).toBe('reversi');
+    await d.next('match');
+    c.send({t:'resign'});
+    expect((await d.next('end')).studyAt).toBeUndefined();
+    const result=betaSummary(db)[BETA_ID]!;
+    expect(result.assignedScores).toMatchObject({allocated:2,recorded:1,unknown:1});
+    expect(result.assignedScores.all.byStart[2]).toMatchObject({mode:'reversi',known:0,observed:{lo:0,hi:1}});
+    expect(result.shorterThanTwoMoves).toContainEqual({start:'reversi',reason:'resign',n:1});
+    expect(JSON.stringify(result)).not.toContain(String(at));
+    expect(draws).toBe(2);
+  } finally {
+    server.close();
+    for (const end of ['', '-wal', '-shm']) rmSync(db+end,{force:true});
+    await start();
+  }
+},12000);

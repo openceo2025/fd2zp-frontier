@@ -29,7 +29,7 @@ const time = p => p.locator('.time').first().click();
 async function fits(p) {
   const box = await p.locator('#root').boundingBox();
   const viewport = p.viewportSize();
-  for (const el of await p.locator('.trial-choice, .trial-review, .game .area-board, .game .rc, .study-board, .study-stops, .study-nav').all()) {
+  for (const el of await p.locator('.trial-choice, .trial-review, .game .area-board, .game .rc, .trial-rematch, .study-board, .study-stops, .study-nav').all()) {
     const b = await el.boundingBox();
     if (!b) continue;
     assert.ok(b.x >= box.x - 2 && b.x+b.width <= box.x+box.width+2 && b.width <= viewport.width+2, JSON.stringify(b));
@@ -46,7 +46,7 @@ try {
   assert.ok(!(await a.locator('.rules').innerText()).includes('35手目までに必ず'));
   await click(a,'戻る');
   await a.locator('.trial-study-link').click();
-  assert.equal(await a.locator('.study-index .study-exercises button').count(),21);
+  assert.equal(await a.locator('.study-index .study-exercises button').count(),23);
   await a.locator('.study-guard-link').click();
   await a.locator('.trial-guard').waitFor();
   await click(a,'戻る');
@@ -185,6 +185,25 @@ try {
   await click(a,'e5');
   await b.locator('.game .rc button').waitFor();
   console.log('OK reversed seats and same opening, competing offers, cancellation and play');
+  await click(b,'投了'); await click(b,'投了する');
+  const assign=p=>p.locator('.trial-rematch button').filter({hasText:'開始種目と先後を抽選'});
+  await assign(a).click();
+  await text(b,'相手は開始と先後の抽選を希望しています');
+  await fits(b);await shot(b,'beta-assigned');
+  await click(a,'再戦の申込みを取り消す');
+  await text(b,'両者が同じ再戦を選ぶと始まります');
+  await assign(b).click();
+  await text(a,'相手は開始と先後の抽選を希望しています');
+  await assign(a).click();
+  await a.locator('.trial-rematch').waitFor({state:'detached'});
+  for (const p of [a,b]) {
+    await p.locator('.game .trial-tag').waitFor();
+    assert.equal(await p.locator('.pick button').count(),0);
+    await fits(p);
+  }
+  await click(a,'投了'); await click(a,'投了する');
+  await b.locator('.game .result').waitFor();
+  console.log('OK consent to an assigned opening, cancel, two-party rematch and short exit');
   const c = await page(360,720);
   await c.goto(app.url);
   await tab(c, '1台で2人');

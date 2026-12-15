@@ -195,6 +195,9 @@
   line-height: 1.45;
 }
 .trial-rematch small { display: block; font-weight: 500; }
+.trial-rematch > span { text-wrap:balance; }
+.trial-rematch .btn { min-height:44px; height:auto; padding-block:7px; white-space:normal; line-height:1.35; }
+:lang(en) .trial-rematch .btn { font-size:clamp(12px,3.8cqw,16px); }
 .trial-rematch .btn[aria-pressed=true] { opacity: .72; }
 .trial-rematch .text-btn { min-height: 40px; }
 .trial-study-link {
@@ -842,3 +845,51 @@
 .trial-spot .double-controls select { min-width:0; max-width:60%; }
 .trial-spot .one-intro strong { flex-shrink:0; }
 .trial-spot .hint { margin:0; }
+
+.trial-course .course-line,.trial-course .course-caption {
+  display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; justify-content:space-between;
+  font-variant-numeric:tabular-nums; font-size:clamp(13px,3.8cqw,16px);
+}
+.trial-course .course-line b,.trial-course .course-caption b,.course-outcome { color:var(--gold); }
+.trial-course .course-caption {
+  min-height:28px; background:#0c1827; padding:4px 8px; border-radius:5px;
+}
+.trial-course .course-caption span { margin-left:auto; }
+.trial-course .course-tabs button:only-child { color:var(--gold); background:#172435; cursor:default; }
+.trial-course .course-jump button { min-width:0; line-height:1.2; padding:3px; overflow-wrap:anywhere; }
+.trial-course .course-jump button:not(:first-child,:last-child) { flex:1.6; }
+.trial-course .course-read { min-height:42px; height:auto; white-space:normal; padding:5px; font-size:15px; }
+.course-outcome { text-align:center; font-size:14px; }
+.course-fork {
+  color:var(--ivory); text-align:start; display:grid; gap:4px; font-size:14px; line-height:1.35;
+  border-radius:7px; background:#142639; border:1px solid #609f9957; padding:10px 13px;
+}
+.course-fork strong { color:#9fe0d0; }
+.course-fork:is(:hover,:focus-visible) { border-color:var(--teal); }
+:lang(en) .trial-course .even-turn { font-size:12px; }
+:lang(en) .trial-course .even-turn b { font-size:13px; }
+:lang(en) .trial-course .study-stops button { padding:3px; font-size:13px; }
+
+.trial-kind .study-board { max-width:clamp(224px,42cqh,428px); }
+.trial-kind .study-stops button { min-width:0; height:auto; min-height:40px; padding:4px 2px; white-space:normal; }
+.trial-kind .kind-tabs button { display:grid; gap:1px; }
+.kind-tabs strong { font:600 clamp(13px,4.1cqw,17px)/1.3 system-ui; }
+.kind-tabs small { font-size:13px; }
+.kind-time button:last-child { flex:1.2; }
+.kind-status,.kind-prompt { margin:0; line-height:1.35; font-size:clamp(13px,4cqw,17px); text-align:center; }
+.kind-status b,.kind-record strong { color:var(--gold); }
+.kind-record {
+  border-radius:8px; background:#112436; color:var(--ivory); text-align:center;
+  font-size:clamp(14px,4cqw,16px); padding:7px 9px; line-height:1.4;
+}
+.kind-record p { margin:4px 0 0; }
+.kind-ai { display:grid; grid-template-columns:0.76fr repeat(3,1fr); text-align:center; font-size:13px; gap:4px; }
+.kind-ai b { color:#a2e9de; }
+.trial-kind .hint { margin:0; }
+.trial-kind .kind-choices button { min-height:44px; font-size:clamp(14px,4.45cqw,18px); }
+:lang(en) .trial-kind .study-stops button { font-size:13px; }
+:lang(en) .trial-kind .kind-ai { font-size:12px; }
+@container (max-height:710px) {
+  .page.trial-kind { gap:5px; }
+  .trial-kind .study-board { max-width:clamp(205px,38cqh,292px); }
+}

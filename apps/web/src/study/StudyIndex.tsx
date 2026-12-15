@@ -52,6 +52,7 @@ export function StudyIndex({ position, actor, version, current, last, open, onBa
     <section>
       <h2>{t('ルールをまたぐ一手')}</h2>
       <div className="study-exercises">
+        {link('kindPair', t('駒の違いを読む'), t('同じ色で駒を替える3問。実戦から4問'))}
         {link('hold', t('65手目のジョーカー'), t('黒の切り札で4手勝負'))}
         {link('fortress', t('王の封鎖を破る'), t('切り返しと温存　25通り'))}
         {link('capture', t('チェス → 囲碁'), t('石を取る　24問'))}
@@ -63,6 +64,7 @@ export function StudyIndex({ position, actor, version, current, last, open, onBa
     <section className="study-against">
       <h2>{t('AIに挑む')}</h2>
       <div className="study-exercises">
+        {link('course', t('同じ序盤でAIに挑む'), t('32局の7手目から。終局後に5手読みと比べる'))}
         {link('even', t('切り返しを指し比べる'), t('同じ盤からβ1と試案E3で指す'))}
         {link('d7', t('A50が逃した受け'), t('同じ一局を、詰みから2手さかのぼる'))}
         {link('one', t('一手でAIに挑む'), t('両方を終局まで比較'))}

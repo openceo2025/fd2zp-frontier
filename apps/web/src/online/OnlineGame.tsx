@@ -75,16 +75,17 @@ function Rematch({ server, match, at }: Pick<Props, 'server' | 'match'> & { at: 
   if (!server.ready || peer.away !== null) return <p className="muted">{t('相手は帰りました')}</p>;
   const opening = MODE_LABEL[state.modes[0]!];
   const next = me === state.first ? t('後手') : t('先手');
-  const ask = (style: 'reverse' | 'choose' | 'cancel') => server.betaAgain(at, style);
+  const ask = (style: 'reverse' | 'choose' | 'assign' | 'cancel') => server.betaAgain(at, style);
   return (
     <section className="trial-rematch" aria-label={t('再戦の方法')}>
       <span aria-live="polite">
         {peer.reverse ? t('相手は先後を替えて再戦を希望しています')
+          : peer.assign ? t('相手は開始と先後の抽選を希望しています')
           : peer.again ? t('相手は通常の再戦を希望しています')
           : peer.requested ? t('相手の返事を待っています')
           : t('両者が同じ再戦を選ぶと始まります')}
       </span>
-      <button className={peer.again ? 'btn' : 'btn gold'} aria-pressed={peer.requested === 'reverse'}
+      <button className={peer.again || peer.assign ? 'btn' : 'btn gold'} aria-pressed={peer.requested === 'reverse'}
         disabled={peer.requested === 'reverse'} onClick={() => ask('reverse')}>
         {t('先後を替えて再戦')}
         <small>{t('{mode}から・あなたが{turn}', { mode: opening, turn: next })}</small>
@@ -92,6 +93,11 @@ function Rematch({ server, match, at }: Pick<Props, 'server' | 'match'> & { at: 
       <button className={peer.again ? 'btn gold' : 'btn'} aria-pressed={peer.requested === 'choose'}
         disabled={peer.requested === 'choose'} onClick={() => ask('choose')}>
         {t('通常の再戦（先手は抽選）')}
+      </button>
+      <button className={peer.assign ? 'btn gold' : 'btn'} aria-pressed={peer.requested === 'assign'}
+        disabled={peer.requested === 'assign'} onClick={() => ask('assign')}>
+        {t('開始種目と先後を抽選')}
+        <small>{t('βの比較用・合意したらすぐに対局')}</small>
       </button>
       {peer.requested && (
         <button className="text-btn" onClick={() => ask('cancel')}>{t('再戦の申込みを取り消す')}</button>

@@ -67,6 +67,10 @@ test('65手目の宣言でどちらの勝ちになるか、読みの深さと実
   const reversed=betaEvidence([{...x,time:{...x.time,reverseOf:777}}]);
   expect(reversed.groups.reversed).toBe(1);
   expect(reversed.chosenNoDisconnectOrTimeout.games).toBe(0);
+  const drawn=betaEvidence([{...x,time:{...x.time,assigned:true}}]);
+  expect(drawn.groups.assigned).toBe(1);
+  expect(drawn.chosenNoDisconnectOrTimeout.games).toBe(0);
+  expect(drawn.assignedNoDisconnectOrTimeout.games).toBe(1);
   const stale={...x,game:{...x.game,result:{...x.game.result,winner:null}}};
   expect(()=>betaEvidence([stale])).toThrow();
 },15000);

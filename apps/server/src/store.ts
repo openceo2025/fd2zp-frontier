@@ -77,6 +77,10 @@ const SCHEMA = `
     color TEXT NOT NULL CHECK(color IN ('W','B')), reply TEXT NOT NULL, PRIMARY KEY (at,color)
   ) STRICT, WITHOUT ROWID;
   -- 両者が指す前に終わった対局は、個人や時刻を持たない件数だけを残す。
+  CREATE TABLE IF NOT EXISTS beta_assignments (
+    edition TEXT NOT NULL, start TEXT NOT NULL, n INTEGER NOT NULL CHECK(n > 0),
+    PRIMARY KEY(edition,start)
+  ) STRICT, WITHOUT ROWID;
   CREATE TABLE IF NOT EXISTS beta_short (
     edition TEXT NOT NULL, start TEXT NOT NULL, reason TEXT NOT NULL, n INTEGER NOT NULL,
     PRIMARY KEY(edition,start,reason)
@@ -372,6 +376,12 @@ export class Store {
       }
     });
     return this.last;
+  }
+
+  /** 再戦成立時に数だけ記録する。指す前の離脱でも、個人や時刻との対応は作らない。 */
+  assignBeta(edition: Edition, start: Mode) {
+    this.run('INSERT INTO beta_assignments VALUES (?, ?, 1) ON CONFLICT(edition,start) DO UPDATE SET n=n+1',
+      edition, start);
   }
 
   shortBeta(edition: Edition, start: Mode, reason: string) {

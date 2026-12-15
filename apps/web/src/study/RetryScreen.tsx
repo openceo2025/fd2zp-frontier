@@ -19,6 +19,7 @@ export interface Practice {
 
 interface Props extends Practice {
   initialModel?: LocalModel;
+  initialSims?: Challenge['sims'];
   frame: GameState;
   before?: GameState;
   near: Color;
@@ -29,10 +30,10 @@ const none = new Set<number>();
 const strengths = [8, 64, 256] as const;
 
 /** 終局後の検討専用。実戦の時計を引き継がず、本譜のゲームと分けて扱う。 */
-export function RetryScreen({ Game, profiles, frame, before, near, onBack, initialModel }: Props) {
+export function RetryScreen({ Game, profiles, frame, before, near, onBack, initialModel, initialSims }: Props) {
   const [rewind, setRewind] = useState(!!frame.result);
   const [side, setSide] = useState(near);
-  const [sims, setSims] = useState<Challenge['sims']>(64);
+  const [sims, setSims] = useState<Challenge['sims']>(initialSims ?? 64);
   const [model, setModel] = useState<LocalModel>(initialModel ?? WEB_OPPONENT);
   const [status, setStatus] = useState<'ready'|'waiting'|'error'>('ready');
   const [round, setRound] = useState(0);

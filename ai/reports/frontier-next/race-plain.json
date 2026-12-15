@@ -1,0 +1,4441 @@
+{
+  "tag": "plain",
+  "source": {
+    "0-0-000-00.npz": "5455e09990df8fdd9866c6608a74d4f9cdea30bd82da15b92c8821bf53f77065",
+    "0-0-000-01.npz": "c7bd11006b1d34498bd6ef83af6a9a48e13ba15ab03674b1bdbff39964b152c1",
+    "0-0-000-02.npz": "172c6727e915df9f41873bee8fa0ed53ea91ca243a3ed5641ef60054b2f6e478",
+    "0-0-000-03.npz": "88d4903e87875e9cf6a9fdf12fe4728f1a11cc70e9b6f3066ee08baf596e23e8",
+    "1-1-000-00.npz": "775e6cf2fcb94fbd7bd1c519337471a0695e90d175b02120f9a87eeef1b14939",
+    "1-1-000-01.npz": "5f75bf74565a9864af43bed0da280eacbf3545e42e8b72d150532f31d186644b",
+    "1-1-000-02.npz": "72a46c3739f627591c3483c8e5873e0c4478d693ceb70012f7d6fd4e3f6a4c00",
+    "1-1-000-03.npz": "8702735afcbc421845aa5b9ffbdb914392ad249dde8517ef8fd23220fb85bfbd"
+  },
+  "engine": "82c9d30d6d26bd2a7efaa5d44423e329d4f0906e4bc83fea9f9a1f1a05eb9c7e",
+  "rows": {
+    "a4": {
+      "m": 4,
+      "side": "W",
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 4,
+        "hold2": 3,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 1,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      },
+      "actual": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "relaxed": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 205,
+          "black": 0.36041666666666666,
+          "prefixes": 32,
+          "boards": 32
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "exposed_by_relaxation": 0,
+      "evidence": {
+        "always": {
+          "ref": [
+            "0-0-000-00.npz",
+            0
+          ],
+          "seed": 975861,
+          "prefix": [
+            32851,
+            32866
+          ],
+          "board": "000000001c0000000000081800000000000000000000000000000800040000000000000000000000000000000000000000000000000000000000001818000000",
+          "action": 33129,
+          "fired": true,
+          "score": 0.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 25,
+            "offers": 25,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 25,
+            "offers": 25,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        }
+      },
+      "groups": {
+        "0-0": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 98,
+            "black": 0.3,
+            "prefixes": 20,
+            "boards": 20
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 98,
+            "black": 0.3,
+            "prefixes": 20,
+            "boards": 20
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 98,
+            "black": 0.3,
+            "prefixes": 20,
+            "boards": 20
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 98,
+            "black": 0.3,
+            "prefixes": 20,
+            "boards": 20
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 98,
+            "black": 0.3,
+            "prefixes": 20,
+            "boards": 20
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 98,
+            "black": 0.3,
+            "prefixes": 20,
+            "boards": 20
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        },
+        "1-1": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 107,
+            "black": 0.42083333333333334,
+            "prefixes": 14,
+            "boards": 14
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 107,
+            "black": 0.42083333333333334,
+            "prefixes": 14,
+            "boards": 14
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 107,
+            "black": 0.42083333333333334,
+            "prefixes": 14,
+            "boards": 14
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 107,
+            "black": 0.42083333333333334,
+            "prefixes": 14,
+            "boards": 14
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 107,
+            "black": 0.42083333333333334,
+            "prefixes": 14,
+            "boards": 14
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 107,
+            "black": 0.42083333333333334,
+            "prefixes": 14,
+            "boards": 14
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        }
+      }
+    },
+    "a12": {
+      "m": 12,
+      "side": "W",
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 12,
+        "hold2": 3,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 1,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      },
+      "actual": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "relaxed": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 145,
+          "black": 0.5145833333333333,
+          "prefixes": 226,
+          "boards": 226
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "exposed_by_relaxation": 0,
+      "evidence": {
+        "always": {
+          "ref": [
+            "0-0-000-00.npz",
+            69
+          ],
+          "seed": 975861,
+          "prefix": [
+            32922,
+            33122,
+            33130,
+            33121,
+            32936,
+            32914,
+            32778,
+            33033,
+            32869,
+            32882
+          ],
+          "board": "0002040c04040400000400103a01000000040000000000000000000020000400000004040001000000000000000000000002000000000000000000181e040000",
+          "action": 33146,
+          "fired": false,
+          "score": 1.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 24,
+            "offers": 24,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 24,
+            "offers": 24,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        }
+      },
+      "groups": {
+        "0-0": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 40,
+            "black": 0.8,
+            "prefixes": 109,
+            "boards": 109
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 40,
+            "black": 0.8,
+            "prefixes": 109,
+            "boards": 109
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 40,
+            "black": 0.8,
+            "prefixes": 109,
+            "boards": 109
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 40,
+            "black": 0.8,
+            "prefixes": 109,
+            "boards": 109
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 40,
+            "black": 0.8,
+            "prefixes": 109,
+            "boards": 109
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 40,
+            "black": 0.8,
+            "prefixes": 109,
+            "boards": 109
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        },
+        "1-1": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 105,
+            "black": 0.22916666666666666,
+            "prefixes": 117,
+            "boards": 117
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 105,
+            "black": 0.22916666666666666,
+            "prefixes": 117,
+            "boards": 117
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 105,
+            "black": 0.22916666666666666,
+            "prefixes": 117,
+            "boards": 117
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 105,
+            "black": 0.22916666666666666,
+            "prefixes": 117,
+            "boards": 117
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 105,
+            "black": 0.22916666666666666,
+            "prefixes": 117,
+            "boards": 117
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 105,
+            "black": 0.22916666666666666,
+            "prefixes": 117,
+            "boards": 117
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        }
+      }
+    },
+    "a3": {
+      "m": 3,
+      "side": "B",
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 3,
+        "hold2": 3,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 1,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      },
+      "actual": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "relaxed": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9104166666666667,
+          "prefixes": 9,
+          "boards": 9
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "exposed_by_relaxation": 0,
+      "evidence": {
+        "always": {
+          "ref": [
+            "0-0-000-00.npz",
+            70
+          ],
+          "seed": 975861,
+          "prefix": [
+            32851
+          ],
+          "board": "00000000100000000000081808000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000001818000000",
+          "action": 32866,
+          "fired": true,
+          "score": 1.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 18,
+            "offers": 18,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 18,
+            "offers": 18,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        }
+      },
+      "groups": {
+        "0-0": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.975,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.975,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.975,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.975,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.975,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.975,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        },
+        "1-1": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.8458333333333333,
+            "prefixes": 6,
+            "boards": 6
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.8458333333333333,
+            "prefixes": 6,
+            "boards": 6
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.8458333333333333,
+            "prefixes": 6,
+            "boards": 6
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.8458333333333333,
+            "prefixes": 6,
+            "boards": 6
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.8458333333333333,
+            "prefixes": 6,
+            "boards": 6
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.8458333333333333,
+            "prefixes": 6,
+            "boards": 6
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        }
+      }
+    },
+    "k1h3": {
+      "m": 1,
+      "side": "B",
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 3,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 1,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      },
+      "actual": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "relaxed": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 240,
+          "black": 0.9333333333333333,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "exposed_by_relaxation": 0,
+      "evidence": {
+        "always": {
+          "ref": [
+            "0-0-000-00.npz",
+            96
+          ],
+          "seed": 975861,
+          "prefix": [],
+          "board": "00000008100000000000001008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001818000000",
+          "action": 0,
+          "fired": true,
+          "score": 1.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 1,
+            "offers": 1,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 1,
+            "offers": 1,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        }
+      },
+      "groups": {
+        "0-0": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.95,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.95,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.95,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.95,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.95,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.95,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        },
+        "1-1": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.9166666666666666,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.9166666666666666,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.9166666666666666,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.9166666666666666,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.9166666666666666,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 120,
+            "black": 0.9166666666666666,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        }
+      }
+    },
+    "k3a3": {
+      "m": 3,
+      "side": "B",
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 3,
+        "hold2": 3,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 3,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      },
+      "actual": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "always": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "without_royal": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "any": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "can_keep_alive": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "can_answer": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "secured": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 0.0
+      },
+      "relaxed": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.48541666666666666,
+          "prefixes": 13,
+          "boards": 13
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "exposed_by_relaxation": 240,
+      "evidence": {
+        "secured": {
+          "ref": [
+            "0-0-000-00.npz",
+            201
+          ],
+          "seed": 975861,
+          "prefix": [
+            32922
+          ],
+          "board": "00000000100000000000001c08000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000001818000000",
+          "action": 33122,
+          "fired": false,
+          "score": 1.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 18,
+            "offers": 0,
+            "ends": 0,
+            "always": false,
+            "without_royal": false,
+            "any": false,
+            "king_denied": false,
+            "can_block": true,
+            "can_keep_alive": true,
+            "can_answer": true,
+            "was_over": false,
+            "allowed": false,
+            "secured": true,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 3,
+            "blocks": [
+              32786,
+              32850,
+              32914,
+              32978,
+              33042,
+              33106,
+              32788,
+              32852,
+              32916,
+              32980,
+              33044,
+              33108,
+              32802,
+              32866,
+              32930,
+              32994,
+              33058,
+              33122
+            ],
+            "answers": [
+              32786,
+              32850,
+              32914,
+              32978,
+              33042,
+              33106,
+              32788,
+              32852,
+              32916,
+              32980,
+              33044,
+              33108,
+              32802,
+              32866,
+              32930,
+              32994,
+              33058,
+              33122
+            ]
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 18,
+            "offers": 18,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        }
+      },
+      "groups": {
+        "0-0": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.7041666666666667,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.7041666666666667,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "always": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "without_royal": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "any": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.7041666666666667,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "can_keep_alive": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.7041666666666667,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "can_answer": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.7041666666666667,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "secured": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.7041666666666667,
+            "prefixes": 7,
+            "boards": 7
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 0.0
+        },
+        "1-1": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.26666666666666666,
+            "prefixes": 11,
+            "boards": 11
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.26666666666666666,
+            "prefixes": 11,
+            "boards": 11
+          },
+          "always": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "without_royal": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "any": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.26666666666666666,
+            "prefixes": 11,
+            "boards": 11
+          },
+          "can_keep_alive": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.26666666666666666,
+            "prefixes": 11,
+            "boards": 11
+          },
+          "can_answer": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.26666666666666666,
+            "prefixes": 11,
+            "boards": 11
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "secured": {
+            "n": 120,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.26666666666666666,
+            "prefixes": 11,
+            "boards": 11
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 0.0
+        }
+      }
+    },
+    "k3h3": {
+      "m": 2,
+      "side": "W",
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 3,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 3,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      },
+      "actual": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "relaxed": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "reached": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "always": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "without_royal": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "any": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 240,
+          "cut": 0,
+          "fired": 102,
+          "black": 0.4625,
+          "prefixes": 1,
+          "boards": 1
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "exposed_by_relaxation": 0,
+      "evidence": {
+        "always": {
+          "ref": [
+            "0-0-000-00.npz",
+            211
+          ],
+          "seed": 975861,
+          "prefix": [],
+          "board": "00000008100000000000001008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001818000000",
+          "action": 32922,
+          "fired": false,
+          "score": 1.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 24,
+            "offers": 24,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 24,
+            "offers": 24,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        }
+      },
+      "groups": {
+        "0-0": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 5,
+            "black": 0.725,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 5,
+            "black": 0.725,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 5,
+            "black": 0.725,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 5,
+            "black": 0.725,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 5,
+            "black": 0.725,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 5,
+            "black": 0.725,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        },
+        "1-1": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 97,
+            "black": 0.2,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 97,
+            "black": 0.2,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "always": {
+            "n": 120,
+            "cut": 0,
+            "fired": 97,
+            "black": 0.2,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "without_royal": {
+            "n": 120,
+            "cut": 0,
+            "fired": 97,
+            "black": 0.2,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "any": {
+            "n": 120,
+            "cut": 0,
+            "fired": 97,
+            "black": 0.2,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_keep_alive": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_answer": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 120,
+            "cut": 0,
+            "fired": 97,
+            "black": 0.2,
+            "prefixes": 1,
+            "boards": 1
+          },
+          "secured": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_live": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "missed_secure": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "exposure_at_random": 1.0
+        }
+      }
+    },
+    "wave": {
+      "m": 22,
+      "side": "W",
+      "rule": {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      },
+      "actual": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.5041666666666667,
+          "prefixes": 234,
+          "boards": 234
+        },
+        "reached": {
+          "n": 239,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.502092050209205,
+          "prefixes": 233,
+          "boards": 233
+        },
+        "always": {
+          "n": 41,
+          "cut": 0,
+          "fired": 11,
+          "black": 0.5365853658536586,
+          "prefixes": 37,
+          "boards": 37
+        },
+        "without_royal": {
+          "n": 41,
+          "cut": 0,
+          "fired": 11,
+          "black": 0.5365853658536586,
+          "prefixes": 37,
+          "boards": 37
+        },
+        "any": {
+          "n": 157,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.554140127388535,
+          "prefixes": 151,
+          "boards": 151
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 198,
+          "cut": 0,
+          "fired": 27,
+          "black": 0.494949494949495,
+          "prefixes": 196,
+          "boards": 196
+        },
+        "can_keep_alive": {
+          "n": 198,
+          "cut": 0,
+          "fired": 27,
+          "black": 0.494949494949495,
+          "prefixes": 196,
+          "boards": 196
+        },
+        "can_answer": {
+          "n": 113,
+          "cut": 0,
+          "fired": 19,
+          "black": 0.5221238938053098,
+          "prefixes": 111,
+          "boards": 111
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 104,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.5432692307692307,
+          "prefixes": 98,
+          "boards": 98
+        },
+        "secured": {
+          "n": 45,
+          "cut": 0,
+          "fired": 0,
+          "black": 0.5888888888888889,
+          "prefixes": 45,
+          "boards": 45
+        },
+        "missed": {
+          "n": 63,
+          "cut": 0,
+          "fired": 27,
+          "black": 0.5476190476190477,
+          "prefixes": 61,
+          "boards": 61
+        },
+        "missed_live": {
+          "n": 63,
+          "cut": 0,
+          "fired": 27,
+          "black": 0.5476190476190477,
+          "prefixes": 61,
+          "boards": 61
+        },
+        "missed_secure": {
+          "n": 49,
+          "cut": 0,
+          "fired": 19,
+          "black": 0.5612244897959183,
+          "prefixes": 47,
+          "boards": 47
+        },
+        "exposure_at_random": 0.36413097834153707
+      },
+      "relaxed": {
+        "all": {
+          "n": 240,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.5041666666666667,
+          "prefixes": 234,
+          "boards": 234
+        },
+        "reached": {
+          "n": 239,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.502092050209205,
+          "prefixes": 233,
+          "boards": 233
+        },
+        "always": {
+          "n": 239,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.502092050209205,
+          "prefixes": 233,
+          "boards": 233
+        },
+        "without_royal": {
+          "n": 239,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.502092050209205,
+          "prefixes": 233,
+          "boards": 233
+        },
+        "any": {
+          "n": 239,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.502092050209205,
+          "prefixes": 233,
+          "boards": 233
+        },
+        "king_denied": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_block": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_keep_alive": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "can_answer": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "was_over": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "allowed": {
+          "n": 239,
+          "cut": 0,
+          "fired": 38,
+          "black": 0.502092050209205,
+          "prefixes": 233,
+          "boards": 233
+        },
+        "secured": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_live": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "missed_secure": {
+          "n": 0,
+          "cut": 0,
+          "fired": 0,
+          "black": null,
+          "prefixes": 0,
+          "boards": 0
+        },
+        "exposure_at_random": 1.0
+      },
+      "exposed_by_relaxation": 198,
+      "evidence": {
+        "always": {
+          "ref": [
+            "0-0-000-00.npz",
+            280
+          ],
+          "seed": 975861,
+          "prefix": [
+            33132,
+            33117,
+            33108,
+            33131,
+            33122,
+            32948,
+            33130,
+            33129,
+            32944,
+            33121,
+            32926,
+            33109,
+            32982,
+            32799,
+            32892,
+            33149,
+            33086,
+            32847,
+            32793,
+            32992
+          ],
+          "board": "008040e00f0400000000301a101a117000000082000000000080000000000010000000400000110000004000010000000000000000000040000030381e1e0020",
+          "action": 33047,
+          "fired": true,
+          "score": 0.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 18,
+            "offers": 18,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 18,
+            "offers": 18,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        },
+        "secured": {
+          "ref": [
+            "0-0-000-00.npz",
+            1388
+          ],
+          "seed": 975861,
+          "prefix": [
+            33132,
+            33117,
+            33108,
+            32939,
+            33122,
+            33109,
+            32922,
+            33069,
+            32918,
+            32911,
+            33126,
+            33002,
+            33111,
+            32863,
+            33071,
+            32787,
+            33101,
+            33106,
+            33137,
+            33138
+          ],
+          "board": "0080cc8c143c0400002030304880020000000800000000000000008000000000008040040008000000000000000400000000000000a000000020b4385c100600",
+          "action": 32825,
+          "fired": false,
+          "score": 0.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 11,
+            "offers": 0,
+            "ends": 0,
+            "always": false,
+            "without_royal": false,
+            "any": false,
+            "king_denied": false,
+            "can_block": true,
+            "can_keep_alive": true,
+            "can_answer": true,
+            "was_over": false,
+            "allowed": false,
+            "secured": true,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 11,
+            "blocks": [
+              32778,
+              32779,
+              32785,
+              32793,
+              32801,
+              32805,
+              32809,
+              32819,
+              32820,
+              32821,
+              32825
+            ],
+            "answers": [
+              32778,
+              32793,
+              32809,
+              32819,
+              32820,
+              32825
+            ]
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 11,
+            "offers": 11,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        },
+        "missed_secure": {
+          "ref": [
+            "0-0-000-00.npz",
+            358
+          ],
+          "seed": 975861,
+          "prefix": [
+            33132,
+            33117,
+            33108,
+            32939,
+            33122,
+            33109,
+            32922,
+            32941,
+            33110,
+            33130,
+            33126,
+            33106,
+            33129,
+            33064,
+            33049,
+            32848,
+            33112,
+            32800,
+            33136,
+            33080
+          ],
+          "board": "00000513193d01010000702c4402000000000000010000000000010000000000000000040028000000000000000000000000000200010001000074395c160100",
+          "action": 32820,
+          "fired": false,
+          "score": 0.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 10,
+            "offers": 2,
+            "ends": 0,
+            "always": false,
+            "without_royal": false,
+            "any": true,
+            "king_denied": false,
+            "can_block": true,
+            "can_keep_alive": true,
+            "can_answer": true,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": true,
+            "missed_live": true,
+            "missed_secure": true,
+            "sites": 8,
+            "blocks": [
+              32777,
+              32778,
+              32805,
+              32817,
+              32818,
+              32819,
+              32821,
+              32822
+            ],
+            "answers": [
+              32818,
+              32821
+            ]
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 10,
+            "offers": 10,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        },
+        "missed_live": {
+          "ref": [
+            "0-0-000-00.npz",
+            358
+          ],
+          "seed": 975861,
+          "prefix": [
+            33132,
+            33117,
+            33108,
+            32939,
+            33122,
+            33109,
+            32922,
+            32941,
+            33110,
+            33130,
+            33126,
+            33106,
+            33129,
+            33064,
+            33049,
+            32848,
+            33112,
+            32800,
+            33136,
+            33080
+          ],
+          "board": "00000513193d01010000702c4402000000000000010000000000010000000000000000040028000000000000000000000000000200010001000074395c160100",
+          "action": 32820,
+          "fired": false,
+          "score": 0.0,
+          "status": {
+            "did_not_reach": false,
+            "prior": 10,
+            "offers": 2,
+            "ends": 0,
+            "always": false,
+            "without_royal": false,
+            "any": true,
+            "king_denied": false,
+            "can_block": true,
+            "can_keep_alive": true,
+            "can_answer": true,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": true,
+            "missed_live": true,
+            "missed_secure": true,
+            "sites": 8,
+            "blocks": [
+              32777,
+              32778,
+              32805,
+              32817,
+              32818,
+              32819,
+              32821,
+              32822
+            ],
+            "answers": [
+              32818,
+              32821
+            ]
+          },
+          "relaxed": {
+            "did_not_reach": false,
+            "prior": 10,
+            "offers": 10,
+            "ends": 0,
+            "always": true,
+            "without_royal": true,
+            "any": true,
+            "king_denied": false,
+            "can_block": false,
+            "can_keep_alive": false,
+            "can_answer": false,
+            "was_over": false,
+            "allowed": true,
+            "secured": false,
+            "missed": false,
+            "missed_live": false,
+            "missed_secure": false,
+            "sites": 0,
+            "blocks": [],
+            "answers": []
+          }
+        }
+      },
+      "groups": {
+        "0-0": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 24,
+            "black": 0.5208333333333334,
+            "prefixes": 114,
+            "boards": 114
+          },
+          "reached": {
+            "n": 120,
+            "cut": 0,
+            "fired": 24,
+            "black": 0.5208333333333334,
+            "prefixes": 114,
+            "boards": 114
+          },
+          "always": {
+            "n": 27,
+            "cut": 0,
+            "fired": 6,
+            "black": 0.5185185185185185,
+            "prefixes": 23,
+            "boards": 23
+          },
+          "without_royal": {
+            "n": 27,
+            "cut": 0,
+            "fired": 6,
+            "black": 0.5185185185185185,
+            "prefixes": 23,
+            "boards": 23
+          },
+          "any": {
+            "n": 87,
+            "cut": 0,
+            "fired": 24,
+            "black": 0.5287356321839081,
+            "prefixes": 81,
+            "boards": 81
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 93,
+            "cut": 0,
+            "fired": 18,
+            "black": 0.521505376344086,
+            "prefixes": 91,
+            "boards": 91
+          },
+          "can_keep_alive": {
+            "n": 93,
+            "cut": 0,
+            "fired": 18,
+            "black": 0.521505376344086,
+            "prefixes": 91,
+            "boards": 91
+          },
+          "can_answer": {
+            "n": 55,
+            "cut": 0,
+            "fired": 10,
+            "black": 0.5727272727272728,
+            "prefixes": 53,
+            "boards": 53
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 65,
+            "cut": 0,
+            "fired": 24,
+            "black": 0.5230769230769231,
+            "prefixes": 59,
+            "boards": 59
+          },
+          "secured": {
+            "n": 23,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.6739130434782609,
+            "prefixes": 23,
+            "boards": 23
+          },
+          "missed": {
+            "n": 38,
+            "cut": 0,
+            "fired": 18,
+            "black": 0.5263157894736842,
+            "prefixes": 36,
+            "boards": 36
+          },
+          "missed_live": {
+            "n": 38,
+            "cut": 0,
+            "fired": 18,
+            "black": 0.5263157894736842,
+            "prefixes": 36,
+            "boards": 36
+          },
+          "missed_secure": {
+            "n": 26,
+            "cut": 0,
+            "fired": 10,
+            "black": 0.5769230769230769,
+            "prefixes": 24,
+            "boards": 24
+          },
+          "exposure_at_random": 0.44985836399439344
+        },
+        "1-1": {
+          "all": {
+            "n": 120,
+            "cut": 0,
+            "fired": 14,
+            "black": 0.4875,
+            "prefixes": 120,
+            "boards": 120
+          },
+          "reached": {
+            "n": 119,
+            "cut": 0,
+            "fired": 14,
+            "black": 0.4831932773109244,
+            "prefixes": 119,
+            "boards": 119
+          },
+          "always": {
+            "n": 14,
+            "cut": 0,
+            "fired": 5,
+            "black": 0.5714285714285714,
+            "prefixes": 14,
+            "boards": 14
+          },
+          "without_royal": {
+            "n": 14,
+            "cut": 0,
+            "fired": 5,
+            "black": 0.5714285714285714,
+            "prefixes": 14,
+            "boards": 14
+          },
+          "any": {
+            "n": 70,
+            "cut": 0,
+            "fired": 14,
+            "black": 0.5857142857142857,
+            "prefixes": 70,
+            "boards": 70
+          },
+          "king_denied": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "can_block": {
+            "n": 105,
+            "cut": 0,
+            "fired": 9,
+            "black": 0.4714285714285714,
+            "prefixes": 105,
+            "boards": 105
+          },
+          "can_keep_alive": {
+            "n": 105,
+            "cut": 0,
+            "fired": 9,
+            "black": 0.4714285714285714,
+            "prefixes": 105,
+            "boards": 105
+          },
+          "can_answer": {
+            "n": 58,
+            "cut": 0,
+            "fired": 9,
+            "black": 0.47413793103448276,
+            "prefixes": 58,
+            "boards": 58
+          },
+          "was_over": {
+            "n": 0,
+            "cut": 0,
+            "fired": 0,
+            "black": null,
+            "prefixes": 0,
+            "boards": 0
+          },
+          "allowed": {
+            "n": 39,
+            "cut": 0,
+            "fired": 14,
+            "black": 0.5769230769230769,
+            "prefixes": 39,
+            "boards": 39
+          },
+          "secured": {
+            "n": 22,
+            "cut": 0,
+            "fired": 0,
+            "black": 0.5,
+            "prefixes": 22,
+            "boards": 22
+          },
+          "missed": {
+            "n": 25,
+            "cut": 0,
+            "fired": 9,
+            "black": 0.58,
+            "prefixes": 25,
+            "boards": 25
+          },
+          "missed_live": {
+            "n": 25,
+            "cut": 0,
+            "fired": 9,
+            "black": 0.58,
+            "prefixes": 25,
+            "boards": 25
+          },
+          "missed_secure": {
+            "n": 23,
+            "cut": 0,
+            "fired": 9,
+            "black": 0.5434782608695652,
+            "prefixes": 23,
+            "boards": 23
+          },
+          "exposure_at_random": 0.2776831944899172
+        }
+      }
+    }
+  }
+}

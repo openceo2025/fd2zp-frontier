@@ -1,0 +1,33 @@
+{
+  "tag": "plain",
+  "entries": 4,
+  "hash": "e7b2cf94c95597f00bf6696df92fc38b3610908dcbdb42191b1798bf6f922893",
+  "summary": {
+    "4": {
+      "contexts": 4,
+      "actions": 4,
+      "escapeAll": 10,
+      "types": 10
+    },
+    "5": {
+      "contexts": 0,
+      "actions": 0,
+      "escapeAll": 0,
+      "types": 0
+    },
+    "6": {
+      "contexts": 0,
+      "actions": 0,
+      "escapeAll": 0,
+      "types": 0
+    },
+    "7": {
+      "contexts": 0,
+      "actions": 0,
+      "escapeAll": 0,
+      "types": 0
+    }
+  },
+  "tasks": [],
+  "checked": 2139
+}

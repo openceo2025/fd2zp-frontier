@@ -2124,6 +2124,43 @@ class WaitExperiment(unittest.TestCase):
         with self.assertRaises(ValueError):
             strata(fields[:-1],False)
 
+    def test_late_start_subset(self):
+        from frontier.late_stats import value
+        members = np.array([1,2])
+        vals = np.array([-1.,0.,1.,-1.])
+        est = value((vals,vals),[(members,1,4)])
+        self.assertEqual((est["min"],est["plus"],est["equal"],est["minus"]),(50,1,1,0))
+        # S²=0.5, n=2/4, 有限母集団補正後の標準誤差は sqrt(1/8)。
+        self.assertAlmostEqual(est["minSE"],100/np.sqrt(8),places=3)
+        self.assertEqual(value((vals,vals),[(members,1,2)])["maxSE"],0)
+
+    def test_late_reader_decision(self):
+        from frontier.late_stats import contrast
+        from frontier.late_reader import choose,gained
+        d = np.array([[.2,0,.1,.1],[0,.1,0,0],[.08,.2,.2,.1],[.1,0,0,0]])
+        p = choose(d)
+        # 同じ枝の打切り、正方向の打切り、逆方向の改善。
+        gains = gained(contrast([None,None,None,0],[None,1,1,1]),p["5"],p["0"])
+        np.testing.assert_equal(gains[0],[0,0,-1,1])
+        np.testing.assert_equal(gains[1],[0,0,0,1])
+        with self.assertRaises(ValueError):
+            choose([[0,0,1,np.nan]])
+
+    def test_late_reader_visibility(self):
+        from frontier.late_reader import choose,first_seen,pool
+        d = np.array([[.05,0,.1,.1],[0,.1,0,0],[.049,.2,.2,.1],[-.02,0,.1,.1]])
+        p = choose(d)
+        keys = np.array([7,8,9,10])
+        yes = np.array([True,True,False,True])
+        t = first_seen(d,p,yes,~yes,keys,[(np.arange(4),1,4)])
+        self.assertEqual(t["2"]["seen"]["ids"],[8,9])
+        self.assertEqual(t["2"]["stillMinus"]["ids"],[9])
+        self.assertEqual(t["3"]["stillPlus"]["ids"],[10])
+        self.assertEqual(t["5"]["seen"]["n"],0)
+        a,b = pool([([0,1],[1,1]),([.5,0],[.5,0])])
+        np.testing.assert_equal(a,[.25,.5])
+        np.testing.assert_equal(b,[.75,.5])
+
     def test_late_bounds(self):
         from frontier.late_stats import contrast,classify,value
         d=contrast([0,None,1,1],[0,1,None,0])

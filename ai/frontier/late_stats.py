@@ -84,6 +84,9 @@ def value(bounds,groups):
         v = sum(w*w*(1-len(i)/n)*x[i].var(ddof=1)/len(i) for i,w,n in groups)
         result[label] = round(float(100*mean),3)
         result[label+"SE"] = round(float(100*v**.5),3)
+    # 開始別の部分集団では、生の件数もその開始に限る。
+    subset = np.concatenate([i for i,w,n in groups])
+    lo,hi = lo[subset],hi[subset]
     return dict(result,unresolved=int((lo!=hi).sum()),plus=int((lo>0).sum()),minus=int((hi<0).sum()),
                 equal=int(((lo==0)&(hi==0)).sum()))
 
@@ -129,7 +132,7 @@ def stats(data):
             when = {k:[classify(r["times"][k],r["fields"]["ply"]) for r in rows] for k in x}
             totals = {k:dict(Counter(v)) for k,v in when.items()}
             acts = {k:value(interval(x[k]),groups) for k in x}
-            obj = dict(scores=acts,changes=totals,diff={},byStart={})
+            obj = dict(scores=acts,changes=totals,diff={},byStart={},startDetail={})
             entry["models"][m] = obj
             for a,b in diffs:
                 computed[a+"-"+b][m] = contrast(x[a],x[b])
@@ -141,9 +144,11 @@ def stats(data):
             for name,vals in computed.items():
                 obj["diff"][name] = value(vals[m],groups)
                 obj["byStart"][name] = []
+                obj["startDetail"][name] = []
                 for mode in range(3):
                     wts = [(i,w*3,n) for i,w,n in groups if fields[i[0]]["start"]==mode]
                     est = value(vals[m],wts)
+                    obj["startDetail"][name].append(est)
                     obj["byStart"][name].append([est["min"],est["max"]])
         for name,vals in computed.items():
             entry["joint"][name] = joint(vals,groups,ids)

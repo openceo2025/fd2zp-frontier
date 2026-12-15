@@ -1610,6 +1610,33 @@ class NetworkContest(unittest.TestCase):
         with self.assertRaises(ValueError):
             panel([a,a])
 
+    def test_gpu_standby_requires_repeated_evidence(self):
+        from frontier.gpu_idle import Standby
+        from frontier.coexist import status
+        w=Standby()
+        def at(t,usage=300,clock=2048):
+            return w.observe(t,{67:(usage*1048576,{"gpu":clock})})
+        for t in range(0,90,9):self.assertEqual(at(t),[])
+        self.assertEqual(at(90),[67])
+        self.assertEqual(at(91,clock=2049),[])
+        for t in range(92,190):at(t)
+        self.assertEqual(at(190),[67])
+        self.assertEqual(at(191,usage=301),[])
+        for t in range(192,290):at(t)
+        self.assertEqual(at(290),[67])
+        self.assertEqual(at(309),[])
+        self.assertEqual(w.observe(310,{}),[])
+        self.assertEqual(at(311),[])
+        for t in range(312,430):self.assertEqual(at(t,9000),[])
+        g=dict(standby=[67],render=[20],temp=55,free=8000)
+        self.assertEqual(status(g,{67},False),"")
+        self.assertEqual(status(g,{67,20},True),"render-pause")
+        self.assertEqual(status(g,{67,91},True),"other-compute")
+        self.assertEqual(status(dict(g,free=6100),{67},True),"memory")
+        self.assertEqual(status(dict(g,free=6900),{67},False),"memory")
+        self.assertEqual(status(dict(g,temp=84),{67},True),"heat")
+        self.assertEqual(status(dict(g,standby=[]),{67},True),"other-compute")
+
     def test_race(self):
         from frontier.race import earliest, inspect, F, flags
         from frontier.design import deuce

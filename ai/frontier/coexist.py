@@ -15,6 +15,8 @@ import sys
 import time
 import uuid
 
+from .gpu_idle import Query, Standby
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STOP = ROOT / "models" / "stop"
 H = C.c_void_p
@@ -49,6 +51,10 @@ def sample():
 
 
 def status(g, foreign, running):
+    if g.get("standby"):
+        if g["free"]<(6144 if running else 7168):
+            return "memory"
+        foreign=foreign-set(g["standby"])
     if foreign:
         if foreign.issubset(g.get("render",[])) and g["free"]>=4800 and g["temp"]<84:
             return "render-pause"
@@ -122,6 +128,8 @@ def supervise(args):
         end = min(end, time.monotonic() + datetime.datetime.fromisoformat(until).timestamp() - time.time())
     diag = ROOT / "data" / "gpu-study.jsonl"
     diag.parent.mkdir(exist_ok=True)
+    query=None
+    standby=Standby()
     try:
         while True:
             if proc is not None and proc.poll() is not None:
@@ -140,8 +148,22 @@ def supervise(args):
             try:
                 g, pids = sample()
                 foreign = pids - members(job)
+                # 他のAIが計算を終えてもCUDAの接続を残す場合がある。
+                # 専用メモリに十分な空きがあり、全エンジンが静止中に限り再開する。
+                # 描画アプリは従来通り待つ。測定不能なPIDを待機中と推測しない。
+                peers=foreign-set(g.get("render",[]))
+                if peers and query is None:
+                    query=Query()
+                facts=query.sample(peers) if peers else {}
+                g["standby"]=standby.observe(now,facts)
+                if peers:
+                    g["committed"]={pid:m//1048576 for pid,(m,_) in facts.items()}
                 why = status(g, foreign, proc is not None)
             except (ValueError, OSError, sp.SubprocessError) as e:
+                standby=Standby()
+                if query is not None:
+                    query.close()
+                    query=None
                 g, foreign, why = dict(error=str(e)), set(), "no-monitor"
             # 自分の推論・学習の間にだけ休みを挟む。ドライバーの電力やファンには触らない。
             if why=="render-pause" and proc is not None:
@@ -183,12 +205,14 @@ def supervise(args):
                 reason, last = why, now
             if proc is not None:
                 try:
-                    proc.wait(timeout=4)
+                    proc.wait(timeout=1 if g.get("standby") else 4)
                 except sp.TimeoutExpired:
                     pass
             else:
                 time.sleep(.1 if why=="test-yield" else 8)
     finally:
+        if query is not None:
+            query.close()
         duty.close()
         k.CloseHandle(H(job))
         k.CloseHandle(H(lock))

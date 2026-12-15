@@ -1,0 +1,7909 @@
+{
+  "lookup": {
+    "v13": [
+      "0-a3514c08e4f84fb9",
+      "1-a3514c08e4f84fb9",
+      "2-a3514c08e4f84fb9"
+    ],
+    "wave": [
+      "0-558e792262c1037d",
+      "1-558e792262c1037d",
+      "2-558e792262c1037d"
+    ],
+    "reply15f4": [
+      "0-42c31b4ef8604f23",
+      "1-42c31b4ef8604f23",
+      "2-42c31b4ef8604f23"
+    ],
+    "plus3-q": [
+      "0-d318b8ff37ced2f2",
+      "1-d318b8ff37ced2f2",
+      "2-d318b8ff37ced2f2"
+    ],
+    "mh15c8k20": [
+      "0-128424e51ea56ae7",
+      "1-238fd2b03e3d50b1",
+      "2-128424e51ea56ae7"
+    ],
+    "mh15c8k25": [
+      "0-5789640182a8a0eb",
+      "1-9323b756fe29769a",
+      "2-5789640182a8a0eb"
+    ],
+    "mh15c13k20": [
+      "0-16e9c27a48ab2361",
+      "1-f808790f7e078220",
+      "2-16e9c27a48ab2361"
+    ],
+    "mh15c13k25": [
+      "0-8e059a4389226976",
+      "1-10f90e86834c730f",
+      "2-8e059a4389226976"
+    ],
+    "mh23c8k20": [
+      "0-a456680ed492d709",
+      "1-1298577144175330",
+      "2-a456680ed492d709"
+    ],
+    "mh23c8k25": [
+      "0-3347586890ff96f5",
+      "1-7c4b73925f811d81",
+      "2-3347586890ff96f5"
+    ],
+    "mh23c13k20": [
+      "0-67b5751068b38ee0",
+      "1-671cfbd80d47dffc",
+      "2-67b5751068b38ee0"
+    ],
+    "mh23c13k25": [
+      "0-558e792262c1037d",
+      "1-d318b8ff37ced2f2",
+      "2-558e792262c1037d"
+    ],
+    "mrh15c8k20": [
+      "0-21e300548395a525",
+      "1-238fd2b03e3d50b1",
+      "2-21e300548395a525"
+    ],
+    "mrh15c8k25": [
+      "0-42c31b4ef8604f23",
+      "1-9323b756fe29769a",
+      "2-42c31b4ef8604f23"
+    ],
+    "mrh15c13k20": [
+      "0-a20fa5cf277158dc",
+      "1-f808790f7e078220",
+      "2-a20fa5cf277158dc"
+    ],
+    "mrh15c13k25": [
+      "0-db178200b82a3769",
+      "1-10f90e86834c730f",
+      "2-db178200b82a3769"
+    ],
+    "mrh23c8k20": [
+      "0-ba3ba6f4724b5334",
+      "1-1298577144175330",
+      "2-ba3ba6f4724b5334"
+    ],
+    "mrh23c8k25": [
+      "0-9133013ee6041972",
+      "1-7c4b73925f811d81",
+      "2-9133013ee6041972"
+    ],
+    "mrh23c13k20": [
+      "0-e2b6a9e267e7263c",
+      "1-671cfbd80d47dffc",
+      "2-e2b6a9e267e7263c"
+    ],
+    "mrh23c13k25": [
+      "0-a099ac80b48f5ed5",
+      "1-d318b8ff37ced2f2",
+      "2-a099ac80b48f5ed5"
+    ],
+    "ah15c8k20": [
+      "0-128424e51ea56ae7",
+      "1-fd2940408179b247",
+      "2-128424e51ea56ae7"
+    ],
+    "ah15c8k25": [
+      "0-5789640182a8a0eb",
+      "1-95a425d12b2f9449",
+      "2-5789640182a8a0eb"
+    ],
+    "ah15c13k20": [
+      "0-16e9c27a48ab2361",
+      "1-a8f9074edac0f363",
+      "2-16e9c27a48ab2361"
+    ],
+    "ah15c13k25": [
+      "0-8e059a4389226976",
+      "1-fcde7550b8a834e4",
+      "2-8e059a4389226976"
+    ],
+    "ah23c8k20": [
+      "0-a456680ed492d709",
+      "1-249f91e6ceb71713",
+      "2-a456680ed492d709"
+    ],
+    "ah23c8k25": [
+      "0-3347586890ff96f5",
+      "1-48398ddef1e33eba",
+      "2-3347586890ff96f5"
+    ],
+    "ah23c13k20": [
+      "0-67b5751068b38ee0",
+      "1-5c27a1d422e2e40f",
+      "2-67b5751068b38ee0"
+    ],
+    "ah23c13k25": [
+      "0-558e792262c1037d",
+      "1-01fc46700e4be7c1",
+      "2-558e792262c1037d"
+    ],
+    "arh15c8k20": [
+      "0-21e300548395a525",
+      "1-fd2940408179b247",
+      "2-21e300548395a525"
+    ],
+    "arh15c8k25": [
+      "0-42c31b4ef8604f23",
+      "1-95a425d12b2f9449",
+      "2-42c31b4ef8604f23"
+    ],
+    "arh15c13k20": [
+      "0-a20fa5cf277158dc",
+      "1-a8f9074edac0f363",
+      "2-a20fa5cf277158dc"
+    ],
+    "arh15c13k25": [
+      "0-db178200b82a3769",
+      "1-fcde7550b8a834e4",
+      "2-db178200b82a3769"
+    ],
+    "arh23c8k20": [
+      "0-ba3ba6f4724b5334",
+      "1-249f91e6ceb71713",
+      "2-ba3ba6f4724b5334"
+    ],
+    "arh23c8k25": [
+      "0-9133013ee6041972",
+      "1-48398ddef1e33eba",
+      "2-9133013ee6041972"
+    ],
+    "arh23c13k20": [
+      "0-e2b6a9e267e7263c",
+      "1-5c27a1d422e2e40f",
+      "2-e2b6a9e267e7263c"
+    ],
+    "arh23c13k25": [
+      "0-a099ac80b48f5ed5",
+      "1-01fc46700e4be7c1",
+      "2-a099ac80b48f5ed5"
+    ]
+  },
+  "arms": {
+    "0-a3514c08e4f84fb9": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 0,
+        "limit1": 0,
+        "limit2": 35,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 0,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-a3514c08e4f84fb9": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 0,
+        "limit1": 0,
+        "limit2": 35,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 0,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "2-a3514c08e4f84fb9": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 0,
+        "limit1": 0,
+        "limit2": 35,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 0,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-558e792262c1037d": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-558e792262c1037d": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "2-558e792262c1037d": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-42c31b4ef8604f23": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "1-42c31b4ef8604f23": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "2-42c31b4ef8604f23": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "0-d318b8ff37ced2f2": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "1-d318b8ff37ced2f2": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "2-d318b8ff37ced2f2": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "0-128424e51ea56ae7": [
+      0,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-238fd2b03e3d50b1": [
+      1,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "2-128424e51ea56ae7": [
+      2,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-5789640182a8a0eb": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-9323b756fe29769a": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "2-5789640182a8a0eb": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-16e9c27a48ab2361": [
+      0,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-f808790f7e078220": [
+      1,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "2-16e9c27a48ab2361": [
+      2,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-8e059a4389226976": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-10f90e86834c730f": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "2-8e059a4389226976": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-a456680ed492d709": [
+      0,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-1298577144175330": [
+      1,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "2-a456680ed492d709": [
+      2,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-3347586890ff96f5": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-7c4b73925f811d81": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "2-3347586890ff96f5": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-67b5751068b38ee0": [
+      0,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "1-671cfbd80d47dffc": [
+      1,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 6,
+        "quiet_king": true
+      }
+    ],
+    "2-67b5751068b38ee0": [
+      2,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0
+      }
+    ],
+    "0-21e300548395a525": [
+      0,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "2-21e300548395a525": [
+      2,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "0-a20fa5cf277158dc": [
+      0,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "2-a20fa5cf277158dc": [
+      2,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "0-db178200b82a3769": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "2-db178200b82a3769": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "0-ba3ba6f4724b5334": [
+      0,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "2-ba3ba6f4724b5334": [
+      2,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "0-9133013ee6041972": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "2-9133013ee6041972": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "0-e2b6a9e267e7263c": [
+      0,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "2-e2b6a9e267e7263c": [
+      2,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "0-a099ac80b48f5ed5": [
+      0,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "2-a099ac80b48f5ed5": [
+      2,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 4,
+        "heirs": 0,
+        "response": 1
+      }
+    ],
+    "1-fd2940408179b247": [
+      1,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3,
+        "quiet_king": true
+      }
+    ],
+    "1-95a425d12b2f9449": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3,
+        "quiet_king": true
+      }
+    ],
+    "1-a8f9074edac0f363": [
+      1,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3,
+        "quiet_king": true
+      }
+    ],
+    "1-fcde7550b8a834e4": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 15,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3,
+        "quiet_king": true
+      }
+    ],
+    "1-249f91e6ceb71713": [
+      1,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3,
+        "quiet_king": true
+      }
+    ],
+    "1-48398ddef1e33eba": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 8,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3,
+        "quiet_king": true
+      }
+    ],
+    "1-5c27a1d422e2e40f": [
+      1,
+      {
+        "komi": 2.0,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3,
+        "quiet_king": true
+      }
+    ],
+    "1-01fc46700e4be7c1": [
+      1,
+      {
+        "komi": 2.5,
+        "komi_to": 0,
+        "hold1": 0,
+        "hold2": 23,
+        "limit1": 0,
+        "limit2": 0,
+        "right1": 2,
+        "right2": 3,
+        "changes": 2,
+        "again": 0,
+        "kingp": 8,
+        "nocheck": 0,
+        "cdraw": 0,
+        "revkomi": 0,
+        "safe": 6,
+        "order": 1,
+        "kpass": 1,
+        "free2": 0,
+        "kingback": 0,
+        "crown": 13,
+        "spark": 0,
+        "heirs": 0,
+        "response": 0,
+        "even_from": 3,
+        "count_test": 3,
+        "quiet_king": true
+      }
+    ]
+  },
+  "versions": [
+    "84f3e2fadd379b22d02e84c5c61c4f2a466161e49ed9c2dfc07484949ed007e6",
+    "ce7b3e90b7ea82da53b5"
+  ],
+  "digests": {
+    "0-a3514c08e4f84fb9-2": "4c7bc78c1753c817e69343433cee102995add8fee36d554afa08e91916047048",
+    "0-a3514c08e4f84fb9-3": "d43211ccf45f169cc75b5237d9aa9ae1c01b7293a76cb4482339be0f0bc7f2c5",
+    "0-a3514c08e4f84fb9-5": "e82fbd95a286b83bb6a42aa47c79f16cfe94c4c7023c858775a577f23f557594",
+    "1-a3514c08e4f84fb9-2": "6e26b365150119e0a81fc6b405790923c274b5174b8990606d6d389c84722f1b",
+    "1-a3514c08e4f84fb9-3": "61c23514d22ba87bb1c0a07559828564d80d9518dc536566339ac4814f10fb9c",
+    "1-a3514c08e4f84fb9-5": "5359ea37bb03233eb39ea107f634c567d43152ed0ea588c429b874bb59835cb8",
+    "2-a3514c08e4f84fb9-2": "8e3f32b7dff7633a3aa2c5db3c7b1e2383047da12d3ffa9cb46d5d9429b7443e",
+    "2-a3514c08e4f84fb9-3": "0c0dc8a8a64af8f7190d45830eb49c74a72e9d2479e53deed91881114b6bf7c9",
+    "2-a3514c08e4f84fb9-5": "b8204c1db8943d2d8d7ad1cdc4c923c0c240eb6f987714d5a83fe52107a9cbba",
+    "0-558e792262c1037d-2": "9db54cca7c691ef76be92c1445ea58d37a902ca88a27b997bff8c21e77916376",
+    "0-558e792262c1037d-3": "f97247a386151ac40dcfcec560c2482620eb65da58c701baec554fccb3d1fc71",
+    "0-558e792262c1037d-5": "f708482e97b0ae26527949ab0c3c75590993b6d256c88e1aca24fa864fd258b1",
+    "1-558e792262c1037d-2": "9125ff42ee0fa56c5306865932372182a749ec81a53dc2c76e66524549f4ba5b",
+    "1-558e792262c1037d-3": "cdb399f91eadd23d89e388a2b98f154b2e3acd1d1da6ceeebe27fa0b2e05aaf1",
+    "1-558e792262c1037d-5": "c253e2b5a50af6cd0b0cf210de50b023c9ff41a63bd774e3d73194fb7d62767a",
+    "2-558e792262c1037d-2": "9f6869682c7fe51dd15f58a58f7f112b0a119ee6e362ed70f54019202f2a141e",
+    "2-558e792262c1037d-3": "8462d6f173c9a49469e7f0af5146d9b9e908ae035f2189f574bb1a20a6371b37",
+    "2-558e792262c1037d-5": "b2c22ce64417891d2feb392e6185c1672edcba7bef3c71d0b687d1113d3be887",
+    "0-42c31b4ef8604f23-2": "19cdd5ec6451ebe3103cd851c1dfa923b0f86b1cf06c07ad705d36f65541f550",
+    "0-42c31b4ef8604f23-3": "f92b38f8a75b4f4d0f88ae6d0a6e89762385e2ffde45494b0efc4730c663ddb9",
+    "0-42c31b4ef8604f23-5": "b38fb78c2432cd42bf4b62fa713c43dcb39d3515346d26df5cd9834473bf8085",
+    "1-42c31b4ef8604f23-2": "ff26499833a59d1e4e385c3f620d251bfb58ad72a80d18321a7a1a1706d2a8c7",
+    "1-42c31b4ef8604f23-3": "ac4f665260e804204103b8b1ff9d525de7b9daa29a7762262c96d92326161cf2",
+    "1-42c31b4ef8604f23-5": "b92f1dc0394d53e3eafe773b488bbe44c4f0c1af13df9c12db821fee37b26641",
+    "2-42c31b4ef8604f23-2": "774d34606917c925b39201ce55cf3d871b0e5cc668c09bff1d00d142d0be8dc9",
+    "2-42c31b4ef8604f23-3": "f9d3510e1cb93d620a4410dd9b32dca4e9d79d4c4db77cc42df35fc658ecffe4",
+    "2-42c31b4ef8604f23-5": "9ee1719140e9eefa9b818db540b8055806c9bdb4bf94a5f9df088a7d635e0836",
+    "0-d318b8ff37ced2f2-2": "3bfc258296f9767a37a8eb0a5085e4ac2e4174939468fbbfac5aab6a66d9b9b3",
+    "0-d318b8ff37ced2f2-3": "9f7644852177800c35c0271d0fe74e66c648f9af628b7159d7d1c329ca046686",
+    "0-d318b8ff37ced2f2-5": "0591415d50056303c819d0691554c0f653e741ff605568b64f492e508295a78e",
+    "1-d318b8ff37ced2f2-2": "ae8ec549f7576e4d5a49068c24e3a07de71486f276de299fac102f9ffd6a80bc",
+    "1-d318b8ff37ced2f2-3": "7e3e9dcc38abad76bc3ea6b3085a30b381b3967d16c3939252c920409a8cb217",
+    "1-d318b8ff37ced2f2-5": "224d5027eea0382b4b56fea5dc3beeb23d114e9affa7130c17f5b500014b1b08",
+    "2-d318b8ff37ced2f2-2": "e7e9f4ea76a8ab8f7894526a3def0131617da4c1b2dc3711cbb88dff7360db80",
+    "2-d318b8ff37ced2f2-3": "3fe4dc5113a0f8935b6ad6cf551bb817e80e41c2cb8d739af78c306350629da6",
+    "2-d318b8ff37ced2f2-5": "bf43c0e9a47c4b3042ece1c512fc90f2c6d3a531570d64c84334be361b93b6f7",
+    "0-128424e51ea56ae7-2": "b5cbb584bb703ebfa215246fc41fb1219c0fd35f494c14cd6035aad45b052ecc",
+    "0-128424e51ea56ae7-3": "9fef0491ca1e21656f896ce43961953dfb1133fba91953f004ff10a2d6233f91",
+    "0-128424e51ea56ae7-5": "e6ebca69c814518a23529d85a32ad7aca12518a503c42595397132e770613064",
+    "1-238fd2b03e3d50b1-2": "967f8c47994d63a87e982e50f25c83c6f57c95c96378ce4282a8b099e091439b",
+    "1-238fd2b03e3d50b1-3": "603d006ab26e314ced9f0aae4cf70a77798369b94b3073ab46b07a21ae7fdf6e",
+    "1-238fd2b03e3d50b1-5": "d4578dba6454c36f7ca71b68b8c7d62e4c453289852ac760f723f80900085bf3",
+    "2-128424e51ea56ae7-2": "6be62675e370c8a7e2482cb6b851827ab431d0605e9d034897e9df6f42d9c599",
+    "2-128424e51ea56ae7-3": "5eef9bdc60c16778c2de9d2fb2fc9828880813f415ed89f7a176405dadadabd9",
+    "2-128424e51ea56ae7-5": "c78f3c2f3c174ad66820ee5c59e15cddaefda7bbc53059a8a73eb6659f3d6d5b",
+    "0-5789640182a8a0eb-2": "f1c21d676d6e17bc202bd2cb1cbb6b49f6c40fc4d804bca6f3aa1456a8f6ac14",
+    "0-5789640182a8a0eb-3": "d48e1de3bdb9f049ecd367cb0ccc8ba7b188fd70d97b1dfdad9cd92720540402",
+    "0-5789640182a8a0eb-5": "bcf8fac250ffbd9efc934658fc1f744d2566a66d74cdc8554a95a85f56c041f2",
+    "1-9323b756fe29769a-2": "8a893610ef2c6b8a0eea54e0d9814567249817f0771c82eabf730b605aac4e0e",
+    "1-9323b756fe29769a-3": "4ba04f3f8180a84477a79eff116b5119456af6d28974c76c90fe8a42a0c9d6ea",
+    "1-9323b756fe29769a-5": "be566c7b1dc418b9053769e3391d0649b97ae493e029df06b3d67e61bca7db96",
+    "2-5789640182a8a0eb-2": "ce1ca5dd9b299301fb25ae6f6bae381086a41a20bec56e43ed1959e4fde92140",
+    "2-5789640182a8a0eb-3": "e31072d860de44dfc633c5346d96d9407044e0a1d2cf10743b7c6571fc1171be",
+    "2-5789640182a8a0eb-5": "6e07e9fb7b36c7e6cef251e8a12377bc6baad8a941ba5ee2d852fa398b3d5473",
+    "0-16e9c27a48ab2361-2": "db013b89d55b62d122a0e6ac0446e4e5b576bc35ebfdf81a2da25fedc678f009",
+    "0-16e9c27a48ab2361-3": "a3d6e1e2f029d0bbadd7f56f8e279f1849511e03ae2e0b0265b33065315f5474",
+    "0-16e9c27a48ab2361-5": "e49c6d3f2d6fbcf25cffe0dc09a82877422c5acaad82dbadb9195ed10590c039",
+    "1-f808790f7e078220-2": "e4281fe546403cb0b784c813595f5045611f43e29be9df5852a68a52435aa97a",
+    "1-f808790f7e078220-3": "62490893ec3a43f90b468c4abe10542e22eadcd5ba81a4ce793b8853a1c85e8a",
+    "1-f808790f7e078220-5": "746dd6797091219c66a6bf432afbd5aa0e3e391e88a2a434d11ddd4df72b8ba7",
+    "2-16e9c27a48ab2361-2": "b21510f028dd2f80d1fdf386c34094390b353ca5140adb5de8960d54775f1979",
+    "2-16e9c27a48ab2361-3": "2d6095a9e86728e9491d385feb15d8306c08d613c40f08700f9340822a3d693d",
+    "2-16e9c27a48ab2361-5": "a731c5f7ac2afda3d06475ce3431a4290942cc538867d86830b87e26b54bc920",
+    "0-8e059a4389226976-2": "a61bcdff546ab408515d1d541c98df78947eaebc09dfa58433fe86b1f71a7f4d",
+    "0-8e059a4389226976-3": "d482075b5f32a9184039e1229b274001ee82e5d5e6971273c99dbf46739626b1",
+    "0-8e059a4389226976-5": "10c8a051ff4bd5e286944d89974e7c915fc60a44158111d36345abaad377e25b",
+    "1-10f90e86834c730f-2": "504bda4a62c2f02318d248abe3d621cfa6429c1b90a66fea0f7b2ab9529f7d16",
+    "1-10f90e86834c730f-3": "98904e84d9e76ccbc037b3e8b4b8b37962fd4f581d937de6b003d169b9b01c69",
+    "1-10f90e86834c730f-5": "6afcd87977fe74a0285d35ce4155576672325692e36fe2550b131c7a9fd8cda9",
+    "2-8e059a4389226976-2": "497b6b510b68e8bd53fed2f231492f2df221fe2a1540bb854f9a4a5ab6dbefd4",
+    "2-8e059a4389226976-3": "a0db3ec837fe6f3f8e5b8c88708759a02ac90ba8f1682f4ed61993f357589dd5",
+    "2-8e059a4389226976-5": "05ffddfd32a933a9cdc285c499779faea7ad20491e336fee151e518c55cf4dbc",
+    "0-a456680ed492d709-2": "58a2b43552ff0b810a83a78a9db17e0031598621bf97c0f86754d03947e05fc3",
+    "0-a456680ed492d709-3": "2e72156ab9cc611f1fb349cb82bb53180c53f154a4423296b136acd63267c576",
+    "0-a456680ed492d709-5": "091244ccdb69a27e1016b0707e179f87d71394f79a723021392da5058eb8d8b7",
+    "1-1298577144175330-2": "ec6e90c0e8ce532c12b793ca20053a798506648539a4d08330368ef31ab58bda",
+    "1-1298577144175330-3": "0180e35e03aaf1fbd1dbf9248c0a3def797979896d5960a15aa07077e78c6a95",
+    "1-1298577144175330-5": "4f0f560030b6c1858691c540c138e7b3eaca4d9520d9ca56a2548fce71483af5",
+    "2-a456680ed492d709-2": "8628d10cecc644928f46a7af27aeb8e7ed569ad1998c691c454f21d8dbd8f368",
+    "2-a456680ed492d709-3": "222e88fdaf02876f204f4bc87cab09a0d86f3cbaae5862fb433b668158ec7351",
+    "2-a456680ed492d709-5": "d0782a2cbef5f4bec1b1f1dbdafd8a943afba7561d91a59ec89348edc313e39f",
+    "0-3347586890ff96f5-2": "9eb67aaaba28bb6062cce1361eb191817777cbe5e9b56c9716be546bce2cb861",
+    "0-3347586890ff96f5-3": "01dbbc17b671ff3e5f189a022b1bd62032c0a9f03e32f411bd2ad431c5223375",
+    "0-3347586890ff96f5-5": "a52b983b427dd1f5780b2872bee4df1eaad12bb3908a5cd9e244dee8690aa406",
+    "1-7c4b73925f811d81-2": "ba75b08f310d59c146c9b14e8feb59343a134486712c998d57ea9734d1ba51a6",
+    "1-7c4b73925f811d81-3": "c75eb64f4103cf42257743e2ecc46e597b35ef209df5cba0d78db5cb8a93ba66",
+    "1-7c4b73925f811d81-5": "3052d16bf0837194721214b718d3dc8e4d6dd605547ba5909f19eef4b5a92745",
+    "2-3347586890ff96f5-2": "d226f3fb4c0b2d1d4f509b556e86867551d095fc4c9f4f13921bf3da0fd0680e",
+    "2-3347586890ff96f5-3": "df34f5dad95e361f38d22e4d34cb800784db63972550f7f9d634f89ee7d5623b",
+    "2-3347586890ff96f5-5": "d37f88956e8fc2dbea5ebabae335dde3176a01d74be5bc09b255b5359c55bbd3",
+    "0-67b5751068b38ee0-2": "82c8a4772942a99c99afa89092e2c5bb438f84cf2fef94cc105c5d38d388b747",
+    "0-67b5751068b38ee0-3": "791589f60b54ecf44bfa745ac2749e05d836a0a46646229ad6f0f2a2be2a9d1a",
+    "0-67b5751068b38ee0-5": "06523af13563c9b2f993f88498178eb8c8993d8344d3a19829a1a620705607db",
+    "1-671cfbd80d47dffc-2": "4a477a44c0c135c85bddb4b1838decde17e10e63e5347d4795304cb60caf716f",
+    "1-671cfbd80d47dffc-3": "8d89e5a26b685f603376a2546d456954a03576eed80cd47672758be8dccc46f4",
+    "1-671cfbd80d47dffc-5": "55ad62984333d3adea99f9bb5142dd1d24bac189cff0b4a1584e09a18118bbe6",
+    "2-67b5751068b38ee0-2": "b236e5b9ee450e47b6b38cf1cdc19586c9a3f8ac7652d67fdbe5d837e6652237",
+    "2-67b5751068b38ee0-3": "7e8bc772b8ac20e104774ce4b6144787c571cbcbb53fa7864a60c60495c24d58",
+    "2-67b5751068b38ee0-5": "d114d56a07b7aa3aea91e51791e2a2eaee814860e4e5dfcb42a571a2effd9cd9",
+    "0-21e300548395a525-2": "6379eeeb22a33cbf54c7aecef02cdebe81d47bc5f86eed75ba66fb8f697bfbf3",
+    "0-21e300548395a525-3": "59d6ccae80a381c3f3fa9c0845ab9a00d667cc7b559f3a646425e5d932c408f4",
+    "0-21e300548395a525-5": "77bed259e0a7d60c329f947e5dee76ef054987f90010835e609717c0dcdf7e70",
+    "2-21e300548395a525-2": "fd0f1eaf8f23e20f39794694159b8329840769c3496d06be6228436a5e737ce2",
+    "2-21e300548395a525-3": "6129d110286b98357760664ec62923bf086ba85ee68a88d8b3569be31c2cadcc",
+    "2-21e300548395a525-5": "c398204c4cac5b7008625cb2fd7aafb3269767c28057b49d3c68f2d1682fb8f0",
+    "0-a20fa5cf277158dc-2": "ae9fa29ae831256954ca118e9061d7acbc11c2a59fd777bea7b389295f8eee49",
+    "0-a20fa5cf277158dc-3": "7a06f26649e0c43aa1c105fa9a873b4a3bf5bb916dc287a51b0602aec6b084f8",
+    "0-a20fa5cf277158dc-5": "2039c06077128a8aab06b27e25c32b4b4cd0180d3d6871e05fdb210d362e100c",
+    "2-a20fa5cf277158dc-2": "6875cf68576f226a84d7a306923be22b3189721f546ead2b6c38a3d4293c216d",
+    "2-a20fa5cf277158dc-3": "8432a964ff9b25776740902922da3d73eb3ac035bf72322a8394b86305810ba1",
+    "2-a20fa5cf277158dc-5": "9c87f6263ac0df78524515d9601e2c35e0e22f34e445291d598c875e2540bed5",
+    "0-db178200b82a3769-2": "361f4297c774d6996315db02adc858882fccdf20d0e4afb28a8e691ce2a6a20d",
+    "0-db178200b82a3769-3": "aa8dbc6031f94eed86952c87bea9bcd2533c3b9d9e0f58d6454e29710505d839",
+    "0-db178200b82a3769-5": "c2687c132650e413896501e422fe2977bee55d62ebbe7f5b59e16707eef9f21c",
+    "2-db178200b82a3769-2": "488a9964e9d9a136d2a038bbad746a5fbfee56e5967438b46181f5efda5ee60f",
+    "2-db178200b82a3769-3": "c17a9104c2e8aa70b971d266e7be5252cc0421a02f83879a712f8c903b2ad01a",
+    "2-db178200b82a3769-5": "2328097fc3dca8dfe2a6d3adec4ccb83ccfd74448c833e700a55bf5406041d20",
+    "0-ba3ba6f4724b5334-2": "4b0752d37d2166fa6526859adf34bd5e64409dfed121badd85e97cf2a52ecf13",
+    "0-ba3ba6f4724b5334-3": "f63904c673761e16b5fa59640ea2c22da2a23722f8598c0c4aa88f14d4cd2d28",
+    "0-ba3ba6f4724b5334-5": "17446c54ccd61ac74925db54305ab55d2cd3e61a56e370367f1575e390da9ff1",
+    "2-ba3ba6f4724b5334-2": "53367f0414b3a4a1818b3d037f0293caf13237967af77b827fcc2ffeee7715a9",
+    "2-ba3ba6f4724b5334-3": "8a84a0b3b20c2c32f12ed52f2ac1abe3a08e6571332e8bc567baadc4fef21f74",
+    "2-ba3ba6f4724b5334-5": "cd1857db57492641a134ad98aab8b5775c0355043a4cba8efc1886da273e42ff",
+    "0-9133013ee6041972-2": "a2a26608b97e2dbfbaa11ff985d5827eba1ab60c78452b88f122fd2023bfcb59",
+    "0-9133013ee6041972-3": "a0c454711a53119c779cc3e5ab4cbebb0148ae74d02e97e652c9d171e6f1c253",
+    "0-9133013ee6041972-5": "107f38929100eb619f2a5826fbcff2d6cc655fa53cff86e7fd92707d32f024df",
+    "2-9133013ee6041972-2": "1b4cf7893fc03b41c7914f06927df151c8f2f244e0b7f80d07c1cf34c25d4aab",
+    "2-9133013ee6041972-3": "4d2dedb0358ad00476cbaef38314a6f37986e22104c35331d94afea9e1001b04",
+    "2-9133013ee6041972-5": "24bdc14a11e9e543a1dc28cad9f5d1b02ee1665af0f2f0c815e50df91983020b",
+    "0-e2b6a9e267e7263c-2": "50b5dd553e624697890133af8088633a8b803e3b6ecf8506de5d60caf0827912",
+    "0-e2b6a9e267e7263c-3": "ed3eee07be95daae9e996202886a947209e592a65dfb73f871c53544bd034e0b",
+    "0-e2b6a9e267e7263c-5": "f4ae04fb1c1a6496b4a825fdcbf1e17d5e45473808ec078043f4a15586f512ba",
+    "2-e2b6a9e267e7263c-2": "9d09ad87a605ce4458bf12a8bd673b2c7d22c136d6e5ec9ce62c12bb08157750",
+    "2-e2b6a9e267e7263c-3": "547622852284a0528134b1837a337dc046d839d175bde0c59102e5341561bcec",
+    "2-e2b6a9e267e7263c-5": "2cd4e6b5ed2809fd838029e5a36d0a629633a0ca18fe426584c9f66b7d235b35",
+    "0-a099ac80b48f5ed5-2": "70e074de6d6edb5d72d3fa2dc24882895c818b2a6221cbde6b91bea8c018a51b",
+    "0-a099ac80b48f5ed5-3": "a3a3bca3da4c69aee50970426acd4285077ea6165e3befdb1d0743cf29c411db",
+    "0-a099ac80b48f5ed5-5": "28f921529e1d81b7e885a17001ecf674a2bf1de5da3d7fb4b76559f0c8ee4827",
+    "2-a099ac80b48f5ed5-2": "1a179aaca74931cb5c90929e60ceccfc103d92a4bef04ade78e46e8f7f9d3ea4",
+    "2-a099ac80b48f5ed5-3": "5fbe582ef62c01c7e66ee783a9c28b12e3d8704487e8c0f1c37108913cc5dd6b",
+    "2-a099ac80b48f5ed5-5": "5ac9a1528608ba5e8e940c39cb4df0f7e93c0f4b052c4af754610c08be097cf9",
+    "1-fd2940408179b247-2": "5169da702cab54bbb12b940057d5655ae9699965fb1029d3b8cd8ac48244a4b8",
+    "1-fd2940408179b247-3": "7d3b0ab68890845f59534cc2bf6b68257239c88d0c51262689ec280b037555f7",
+    "1-fd2940408179b247-5": "75ffeba6037cb8b0ff6724b9742d9f176a33c75242fdcf45ca91b358cac9d321",
+    "1-95a425d12b2f9449-2": "fd3ed554d13be56efaa000dfff7eaa853d7332f032ccb5833cce0705971f52f8",
+    "1-95a425d12b2f9449-3": "184862a0f118c1aa5add9053cb0e4c41de563ed822a67cf68f08998077530c7e",
+    "1-95a425d12b2f9449-5": "f5e1ebcaebb5e3624adc29d83729c4d04ab3971678f6e2194309730ddecfaea7",
+    "1-a8f9074edac0f363-2": "5cf35fe6d9cff4bf0a79d5fa38d1ebbbb772537f8d87bfe8faa6c45b5c337a26",
+    "1-a8f9074edac0f363-3": "c5b7c53657b2b41cc34b4d2e49527f76002eed6d46cf249dcb69fc12db88fa6a",
+    "1-a8f9074edac0f363-5": "fbf2e18cbea56458d94db1f7483d6a6c6fe6165f5724d9b443926b66ccfbb40d",
+    "1-fcde7550b8a834e4-2": "771c9153ae962c27caaf5caaca7785ecb069c2d4e9cf84a14dedab9e09113b02",
+    "1-fcde7550b8a834e4-3": "e20a18cc04424fb323b6bced02da44735418dee3ab87df39e93aa060403925e1",
+    "1-fcde7550b8a834e4-5": "be9b0bba46c0fa883c01521fc172f7883050284816f6483e8c59ef314977ad7e",
+    "1-249f91e6ceb71713-2": "b936494f0a9f9d2c36c23c3835f2889987ec5fc3adfa973e7ee1a6101c450fb8",
+    "1-249f91e6ceb71713-3": "3f4eb11f2c5942f851cc68481b6202e4a002da5764120b33b700b7ab37c93e9a",
+    "1-249f91e6ceb71713-5": "534312ecfad6cac5f37a5e831d5c71975f0780a3133ebba9ad1df9f5271481c0",
+    "1-48398ddef1e33eba-2": "da6d0cead605b3b852ca86b136530705ae6b1bab48f079fb0a803e91b7a52791",
+    "1-48398ddef1e33eba-3": "088968270d2574d6b69fc52ec10b45317ea09c19595f17faf0dd4dbbd8dcd5a2",
+    "1-48398ddef1e33eba-5": "c42a81163f250c93ae9bc4236bd61f199669022b9a2ddd07d68f24a9f5290d0e",
+    "1-5c27a1d422e2e40f-2": "a0ec302f04bc3b696f127e5ec6ca150380bee7af6773fb432b4b0ae98f0582b4",
+    "1-5c27a1d422e2e40f-3": "32cc0659ee6364b2854729e5006a638f27fb748a427bd9333f4159ba103db93a",
+    "1-5c27a1d422e2e40f-5": "9103b68cc4622b47c576aa0b7d15933f0823039d6b7ebb8350c5a57b9cfb28aa",
+    "1-01fc46700e4be7c1-2": "7d7296b64b462b0bce0ca10e10ebdc42c7f5067ae0f84058000f31e7791eab44",
+    "1-01fc46700e4be7c1-3": "cb68590571be9533e2e85831d182e5483eebe12b913f5b12422f9e834fd1861f",
+    "1-01fc46700e4be7c1-5": "94685c7eb2709400c12c2f46ecb09d46f42b7dd2757c515788fccd6bf05b47eb"
+  },
+  "n": 240,
+  "seed": 3827411,
+  "depths": [
+    2,
+    3,
+    5
+  ],
+  "games": 39600,
+  "results": {
+    "v13": {
+      "worst": 0.099166667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.46041666666666664,
+            0.48125,
+            0.5354166666666667
+          ],
+          "limits": [
+            [
+              0.46041666666666664,
+              0.48125,
+              0.5354166666666667
+            ],
+            [
+              0.46041666666666664,
+              0.48125,
+              0.5354166666666667
+            ]
+          ],
+          "finals": [
+            0.1388888888888889,
+            0.125,
+            0.7361111111111112
+          ],
+          "gap": 0.07500000000000001,
+          "gap_upper": 0.07500000000000001,
+          "excess": 0.075,
+          "point": false,
+          "switched": [
+            0.2111111111111111,
+            0.20555555555555555,
+            0.5833333333333334
+          ],
+          "median": [
+            34.5,
+            65.0,
+            62.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.41458333333333336,
+            0.4125,
+            0.5416666666666666
+          ],
+          "limits": [
+            [
+              0.41458333333333336,
+              0.4125,
+              0.5416666666666666
+            ],
+            [
+              0.41458333333333336,
+              0.4125,
+              0.5416666666666666
+            ]
+          ],
+          "finals": [
+            0.11388888888888889,
+            0.4305555555555556,
+            0.45555555555555555
+          ],
+          "gap": 0.12916666666666665,
+          "gap_upper": 0.12916666666666665,
+          "excess": 0.099166667,
+          "point": false,
+          "switched": [
+            0.23055555555555557,
+            0.1388888888888889,
+            0.6305555555555555
+          ],
+          "median": [
+            38.0,
+            76.0,
+            73.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.41458333333333336,
+            0.44583333333333336,
+            0.4479166666666667
+          ],
+          "limits": [
+            [
+              0.41458333333333336,
+              0.44583333333333336,
+              0.4479166666666667
+            ],
+            [
+              0.41458333333333336,
+              0.44583333333333336,
+              0.4479166666666667
+            ]
+          ],
+          "finals": [
+            0.1361111111111111,
+            0.4097222222222222,
+            0.45416666666666666
+          ],
+          "gap": 0.033333333333333326,
+          "gap_upper": 0.033333333333333326,
+          "excess": 0.063888889,
+          "point": false,
+          "switched": [
+            0.2222222222222222,
+            0.1625,
+            0.6152777777777778
+          ],
+          "median": [
+            42.0,
+            74.0,
+            74.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.42986111111111114,
+          0.4465277777777778,
+          0.5083333333333333
+        ],
+        "limits": [
+          [
+            0.42986111111111114,
+            0.4465277777777778,
+            0.5083333333333333
+          ],
+          [
+            0.42986111111111114,
+            0.4465277777777778,
+            0.5083333333333333
+          ]
+        ],
+        "finals": [
+          0.12962962962962962,
+          0.32175925925925924,
+          0.5486111111111112
+        ],
+        "gap": 0.07847222222222217,
+        "gap_upper": 0.07847222222222217,
+        "excess": 0.07037037,
+        "point": false,
+        "switched": [
+          0.2212962962962963,
+          0.16898148148148148,
+          0.6097222222222223
+        ],
+        "median": [
+          37.0,
+          71.0,
+          67.0
+        ]
+      }
+    },
+    "wave": {
+      "worst": 0.1325,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.41875,
+            0.48333333333333334
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.41875,
+              0.48333333333333334
+            ],
+            [
+              0.4354166666666667,
+              0.41875,
+              0.48333333333333334
+            ]
+          ],
+          "finals": [
+            0.5194444444444445,
+            0.19583333333333333,
+            0.2847222222222222
+          ],
+          "gap": 0.06458333333333333,
+          "gap_upper": 0.06458333333333333,
+          "excess": 0.05125,
+          "point": false,
+          "switched": [
+            0.0,
+            0.34305555555555556,
+            0.6569444444444444
+          ],
+          "median": [
+            37.0,
+            54.0,
+            56.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4166666666666667,
+            0.5791666666666667,
+            0.475
+          ],
+          "limits": [
+            [
+              0.4166666666666667,
+              0.5791666666666667,
+              0.475
+            ],
+            [
+              0.4166666666666667,
+              0.5791666666666667,
+              0.475
+            ]
+          ],
+          "finals": [
+            0.6111111111111112,
+            0.12777777777777777,
+            0.2611111111111111
+          ],
+          "gap": 0.16250000000000003,
+          "gap_upper": 0.16250000000000003,
+          "excess": 0.1325,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3875,
+            0.6125
+          ],
+          "median": [
+            40.0,
+            43.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4708333333333333,
+            0.5145833333333333,
+            0.48541666666666666
+          ],
+          "limits": [
+            [
+              0.4708333333333333,
+              0.5145833333333333,
+              0.48541666666666666
+            ],
+            [
+              0.4708333333333333,
+              0.5145833333333333,
+              0.48541666666666666
+            ]
+          ],
+          "finals": [
+            0.5888888888888889,
+            0.16944444444444445,
+            0.24166666666666667
+          ],
+          "gap": 0.043749999999999956,
+          "gap_upper": 0.043749999999999956,
+          "excess": 0.030555556,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3680555555555556,
+            0.6319444444444444
+          ],
+          "median": [
+            42.0,
+            41.0,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4409722222222222,
+          0.5041666666666667,
+          0.48125
+        ],
+        "limits": [
+          [
+            0.4409722222222222,
+            0.5041666666666667,
+            0.48125
+          ],
+          [
+            0.4409722222222222,
+            0.5041666666666667,
+            0.48125
+          ]
+        ],
+        "finals": [
+          0.5731481481481482,
+          0.16435185185185186,
+          0.2625
+        ],
+        "gap": 0.06319444444444444,
+        "gap_upper": 0.06319444444444444,
+        "excess": 0.035648148,
+        "point": false,
+        "switched": [
+          0.0,
+          0.3662037037037037,
+          0.6337962962962963
+        ],
+        "median": [
+          39.0,
+          44.0,
+          38.0
+        ]
+      }
+    },
+    "reply15f4": {
+      "worst": 0.167916667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.41875,
+            0.4,
+            0.4791666666666667
+          ],
+          "limits": [
+            [
+              0.41875,
+              0.4,
+              0.4791666666666667
+            ],
+            [
+              0.41875,
+              0.4,
+              0.4791666666666667
+            ]
+          ],
+          "finals": [
+            0.4083333333333333,
+            0.2625,
+            0.32916666666666666
+          ],
+          "gap": 0.07916666666666666,
+          "gap_upper": 0.07916666666666666,
+          "excess": 0.07,
+          "point": false,
+          "switched": [
+            0.0,
+            0.12916666666666668,
+            0.8708333333333333
+          ],
+          "median": [
+            35.0,
+            40.5,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4125,
+            0.56875,
+            0.37083333333333335
+          ],
+          "limits": [
+            [
+              0.4125,
+              0.56875,
+              0.37083333333333335
+            ],
+            [
+              0.4125,
+              0.56875,
+              0.37083333333333335
+            ]
+          ],
+          "finals": [
+            0.4736111111111111,
+            0.25,
+            0.2763888888888889
+          ],
+          "gap": 0.19791666666666663,
+          "gap_upper": 0.19791666666666663,
+          "excess": 0.167916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.21388888888888888,
+            0.7861111111111111
+          ],
+          "median": [
+            38.5,
+            31.0,
+            75.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.47291666666666665,
+            0.48333333333333334,
+            0.4354166666666667
+          ],
+          "limits": [
+            [
+              0.47291666666666665,
+              0.48333333333333334,
+              0.4354166666666667
+            ],
+            [
+              0.47291666666666665,
+              0.48333333333333334,
+              0.4354166666666667
+            ]
+          ],
+          "finals": [
+            0.4666666666666667,
+            0.2861111111111111,
+            0.24722222222222223
+          ],
+          "gap": 0.04791666666666666,
+          "gap_upper": 0.04791666666666666,
+          "excess": 0.034583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.23194444444444445,
+            0.7680555555555556
+          ],
+          "median": [
+            41.5,
+            33.0,
+            73.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.43472222222222223,
+          0.4840277777777778,
+          0.4284722222222222
+        ],
+        "limits": [
+          [
+            0.43472222222222223,
+            0.4840277777777778,
+            0.4284722222222222
+          ],
+          [
+            0.43472222222222223,
+            0.4840277777777778,
+            0.4284722222222222
+          ]
+        ],
+        "finals": [
+          0.449537037037037,
+          0.2662037037037037,
+          0.28425925925925927
+        ],
+        "gap": 0.05555555555555558,
+        "gap_upper": 0.05555555555555558,
+        "excess": 0.041527778,
+        "point": false,
+        "switched": [
+          0.0,
+          0.19166666666666668,
+          0.8083333333333333
+        ],
+        "median": [
+          37.0,
+          33.0,
+          76.0
+        ]
+      }
+    },
+    "plus3-q": {
+      "worst": 0.167916667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.5229166666666667,
+            0.4041666666666667,
+            0.4791666666666667
+          ],
+          "limits": [
+            [
+              0.5229166666666667,
+              0.4041666666666667,
+              0.4791666666666667
+            ],
+            [
+              0.5229166666666667,
+              0.4041666666666667,
+              0.4791666666666667
+            ]
+          ],
+          "finals": [
+            0.4513888888888889,
+            0.2569444444444444,
+            0.2916666666666667
+          ],
+          "gap": 0.11875000000000002,
+          "gap_upper": 0.11875000000000002,
+          "excess": 0.08875,
+          "point": false,
+          "switched": [
+            0.0,
+            0.17222222222222222,
+            0.8277777777777777
+          ],
+          "median": [
+            36.0,
+            29.5,
+            75.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.38958333333333334,
+            0.55625,
+            0.35833333333333334
+          ],
+          "limits": [
+            [
+              0.38958333333333334,
+              0.55625,
+              0.35833333333333334
+            ],
+            [
+              0.38958333333333334,
+              0.55625,
+              0.35833333333333334
+            ]
+          ],
+          "finals": [
+            0.5333333333333333,
+            0.20972222222222223,
+            0.2569444444444444
+          ],
+          "gap": 0.19791666666666669,
+          "gap_upper": 0.19791666666666669,
+          "excess": 0.167916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.28055555555555556,
+            0.7194444444444444
+          ],
+          "median": [
+            40.0,
+            20.0,
+            40.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4895833333333333,
+            0.5416666666666666,
+            0.48333333333333334
+          ],
+          "limits": [
+            [
+              0.4895833333333333,
+              0.5416666666666666,
+              0.48333333333333334
+            ],
+            [
+              0.4895833333333333,
+              0.5416666666666666,
+              0.48333333333333334
+            ]
+          ],
+          "finals": [
+            0.39861111111111114,
+            0.25833333333333336,
+            0.34305555555555556
+          ],
+          "gap": 0.05833333333333329,
+          "gap_upper": 0.05833333333333329,
+          "excess": 0.028333333,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.3375,
+            0.6305555555555555
+          ],
+          "median": [
+            41.0,
+            78.5,
+            59.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4673611111111111,
+          0.5006944444444444,
+          0.44027777777777777
+        ],
+        "limits": [
+          [
+            0.4673611111111111,
+            0.5006944444444444,
+            0.44027777777777777
+          ],
+          [
+            0.4673611111111111,
+            0.5006944444444444,
+            0.44027777777777777
+          ]
+        ],
+        "finals": [
+          0.46111111111111114,
+          0.24166666666666667,
+          0.2972222222222222
+        ],
+        "gap": 0.060416666666666674,
+        "gap_upper": 0.060416666666666674,
+        "excess": 0.030416667,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.26342592592592595,
+          0.725925925925926
+        ],
+        "median": [
+          38.0,
+          37.0,
+          69.0
+        ]
+      }
+    },
+    "mh15c8k20": {
+      "worst": 0.17625,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.33125,
+            0.4375,
+            0.45208333333333334
+          ],
+          "limits": [
+            [
+              0.33125,
+              0.4375,
+              0.45208333333333334
+            ],
+            [
+              0.33125,
+              0.4375,
+              0.45208333333333334
+            ]
+          ],
+          "finals": [
+            0.4666666666666667,
+            0.21666666666666667,
+            0.31666666666666665
+          ],
+          "gap": 0.12083333333333335,
+          "gap_upper": 0.12083333333333335,
+          "excess": 0.13875,
+          "point": false,
+          "switched": [
+            0.0,
+            0.16666666666666666,
+            0.8333333333333334
+          ],
+          "median": [
+            36.0,
+            28.0,
+            97.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4,
+            0.5583333333333333,
+            0.45416666666666666
+          ],
+          "limits": [
+            [
+              0.4,
+              0.5583333333333333,
+              0.45416666666666666
+            ],
+            [
+              0.4,
+              0.5583333333333333,
+              0.45416666666666666
+            ]
+          ],
+          "finals": [
+            0.5430555555555555,
+            0.18888888888888888,
+            0.26805555555555555
+          ],
+          "gap": 0.15833333333333333,
+          "gap_upper": 0.15833333333333333,
+          "excess": 0.128333333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2791666666666667,
+            0.7208333333333333
+          ],
+          "median": [
+            38.5,
+            21.0,
+            40.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 3,
+          "first": [
+            0.4375,
+            0.5145833333333333,
+            0.3145833333333333
+          ],
+          "limits": [
+            [
+              0.4375,
+              0.5083333333333333,
+              0.3145833333333333
+            ],
+            [
+              0.4375,
+              0.5208333333333334,
+              0.3145833333333333
+            ]
+          ],
+          "finals": [
+            0.4305555555555556,
+            0.21666666666666667,
+            0.3486111111111111
+          ],
+          "gap": 0.19999999999999996,
+          "gap_upper": 0.20625000000000004,
+          "excess": 0.17625,
+          "point": false,
+          "switched": [
+            0.025,
+            0.3527777777777778,
+            0.6222222222222222
+          ],
+          "median": [
+            41.0,
+            78.0,
+            31.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 3,
+        "first": [
+          0.38958333333333334,
+          0.5034722222222222,
+          0.40694444444444444
+        ],
+        "limits": [
+          [
+            0.38958333333333334,
+            0.5013888888888889,
+            0.40694444444444444
+          ],
+          [
+            0.38958333333333334,
+            0.5055555555555555,
+            0.40694444444444444
+          ]
+        ],
+        "finals": [
+          0.48009259259259257,
+          0.2074074074074074,
+          0.3111111111111111
+        ],
+        "gap": 0.11388888888888887,
+        "gap_upper": 0.1159722222222222,
+        "excess": 0.085972222,
+        "point": false,
+        "switched": [
+          0.008333333333333333,
+          0.2662037037037037,
+          0.725462962962963
+        ],
+        "median": [
+          38.0,
+          34.0,
+          59.0
+        ]
+      }
+    },
+    "mh15c8k25": {
+      "worst": 0.1825,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3854166666666667,
+            0.41041666666666665,
+            0.4375
+          ],
+          "limits": [
+            [
+              0.3854166666666667,
+              0.41041666666666665,
+              0.4375
+            ],
+            [
+              0.3854166666666667,
+              0.41041666666666665,
+              0.4375
+            ]
+          ],
+          "finals": [
+            0.4736111111111111,
+            0.20833333333333334,
+            0.31805555555555554
+          ],
+          "gap": 0.052083333333333315,
+          "gap_upper": 0.052083333333333315,
+          "excess": 0.084583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.16805555555555557,
+            0.8319444444444445
+          ],
+          "median": [
+            36.0,
+            29.0,
+            97.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.38333333333333336,
+            0.55625,
+            0.45416666666666666
+          ],
+          "limits": [
+            [
+              0.38333333333333336,
+              0.55625,
+              0.45416666666666666
+            ],
+            [
+              0.38333333333333336,
+              0.55625,
+              0.45416666666666666
+            ]
+          ],
+          "finals": [
+            0.5444444444444444,
+            0.18055555555555555,
+            0.275
+          ],
+          "gap": 0.17291666666666666,
+          "gap_upper": 0.17291666666666666,
+          "excess": 0.142916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.27361111111111114,
+            0.7263888888888889
+          ],
+          "median": [
+            38.0,
+            20.0,
+            40.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4479166666666667,
+            0.525,
+            0.3125
+          ],
+          "limits": [
+            [
+              0.4479166666666667,
+              0.525,
+              0.3125
+            ],
+            [
+              0.4479166666666667,
+              0.525,
+              0.3125
+            ]
+          ],
+          "finals": [
+            0.4263888888888889,
+            0.26944444444444443,
+            0.30416666666666664
+          ],
+          "gap": 0.21250000000000002,
+          "gap_upper": 0.21250000000000002,
+          "excess": 0.1825,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.4041666666666667,
+            0.5638888888888889
+          ],
+          "median": [
+            41.5,
+            78.0,
+            31.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.40555555555555556,
+          0.49722222222222223,
+          0.4013888888888889
+        ],
+        "limits": [
+          [
+            0.40555555555555556,
+            0.49722222222222223,
+            0.4013888888888889
+          ],
+          [
+            0.40555555555555556,
+            0.49722222222222223,
+            0.4013888888888889
+          ]
+        ],
+        "finals": [
+          0.48148148148148145,
+          0.21944444444444444,
+          0.29907407407407405
+        ],
+        "gap": 0.09583333333333333,
+        "gap_upper": 0.09583333333333333,
+        "excess": 0.068611111,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.28194444444444444,
+          0.7074074074074074
+        ],
+        "median": [
+          37.0,
+          37.0,
+          59.0
+        ]
+      }
+    },
+    "mh15c13k20": {
+      "worst": 0.13875,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.33125,
+            0.4375,
+            0.4895833333333333
+          ],
+          "limits": [
+            [
+              0.33125,
+              0.4375,
+              0.4895833333333333
+            ],
+            [
+              0.33125,
+              0.4375,
+              0.4895833333333333
+            ]
+          ],
+          "finals": [
+            0.5194444444444445,
+            0.1638888888888889,
+            0.31666666666666665
+          ],
+          "gap": 0.15833333333333333,
+          "gap_upper": 0.15833333333333333,
+          "excess": 0.13875,
+          "point": false,
+          "switched": [
+            0.0,
+            0.21944444444444444,
+            0.7805555555555556
+          ],
+          "median": [
+            36.0,
+            28.0,
+            64.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4,
+            0.5541666666666667,
+            0.45208333333333334
+          ],
+          "limits": [
+            [
+              0.4,
+              0.5541666666666667,
+              0.45208333333333334
+            ],
+            [
+              0.4,
+              0.5541666666666667,
+              0.45208333333333334
+            ]
+          ],
+          "finals": [
+            0.5930555555555556,
+            0.1388888888888889,
+            0.26805555555555555
+          ],
+          "gap": 0.15416666666666667,
+          "gap_upper": 0.15416666666666667,
+          "excess": 0.124166667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.32916666666666666,
+            0.6708333333333333
+          ],
+          "median": [
+            38.5,
+            21.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 4,
+          "first": [
+            0.4375,
+            0.5145833333333333,
+            0.5020833333333333
+          ],
+          "limits": [
+            [
+              0.4375,
+              0.5083333333333333,
+              0.5
+            ],
+            [
+              0.4375,
+              0.5208333333333334,
+              0.5041666666666667
+            ]
+          ],
+          "finals": [
+            0.4486111111111111,
+            0.19722222222222222,
+            0.3486111111111111
+          ],
+          "gap": 0.07708333333333328,
+          "gap_upper": 0.08333333333333337,
+          "excess": 0.053333333,
+          "point": false,
+          "switched": [
+            0.025,
+            0.37083333333333335,
+            0.6041666666666666
+          ],
+          "median": [
+            41.0,
+            78.0,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 4,
+        "first": [
+          0.38958333333333334,
+          0.5020833333333333,
+          0.48125
+        ],
+        "limits": [
+          [
+            0.38958333333333334,
+            0.5,
+            0.48055555555555557
+          ],
+          [
+            0.38958333333333334,
+            0.5041666666666667,
+            0.48194444444444445
+          ]
+        ],
+        "finals": [
+          0.5203703703703704,
+          0.16666666666666666,
+          0.3111111111111111
+        ],
+        "gap": 0.11249999999999999,
+        "gap_upper": 0.11458333333333331,
+        "excess": 0.084583333,
+        "point": false,
+        "switched": [
+          0.008333333333333333,
+          0.30648148148148147,
+          0.6851851851851852
+        ],
+        "median": [
+          38.0,
+          34.0,
+          38.0
+        ]
+      }
+    },
+    "mh15c13k25": {
+      "worst": 0.13875,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3854166666666667,
+            0.4083333333333333,
+            0.48333333333333334
+          ],
+          "limits": [
+            [
+              0.3854166666666667,
+              0.4083333333333333,
+              0.48333333333333334
+            ],
+            [
+              0.3854166666666667,
+              0.4083333333333333,
+              0.48333333333333334
+            ]
+          ],
+          "finals": [
+            0.5180555555555556,
+            0.1638888888888889,
+            0.31805555555555554
+          ],
+          "gap": 0.09791666666666665,
+          "gap_upper": 0.09791666666666665,
+          "excess": 0.084583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2125,
+            0.7875
+          ],
+          "median": [
+            36.0,
+            29.5,
+            64.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.38333333333333336,
+            0.5520833333333334,
+            0.4479166666666667
+          ],
+          "limits": [
+            [
+              0.38333333333333336,
+              0.5520833333333334,
+              0.4479166666666667
+            ],
+            [
+              0.38333333333333336,
+              0.5520833333333334,
+              0.4479166666666667
+            ]
+          ],
+          "finals": [
+            0.5944444444444444,
+            0.13055555555555556,
+            0.275
+          ],
+          "gap": 0.16875,
+          "gap_upper": 0.16875,
+          "excess": 0.13875,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3236111111111111,
+            0.6763888888888889
+          ],
+          "median": [
+            38.0,
+            20.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 1,
+          "first": [
+            0.4479166666666667,
+            0.525,
+            0.49166666666666664
+          ],
+          "limits": [
+            [
+              0.4479166666666667,
+              0.525,
+              0.4895833333333333
+            ],
+            [
+              0.4479166666666667,
+              0.525,
+              0.49375
+            ]
+          ],
+          "finals": [
+            0.44166666666666665,
+            0.25277777777777777,
+            0.30416666666666664
+          ],
+          "gap": 0.07708333333333334,
+          "gap_upper": 0.07708333333333334,
+          "excess": 0.047083333,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.41944444444444445,
+            0.5486111111111112
+          ],
+          "median": [
+            41.5,
+            78.0,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 1,
+        "first": [
+          0.40555555555555556,
+          0.4951388888888889,
+          0.47430555555555554
+        ],
+        "limits": [
+          [
+            0.40555555555555556,
+            0.4951388888888889,
+            0.4736111111111111
+          ],
+          [
+            0.40555555555555556,
+            0.4951388888888889,
+            0.475
+          ]
+        ],
+        "finals": [
+          0.5180555555555556,
+          0.1824074074074074,
+          0.29907407407407405
+        ],
+        "gap": 0.08958333333333335,
+        "gap_upper": 0.08958333333333335,
+        "excess": 0.064444444,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.31851851851851853,
+          0.6708333333333333
+        ],
+        "median": [
+          37.0,
+          37.0,
+          38.0
+        ]
+      }
+    },
+    "mh23c8k20": {
+      "worst": 0.115833333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3770833333333333,
+            0.4395833333333333,
+            0.39791666666666664
+          ],
+          "limits": [
+            [
+              0.3770833333333333,
+              0.4395833333333333,
+              0.39791666666666664
+            ],
+            [
+              0.3770833333333333,
+              0.4395833333333333,
+              0.39791666666666664
+            ]
+          ],
+          "finals": [
+            0.5208333333333334,
+            0.23194444444444445,
+            0.24722222222222223
+          ],
+          "gap": 0.0625,
+          "gap_upper": 0.0625,
+          "excess": 0.092916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.29444444444444445,
+            0.7055555555555556
+          ],
+          "median": [
+            37.0,
+            28.0,
+            51.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.42083333333333334,
+            0.5666666666666667,
+            0.43333333333333335
+          ],
+          "limits": [
+            [
+              0.42083333333333334,
+              0.5666666666666667,
+              0.43333333333333335
+            ],
+            [
+              0.42083333333333334,
+              0.5666666666666667,
+              0.43333333333333335
+            ]
+          ],
+          "finals": [
+            0.5680555555555555,
+            0.17777777777777778,
+            0.25416666666666665
+          ],
+          "gap": 0.14583333333333331,
+          "gap_upper": 0.14583333333333331,
+          "excess": 0.115833333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.31805555555555554,
+            0.6819444444444445
+          ],
+          "median": [
+            39.5,
+            21.0,
+            31.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 3,
+          "first": [
+            0.46458333333333335,
+            0.5083333333333333,
+            0.38958333333333334
+          ],
+          "limits": [
+            [
+              0.46458333333333335,
+              0.5020833333333333,
+              0.38958333333333334
+            ],
+            [
+              0.46458333333333335,
+              0.5145833333333333,
+              0.38958333333333334
+            ]
+          ],
+          "finals": [
+            0.4638888888888889,
+            0.20833333333333334,
+            0.3236111111111111
+          ],
+          "gap": 0.11874999999999997,
+          "gap_upper": 0.12499999999999994,
+          "excess": 0.095,
+          "point": false,
+          "switched": [
+            0.025,
+            0.4152777777777778,
+            0.5597222222222222
+          ],
+          "median": [
+            42.0,
+            78.0,
+            30.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 3,
+        "first": [
+          0.42083333333333334,
+          0.5048611111111111,
+          0.40694444444444444
+        ],
+        "limits": [
+          [
+            0.42083333333333334,
+            0.5027777777777778,
+            0.40694444444444444
+          ],
+          [
+            0.42083333333333334,
+            0.5069444444444444,
+            0.40694444444444444
+          ]
+        ],
+        "finals": [
+          0.5175925925925926,
+          0.20601851851851852,
+          0.275
+        ],
+        "gap": 0.09791666666666665,
+        "gap_upper": 0.09999999999999998,
+        "excess": 0.07,
+        "point": false,
+        "switched": [
+          0.008333333333333333,
+          0.3425925925925926,
+          0.649074074074074
+        ],
+        "median": [
+          39.0,
+          34.0,
+          33.0
+        ]
+      }
+    },
+    "mh23c8k25": {
+      "worst": 0.11375,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.4041666666666667,
+            0.4041666666666667
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.4041666666666667,
+              0.4041666666666667
+            ],
+            [
+              0.4354166666666667,
+              0.4041666666666667,
+              0.4041666666666667
+            ]
+          ],
+          "finals": [
+            0.5291666666666667,
+            0.21805555555555556,
+            0.25277777777777777
+          ],
+          "gap": 0.03125,
+          "gap_upper": 0.03125,
+          "excess": 0.065833333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.28888888888888886,
+            0.7111111111111111
+          ],
+          "median": [
+            37.0,
+            29.5,
+            51.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4166666666666667,
+            0.55625,
+            0.4375
+          ],
+          "limits": [
+            [
+              0.4166666666666667,
+              0.55625,
+              0.4375
+            ],
+            [
+              0.4166666666666667,
+              0.55625,
+              0.4375
+            ]
+          ],
+          "finals": [
+            0.5680555555555555,
+            0.18194444444444444,
+            0.25
+          ],
+          "gap": 0.13958333333333334,
+          "gap_upper": 0.13958333333333334,
+          "excess": 0.109583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.32222222222222224,
+            0.6777777777777778
+          ],
+          "median": [
+            40.0,
+            20.0,
+            31.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4708333333333333,
+            0.5416666666666666,
+            0.39791666666666664
+          ],
+          "limits": [
+            [
+              0.4708333333333333,
+              0.5416666666666666,
+              0.39791666666666664
+            ],
+            [
+              0.4708333333333333,
+              0.5416666666666666,
+              0.39791666666666664
+            ]
+          ],
+          "finals": [
+            0.45694444444444443,
+            0.225,
+            0.31805555555555554
+          ],
+          "gap": 0.14375,
+          "gap_upper": 0.14375,
+          "excess": 0.11375,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.42083333333333334,
+            0.5472222222222223
+          ],
+          "median": [
+            42.0,
+            78.5,
+            30.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4409722222222222,
+          0.5006944444444444,
+          0.4131944444444444
+        ],
+        "limits": [
+          [
+            0.4409722222222222,
+            0.5006944444444444,
+            0.4131944444444444
+          ],
+          [
+            0.4409722222222222,
+            0.5006944444444444,
+            0.4131944444444444
+          ]
+        ],
+        "finals": [
+          0.5180555555555556,
+          0.20833333333333334,
+          0.27361111111111114
+        ],
+        "gap": 0.08750000000000002,
+        "gap_upper": 0.08750000000000002,
+        "excess": 0.0575,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.3439814814814815,
+          0.6453703703703704
+        ],
+        "median": [
+          39.0,
+          37.0,
+          33.0
+        ]
+      }
+    },
+    "mh23c13k20": {
+      "worst": 0.115833333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3770833333333333,
+            0.4354166666666667,
+            0.48541666666666666
+          ],
+          "limits": [
+            [
+              0.3770833333333333,
+              0.4354166666666667,
+              0.48541666666666666
+            ],
+            [
+              0.3770833333333333,
+              0.4354166666666667,
+              0.48541666666666666
+            ]
+          ],
+          "finals": [
+            0.5486111111111112,
+            0.20416666666666666,
+            0.24722222222222223
+          ],
+          "gap": 0.10833333333333334,
+          "gap_upper": 0.10833333333333334,
+          "excess": 0.092916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.32222222222222224,
+            0.6777777777777778
+          ],
+          "median": [
+            37.0,
+            28.0,
+            56.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.42083333333333334,
+            0.5666666666666667,
+            0.4791666666666667
+          ],
+          "limits": [
+            [
+              0.42083333333333334,
+              0.5666666666666667,
+              0.4791666666666667
+            ],
+            [
+              0.42083333333333334,
+              0.5666666666666667,
+              0.4791666666666667
+            ]
+          ],
+          "finals": [
+            0.6236111111111111,
+            0.12222222222222222,
+            0.25416666666666665
+          ],
+          "gap": 0.14583333333333331,
+          "gap_upper": 0.14583333333333331,
+          "excess": 0.115833333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3736111111111111,
+            0.6263888888888889
+          ],
+          "median": [
+            39.5,
+            21.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 3,
+          "first": [
+            0.46458333333333335,
+            0.5083333333333333,
+            0.5125
+          ],
+          "limits": [
+            [
+              0.46458333333333335,
+              0.5020833333333333,
+              0.5125
+            ],
+            [
+              0.46458333333333335,
+              0.5145833333333333,
+              0.5125
+            ]
+          ],
+          "finals": [
+            0.4888888888888889,
+            0.18333333333333332,
+            0.3236111111111111
+          ],
+          "gap": 0.04791666666666661,
+          "gap_upper": 0.04999999999999993,
+          "excess": 0.02,
+          "point": false,
+          "switched": [
+            0.025,
+            0.44027777777777777,
+            0.5347222222222222
+          ],
+          "median": [
+            42.0,
+            78.0,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 3,
+        "first": [
+          0.42083333333333334,
+          0.5034722222222222,
+          0.49236111111111114
+        ],
+        "limits": [
+          [
+            0.42083333333333334,
+            0.5013888888888889,
+            0.49236111111111114
+          ],
+          [
+            0.42083333333333334,
+            0.5055555555555555,
+            0.49236111111111114
+          ]
+        ],
+        "finals": [
+          0.5537037037037037,
+          0.1699074074074074,
+          0.275
+        ],
+        "gap": 0.08263888888888887,
+        "gap_upper": 0.0847222222222222,
+        "excess": 0.054722222,
+        "point": false,
+        "switched": [
+          0.008333333333333333,
+          0.3787037037037037,
+          0.6129629629629629
+        ],
+        "median": [
+          39.0,
+          34.0,
+          38.0
+        ]
+      }
+    },
+    "mh23c13k25": {
+      "worst": 0.109583333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.4041666666666667,
+            0.48333333333333334
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.4041666666666667,
+              0.48333333333333334
+            ],
+            [
+              0.4354166666666667,
+              0.4041666666666667,
+              0.48333333333333334
+            ]
+          ],
+          "finals": [
+            0.5513888888888889,
+            0.19583333333333333,
+            0.25277777777777777
+          ],
+          "gap": 0.07916666666666666,
+          "gap_upper": 0.07916666666666666,
+          "excess": 0.065833333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3111111111111111,
+            0.6888888888888889
+          ],
+          "median": [
+            37.0,
+            29.5,
+            56.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4166666666666667,
+            0.55625,
+            0.475
+          ],
+          "limits": [
+            [
+              0.4166666666666667,
+              0.55625,
+              0.475
+            ],
+            [
+              0.4166666666666667,
+              0.55625,
+              0.475
+            ]
+          ],
+          "finals": [
+            0.6222222222222222,
+            0.12777777777777777,
+            0.25
+          ],
+          "gap": 0.13958333333333334,
+          "gap_upper": 0.13958333333333334,
+          "excess": 0.109583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3763888888888889,
+            0.6236111111111111
+          ],
+          "median": [
+            40.0,
+            20.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4708333333333333,
+            0.5416666666666666,
+            0.48541666666666666
+          ],
+          "limits": [
+            [
+              0.4708333333333333,
+              0.5416666666666666,
+              0.48541666666666666
+            ],
+            [
+              0.4708333333333333,
+              0.5416666666666666,
+              0.48541666666666666
+            ]
+          ],
+          "finals": [
+            0.48055555555555557,
+            0.2013888888888889,
+            0.31805555555555554
+          ],
+          "gap": 0.0708333333333333,
+          "gap_upper": 0.0708333333333333,
+          "excess": 0.040833333,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.4444444444444444,
+            0.5236111111111111
+          ],
+          "median": [
+            42.0,
+            78.5,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4409722222222222,
+          0.5006944444444444,
+          0.48125
+        ],
+        "limits": [
+          [
+            0.4409722222222222,
+            0.5006944444444444,
+            0.48125
+          ],
+          [
+            0.4409722222222222,
+            0.5006944444444444,
+            0.48125
+          ]
+        ],
+        "finals": [
+          0.5513888888888889,
+          0.175,
+          0.27361111111111114
+        ],
+        "gap": 0.05972222222222223,
+        "gap_upper": 0.05972222222222223,
+        "excess": 0.029722222,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.3773148148148148,
+          0.612037037037037
+        ],
+        "median": [
+          39.0,
+          37.0,
+          38.0
+        ]
+      }
+    },
+    "mrh15c8k20": {
+      "worst": 0.1325,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3625,
+            0.4375,
+            0.49375
+          ],
+          "limits": [
+            [
+              0.3625,
+              0.4375,
+              0.49375
+            ],
+            [
+              0.3625,
+              0.4375,
+              0.49375
+            ]
+          ],
+          "finals": [
+            0.41805555555555557,
+            0.2652777777777778,
+            0.31666666666666665
+          ],
+          "gap": 0.13125000000000003,
+          "gap_upper": 0.13125000000000003,
+          "excess": 0.1075,
+          "point": false,
+          "switched": [
+            0.0,
+            0.11805555555555555,
+            0.8819444444444444
+          ],
+          "median": [
+            35.0,
+            28.0,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3958333333333333,
+            0.5583333333333333,
+            0.40625
+          ],
+          "limits": [
+            [
+              0.3958333333333333,
+              0.5583333333333333,
+              0.40625
+            ],
+            [
+              0.3958333333333333,
+              0.5583333333333333,
+              0.40625
+            ]
+          ],
+          "finals": [
+            0.4888888888888889,
+            0.2513888888888889,
+            0.25972222222222224
+          ],
+          "gap": 0.16250000000000003,
+          "gap_upper": 0.16250000000000003,
+          "excess": 0.1325,
+          "point": false,
+          "switched": [
+            0.0,
+            0.23333333333333334,
+            0.7666666666666667
+          ],
+          "median": [
+            39.0,
+            21.0,
+            72.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 3,
+          "first": [
+            0.4375,
+            0.5145833333333333,
+            0.47291666666666665
+          ],
+          "limits": [
+            [
+              0.4375,
+              0.5083333333333333,
+              0.47291666666666665
+            ],
+            [
+              0.4375,
+              0.5208333333333334,
+              0.47291666666666665
+            ]
+          ],
+          "finals": [
+            0.3527777777777778,
+            0.30694444444444446,
+            0.33611111111111114
+          ],
+          "gap": 0.07708333333333328,
+          "gap_upper": 0.08333333333333337,
+          "excess": 0.053333333,
+          "point": false,
+          "switched": [
+            0.025,
+            0.2875,
+            0.6875
+          ],
+          "median": [
+            41.0,
+            78.0,
+            73.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 3,
+        "first": [
+          0.39861111111111114,
+          0.5034722222222222,
+          0.4576388888888889
+        ],
+        "limits": [
+          [
+            0.39861111111111114,
+            0.5013888888888889,
+            0.4576388888888889
+          ],
+          [
+            0.39861111111111114,
+            0.5055555555555555,
+            0.4576388888888889
+          ]
+        ],
+        "finals": [
+          0.4199074074074074,
+          0.274537037037037,
+          0.30416666666666664
+        ],
+        "gap": 0.10486111111111107,
+        "gap_upper": 0.1069444444444444,
+        "excess": 0.076944444,
+        "point": false,
+        "switched": [
+          0.008333333333333333,
+          0.21296296296296297,
+          0.7787037037037037
+        ],
+        "median": [
+          38.0,
+          34.0,
+          76.0
+        ]
+      }
+    },
+    "mrh15c8k25": {
+      "worst": 0.155416667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.41875,
+            0.41041666666666665,
+            0.4791666666666667
+          ],
+          "limits": [
+            [
+              0.41875,
+              0.41041666666666665,
+              0.4791666666666667
+            ],
+            [
+              0.41875,
+              0.41041666666666665,
+              0.4791666666666667
+            ]
+          ],
+          "finals": [
+            0.42083333333333334,
+            0.2625,
+            0.31666666666666665
+          ],
+          "gap": 0.06875000000000003,
+          "gap_upper": 0.06875000000000003,
+          "excess": 0.059583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.11666666666666667,
+            0.8833333333333333
+          ],
+          "median": [
+            35.0,
+            29.0,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4125,
+            0.55625,
+            0.37083333333333335
+          ],
+          "limits": [
+            [
+              0.4125,
+              0.55625,
+              0.37083333333333335
+            ],
+            [
+              0.4125,
+              0.55625,
+              0.37083333333333335
+            ]
+          ],
+          "finals": [
+            0.4777777777777778,
+            0.25,
+            0.2722222222222222
+          ],
+          "gap": 0.18541666666666667,
+          "gap_upper": 0.18541666666666667,
+          "excess": 0.155416667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.20972222222222223,
+            0.7902777777777777
+          ],
+          "median": [
+            38.5,
+            20.0,
+            75.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.47291666666666665,
+            0.525,
+            0.4354166666666667
+          ],
+          "limits": [
+            [
+              0.47291666666666665,
+              0.525,
+              0.4354166666666667
+            ],
+            [
+              0.47291666666666665,
+              0.525,
+              0.4354166666666667
+            ]
+          ],
+          "finals": [
+            0.35555555555555557,
+            0.31805555555555554,
+            0.3263888888888889
+          ],
+          "gap": 0.08958333333333335,
+          "gap_upper": 0.08958333333333335,
+          "excess": 0.059583333,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.3111111111111111,
+            0.6569444444444444
+          ],
+          "median": [
+            41.5,
+            78.0,
+            73.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.43472222222222223,
+          0.49722222222222223,
+          0.4284722222222222
+        ],
+        "limits": [
+          [
+            0.43472222222222223,
+            0.49722222222222223,
+            0.4284722222222222
+          ],
+          [
+            0.43472222222222223,
+            0.49722222222222223,
+            0.4284722222222222
+          ]
+        ],
+        "finals": [
+          0.41805555555555557,
+          0.27685185185185185,
+          0.3050925925925926
+        ],
+        "gap": 0.06875000000000003,
+        "gap_upper": 0.06875000000000003,
+        "excess": 0.041527778,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.2125,
+          0.7768518518518519
+        ],
+        "median": [
+          37.0,
+          37.0,
+          76.0
+        ]
+      }
+    },
+    "mrh15c13k20": {
+      "worst": 0.128333333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3625,
+            0.4375,
+            0.5166666666666667
+          ],
+          "limits": [
+            [
+              0.3625,
+              0.4375,
+              0.5166666666666667
+            ],
+            [
+              0.3625,
+              0.4375,
+              0.5166666666666667
+            ]
+          ],
+          "finals": [
+            0.41944444444444445,
+            0.2638888888888889,
+            0.31666666666666665
+          ],
+          "gap": 0.15416666666666673,
+          "gap_upper": 0.15416666666666673,
+          "excess": 0.124166667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.11944444444444445,
+            0.8805555555555555
+          ],
+          "median": [
+            35.0,
+            28.0,
+            76.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3958333333333333,
+            0.5541666666666667,
+            0.3958333333333333
+          ],
+          "limits": [
+            [
+              0.3958333333333333,
+              0.5541666666666667,
+              0.3958333333333333
+            ],
+            [
+              0.3958333333333333,
+              0.5541666666666667,
+              0.3958333333333333
+            ]
+          ],
+          "finals": [
+            0.5361111111111111,
+            0.20416666666666666,
+            0.25972222222222224
+          ],
+          "gap": 0.15833333333333338,
+          "gap_upper": 0.15833333333333338,
+          "excess": 0.128333333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.28055555555555556,
+            0.7194444444444444
+          ],
+          "median": [
+            39.0,
+            21.0,
+            34.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 3,
+          "first": [
+            0.4375,
+            0.5145833333333333,
+            0.4395833333333333
+          ],
+          "limits": [
+            [
+              0.4375,
+              0.5083333333333333,
+              0.4395833333333333
+            ],
+            [
+              0.4375,
+              0.5208333333333334,
+              0.4395833333333333
+            ]
+          ],
+          "finals": [
+            0.4027777777777778,
+            0.2569444444444444,
+            0.33611111111111114
+          ],
+          "gap": 0.07708333333333328,
+          "gap_upper": 0.08333333333333337,
+          "excess": 0.053333333,
+          "point": false,
+          "switched": [
+            0.025,
+            0.3375,
+            0.6375
+          ],
+          "median": [
+            41.0,
+            78.0,
+            61.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 3,
+        "first": [
+          0.39861111111111114,
+          0.5020833333333333,
+          0.45069444444444445
+        ],
+        "limits": [
+          [
+            0.39861111111111114,
+            0.5,
+            0.45069444444444445
+          ],
+          [
+            0.39861111111111114,
+            0.5041666666666667,
+            0.45069444444444445
+          ]
+        ],
+        "finals": [
+          0.4527777777777778,
+          0.24166666666666667,
+          0.30416666666666664
+        ],
+        "gap": 0.10347222222222219,
+        "gap_upper": 0.10555555555555551,
+        "excess": 0.075555556,
+        "point": false,
+        "switched": [
+          0.008333333333333333,
+          0.24583333333333332,
+          0.7458333333333333
+        ],
+        "median": [
+          38.0,
+          34.0,
+          70.0
+        ]
+      }
+    },
+    "mrh15c13k25": {
+      "worst": 0.159583333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.41875,
+            0.4083333333333333,
+            0.4979166666666667
+          ],
+          "limits": [
+            [
+              0.41875,
+              0.4083333333333333,
+              0.4979166666666667
+            ],
+            [
+              0.41875,
+              0.4083333333333333,
+              0.4979166666666667
+            ]
+          ],
+          "finals": [
+            0.4222222222222222,
+            0.2611111111111111,
+            0.31666666666666665
+          ],
+          "gap": 0.08958333333333335,
+          "gap_upper": 0.08958333333333335,
+          "excess": 0.061666667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.11805555555555555,
+            0.8819444444444444
+          ],
+          "median": [
+            35.0,
+            29.5,
+            76.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4125,
+            0.5520833333333334,
+            0.3625
+          ],
+          "limits": [
+            [
+              0.4125,
+              0.5520833333333334,
+              0.3625
+            ],
+            [
+              0.4125,
+              0.5520833333333334,
+              0.3625
+            ]
+          ],
+          "finals": [
+            0.5527777777777778,
+            0.175,
+            0.2722222222222222
+          ],
+          "gap": 0.18958333333333338,
+          "gap_upper": 0.18958333333333338,
+          "excess": 0.159583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2847222222222222,
+            0.7152777777777778
+          ],
+          "median": [
+            38.5,
+            20.0,
+            34.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.47291666666666665,
+            0.525,
+            0.4041666666666667
+          ],
+          "limits": [
+            [
+              0.47291666666666665,
+              0.525,
+              0.4041666666666667
+            ],
+            [
+              0.47291666666666665,
+              0.525,
+              0.4041666666666667
+            ]
+          ],
+          "finals": [
+            0.3902777777777778,
+            0.2833333333333333,
+            0.3263888888888889
+          ],
+          "gap": 0.12083333333333335,
+          "gap_upper": 0.12083333333333335,
+          "excess": 0.090833333,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.3458333333333333,
+            0.6222222222222222
+          ],
+          "median": [
+            41.5,
+            78.0,
+            62.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.43472222222222223,
+          0.4951388888888889,
+          0.4215277777777778
+        ],
+        "limits": [
+          [
+            0.43472222222222223,
+            0.4951388888888889,
+            0.4215277777777778
+          ],
+          [
+            0.43472222222222223,
+            0.4951388888888889,
+            0.4215277777777778
+          ]
+        ],
+        "finals": [
+          0.4550925925925926,
+          0.23981481481481481,
+          0.3050925925925926
+        ],
+        "gap": 0.07361111111111113,
+        "gap_upper": 0.07361111111111113,
+        "excess": 0.048472222,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.24953703703703703,
+          0.7398148148148148
+        ],
+        "median": [
+          37.0,
+          37.0,
+          70.0
+        ]
+      }
+    },
+    "mrh23c8k20": {
+      "worst": 0.15125,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.4395833333333333,
+            0.4979166666666667
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.4395833333333333,
+              0.4979166666666667
+            ],
+            [
+              0.4354166666666667,
+              0.4395833333333333,
+              0.4979166666666667
+            ]
+          ],
+          "finals": [
+            0.41805555555555557,
+            0.33611111111111114,
+            0.24583333333333332
+          ],
+          "gap": 0.0625,
+          "gap_upper": 0.0625,
+          "excess": 0.034583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.19305555555555556,
+            0.8069444444444445
+          ],
+          "median": [
+            36.0,
+            28.0,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3854166666666667,
+            0.5666666666666667,
+            0.40625
+          ],
+          "limits": [
+            [
+              0.3854166666666667,
+              0.5666666666666667,
+              0.40625
+            ],
+            [
+              0.3854166666666667,
+              0.5666666666666667,
+              0.40625
+            ]
+          ],
+          "finals": [
+            0.49722222222222223,
+            0.2625,
+            0.24027777777777778
+          ],
+          "gap": 0.18124999999999997,
+          "gap_upper": 0.18124999999999997,
+          "excess": 0.15125,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2611111111111111,
+            0.7388888888888889
+          ],
+          "median": [
+            39.0,
+            21.0,
+            72.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 3,
+          "first": [
+            0.44583333333333336,
+            0.5083333333333333,
+            0.475
+          ],
+          "limits": [
+            [
+              0.44583333333333336,
+              0.5020833333333333,
+              0.475
+            ],
+            [
+              0.44583333333333336,
+              0.5145833333333333,
+              0.475
+            ]
+          ],
+          "finals": [
+            0.3597222222222222,
+            0.32222222222222224,
+            0.3138888888888889
+          ],
+          "gap": 0.062499999999999944,
+          "gap_upper": 0.06874999999999992,
+          "excess": 0.03875,
+          "point": false,
+          "switched": [
+            0.025,
+            0.32083333333333336,
+            0.6541666666666667
+          ],
+          "median": [
+            41.5,
+            78.0,
+            73.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 3,
+        "first": [
+          0.4222222222222222,
+          0.5048611111111111,
+          0.4597222222222222
+        ],
+        "limits": [
+          [
+            0.4222222222222222,
+            0.5027777777777778,
+            0.4597222222222222
+          ],
+          [
+            0.4222222222222222,
+            0.5069444444444444,
+            0.4597222222222222
+          ]
+        ],
+        "finals": [
+          0.425,
+          0.30694444444444446,
+          0.26666666666666666
+        ],
+        "gap": 0.08263888888888887,
+        "gap_upper": 0.0847222222222222,
+        "excess": 0.054722222,
+        "point": false,
+        "switched": [
+          0.008333333333333333,
+          0.25833333333333336,
+          0.7333333333333333
+        ],
+        "median": [
+          38.0,
+          34.0,
+          76.0
+        ]
+      }
+    },
+    "mrh23c8k25": {
+      "worst": 0.142916667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.475,
+            0.4041666666666667,
+            0.4791666666666667
+          ],
+          "limits": [
+            [
+              0.475,
+              0.4041666666666667,
+              0.4791666666666667
+            ],
+            [
+              0.475,
+              0.4041666666666667,
+              0.4791666666666667
+            ]
+          ],
+          "finals": [
+            0.42083333333333334,
+            0.33194444444444443,
+            0.24722222222222223
+          ],
+          "gap": 0.07500000000000001,
+          "gap_upper": 0.07500000000000001,
+          "excess": 0.065833333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.18611111111111112,
+            0.8138888888888889
+          ],
+          "median": [
+            36.0,
+            29.5,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4625,
+            0.55625,
+            0.38333333333333336
+          ],
+          "limits": [
+            [
+              0.4625,
+              0.55625,
+              0.38333333333333336
+            ],
+            [
+              0.4625,
+              0.55625,
+              0.38333333333333336
+            ]
+          ],
+          "finals": [
+            0.48333333333333334,
+            0.2708333333333333,
+            0.24583333333333332
+          ],
+          "gap": 0.17291666666666666,
+          "gap_upper": 0.17291666666666666,
+          "excess": 0.142916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.24166666666666667,
+            0.7583333333333333
+          ],
+          "median": [
+            39.0,
+            20.0,
+            75.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.525,
+            0.5416666666666666,
+            0.45
+          ],
+          "limits": [
+            [
+              0.525,
+              0.5416666666666666,
+              0.45
+            ],
+            [
+              0.525,
+              0.5416666666666666,
+              0.45
+            ]
+          ],
+          "finals": [
+            0.35833333333333334,
+            0.3277777777777778,
+            0.3138888888888889
+          ],
+          "gap": 0.09166666666666662,
+          "gap_upper": 0.09166666666666662,
+          "excess": 0.061666667,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.3263888888888889,
+            0.6416666666666667
+          ],
+          "median": [
+            42.0,
+            78.5,
+            72.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4875,
+          0.5006944444444444,
+          0.4375
+        ],
+        "limits": [
+          [
+            0.4875,
+            0.5006944444444444,
+            0.4375
+          ],
+          [
+            0.4875,
+            0.5006944444444444,
+            0.4375
+          ]
+        ],
+        "finals": [
+          0.42083333333333334,
+          0.3101851851851852,
+          0.2689814814814815
+        ],
+        "gap": 0.06319444444444444,
+        "gap_upper": 0.06319444444444444,
+        "excess": 0.033194444,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.2513888888888889,
+          0.7379629629629629
+        ],
+        "median": [
+          38.0,
+          37.0,
+          76.0
+        ]
+      }
+    },
+    "mrh23c13k20": {
+      "worst": 0.15125,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.4354166666666667,
+            0.5166666666666667
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.4354166666666667,
+              0.5166666666666667
+            ],
+            [
+              0.4354166666666667,
+              0.4354166666666667,
+              0.5166666666666667
+            ]
+          ],
+          "finals": [
+            0.41805555555555557,
+            0.33611111111111114,
+            0.24583333333333332
+          ],
+          "gap": 0.08125000000000004,
+          "gap_upper": 0.08125000000000004,
+          "excess": 0.05125,
+          "point": false,
+          "switched": [
+            0.0,
+            0.19305555555555556,
+            0.8069444444444445
+          ],
+          "median": [
+            36.0,
+            28.0,
+            76.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3854166666666667,
+            0.5666666666666667,
+            0.3875
+          ],
+          "limits": [
+            [
+              0.3854166666666667,
+              0.5666666666666667,
+              0.3875
+            ],
+            [
+              0.3854166666666667,
+              0.5666666666666667,
+              0.3875
+            ]
+          ],
+          "finals": [
+            0.5416666666666666,
+            0.21805555555555556,
+            0.24027777777777778
+          ],
+          "gap": 0.18124999999999997,
+          "gap_upper": 0.18124999999999997,
+          "excess": 0.15125,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3055555555555556,
+            0.6944444444444444
+          ],
+          "median": [
+            39.0,
+            21.0,
+            34.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 3,
+          "first": [
+            0.44583333333333336,
+            0.5083333333333333,
+            0.4395833333333333
+          ],
+          "limits": [
+            [
+              0.44583333333333336,
+              0.5020833333333333,
+              0.4395833333333333
+            ],
+            [
+              0.44583333333333336,
+              0.5145833333333333,
+              0.4395833333333333
+            ]
+          ],
+          "finals": [
+            0.3958333333333333,
+            0.2861111111111111,
+            0.3138888888888889
+          ],
+          "gap": 0.06874999999999998,
+          "gap_upper": 0.07499999999999996,
+          "excess": 0.045,
+          "point": false,
+          "switched": [
+            0.025,
+            0.35694444444444445,
+            0.6180555555555556
+          ],
+          "median": [
+            41.5,
+            78.0,
+            61.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 3,
+        "first": [
+          0.4222222222222222,
+          0.5034722222222222,
+          0.4479166666666667
+        ],
+        "limits": [
+          [
+            0.4222222222222222,
+            0.5013888888888889,
+            0.4479166666666667
+          ],
+          [
+            0.4222222222222222,
+            0.5055555555555555,
+            0.4479166666666667
+          ]
+        ],
+        "finals": [
+          0.45185185185185184,
+          0.2800925925925926,
+          0.26666666666666666
+        ],
+        "gap": 0.08124999999999999,
+        "gap_upper": 0.08333333333333331,
+        "excess": 0.053333333,
+        "point": false,
+        "switched": [
+          0.008333333333333333,
+          0.2851851851851852,
+          0.7064814814814815
+        ],
+        "median": [
+          38.0,
+          34.0,
+          70.0
+        ]
+      }
+    },
+    "mrh23c13k25": {
+      "worst": 0.172083333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.475,
+            0.4041666666666667,
+            0.4979166666666667
+          ],
+          "limits": [
+            [
+              0.475,
+              0.4041666666666667,
+              0.4979166666666667
+            ],
+            [
+              0.475,
+              0.4041666666666667,
+              0.4979166666666667
+            ]
+          ],
+          "finals": [
+            0.4222222222222222,
+            0.33055555555555555,
+            0.24722222222222223
+          ],
+          "gap": 0.09375,
+          "gap_upper": 0.09375,
+          "excess": 0.065833333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.1875,
+            0.8125
+          ],
+          "median": [
+            36.0,
+            29.5,
+            76.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4625,
+            0.55625,
+            0.3541666666666667
+          ],
+          "limits": [
+            [
+              0.4625,
+              0.55625,
+              0.3541666666666667
+            ],
+            [
+              0.4625,
+              0.55625,
+              0.3541666666666667
+            ]
+          ],
+          "finals": [
+            0.5583333333333333,
+            0.19583333333333333,
+            0.24583333333333332
+          ],
+          "gap": 0.20208333333333334,
+          "gap_upper": 0.20208333333333334,
+          "excess": 0.172083333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.31666666666666665,
+            0.6833333333333333
+          ],
+          "median": [
+            39.0,
+            20.0,
+            34.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.525,
+            0.5416666666666666,
+            0.4166666666666667
+          ],
+          "limits": [
+            [
+              0.525,
+              0.5416666666666666,
+              0.4166666666666667
+            ],
+            [
+              0.525,
+              0.5416666666666666,
+              0.4166666666666667
+            ]
+          ],
+          "finals": [
+            0.39166666666666666,
+            0.29444444444444445,
+            0.3138888888888889
+          ],
+          "gap": 0.12499999999999994,
+          "gap_upper": 0.12499999999999994,
+          "excess": 0.095,
+          "point": false,
+          "switched": [
+            0.03194444444444444,
+            0.3597222222222222,
+            0.6083333333333333
+          ],
+          "median": [
+            42.0,
+            78.5,
+            62.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4875,
+          0.5006944444444444,
+          0.42291666666666666
+        ],
+        "limits": [
+          [
+            0.4875,
+            0.5006944444444444,
+            0.42291666666666666
+          ],
+          [
+            0.4875,
+            0.5006944444444444,
+            0.42291666666666666
+          ]
+        ],
+        "finals": [
+          0.45740740740740743,
+          0.27361111111111114,
+          0.2689814814814815
+        ],
+        "gap": 0.07777777777777778,
+        "gap_upper": 0.07777777777777778,
+        "excess": 0.047777778,
+        "point": false,
+        "switched": [
+          0.010648148148148148,
+          0.287962962962963,
+          0.7013888888888888
+        ],
+        "median": [
+          38.0,
+          37.0,
+          70.0
+        ]
+      }
+    },
+    "ah15c8k20": {
+      "worst": 0.155416667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.33125,
+            0.45625,
+            0.45208333333333334
+          ],
+          "limits": [
+            [
+              0.33125,
+              0.45625,
+              0.45208333333333334
+            ],
+            [
+              0.33125,
+              0.45625,
+              0.45208333333333334
+            ]
+          ],
+          "finals": [
+            0.4652777777777778,
+            0.21666666666666667,
+            0.31805555555555554
+          ],
+          "gap": 0.125,
+          "gap_upper": 0.125,
+          "excess": 0.13875,
+          "point": false,
+          "switched": [
+            0.0,
+            0.16805555555555557,
+            0.8319444444444445
+          ],
+          "median": [
+            36.0,
+            25.0,
+            97.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4,
+            0.5583333333333333,
+            0.45416666666666666
+          ],
+          "limits": [
+            [
+              0.4,
+              0.5583333333333333,
+              0.45416666666666666
+            ],
+            [
+              0.4,
+              0.5583333333333333,
+              0.45416666666666666
+            ]
+          ],
+          "finals": [
+            0.5430555555555555,
+            0.18888888888888888,
+            0.26805555555555555
+          ],
+          "gap": 0.15833333333333333,
+          "gap_upper": 0.15833333333333333,
+          "excess": 0.128333333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2791666666666667,
+            0.7208333333333333
+          ],
+          "median": [
+            38.5,
+            19.0,
+            40.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4375,
+            0.46458333333333335,
+            0.3145833333333333
+          ],
+          "limits": [
+            [
+              0.4375,
+              0.46458333333333335,
+              0.3145833333333333
+            ],
+            [
+              0.4375,
+              0.46458333333333335,
+              0.3145833333333333
+            ]
+          ],
+          "finals": [
+            0.35555555555555557,
+            0.36666666666666664,
+            0.2777777777777778
+          ],
+          "gap": 0.15000000000000002,
+          "gap_upper": 0.15000000000000002,
+          "excess": 0.155416667,
+          "point": false,
+          "switched": [
+            0.175,
+            0.28194444444444444,
+            0.5430555555555555
+          ],
+          "median": [
+            41.0,
+            79.0,
+            31.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.38958333333333334,
+          0.4930555555555556,
+          0.40694444444444444
+        ],
+        "limits": [
+          [
+            0.38958333333333334,
+            0.4930555555555556,
+            0.40694444444444444
+          ],
+          [
+            0.38958333333333334,
+            0.4930555555555556,
+            0.40694444444444444
+          ]
+        ],
+        "finals": [
+          0.4546296296296296,
+          0.2574074074074074,
+          0.287962962962963
+        ],
+        "gap": 0.10347222222222224,
+        "gap_upper": 0.10347222222222224,
+        "excess": 0.080416667,
+        "point": false,
+        "switched": [
+          0.058333333333333334,
+          0.24305555555555555,
+          0.6986111111111111
+        ],
+        "median": [
+          38.0,
+          32.0,
+          59.0
+        ]
+      }
+    },
+    "ah15c8k25": {
+      "worst": 0.1575,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3854166666666667,
+            0.4270833333333333,
+            0.4375
+          ],
+          "limits": [
+            [
+              0.3854166666666667,
+              0.4270833333333333,
+              0.4375
+            ],
+            [
+              0.3854166666666667,
+              0.4270833333333333,
+              0.4375
+            ]
+          ],
+          "finals": [
+            0.4708333333333333,
+            0.20833333333333334,
+            0.32083333333333336
+          ],
+          "gap": 0.052083333333333315,
+          "gap_upper": 0.052083333333333315,
+          "excess": 0.084583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.17083333333333334,
+            0.8291666666666667
+          ],
+          "median": [
+            36.0,
+            24.5,
+            97.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.38333333333333336,
+            0.56875,
+            0.45416666666666666
+          ],
+          "limits": [
+            [
+              0.38333333333333336,
+              0.56875,
+              0.45416666666666666
+            ],
+            [
+              0.38333333333333336,
+              0.56875,
+              0.45416666666666666
+            ]
+          ],
+          "finals": [
+            0.5430555555555555,
+            0.18055555555555555,
+            0.2763888888888889
+          ],
+          "gap": 0.18541666666666662,
+          "gap_upper": 0.18541666666666662,
+          "excess": 0.155416667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.275,
+            0.725
+          ],
+          "median": [
+            38.0,
+            19.0,
+            40.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4479166666666667,
+            0.49166666666666664,
+            0.3125
+          ],
+          "limits": [
+            [
+              0.4479166666666667,
+              0.49166666666666664,
+              0.3125
+            ],
+            [
+              0.4479166666666667,
+              0.49166666666666664,
+              0.3125
+            ]
+          ],
+          "finals": [
+            0.3458333333333333,
+            0.4222222222222222,
+            0.23194444444444445
+          ],
+          "gap": 0.17916666666666664,
+          "gap_upper": 0.17916666666666664,
+          "excess": 0.1575,
+          "point": false,
+          "switched": [
+            0.18472222222222223,
+            0.33194444444444443,
+            0.48333333333333334
+          ],
+          "median": [
+            41.5,
+            81.0,
+            31.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.40555555555555556,
+          0.49583333333333335,
+          0.4013888888888889
+        ],
+        "limits": [
+          [
+            0.40555555555555556,
+            0.49583333333333335,
+            0.4013888888888889
+          ],
+          [
+            0.40555555555555556,
+            0.49583333333333335,
+            0.4013888888888889
+          ]
+        ],
+        "finals": [
+          0.4532407407407407,
+          0.27037037037037037,
+          0.2763888888888889
+        ],
+        "gap": 0.09444444444444444,
+        "gap_upper": 0.09444444444444444,
+        "excess": 0.068611111,
+        "point": false,
+        "switched": [
+          0.06157407407407407,
+          0.25925925925925924,
+          0.6791666666666667
+        ],
+        "median": [
+          37.0,
+          32.0,
+          59.0
+        ]
+      }
+    },
+    "ah15c13k20": {
+      "worst": 0.13875,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.33125,
+            0.45625,
+            0.4895833333333333
+          ],
+          "limits": [
+            [
+              0.33125,
+              0.45625,
+              0.4895833333333333
+            ],
+            [
+              0.33125,
+              0.45625,
+              0.4895833333333333
+            ]
+          ],
+          "finals": [
+            0.5180555555555556,
+            0.1638888888888889,
+            0.31805555555555554
+          ],
+          "gap": 0.15833333333333333,
+          "gap_upper": 0.15833333333333333,
+          "excess": 0.13875,
+          "point": false,
+          "switched": [
+            0.0,
+            0.22083333333333333,
+            0.7791666666666667
+          ],
+          "median": [
+            36.0,
+            25.0,
+            64.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4,
+            0.5583333333333333,
+            0.45208333333333334
+          ],
+          "limits": [
+            [
+              0.4,
+              0.5583333333333333,
+              0.45208333333333334
+            ],
+            [
+              0.4,
+              0.5583333333333333,
+              0.45208333333333334
+            ]
+          ],
+          "finals": [
+            0.5930555555555556,
+            0.1388888888888889,
+            0.26805555555555555
+          ],
+          "gap": 0.15833333333333333,
+          "gap_upper": 0.15833333333333333,
+          "excess": 0.128333333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.32916666666666666,
+            0.6708333333333333
+          ],
+          "median": [
+            38.5,
+            19.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 1,
+          "first": [
+            0.4375,
+            0.46458333333333335,
+            0.5020833333333333
+          ],
+          "limits": [
+            [
+              0.4375,
+              0.46458333333333335,
+              0.5
+            ],
+            [
+              0.4375,
+              0.46458333333333335,
+              0.5041666666666667
+            ]
+          ],
+          "finals": [
+            0.3736111111111111,
+            0.3472222222222222,
+            0.2777777777777778
+          ],
+          "gap": 0.06458333333333333,
+          "gap_upper": 0.06666666666666665,
+          "excess": 0.036666667,
+          "point": false,
+          "switched": [
+            0.175,
+            0.3,
+            0.525
+          ],
+          "median": [
+            41.0,
+            79.0,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 1,
+        "first": [
+          0.38958333333333334,
+          0.4930555555555556,
+          0.48125
+        ],
+        "limits": [
+          [
+            0.38958333333333334,
+            0.4930555555555556,
+            0.48055555555555557
+          ],
+          [
+            0.38958333333333334,
+            0.4930555555555556,
+            0.48194444444444445
+          ]
+        ],
+        "finals": [
+          0.4949074074074074,
+          0.21666666666666667,
+          0.287962962962963
+        ],
+        "gap": 0.10347222222222224,
+        "gap_upper": 0.10347222222222224,
+        "excess": 0.080416667,
+        "point": false,
+        "switched": [
+          0.058333333333333334,
+          0.2833333333333333,
+          0.6583333333333333
+        ],
+        "median": [
+          38.0,
+          32.0,
+          38.0
+        ]
+      }
+    },
+    "ah15c13k25": {
+      "worst": 0.155416667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3854166666666667,
+            0.4270833333333333,
+            0.48333333333333334
+          ],
+          "limits": [
+            [
+              0.3854166666666667,
+              0.4270833333333333,
+              0.48333333333333334
+            ],
+            [
+              0.3854166666666667,
+              0.4270833333333333,
+              0.48333333333333334
+            ]
+          ],
+          "finals": [
+            0.5152777777777777,
+            0.1638888888888889,
+            0.32083333333333336
+          ],
+          "gap": 0.09791666666666665,
+          "gap_upper": 0.09791666666666665,
+          "excess": 0.084583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2152777777777778,
+            0.7847222222222222
+          ],
+          "median": [
+            36.0,
+            24.5,
+            64.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.38333333333333336,
+            0.56875,
+            0.4479166666666667
+          ],
+          "limits": [
+            [
+              0.38333333333333336,
+              0.56875,
+              0.4479166666666667
+            ],
+            [
+              0.38333333333333336,
+              0.56875,
+              0.4479166666666667
+            ]
+          ],
+          "finals": [
+            0.5930555555555556,
+            0.13055555555555556,
+            0.2763888888888889
+          ],
+          "gap": 0.18541666666666662,
+          "gap_upper": 0.18541666666666662,
+          "excess": 0.155416667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.325,
+            0.675
+          ],
+          "median": [
+            38.0,
+            19.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 1,
+          "first": [
+            0.4479166666666667,
+            0.49166666666666664,
+            0.49166666666666664
+          ],
+          "limits": [
+            [
+              0.4479166666666667,
+              0.49166666666666664,
+              0.4895833333333333
+            ],
+            [
+              0.4479166666666667,
+              0.49166666666666664,
+              0.49375
+            ]
+          ],
+          "finals": [
+            0.3611111111111111,
+            0.40555555555555556,
+            0.23194444444444445
+          ],
+          "gap": 0.043749999999999956,
+          "gap_upper": 0.04583333333333334,
+          "excess": 0.022083333,
+          "point": false,
+          "switched": [
+            0.18472222222222223,
+            0.3472222222222222,
+            0.46805555555555556
+          ],
+          "median": [
+            41.5,
+            81.0,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 1,
+        "first": [
+          0.40555555555555556,
+          0.49583333333333335,
+          0.47430555555555554
+        ],
+        "limits": [
+          [
+            0.40555555555555556,
+            0.49583333333333335,
+            0.4736111111111111
+          ],
+          [
+            0.40555555555555556,
+            0.49583333333333335,
+            0.475
+          ]
+        ],
+        "finals": [
+          0.4898148148148148,
+          0.23333333333333334,
+          0.2763888888888889
+        ],
+        "gap": 0.09027777777777779,
+        "gap_upper": 0.09027777777777779,
+        "excess": 0.064444444,
+        "point": false,
+        "switched": [
+          0.06157407407407407,
+          0.29583333333333334,
+          0.6425925925925926
+        ],
+        "median": [
+          37.0,
+          32.0,
+          38.0
+        ]
+      }
+    },
+    "ah23c8k20": {
+      "worst": 0.1075,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3770833333333333,
+            0.45625,
+            0.39791666666666664
+          ],
+          "limits": [
+            [
+              0.3770833333333333,
+              0.45625,
+              0.39791666666666664
+            ],
+            [
+              0.3770833333333333,
+              0.45625,
+              0.39791666666666664
+            ]
+          ],
+          "finals": [
+            0.5208333333333334,
+            0.23194444444444445,
+            0.24722222222222223
+          ],
+          "gap": 0.07916666666666666,
+          "gap_upper": 0.07916666666666666,
+          "excess": 0.092916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.29444444444444445,
+            0.7055555555555556
+          ],
+          "median": [
+            37.0,
+            25.0,
+            51.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.42083333333333334,
+            0.5583333333333333,
+            0.43333333333333335
+          ],
+          "limits": [
+            [
+              0.42083333333333334,
+              0.5583333333333333,
+              0.43333333333333335
+            ],
+            [
+              0.42083333333333334,
+              0.5583333333333333,
+              0.43333333333333335
+            ]
+          ],
+          "finals": [
+            0.5680555555555555,
+            0.17777777777777778,
+            0.25416666666666665
+          ],
+          "gap": 0.1375,
+          "gap_upper": 0.1375,
+          "excess": 0.1075,
+          "point": false,
+          "switched": [
+            0.0,
+            0.31805555555555554,
+            0.6819444444444445
+          ],
+          "median": [
+            39.5,
+            19.0,
+            31.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.46458333333333335,
+            0.46458333333333335,
+            0.38958333333333334
+          ],
+          "limits": [
+            [
+              0.46458333333333335,
+              0.46458333333333335,
+              0.38958333333333334
+            ],
+            [
+              0.46458333333333335,
+              0.46458333333333335,
+              0.38958333333333334
+            ]
+          ],
+          "finals": [
+            0.3902777777777778,
+            0.35833333333333334,
+            0.2513888888888889
+          ],
+          "gap": 0.07500000000000001,
+          "gap_upper": 0.07500000000000001,
+          "excess": 0.080416667,
+          "point": false,
+          "switched": [
+            0.175,
+            0.34305555555555556,
+            0.48194444444444445
+          ],
+          "median": [
+            42.0,
+            79.0,
+            30.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.42083333333333334,
+          0.4930555555555556,
+          0.40694444444444444
+        ],
+        "limits": [
+          [
+            0.42083333333333334,
+            0.4930555555555556,
+            0.40694444444444444
+          ],
+          [
+            0.42083333333333334,
+            0.4930555555555556,
+            0.40694444444444444
+          ]
+        ],
+        "finals": [
+          0.4930555555555556,
+          0.25601851851851853,
+          0.25092592592592594
+        ],
+        "gap": 0.08611111111111114,
+        "gap_upper": 0.08611111111111114,
+        "excess": 0.063055556,
+        "point": false,
+        "switched": [
+          0.058333333333333334,
+          0.31851851851851853,
+          0.6231481481481481
+        ],
+        "median": [
+          39.0,
+          32.0,
+          33.0
+        ]
+      }
+    },
+    "ah23c8k25": {
+      "worst": 0.122083333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.4270833333333333,
+            0.4041666666666667
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.4270833333333333,
+              0.4041666666666667
+            ],
+            [
+              0.4354166666666667,
+              0.4270833333333333,
+              0.4041666666666667
+            ]
+          ],
+          "finals": [
+            0.5263888888888889,
+            0.21805555555555556,
+            0.25555555555555554
+          ],
+          "gap": 0.03125,
+          "gap_upper": 0.03125,
+          "excess": 0.065833333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2916666666666667,
+            0.7083333333333334
+          ],
+          "median": [
+            37.0,
+            24.5,
+            51.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4166666666666667,
+            0.56875,
+            0.4375
+          ],
+          "limits": [
+            [
+              0.4166666666666667,
+              0.56875,
+              0.4375
+            ],
+            [
+              0.4166666666666667,
+              0.56875,
+              0.4375
+            ]
+          ],
+          "finals": [
+            0.5666666666666667,
+            0.18194444444444444,
+            0.2513888888888889
+          ],
+          "gap": 0.1520833333333333,
+          "gap_upper": 0.1520833333333333,
+          "excess": 0.122083333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3236111111111111,
+            0.6763888888888889
+          ],
+          "median": [
+            40.0,
+            19.0,
+            31.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4708333333333333,
+            0.49166666666666664,
+            0.39791666666666664
+          ],
+          "limits": [
+            [
+              0.4708333333333333,
+              0.49166666666666664,
+              0.39791666666666664
+            ],
+            [
+              0.4708333333333333,
+              0.49166666666666664,
+              0.39791666666666664
+            ]
+          ],
+          "finals": [
+            0.3763888888888889,
+            0.37777777777777777,
+            0.24583333333333332
+          ],
+          "gap": 0.09375,
+          "gap_upper": 0.09375,
+          "excess": 0.072083333,
+          "point": false,
+          "switched": [
+            0.18472222222222223,
+            0.3486111111111111,
+            0.4666666666666667
+          ],
+          "median": [
+            42.0,
+            81.0,
+            30.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4409722222222222,
+          0.49583333333333335,
+          0.4131944444444444
+        ],
+        "limits": [
+          [
+            0.4409722222222222,
+            0.49583333333333335,
+            0.4131944444444444
+          ],
+          [
+            0.4409722222222222,
+            0.49583333333333335,
+            0.4131944444444444
+          ]
+        ],
+        "finals": [
+          0.4898148148148148,
+          0.25925925925925924,
+          0.25092592592592594
+        ],
+        "gap": 0.08263888888888893,
+        "gap_upper": 0.08263888888888893,
+        "excess": 0.056805556,
+        "point": false,
+        "switched": [
+          0.06157407407407407,
+          0.3212962962962963,
+          0.6171296296296296
+        ],
+        "median": [
+          39.0,
+          32.0,
+          33.0
+        ]
+      }
+    },
+    "ah23c13k20": {
+      "worst": 0.1075,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3770833333333333,
+            0.45625,
+            0.48541666666666666
+          ],
+          "limits": [
+            [
+              0.3770833333333333,
+              0.45625,
+              0.48541666666666666
+            ],
+            [
+              0.3770833333333333,
+              0.45625,
+              0.48541666666666666
+            ]
+          ],
+          "finals": [
+            0.5486111111111112,
+            0.20416666666666666,
+            0.24722222222222223
+          ],
+          "gap": 0.10833333333333334,
+          "gap_upper": 0.10833333333333334,
+          "excess": 0.092916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.32222222222222224,
+            0.6777777777777778
+          ],
+          "median": [
+            37.0,
+            25.0,
+            56.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.42083333333333334,
+            0.5583333333333333,
+            0.4791666666666667
+          ],
+          "limits": [
+            [
+              0.42083333333333334,
+              0.5583333333333333,
+              0.4791666666666667
+            ],
+            [
+              0.42083333333333334,
+              0.5583333333333333,
+              0.4791666666666667
+            ]
+          ],
+          "finals": [
+            0.6236111111111111,
+            0.12222222222222222,
+            0.25416666666666665
+          ],
+          "gap": 0.1375,
+          "gap_upper": 0.1375,
+          "excess": 0.1075,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3736111111111111,
+            0.6263888888888889
+          ],
+          "median": [
+            39.5,
+            19.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.46458333333333335,
+            0.46458333333333335,
+            0.5125
+          ],
+          "limits": [
+            [
+              0.46458333333333335,
+              0.46458333333333335,
+              0.5125
+            ],
+            [
+              0.46458333333333335,
+              0.46458333333333335,
+              0.5125
+            ]
+          ],
+          "finals": [
+            0.4152777777777778,
+            0.3333333333333333,
+            0.2513888888888889
+          ],
+          "gap": 0.04791666666666661,
+          "gap_upper": 0.04791666666666661,
+          "excess": 0.017916667,
+          "point": false,
+          "switched": [
+            0.175,
+            0.3680555555555556,
+            0.45694444444444443
+          ],
+          "median": [
+            42.0,
+            79.0,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.42083333333333334,
+          0.4930555555555556,
+          0.49236111111111114
+        ],
+        "limits": [
+          [
+            0.42083333333333334,
+            0.4930555555555556,
+            0.49236111111111114
+          ],
+          [
+            0.42083333333333334,
+            0.4930555555555556,
+            0.49236111111111114
+          ]
+        ],
+        "finals": [
+          0.5291666666666667,
+          0.2199074074074074,
+          0.25092592592592594
+        ],
+        "gap": 0.07222222222222224,
+        "gap_upper": 0.07222222222222224,
+        "excess": 0.049166667,
+        "point": false,
+        "switched": [
+          0.058333333333333334,
+          0.35462962962962963,
+          0.587037037037037
+        ],
+        "median": [
+          39.0,
+          32.0,
+          38.0
+        ]
+      }
+    },
+    "ah23c13k25": {
+      "worst": 0.122083333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.4270833333333333,
+            0.48333333333333334
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.4270833333333333,
+              0.48333333333333334
+            ],
+            [
+              0.4354166666666667,
+              0.4270833333333333,
+              0.48333333333333334
+            ]
+          ],
+          "finals": [
+            0.5486111111111112,
+            0.19583333333333333,
+            0.25555555555555554
+          ],
+          "gap": 0.05625000000000002,
+          "gap_upper": 0.05625000000000002,
+          "excess": 0.042916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3138888888888889,
+            0.6861111111111111
+          ],
+          "median": [
+            37.0,
+            24.5,
+            56.5
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4166666666666667,
+            0.56875,
+            0.475
+          ],
+          "limits": [
+            [
+              0.4166666666666667,
+              0.56875,
+              0.475
+            ],
+            [
+              0.4166666666666667,
+              0.56875,
+              0.475
+            ]
+          ],
+          "finals": [
+            0.6208333333333333,
+            0.12777777777777777,
+            0.2513888888888889
+          ],
+          "gap": 0.1520833333333333,
+          "gap_upper": 0.1520833333333333,
+          "excess": 0.122083333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.37777777777777777,
+            0.6222222222222222
+          ],
+          "median": [
+            40.0,
+            19.0,
+            31.5
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4708333333333333,
+            0.49166666666666664,
+            0.48541666666666666
+          ],
+          "limits": [
+            [
+              0.4708333333333333,
+              0.49166666666666664,
+              0.48541666666666666
+            ],
+            [
+              0.4708333333333333,
+              0.49166666666666664,
+              0.48541666666666666
+            ]
+          ],
+          "finals": [
+            0.4,
+            0.3541666666666667,
+            0.24583333333333332
+          ],
+          "gap": 0.020833333333333315,
+          "gap_upper": 0.020833333333333315,
+          "excess": -0.000833333,
+          "point": true,
+          "switched": [
+            0.18472222222222223,
+            0.37222222222222223,
+            0.44305555555555554
+          ],
+          "median": [
+            42.0,
+            81.0,
+            37.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4409722222222222,
+          0.49583333333333335,
+          0.48125
+        ],
+        "limits": [
+          [
+            0.4409722222222222,
+            0.49583333333333335,
+            0.48125
+          ],
+          [
+            0.4409722222222222,
+            0.49583333333333335,
+            0.48125
+          ]
+        ],
+        "finals": [
+          0.5231481481481481,
+          0.22592592592592592,
+          0.25092592592592594
+        ],
+        "gap": 0.05486111111111114,
+        "gap_upper": 0.05486111111111114,
+        "excess": 0.029027778,
+        "point": false,
+        "switched": [
+          0.06157407407407407,
+          0.35462962962962963,
+          0.5837962962962963
+        ],
+        "median": [
+          39.0,
+          32.0,
+          38.0
+        ]
+      }
+    },
+    "arh15c8k20": {
+      "worst": 0.1325,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3625,
+            0.45625,
+            0.49375
+          ],
+          "limits": [
+            [
+              0.3625,
+              0.45625,
+              0.49375
+            ],
+            [
+              0.3625,
+              0.45625,
+              0.49375
+            ]
+          ],
+          "finals": [
+            0.4166666666666667,
+            0.2652777777777778,
+            0.31805555555555554
+          ],
+          "gap": 0.13125000000000003,
+          "gap_upper": 0.13125000000000003,
+          "excess": 0.1075,
+          "point": false,
+          "switched": [
+            0.0,
+            0.11944444444444445,
+            0.8805555555555555
+          ],
+          "median": [
+            35.0,
+            25.0,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3958333333333333,
+            0.5583333333333333,
+            0.40625
+          ],
+          "limits": [
+            [
+              0.3958333333333333,
+              0.5583333333333333,
+              0.40625
+            ],
+            [
+              0.3958333333333333,
+              0.5583333333333333,
+              0.40625
+            ]
+          ],
+          "finals": [
+            0.4888888888888889,
+            0.2513888888888889,
+            0.25972222222222224
+          ],
+          "gap": 0.16250000000000003,
+          "gap_upper": 0.16250000000000003,
+          "excess": 0.1325,
+          "point": false,
+          "switched": [
+            0.0,
+            0.23333333333333334,
+            0.7666666666666667
+          ],
+          "median": [
+            39.0,
+            19.0,
+            72.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4375,
+            0.46458333333333335,
+            0.47291666666666665
+          ],
+          "limits": [
+            [
+              0.4375,
+              0.46458333333333335,
+              0.47291666666666665
+            ],
+            [
+              0.4375,
+              0.46458333333333335,
+              0.47291666666666665
+            ]
+          ],
+          "finals": [
+            0.2777777777777778,
+            0.45694444444444443,
+            0.2652777777777778
+          ],
+          "gap": 0.03541666666666665,
+          "gap_upper": 0.03541666666666665,
+          "excess": 0.0325,
+          "point": false,
+          "switched": [
+            0.175,
+            0.21666666666666667,
+            0.6083333333333333
+          ],
+          "median": [
+            41.0,
+            79.0,
+            73.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.39861111111111114,
+          0.4930555555555556,
+          0.4576388888888889
+        ],
+        "limits": [
+          [
+            0.39861111111111114,
+            0.4930555555555556,
+            0.4576388888888889
+          ],
+          [
+            0.39861111111111114,
+            0.4930555555555556,
+            0.4576388888888889
+          ]
+        ],
+        "finals": [
+          0.39444444444444443,
+          0.324537037037037,
+          0.2810185185185185
+        ],
+        "gap": 0.09444444444444444,
+        "gap_upper": 0.09444444444444444,
+        "excess": 0.071388889,
+        "point": false,
+        "switched": [
+          0.058333333333333334,
+          0.18981481481481483,
+          0.7518518518518519
+        ],
+        "median": [
+          38.0,
+          32.0,
+          76.0
+        ]
+      }
+    },
+    "arh15c8k25": {
+      "worst": 0.167916667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.41875,
+            0.4270833333333333,
+            0.4791666666666667
+          ],
+          "limits": [
+            [
+              0.41875,
+              0.4270833333333333,
+              0.4791666666666667
+            ],
+            [
+              0.41875,
+              0.4270833333333333,
+              0.4791666666666667
+            ]
+          ],
+          "finals": [
+            0.41805555555555557,
+            0.2625,
+            0.3194444444444444
+          ],
+          "gap": 0.060416666666666674,
+          "gap_upper": 0.060416666666666674,
+          "excess": 0.05125,
+          "point": false,
+          "switched": [
+            0.0,
+            0.11944444444444445,
+            0.8805555555555555
+          ],
+          "median": [
+            35.0,
+            24.5,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4125,
+            0.56875,
+            0.37083333333333335
+          ],
+          "limits": [
+            [
+              0.4125,
+              0.56875,
+              0.37083333333333335
+            ],
+            [
+              0.4125,
+              0.56875,
+              0.37083333333333335
+            ]
+          ],
+          "finals": [
+            0.47638888888888886,
+            0.25,
+            0.27361111111111114
+          ],
+          "gap": 0.19791666666666663,
+          "gap_upper": 0.19791666666666663,
+          "excess": 0.167916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2111111111111111,
+            0.7888888888888889
+          ],
+          "median": [
+            38.5,
+            19.0,
+            75.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.47291666666666665,
+            0.49166666666666664,
+            0.4354166666666667
+          ],
+          "limits": [
+            [
+              0.47291666666666665,
+              0.49166666666666664,
+              0.4354166666666667
+            ],
+            [
+              0.47291666666666665,
+              0.49166666666666664,
+              0.4354166666666667
+            ]
+          ],
+          "finals": [
+            0.275,
+            0.4708333333333333,
+            0.25416666666666665
+          ],
+          "gap": 0.05624999999999997,
+          "gap_upper": 0.05624999999999997,
+          "excess": 0.034583333,
+          "point": false,
+          "switched": [
+            0.18472222222222223,
+            0.2388888888888889,
+            0.5763888888888888
+          ],
+          "median": [
+            41.5,
+            81.0,
+            73.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.43472222222222223,
+          0.49583333333333335,
+          0.4284722222222222
+        ],
+        "limits": [
+          [
+            0.43472222222222223,
+            0.49583333333333335,
+            0.4284722222222222
+          ],
+          [
+            0.43472222222222223,
+            0.49583333333333335,
+            0.4284722222222222
+          ]
+        ],
+        "finals": [
+          0.38981481481481484,
+          0.3277777777777778,
+          0.2824074074074074
+        ],
+        "gap": 0.06736111111111115,
+        "gap_upper": 0.06736111111111115,
+        "excess": 0.041527778,
+        "point": false,
+        "switched": [
+          0.06157407407407407,
+          0.18981481481481483,
+          0.7486111111111111
+        ],
+        "median": [
+          37.0,
+          32.0,
+          76.0
+        ]
+      }
+    },
+    "arh15c13k20": {
+      "worst": 0.1325,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3625,
+            0.45625,
+            0.5166666666666667
+          ],
+          "limits": [
+            [
+              0.3625,
+              0.45625,
+              0.5166666666666667
+            ],
+            [
+              0.3625,
+              0.45625,
+              0.5166666666666667
+            ]
+          ],
+          "finals": [
+            0.41805555555555557,
+            0.2638888888888889,
+            0.31805555555555554
+          ],
+          "gap": 0.15416666666666673,
+          "gap_upper": 0.15416666666666673,
+          "excess": 0.124166667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.12083333333333333,
+            0.8791666666666667
+          ],
+          "median": [
+            35.0,
+            25.0,
+            76.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3958333333333333,
+            0.5583333333333333,
+            0.3958333333333333
+          ],
+          "limits": [
+            [
+              0.3958333333333333,
+              0.5583333333333333,
+              0.3958333333333333
+            ],
+            [
+              0.3958333333333333,
+              0.5583333333333333,
+              0.3958333333333333
+            ]
+          ],
+          "finals": [
+            0.5361111111111111,
+            0.20416666666666666,
+            0.25972222222222224
+          ],
+          "gap": 0.16250000000000003,
+          "gap_upper": 0.16250000000000003,
+          "excess": 0.1325,
+          "point": false,
+          "switched": [
+            0.0,
+            0.28055555555555556,
+            0.7194444444444444
+          ],
+          "median": [
+            39.0,
+            19.0,
+            34.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4375,
+            0.46458333333333335,
+            0.4395833333333333
+          ],
+          "limits": [
+            [
+              0.4375,
+              0.46458333333333335,
+              0.4395833333333333
+            ],
+            [
+              0.4375,
+              0.46458333333333335,
+              0.4395833333333333
+            ]
+          ],
+          "finals": [
+            0.3277777777777778,
+            0.40694444444444444,
+            0.2652777777777778
+          ],
+          "gap": 0.027083333333333348,
+          "gap_upper": 0.027083333333333348,
+          "excess": 0.0325,
+          "point": false,
+          "switched": [
+            0.175,
+            0.26666666666666666,
+            0.5583333333333333
+          ],
+          "median": [
+            41.0,
+            79.0,
+            61.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.39861111111111114,
+          0.4930555555555556,
+          0.45069444444444445
+        ],
+        "limits": [
+          [
+            0.39861111111111114,
+            0.4930555555555556,
+            0.45069444444444445
+          ],
+          [
+            0.39861111111111114,
+            0.4930555555555556,
+            0.45069444444444445
+          ]
+        ],
+        "finals": [
+          0.4273148148148148,
+          0.2916666666666667,
+          0.2810185185185185
+        ],
+        "gap": 0.09444444444444444,
+        "gap_upper": 0.09444444444444444,
+        "excess": 0.071388889,
+        "point": false,
+        "switched": [
+          0.058333333333333334,
+          0.22268518518518518,
+          0.7189814814814814
+        ],
+        "median": [
+          38.0,
+          32.0,
+          70.0
+        ]
+      }
+    },
+    "arh15c13k25": {
+      "worst": 0.17625,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.41875,
+            0.4270833333333333,
+            0.4979166666666667
+          ],
+          "limits": [
+            [
+              0.41875,
+              0.4270833333333333,
+              0.4979166666666667
+            ],
+            [
+              0.41875,
+              0.4270833333333333,
+              0.4979166666666667
+            ]
+          ],
+          "finals": [
+            0.41944444444444445,
+            0.2611111111111111,
+            0.3194444444444444
+          ],
+          "gap": 0.07916666666666666,
+          "gap_upper": 0.07916666666666666,
+          "excess": 0.05125,
+          "point": false,
+          "switched": [
+            0.0,
+            0.12083333333333333,
+            0.8791666666666667
+          ],
+          "median": [
+            35.0,
+            24.5,
+            76.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4125,
+            0.56875,
+            0.3625
+          ],
+          "limits": [
+            [
+              0.4125,
+              0.56875,
+              0.3625
+            ],
+            [
+              0.4125,
+              0.56875,
+              0.3625
+            ]
+          ],
+          "finals": [
+            0.5513888888888889,
+            0.175,
+            0.27361111111111114
+          ],
+          "gap": 0.20625,
+          "gap_upper": 0.20625,
+          "excess": 0.17625,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2861111111111111,
+            0.7138888888888889
+          ],
+          "median": [
+            38.5,
+            19.0,
+            34.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.47291666666666665,
+            0.49166666666666664,
+            0.4041666666666667
+          ],
+          "limits": [
+            [
+              0.47291666666666665,
+              0.49166666666666664,
+              0.4041666666666667
+            ],
+            [
+              0.47291666666666665,
+              0.49166666666666664,
+              0.4041666666666667
+            ]
+          ],
+          "finals": [
+            0.30972222222222223,
+            0.4361111111111111,
+            0.25416666666666665
+          ],
+          "gap": 0.08749999999999997,
+          "gap_upper": 0.08749999999999997,
+          "excess": 0.065833333,
+          "point": false,
+          "switched": [
+            0.18472222222222223,
+            0.27361111111111114,
+            0.5416666666666666
+          ],
+          "median": [
+            41.5,
+            81.0,
+            62.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.43472222222222223,
+          0.49583333333333335,
+          0.4215277777777778
+        ],
+        "limits": [
+          [
+            0.43472222222222223,
+            0.49583333333333335,
+            0.4215277777777778
+          ],
+          [
+            0.43472222222222223,
+            0.49583333333333335,
+            0.4215277777777778
+          ]
+        ],
+        "finals": [
+          0.42685185185185187,
+          0.29074074074074074,
+          0.2824074074074074
+        ],
+        "gap": 0.07430555555555557,
+        "gap_upper": 0.07430555555555557,
+        "excess": 0.048472222,
+        "point": false,
+        "switched": [
+          0.06157407407407407,
+          0.22685185185185186,
+          0.711574074074074
+        ],
+        "median": [
+          37.0,
+          32.0,
+          70.0
+        ]
+      }
+    },
+    "arh23c8k20": {
+      "worst": 0.142916667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.45625,
+            0.4979166666666667
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.45625,
+              0.4979166666666667
+            ],
+            [
+              0.4354166666666667,
+              0.45625,
+              0.4979166666666667
+            ]
+          ],
+          "finals": [
+            0.41805555555555557,
+            0.33611111111111114,
+            0.24583333333333332
+          ],
+          "gap": 0.0625,
+          "gap_upper": 0.0625,
+          "excess": 0.034583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.19305555555555556,
+            0.8069444444444445
+          ],
+          "median": [
+            36.0,
+            25.0,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3854166666666667,
+            0.5583333333333333,
+            0.40625
+          ],
+          "limits": [
+            [
+              0.3854166666666667,
+              0.5583333333333333,
+              0.40625
+            ],
+            [
+              0.3854166666666667,
+              0.5583333333333333,
+              0.40625
+            ]
+          ],
+          "finals": [
+            0.49722222222222223,
+            0.2625,
+            0.24027777777777778
+          ],
+          "gap": 0.17291666666666666,
+          "gap_upper": 0.17291666666666666,
+          "excess": 0.142916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.2611111111111111,
+            0.7388888888888889
+          ],
+          "median": [
+            39.0,
+            19.0,
+            72.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.44583333333333336,
+            0.46458333333333335,
+            0.475
+          ],
+          "limits": [
+            [
+              0.44583333333333336,
+              0.46458333333333335,
+              0.475
+            ],
+            [
+              0.44583333333333336,
+              0.46458333333333335,
+              0.475
+            ]
+          ],
+          "finals": [
+            0.2861111111111111,
+            0.4722222222222222,
+            0.24166666666666667
+          ],
+          "gap": 0.02916666666666662,
+          "gap_upper": 0.02916666666666662,
+          "excess": 0.024166667,
+          "point": false,
+          "switched": [
+            0.175,
+            0.24861111111111112,
+            0.5763888888888888
+          ],
+          "median": [
+            41.5,
+            79.0,
+            73.0
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4222222222222222,
+          0.4930555555555556,
+          0.4597222222222222
+        ],
+        "limits": [
+          [
+            0.4222222222222222,
+            0.4930555555555556,
+            0.4597222222222222
+          ],
+          [
+            0.4222222222222222,
+            0.4930555555555556,
+            0.4597222222222222
+          ]
+        ],
+        "finals": [
+          0.40046296296296297,
+          0.35694444444444445,
+          0.24259259259259258
+        ],
+        "gap": 0.07083333333333336,
+        "gap_upper": 0.07083333333333336,
+        "excess": 0.047777778,
+        "point": false,
+        "switched": [
+          0.058333333333333334,
+          0.23425925925925925,
+          0.7074074074074074
+        ],
+        "median": [
+          38.0,
+          32.0,
+          76.0
+        ]
+      }
+    },
+    "arh23c8k25": {
+      "worst": 0.155416667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.475,
+            0.4270833333333333,
+            0.4791666666666667
+          ],
+          "limits": [
+            [
+              0.475,
+              0.4270833333333333,
+              0.4791666666666667
+            ],
+            [
+              0.475,
+              0.4270833333333333,
+              0.4791666666666667
+            ]
+          ],
+          "finals": [
+            0.41805555555555557,
+            0.33194444444444443,
+            0.25
+          ],
+          "gap": 0.05208333333333337,
+          "gap_upper": 0.05208333333333337,
+          "excess": 0.042916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.18888888888888888,
+            0.8111111111111111
+          ],
+          "median": [
+            36.0,
+            24.5,
+            84.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4625,
+            0.56875,
+            0.38333333333333336
+          ],
+          "limits": [
+            [
+              0.4625,
+              0.56875,
+              0.38333333333333336
+            ],
+            [
+              0.4625,
+              0.56875,
+              0.38333333333333336
+            ]
+          ],
+          "finals": [
+            0.48194444444444445,
+            0.2708333333333333,
+            0.24722222222222223
+          ],
+          "gap": 0.18541666666666662,
+          "gap_upper": 0.18541666666666662,
+          "excess": 0.155416667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.24305555555555555,
+            0.7569444444444444
+          ],
+          "median": [
+            39.0,
+            19.0,
+            75.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.525,
+            0.49166666666666664,
+            0.45
+          ],
+          "limits": [
+            [
+              0.525,
+              0.49166666666666664,
+              0.45
+            ],
+            [
+              0.525,
+              0.49166666666666664,
+              0.45
+            ]
+          ],
+          "finals": [
+            0.2777777777777778,
+            0.48055555555555557,
+            0.24166666666666667
+          ],
+          "gap": 0.07500000000000001,
+          "gap_upper": 0.07500000000000001,
+          "excess": 0.045,
+          "point": false,
+          "switched": [
+            0.18472222222222223,
+            0.25416666666666665,
+            0.5611111111111111
+          ],
+          "median": [
+            42.0,
+            81.0,
+            72.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4875,
+          0.49583333333333335,
+          0.4375
+        ],
+        "limits": [
+          [
+            0.4875,
+            0.49583333333333335,
+            0.4375
+          ],
+          [
+            0.4875,
+            0.49583333333333335,
+            0.4375
+          ]
+        ],
+        "finals": [
+          0.3925925925925926,
+          0.3611111111111111,
+          0.2462962962962963
+        ],
+        "gap": 0.05833333333333335,
+        "gap_upper": 0.05833333333333335,
+        "excess": 0.0325,
+        "point": false,
+        "switched": [
+          0.06157407407407407,
+          0.22870370370370371,
+          0.7097222222222223
+        ],
+        "median": [
+          38.0,
+          32.0,
+          76.0
+        ]
+      }
+    },
+    "arh23c13k20": {
+      "worst": 0.142916667,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4354166666666667,
+            0.45625,
+            0.5166666666666667
+          ],
+          "limits": [
+            [
+              0.4354166666666667,
+              0.45625,
+              0.5166666666666667
+            ],
+            [
+              0.4354166666666667,
+              0.45625,
+              0.5166666666666667
+            ]
+          ],
+          "finals": [
+            0.41805555555555557,
+            0.33611111111111114,
+            0.24583333333333332
+          ],
+          "gap": 0.08125000000000004,
+          "gap_upper": 0.08125000000000004,
+          "excess": 0.05125,
+          "point": false,
+          "switched": [
+            0.0,
+            0.19305555555555556,
+            0.8069444444444445
+          ],
+          "median": [
+            36.0,
+            25.0,
+            76.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.3854166666666667,
+            0.5583333333333333,
+            0.3875
+          ],
+          "limits": [
+            [
+              0.3854166666666667,
+              0.5583333333333333,
+              0.3875
+            ],
+            [
+              0.3854166666666667,
+              0.5583333333333333,
+              0.3875
+            ]
+          ],
+          "finals": [
+            0.5416666666666666,
+            0.21805555555555556,
+            0.24027777777777778
+          ],
+          "gap": 0.17291666666666666,
+          "gap_upper": 0.17291666666666666,
+          "excess": 0.142916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.3055555555555556,
+            0.6944444444444444
+          ],
+          "median": [
+            39.0,
+            19.0,
+            34.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.44583333333333336,
+            0.46458333333333335,
+            0.4395833333333333
+          ],
+          "limits": [
+            [
+              0.44583333333333336,
+              0.46458333333333335,
+              0.4395833333333333
+            ],
+            [
+              0.44583333333333336,
+              0.46458333333333335,
+              0.4395833333333333
+            ]
+          ],
+          "finals": [
+            0.32222222222222224,
+            0.4361111111111111,
+            0.24166666666666667
+          ],
+          "gap": 0.025000000000000022,
+          "gap_upper": 0.025000000000000022,
+          "excess": 0.030416667,
+          "point": false,
+          "switched": [
+            0.175,
+            0.2847222222222222,
+            0.5402777777777777
+          ],
+          "median": [
+            41.5,
+            79.0,
+            61.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4222222222222222,
+          0.4930555555555556,
+          0.4479166666666667
+        ],
+        "limits": [
+          [
+            0.4222222222222222,
+            0.4930555555555556,
+            0.4479166666666667
+          ],
+          [
+            0.4222222222222222,
+            0.4930555555555556,
+            0.4479166666666667
+          ]
+        ],
+        "finals": [
+          0.4273148148148148,
+          0.3300925925925926,
+          0.24259259259259258
+        ],
+        "gap": 0.07083333333333336,
+        "gap_upper": 0.07083333333333336,
+        "excess": 0.047777778,
+        "point": false,
+        "switched": [
+          0.058333333333333334,
+          0.2611111111111111,
+          0.6805555555555556
+        ],
+        "median": [
+          38.0,
+          32.0,
+          70.0
+        ]
+      }
+    },
+    "arh23c13k25": {
+      "worst": 0.184583333,
+      "depth": {
+        "2": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.475,
+            0.4270833333333333,
+            0.4979166666666667
+          ],
+          "limits": [
+            [
+              0.475,
+              0.4270833333333333,
+              0.4979166666666667
+            ],
+            [
+              0.475,
+              0.4270833333333333,
+              0.4979166666666667
+            ]
+          ],
+          "finals": [
+            0.41944444444444445,
+            0.33055555555555555,
+            0.25
+          ],
+          "gap": 0.07083333333333336,
+          "gap_upper": 0.07083333333333336,
+          "excess": 0.042916667,
+          "point": false,
+          "switched": [
+            0.0,
+            0.19027777777777777,
+            0.8097222222222222
+          ],
+          "median": [
+            36.0,
+            24.5,
+            76.0
+          ]
+        },
+        "3": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.4625,
+            0.56875,
+            0.3541666666666667
+          ],
+          "limits": [
+            [
+              0.4625,
+              0.56875,
+              0.3541666666666667
+            ],
+            [
+              0.4625,
+              0.56875,
+              0.3541666666666667
+            ]
+          ],
+          "finals": [
+            0.5569444444444445,
+            0.19583333333333333,
+            0.24722222222222223
+          ],
+          "gap": 0.2145833333333333,
+          "gap_upper": 0.2145833333333333,
+          "excess": 0.184583333,
+          "point": false,
+          "switched": [
+            0.0,
+            0.31805555555555554,
+            0.6819444444444445
+          ],
+          "median": [
+            39.0,
+            19.0,
+            34.0
+          ]
+        },
+        "5": {
+          "games": 720,
+          "cut": 0,
+          "first": [
+            0.525,
+            0.49166666666666664,
+            0.4166666666666667
+          ],
+          "limits": [
+            [
+              0.525,
+              0.49166666666666664,
+              0.4166666666666667
+            ],
+            [
+              0.525,
+              0.49166666666666664,
+              0.4166666666666667
+            ]
+          ],
+          "finals": [
+            0.3111111111111111,
+            0.44722222222222224,
+            0.24166666666666667
+          ],
+          "gap": 0.10833333333333334,
+          "gap_upper": 0.10833333333333334,
+          "excess": 0.078333333,
+          "point": false,
+          "switched": [
+            0.18472222222222223,
+            0.2875,
+            0.5277777777777778
+          ],
+          "median": [
+            42.0,
+            81.0,
+            62.5
+          ]
+        }
+      },
+      "merged": {
+        "games": 2160,
+        "cut": 0,
+        "first": [
+          0.4875,
+          0.49583333333333335,
+          0.42291666666666666
+        ],
+        "limits": [
+          [
+            0.4875,
+            0.49583333333333335,
+            0.42291666666666666
+          ],
+          [
+            0.4875,
+            0.49583333333333335,
+            0.42291666666666666
+          ]
+        ],
+        "finals": [
+          0.42916666666666664,
+          0.324537037037037,
+          0.2462962962962963
+        ],
+        "gap": 0.07291666666666669,
+        "gap_upper": 0.07291666666666669,
+        "excess": 0.047083333,
+        "point": false,
+        "switched": [
+          0.06157407407407407,
+          0.2652777777777778,
+          0.6731481481481482
+        ],
+        "median": [
+          38.0,
+          32.0,
+          70.0
+        ]
+      }
+    }
+  },
+  "selected": [
+    "mh23c13k25",
+    "ah23c13k25",
+    "mh23c8k25",
+    "mrh15c13k20",
+    "ah23c13k20",
+    "arh15c13k20"
+  ]
+}

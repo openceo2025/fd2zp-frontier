@@ -1,0 +1,3036 @@
+{
+  "sig": "ed95c0259ccd44998dc7c2b79bc3f14ad7e04fa43791bda3afb048bab699988c",
+  "assets": {
+    "a50": [
+      "b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d",
+      "8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae"
+    ],
+    "b40": [
+      "18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4",
+      "0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972"
+    ]
+  },
+  "rule": {
+    "id": "frontier-study-15",
+    "chessMinimum": 8,
+    "bothSafe": false,
+    "natural": false,
+    "firstFrom": 0,
+    "secondFrom": 15,
+    "earlyFlip": 4,
+    "earlyResponse": 1,
+    "reversiPoints": 5,
+    "komi": 2.5
+  },
+  "opening": [
+    32922,
+    33106,
+    32778,
+    32841,
+    33107
+  ],
+  "pairs": [
+    [
+      64,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      64,
+      1
+    ],
+    [
+      256,
+      1
+    ]
+  ],
+  "all": [
+    {
+      "ply": 2,
+      "cases": [
+        {
+          "x": 32786,
+          "move": "Kc3",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 30,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 85,
+              "changes": [
+                12,
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32850,
+          "move": "Qc3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 115,
+              "changes": [
+                14,
+                35
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 66,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 77,
+              "changes": [
+                12,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32914,
+          "move": "Rc3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 79,
+              "changes": [
+                12,
+                43
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 29,
+              "changes": [
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32978,
+          "move": "Bc3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 62,
+              "changes": [
+                13,
+                20
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 69,
+              "changes": [
+                14,
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 65,
+              "changes": [
+                14,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33042,
+          "move": "Nc3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 51,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 83,
+              "changes": [
+                13,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33106,
+          "move": "Pc3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 65,
+              "changes": [
+                13,
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32788,
+          "move": "Ke3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 21,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 101,
+              "changes": [
+                14,
+                23
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32852,
+          "move": "Qe3",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 16,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 65,
+              "changes": [
+                14,
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 39,
+              "changes": [
+                23
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 95,
+              "changes": [
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32916,
+          "move": "Re3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 69,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 53,
+              "changes": [
+                18,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32980,
+          "move": "Be3",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 46,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 39,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                23
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33044,
+          "move": "Ne3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 47,
+              "changes": [
+                14,
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 77,
+              "changes": [
+                14,
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 55,
+              "changes": [
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33108,
+          "move": "Pe3",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 25,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 14,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 14,
+              "changes": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32802,
+          "move": "Kc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 63,
+              "changes": [
+                14,
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 51,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 62,
+              "changes": [
+                14,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32866,
+          "move": "Qc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 41,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 26,
+              "changes": [
+                24
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 85,
+              "changes": [
+                20,
+                41
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32930,
+          "move": "Rc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 109,
+              "changes": [
+                16,
+                65
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 85,
+              "changes": [
+                14,
+                29
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 75,
+              "changes": [
+                14,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32994,
+          "move": "Bc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 67,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 108,
+              "changes": [
+                14,
+                61
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 50,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 60,
+              "changes": [
+                14,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33058,
+          "move": "Nc5",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "goScore",
+              "ply": 74,
+              "changes": [
+                15,
+                20
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 103,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 61,
+              "changes": [
+                24,
+                41
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33122,
+          "move": "Pc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 59,
+              "changes": [
+                20,
+                29
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 24,
+              "changes": [
+                22
+              ]
+            }
+          ]
+        }
+      ],
+      "wins": [
+        [
+          "Kc3",
+          "Qe3",
+          "Be3",
+          "Pe3",
+          "Nc5"
+        ],
+        [
+          "Rc3",
+          "Qc5"
+        ],
+        [
+          "Kc3",
+          "Qc3",
+          "Pe3",
+          "Bc5"
+        ],
+        [
+          "Pe3",
+          "Pc5"
+        ]
+      ],
+      "robust": []
+    },
+    {
+      "ply": 4,
+      "cases": [
+        {
+          "x": 32777,
+          "move": "Kb2",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 25,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 49,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 29,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32841,
+          "move": "Qb2",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 49,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 47,
+              "changes": [
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32905,
+          "move": "Rb2",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 39,
+              "changes": [
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32969,
+          "move": "Bb2",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 63,
+              "changes": [
+                15,
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 67,
+              "changes": [
+                18,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33033,
+          "move": "Nb2",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 34,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 25,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33097,
+          "move": "Pb2",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "goScore",
+              "ply": 105,
+              "changes": [
+                15,
+                52
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 107,
+              "changes": [
+                16,
+                57
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                20
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 39,
+              "changes": [
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32788,
+          "move": "Ke3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 45,
+              "changes": [
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 71,
+              "changes": [
+                22,
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32852,
+          "move": "Qe3",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 16,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 83,
+              "changes": [
+                13,
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                23
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32916,
+          "move": "Re3",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 30,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 26,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 43,
+              "changes": [
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32980,
+          "move": "Be3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 49,
+              "changes": [
+                32,
+                37
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 66,
+              "changes": [
+                14,
+                33
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 22,
+              "changes": [
+                20
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33044,
+          "move": "Ne3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 59,
+              "changes": [
+                14,
+                35
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 49,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 37,
+              "changes": [
+                23
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 105,
+              "changes": [
+                14,
+                31
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33108,
+          "move": "Pe3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 99,
+              "changes": [
+                18,
+                45
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 119,
+              "changes": [
+                12,
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32793,
+          "move": "Kb4",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 21,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 67,
+              "changes": [
+                16,
+                29
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 63,
+              "changes": [
+                18,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32857,
+          "move": "Qb4",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 45,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 83,
+              "changes": [
+                16,
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 67,
+              "changes": [
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 63,
+              "changes": [
+                16,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32921,
+          "move": "Rb4",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 47,
+              "changes": [
+                23
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 51,
+              "changes": [
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32985,
+          "move": "Bb4",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 16,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 49,
+              "changes": [
+                23
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 49,
+              "changes": [
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33049,
+          "move": "Nb4",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 75,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 21,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 30,
+              "changes": [
+                24
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33113,
+          "move": "Pb4",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 28,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 18,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 53,
+              "changes": [
+                35
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32797,
+          "move": "Kf4",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 30,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 35,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 37,
+              "changes": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32861,
+          "move": "Qf4",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 50,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 14,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 81,
+              "changes": [
+                16,
+                31
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32925,
+          "move": "Rf4",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 25,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 21,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 22,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 18,
+              "changes": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32989,
+          "move": "Bf4",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "goScore",
+              "ply": 75,
+              "changes": [
+                13,
+                18
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 96,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 50,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "goScore",
+              "ply": 62,
+              "changes": [
+                16,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33053,
+          "move": "Nf4",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 52,
+              "changes": [
+                13,
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 58,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 48,
+              "changes": [
+                22,
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33117,
+          "move": "Pf4",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 57,
+              "changes": [
+                13,
+                18
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 54,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 71,
+              "changes": [
+                16,
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 77,
+              "changes": [
+                16,
+                31
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32802,
+          "move": "Kc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 63,
+              "changes": [
+                14,
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 51,
+              "changes": [
+                16,
+                21
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 28,
+              "changes": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32866,
+          "move": "Qc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 41,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                29
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 53,
+              "changes": [
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32930,
+          "move": "Rc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 109,
+              "changes": [
+                16,
+                65
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 25,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32994,
+          "move": "Bc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 67,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 63,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 75,
+              "changes": [
+                20,
+                23
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33058,
+          "move": "Nc5",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "goScore",
+              "ply": 74,
+              "changes": [
+                15,
+                20
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 18,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 65,
+              "changes": [
+                13,
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33122,
+          "move": "Pc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 39,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 14,
+              "changes": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32811,
+          "move": "Kd6",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 51,
+              "changes": [
+                14,
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 63,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 79,
+              "changes": [
+                18,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32875,
+          "move": "Qd6",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 41,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 30,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 32,
+              "changes": [
+                26
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 45,
+              "changes": [
+                18,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32939,
+          "move": "Rd6",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 14,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 85,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 29,
+              "changes": [
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33003,
+          "move": "Bd6",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 21,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 25,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 47,
+              "changes": [
+                18,
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 41,
+              "changes": [
+                18,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33067,
+          "move": "Nd6",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 54,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 41,
+              "changes": [
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 35,
+              "changes": [
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33131,
+          "move": "Pd6",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 116,
+              "changes": [
+                42
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 53,
+              "changes": [
+                23
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 22,
+              "changes": [
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "wins": [
+        [
+          "Bb2",
+          "Nb2",
+          "Pb2",
+          "Qe3",
+          "Re3",
+          "Rb4",
+          "Bb4",
+          "Pb4",
+          "Kf4",
+          "Qf4",
+          "Bf4",
+          "Nc5",
+          "Rd6",
+          "Nd6",
+          "Pd6"
+        ],
+        [
+          "Re3",
+          "Pb4",
+          "Qf4",
+          "Bf4",
+          "Pf4",
+          "Nc5",
+          "Qd6"
+        ],
+        [
+          "Rb2",
+          "Re3",
+          "Be3",
+          "Nb4",
+          "Rf4",
+          "Bf4",
+          "Nf4",
+          "Qd6"
+        ],
+        [
+          "Pb4",
+          "Qf4",
+          "Rf4",
+          "Bf4",
+          "Kc5",
+          "Pc5",
+          "Pd6"
+        ]
+      ],
+      "robust": [
+        "Bf4"
+      ]
+    },
+    {
+      "ply": 6,
+      "cases": [
+        {
+          "x": 32770,
+          "move": "Kc1",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 49,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 69,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 59,
+              "changes": [
+                14,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32898,
+          "move": "Rc1",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "reversiCount",
+              "ply": 51,
+              "changes": []
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32962,
+          "move": "Bc1",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 81,
+              "changes": [
+                41
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 77,
+              "changes": [
+                12,
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33026,
+          "move": "Nc1",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 37,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 65,
+              "changes": [
+                14,
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "reversiCount",
+              "ply": 39,
+              "changes": []
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 87,
+              "changes": [
+                12,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33090,
+          "move": "Pc1",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 41,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 35,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 65,
+              "changes": [
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 87,
+              "changes": [
+                12,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32779,
+          "move": "Kd2",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 20,
+              "changes": [
+                16
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 47,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32907,
+          "move": "Rd2",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 49,
+              "changes": [
+                15,
+                20
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 49,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 47,
+              "changes": [
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32971,
+          "move": "Bd2",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 21,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33035,
+          "move": "Nd2",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 39,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                25
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33099,
+          "move": "Pd2",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 29,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 47,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32788,
+          "move": "Ke3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 24,
+              "changes": [
+                22
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 29,
+              "changes": [
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32916,
+          "move": "Re3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 31,
+              "changes": [
+                29
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32980,
+          "move": "Be3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 85,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 89,
+              "changes": [
+                16,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33044,
+          "move": "Ne3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 27,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33108,
+          "move": "Pe3",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 45,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 49,
+              "changes": [
+                16,
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 75,
+              "changes": [
+                28,
+                37
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32802,
+          "move": "Kc5",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 16,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 19,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 21,
+              "changes": [
+                18
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 33,
+              "changes": [
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32930,
+          "move": "Rc5",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 18,
+              "changes": [
+                12
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 17,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                21
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 91,
+              "changes": [
+                18,
+                55
+              ]
+            }
+          ]
+        },
+        {
+          "x": 32994,
+          "move": "Bc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 43,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 49,
+              "changes": [
+                19
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 15,
+              "changes": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33058,
+          "move": "Nc5",
+          "results": [
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 42,
+              "changes": [
+                14
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 79,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                17
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "x": 33122,
+          "move": "Pc5",
+          "results": [
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 84,
+              "changes": [
+                17,
+                32
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "checkmate",
+              "ply": 23,
+              "changes": [
+                15
+              ]
+            },
+            {
+              "winner": "W",
+              "reason": "checkmate",
+              "ply": 34,
+              "changes": [
+                22
+              ]
+            },
+            {
+              "winner": "B",
+              "reason": "goScore",
+              "ply": 73,
+              "changes": [
+                20,
+                23
+              ]
+            }
+          ]
+        }
+      ],
+      "wins": [
+        [
+          "Kd2",
+          "Kc5",
+          "Rc5",
+          "Nc5"
+        ],
+        [],
+        [
+          "Ke3",
+          "Pc5"
+        ],
+        []
+      ],
+      "robust": []
+    }
+  ]
+}

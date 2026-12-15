@@ -2528,5 +2528,57 @@ class FirstChoice(unittest.TestCase):
         self.assertAlmostEqual(d["worst"][1],1/3)
 
 
+class MatchAssignmentTests(unittest.TestCase):
+    def test_same_lottery_in_each_opening(self):
+        from frontier.matched import jobs,order
+        arms={str(i):dict(start=m,prefix=[])for i,m in enumerate([2,0,1,2])}
+        arms["3"]["a_first"]=1
+        group=list(jobs(dict(arms=arms),10,4))
+        view=np.array([v[:4]for v in group]).reshape(4,4,4)
+        self.assertTrue((view[:,0,3]==view[:,3,3]).all())
+        self.assertEqual(view[:,:,2].tolist(),[[0,0,0,1],[1]*4]*2)
+        self.assertEqual(len(set(view[:,:,3].ravel())),12)
+        rows=np.zeros((16,40))
+        rows[:,:3]=view[:,:,:3].reshape(16,3)
+        rows[:,25]=np.arange(1,17)
+        self.assertEqual(order(rows[::-1],group).tolist(),list(reversed(range(16))))
+        for k in (0,1,2,3,8,25):
+            bad=rows.copy()
+            bad[1,k]+=2
+            with self.subTest(k=k),self.assertRaises(ValueError):
+                order(bad,group)
+
+    def test_white_downside(self):
+        from frontier.responses import contrast
+        a=np.zeros((4,40))
+        b=np.zeros_like(a)
+        a[:,3]=[1,-1,0,1]
+        b[:,3]=[-1,-1,1,0]
+        b[2,4]=9
+        s=contrast(a,b)
+        self.assertEqual(s["paired"],3)
+        self.assertEqual(s["worst"],[.25,.50])
+        self.assertEqual(s["up"],2)
+        self.assertEqual(s["observed"],.5)
+        self.assertLess(s["band"][0],.25)
+        self.assertEqual(contrast(a,a)["band"],[0,0])
+
+    def test_look_up_the_requested_arm(self):
+        from frontier.route_grid import compare
+        arms=dict.fromkeys("defabc")
+        evidence=np.zeros((6,7),int)
+        evidence[:,0]=10
+        z=np.zeros((10,6,40))
+        z[:,:,1]=[0,1,2,0,1,2]
+        z[:,:,2]=(np.arange(10)%2)[:,None]
+        z[:,:,5]=z[:,:,1]
+        z[:,:,7]=1
+        z[:,:3,3]=1
+        report=compare(arms,dict(test=list("abc"),other=list("dec")),[z],[evidence])
+        self.assertTrue(report["test"]["pooled"]["point"])
+        self.assertEqual(report["other"]["pooled"]["first"],[1.,1.,.5])
+        self.assertEqual(report["other"]["games"],30)
+
+
 if __name__=="__main__":
     unittest.main()

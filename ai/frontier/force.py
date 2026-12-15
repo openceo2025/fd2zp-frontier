@@ -38,7 +38,7 @@ def proof_library(name,digest):
     # 独立の検算用DLL。対局中の探索本体や再開時のハッシュは変更しない。
     src=ROOT/("proof/"+name+".cpp")
     if WINDOW:
-        if name not in ("reader","force"):
+        if name not in ("reader","force","mate"):
             raise ValueError("この集計は切り返し版に未対応です "+name)
         data=src.read_bytes()
         if data.count(b'../engine/rules.hpp')!=1:

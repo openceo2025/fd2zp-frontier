@@ -1,0 +1,415 @@
+{
+  "source": "a3529e3ccc6ba117b5da33734d2be82707ff5ec9372013e40a25c2f314362ada",
+  "n": 90,
+  "steps": 2650,
+  "total": {
+    "actions": {
+      "e3-play": {
+        "n": 18,
+        "wld": [
+          6,
+          12,
+          0
+        ],
+        "cut": 0,
+        "declares": 18,
+        "by_move": {
+          "Kb4": 6,
+          "d1–f3": 6,
+          "Pe4": 6
+        }
+      },
+      "e3-hold": {
+        "n": 18,
+        "wld": [
+          9,
+          9,
+          0
+        ],
+        "cut": 0,
+        "declares": 0,
+        "by_move": {
+          "Kb4": 6,
+          "d1–f3": 6,
+          "Pe4": 6
+        }
+      },
+      "beta-hold": {
+        "n": 18,
+        "wld": [
+          4,
+          14,
+          0
+        ],
+        "cut": 0,
+        "declares": 0,
+        "by_move": {
+          "Kb4": 6,
+          "d1–f3": 6,
+          "Pe4": 6
+        }
+      },
+      "e3-auto": {
+        "n": 18,
+        "wld": [
+          11,
+          7,
+          0
+        ],
+        "cut": 0,
+        "declares": 6,
+        "by_move": {
+          "Kb4": 6,
+          "d1–f3": 6,
+          "Pc5": 2,
+          "Pe4": 1,
+          "Ph1": 1,
+          "Pa1": 1,
+          "Ph4": 1
+        }
+      },
+      "beta-auto": {
+        "n": 18,
+        "wld": [
+          6,
+          11,
+          1
+        ],
+        "cut": 0,
+        "declares": 0,
+        "by_move": {
+          "Pb4": 4,
+          "d1–f3": 6,
+          "Ph4": 3,
+          "Nb4": 2,
+          "Pc5": 1,
+          "Pe4": 2
+        }
+      }
+    },
+    "distinct": 55,
+    "distinct_rules": 57,
+    "copy_play": 6,
+    "same_placement": 13,
+    "contrast": {
+      "e3-play vs e3-hold": {
+        "more": 1,
+        "same": 13,
+        "less": 4,
+        "cut": 0,
+        "same_turns": 0
+      },
+      "e3-hold vs beta-hold": {
+        "more": 7,
+        "same": 9,
+        "less": 2,
+        "cut": 0,
+        "same_turns": 1
+      },
+      "e3-auto vs beta-auto": {
+        "more": 5,
+        "same": 13,
+        "less": 0,
+        "cut": 0,
+        "same_turns": 1
+      }
+    }
+  },
+  "cases": {
+    "3165": {
+      "actions": {
+        "e3-play": {
+          "n": 6,
+          "wld": [
+            6,
+            0,
+            0
+          ],
+          "cut": 0,
+          "declares": 6,
+          "by_move": {
+            "Kb4": 6
+          }
+        },
+        "e3-hold": {
+          "n": 6,
+          "wld": [
+            5,
+            1,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "Kb4": 6
+          }
+        },
+        "beta-hold": {
+          "n": 6,
+          "wld": [
+            3,
+            3,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "Kb4": 6
+          }
+        },
+        "e3-auto": {
+          "n": 6,
+          "wld": [
+            6,
+            0,
+            0
+          ],
+          "cut": 0,
+          "declares": 6,
+          "by_move": {
+            "Kb4": 6
+          }
+        },
+        "beta-auto": {
+          "n": 6,
+          "wld": [
+            4,
+            2,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "Pb4": 4,
+            "Nb4": 2
+          }
+        }
+      },
+      "distinct": 19,
+      "distinct_rules": 19,
+      "copy_play": 6,
+      "same_placement": 6,
+      "contrast": {
+        "e3-play vs e3-hold": {
+          "more": 1,
+          "same": 5,
+          "less": 0,
+          "cut": 0,
+          "same_turns": 0
+        },
+        "e3-hold vs beta-hold": {
+          "more": 3,
+          "same": 2,
+          "less": 1,
+          "cut": 0,
+          "same_turns": 0
+        },
+        "e3-auto vs beta-auto": {
+          "more": 2,
+          "same": 4,
+          "less": 0,
+          "cut": 0,
+          "same_turns": 0
+        }
+      }
+    },
+    "18": {
+      "actions": {
+        "e3-play": {
+          "n": 6,
+          "wld": [
+            0,
+            6,
+            0
+          ],
+          "cut": 0,
+          "declares": 6,
+          "by_move": {
+            "d1–f3": 6
+          }
+        },
+        "e3-hold": {
+          "n": 6,
+          "wld": [
+            0,
+            6,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "d1–f3": 6
+          }
+        },
+        "beta-hold": {
+          "n": 6,
+          "wld": [
+            0,
+            6,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "d1–f3": 6
+          }
+        },
+        "e3-auto": {
+          "n": 6,
+          "wld": [
+            0,
+            6,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "d1–f3": 6
+          }
+        },
+        "beta-auto": {
+          "n": 6,
+          "wld": [
+            0,
+            6,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "d1–f3": 6
+          }
+        }
+      },
+      "distinct": 10,
+      "distinct_rules": 12,
+      "copy_play": 0,
+      "same_placement": 6,
+      "contrast": {
+        "e3-play vs e3-hold": {
+          "more": 0,
+          "same": 6,
+          "less": 0,
+          "cut": 0,
+          "same_turns": 0
+        },
+        "e3-hold vs beta-hold": {
+          "more": 0,
+          "same": 6,
+          "less": 0,
+          "cut": 0,
+          "same_turns": 1
+        },
+        "e3-auto vs beta-auto": {
+          "more": 0,
+          "same": 6,
+          "less": 0,
+          "cut": 0,
+          "same_turns": 1
+        }
+      }
+    },
+    "2094": {
+      "actions": {
+        "e3-play": {
+          "n": 6,
+          "wld": [
+            0,
+            6,
+            0
+          ],
+          "cut": 0,
+          "declares": 6,
+          "by_move": {
+            "Pe4": 6
+          }
+        },
+        "e3-hold": {
+          "n": 6,
+          "wld": [
+            4,
+            2,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "Pe4": 6
+          }
+        },
+        "beta-hold": {
+          "n": 6,
+          "wld": [
+            1,
+            5,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "Pe4": 6
+          }
+        },
+        "e3-auto": {
+          "n": 6,
+          "wld": [
+            5,
+            1,
+            0
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "Pc5": 2,
+            "Pe4": 1,
+            "Ph1": 1,
+            "Pa1": 1,
+            "Ph4": 1
+          }
+        },
+        "beta-auto": {
+          "n": 6,
+          "wld": [
+            2,
+            3,
+            1
+          ],
+          "cut": 0,
+          "declares": 0,
+          "by_move": {
+            "Ph4": 3,
+            "Pc5": 1,
+            "Pe4": 2
+          }
+        }
+      },
+      "distinct": 26,
+      "distinct_rules": 26,
+      "copy_play": 0,
+      "same_placement": 1,
+      "contrast": {
+        "e3-play vs e3-hold": {
+          "more": 0,
+          "same": 2,
+          "less": 4,
+          "cut": 0,
+          "same_turns": 0
+        },
+        "e3-hold vs beta-hold": {
+          "more": 4,
+          "same": 1,
+          "less": 1,
+          "cut": 0,
+          "same_turns": 0
+        },
+        "e3-auto vs beta-auto": {
+          "more": 3,
+          "same": 3,
+          "less": 0,
+          "cut": 0,
+          "same_turns": 0
+        }
+      }
+    }
+  }
+}

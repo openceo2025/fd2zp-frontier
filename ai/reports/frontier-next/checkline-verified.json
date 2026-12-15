@@ -1,0 +1,156 @@
+{
+  "source": "5ae9b444ae9587f628148fedaa774086e023d294a40e68bdc2f8f5d58e0bc418",
+  "proof": [
+    {
+      "black": "K@d3",
+      "white": "N@c5",
+      "responses": 25,
+      "point": 11
+    },
+    {
+      "black": "K@c4",
+      "white": "K@c3",
+      "responses": 20,
+      "point": 1
+    },
+    {
+      "black": "K@f5",
+      "white": "Q@f6",
+      "responses": 20,
+      "point": 6
+    },
+    {
+      "black": "K@e6",
+      "white": "Q@f6",
+      "responses": 20,
+      "point": 8
+    },
+    {
+      "black": "Q@d3",
+      "white": "Q@c3",
+      "responses": 20,
+      "point": 2
+    },
+    {
+      "black": "Q@c4",
+      "white": "R@c3",
+      "responses": 20,
+      "point": 8
+    },
+    {
+      "black": "Q@f5",
+      "white": "Q@f6",
+      "responses": 20,
+      "point": 9
+    },
+    {
+      "black": "Q@e6",
+      "white": "R@f6",
+      "responses": 20,
+      "point": 4
+    },
+    {
+      "black": "R@d3",
+      "white": "N@c5",
+      "responses": 30,
+      "point": 2
+    },
+    {
+      "black": "R@c4",
+      "white": "R@c3",
+      "responses": 24,
+      "point": 7
+    },
+    {
+      "black": "R@f5",
+      "white": "N@f6",
+      "responses": 24,
+      "point": -1
+    },
+    {
+      "black": "R@e6",
+      "white": "Q@f6",
+      "responses": 24,
+      "point": 11
+    },
+    {
+      "black": "B@d3",
+      "white": "K@c3",
+      "responses": 24,
+      "point": 3
+    },
+    {
+      "black": "B@c4",
+      "white": "K@c3",
+      "responses": 24,
+      "point": 3
+    },
+    {
+      "black": "B@f5",
+      "white": "R@f6",
+      "responses": 24,
+      "point": 4
+    },
+    {
+      "black": "B@e6",
+      "white": "Q@f6",
+      "responses": 24,
+      "point": 8
+    },
+    {
+      "black": "N@d3",
+      "white": "Q@c3",
+      "responses": 24,
+      "point": 2
+    },
+    {
+      "black": "N@c4",
+      "white": "K@c3",
+      "responses": 24,
+      "point": 3
+    },
+    {
+      "black": "N@f5",
+      "white": "Q@f6",
+      "responses": 24,
+      "point": 8
+    },
+    {
+      "black": "N@e6",
+      "white": "Q@f6",
+      "responses": 24,
+      "point": 8
+    },
+    {
+      "black": "P@d3",
+      "white": "K@c3",
+      "responses": 24,
+      "point": 3
+    },
+    {
+      "black": "P@c4",
+      "white": "Q@e3",
+      "responses": 30,
+      "point": 4
+    },
+    {
+      "black": "P@f5",
+      "white": "Q@f6",
+      "responses": 24,
+      "point": 6
+    },
+    {
+      "black": "P@e6",
+      "white": "Q@f6",
+      "responses": 24,
+      "point": 6
+    }
+  ],
+  "count": 282064,
+  "can": 264281,
+  "num": 104287,
+  "replies": 373006,
+  "answers": 5561838,
+  "nSecond": 220,
+  "nThird": 10755
+}

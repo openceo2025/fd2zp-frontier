@@ -1019,6 +1019,28 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             rescore(x,V13,2.5,0,0)
 
+    def test_checkline_minimax(self):
+        from frontier.checkline import under,strategy,report_outcomes
+        # 白2でAかB。Aは1通り高い点が出ても、黒がもう一つの手を選べる。
+        parents=[-1,0,0,1,1,2,3,4,5,5]
+        depth=[1,2,2,3,3,3,4,4,4,4]
+        x=np.zeros((len(parents),11),np.int32)
+        x[:,0],x[:,1],x[:,2],x[:,3]=parents,depth,3,1
+        x[6:,10]=[5,9,6,7]
+        z=np.zeros((len(x),4),np.int32)
+        z[6:]=[[1,20,1,1],[2,2,2,1],[5,4,3,1],[1,4,1,1]]
+        self.assertEqual(under(x,z[:,3]>0,3,4),[1,2,3,4])
+        self.assertEqual(under(x,z[:,1]>=4,3,4),[1,1,2,3])
+        self.assertEqual(under(x,z[:,1]>=4,3,3)[0],0)
+        _,best=strategy(x,z)
+        self.assertEqual((best[0],best[1],best[2],best[5]),(2,4,5,9))
+        marks=np.zeros((3,4,2)).tolist()
+        items=[dict(points=[[1,0,.5,1],[1,.5,1,0],[0,0,0,0]],chose=marks)]
+        out=report_outcomes(items,np.array(["a","a","b"]))
+        self.assertEqual(out["first_equal"],[[.5,.125,.375,.25]])
+        self.assertEqual(out["over_wait"],[.375])
+        self.assertEqual(out["answers"],1)
+
     def test_commitment_alternatives(self):
         from frontier.commitment import actions,cell
         from frontier.core import KEEP,TO

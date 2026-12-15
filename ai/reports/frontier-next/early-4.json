@@ -1,0 +1,4213 @@
+{
+  "hash": "a7cb6c3699e3f724f0e3ad0265da66ec224777ee3fbaee6531eb27be445b13da",
+  "results": {
+    "own": {
+      "k1a1": {
+        "minimum": 1,
+        "fromMove": 1,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 24,
+            "first": 24,
+            "causesCheck": 12,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 348,
+            "first": 0,
+            "causesCheck": 74,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 0,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 11424,
+            "first": 0,
+            "causesCheck": 7068,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 0,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 0,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 0,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              0,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              432,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k1a2": {
+        "minimum": 1,
+        "fromMove": 2,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 348,
+            "first": 348,
+            "causesCheck": 74,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 11424,
+            "first": 2370,
+            "causesCheck": 7068,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 2370,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 0,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 0,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              0,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              432,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k1a3": {
+        "minimum": 1,
+        "fromMove": 3,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 11424,
+            "first": 11424,
+            "causesCheck": 7068,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 0,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 0,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              432,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k1a4": {
+        "minimum": 1,
+        "fromMove": 4,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 264281,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 222
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              432,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k2a1": {
+        "minimum": 2,
+        "fromMove": 1,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 348,
+            "first": 348,
+            "causesCheck": 74,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 9792,
+            "first": 1830,
+            "causesCheck": 5984,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 2370,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 6154,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 9180,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              0,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              432,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k2a2": {
+        "minimum": 2,
+        "fromMove": 2,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 348,
+            "first": 348,
+            "causesCheck": 74,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 9792,
+            "first": 1830,
+            "causesCheck": 5984,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 2370,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 6154,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 9180,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              0,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              432,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k2a3": {
+        "minimum": 2,
+        "fromMove": 3,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 9792,
+            "first": 9792,
+            "causesCheck": 5984,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 22328,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 27744,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              432,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k2a4": {
+        "minimum": 2,
+        "fromMove": 4,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 264281,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 222
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              432,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k3a1": {
+        "minimum": 3,
+        "fromMove": 1,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 348,
+            "first": 348,
+            "causesCheck": 74,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 2370,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 49313,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 57936,
+            "firstForcesMate": 6
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              432,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k3a2": {
+        "minimum": 3,
+        "fromMove": 2,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 348,
+            "first": 348,
+            "causesCheck": 74,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 2370,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 49313,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 57936,
+            "firstForcesMate": 6
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              432,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k3a3": {
+        "minimum": 3,
+        "fromMove": 3,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 264281,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 222
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              432,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k3a4": {
+        "minimum": 3,
+        "fromMove": 4,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 264281,
+            "first": 264281,
+            "causesCheck": 104287,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 222
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              432,
+              11424
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k4a1": {
+        "minimum": 4,
+        "fromMove": 1,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 207295,
+            "first": 207295,
+            "causesCheck": 78268,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 222
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              180,
+              10074
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k4a2": {
+        "minimum": 4,
+        "fromMove": 2,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 207295,
+            "first": 207295,
+            "causesCheck": 78268,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 222
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              180,
+              10074
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k4a3": {
+        "minimum": 4,
+        "fromMove": 3,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 207295,
+            "first": 207295,
+            "causesCheck": 78268,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 222
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              180,
+              10074
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      },
+      "k4a4": {
+        "minimum": 4,
+        "fromMove": 4,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 207295,
+            "first": 207295,
+            "causesCheck": 78268,
+            "forcesMate": 222,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 222
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              180,
+              10074
+            ],
+            "mateByNode": [
+              0,
+              0,
+              222
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 222,
+        "earliestExample": [
+          32787,
+          32850,
+          32849,
+          32905
+        ]
+      }
+    },
+    "both": {
+      "k1a1": {
+        "minimum": 1,
+        "fromMove": 1,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 12,
+            "first": 12,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 310,
+            "first": 124,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 216,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 6287,
+            "first": 104,
+            "causesCheck": 0,
+            "forcesMate": 3,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 2546,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 46774,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 58788,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              78,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              354,
+              0
+            ],
+            "mateByNode": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k1a2": {
+        "minimum": 1,
+        "fromMove": 2,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 310,
+            "first": 310,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 6287,
+            "first": 400,
+            "causesCheck": 0,
+            "forcesMate": 3,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 3342,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 55546,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 70524,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              78,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              354,
+              0
+            ],
+            "mateByNode": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k1a3": {
+        "minimum": 1,
+        "fromMove": 3,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 6287,
+            "first": 6287,
+            "causesCheck": 0,
+            "forcesMate": 3,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 3
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 94925,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 121275,
+            "firstForcesMate": 2
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              12,
+              78,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              12,
+              354,
+              0
+            ],
+            "mateByNode": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k1a4": {
+        "minimum": 1,
+        "fromMove": 4,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 244258,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 14
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              422,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k2a1": {
+        "minimum": 2,
+        "fromMove": 1,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 310,
+            "first": 310,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 5615,
+            "first": 312,
+            "causesCheck": 0,
+            "forcesMate": 3,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 3342,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 56554,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 71976,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              78,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              354,
+              0
+            ],
+            "mateByNode": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k2a2": {
+        "minimum": 2,
+        "fromMove": 2,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 310,
+            "first": 310,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 5615,
+            "first": 312,
+            "causesCheck": 0,
+            "forcesMate": 3,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 3342,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 56554,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 71976,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              78,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              354,
+              0
+            ],
+            "mateByNode": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k2a3": {
+        "minimum": 2,
+        "fromMove": 3,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 5615,
+            "first": 5615,
+            "causesCheck": 0,
+            "forcesMate": 3,
+            "quietMate": 3,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 3
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 104603,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 132699,
+            "firstForcesMate": 2
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              12,
+              78,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              12,
+              354,
+              0
+            ],
+            "mateByNode": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k2a4": {
+        "minimum": 2,
+        "fromMove": 4,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 244258,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 14
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              422,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k3a1": {
+        "minimum": 3,
+        "fromMove": 1,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 310,
+            "first": 310,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 3342,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 65689,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 81822,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              422,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k3a2": {
+        "minimum": 3,
+        "fromMove": 2,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 310,
+            "first": 310,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 3342,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 65689,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 81822,
+            "firstForcesMate": 0
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              422,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k3a3": {
+        "minimum": 3,
+        "fromMove": 3,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 244258,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 14
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              422,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k3a4": {
+        "minimum": 3,
+        "fromMove": 4,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 244258,
+            "first": 244258,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 14
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              422,
+              11404
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k4a1": {
+        "minimum": 4,
+        "fromMove": 1,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 197630,
+            "first": 197630,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 14
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              163,
+              9858
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k4a2": {
+        "minimum": 4,
+        "fromMove": 2,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 197630,
+            "first": 197630,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 14
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              163,
+              9858
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k4a3": {
+        "minimum": 4,
+        "fromMove": 3,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 197630,
+            "first": 197630,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 14
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              163,
+              9858
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      },
+      "k4a4": {
+        "minimum": 4,
+        "fromMove": 4,
+        "byDepth": [
+          {
+            "lines": 24,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 24,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 432,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 432,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 11424,
+            "offers": 0,
+            "first": 0,
+            "causesCheck": 0,
+            "forcesMate": 0,
+            "quietMate": 0,
+            "ends": 0,
+            "withoutEarlier": 11424,
+            "firstForcesMate": 0
+          },
+          {
+            "lines": 282064,
+            "offers": 197630,
+            "first": 197630,
+            "causesCheck": 0,
+            "forcesMate": 14,
+            "quietMate": 14,
+            "ends": 0,
+            "withoutEarlier": 282064,
+            "firstForcesMate": 14
+          }
+        ],
+        "ownership": {
+          "W": {
+            "canForceFirst": true,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              24,
+              163,
+              9858
+            ],
+            "mateByNode": [
+              0,
+              0,
+              14
+            ]
+          },
+          "B": {
+            "canForceFirst": false,
+            "canForceMateAtFirst": false,
+            "firstByNode": [
+              0,
+              0,
+              0
+            ],
+            "mateByNode": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "beforeFourth": 14,
+        "earliestExample": [
+          32787,
+          32802,
+          33133,
+          32853
+        ]
+      }
+    }
+  },
+  "wins": [
+    [
+      32787,
+      32850,
+      32849,
+      32905
+    ],
+    [
+      32787,
+      32850,
+      32913,
+      32905
+    ],
+    [
+      32787,
+      32978,
+      32849,
+      32841
+    ],
+    [
+      32787,
+      32978,
+      32913,
+      32841
+    ],
+    [
+      32851,
+      32852,
+      32781,
+      32908
+    ],
+    [
+      32851,
+      32866,
+      32809,
+      32929
+    ],
+    [
+      32851,
+      32866,
+      32937,
+      32929
+    ],
+    [
+      32851,
+      32866,
+      33001,
+      32929
+    ],
+    [
+      32851,
+      32866,
+      33065,
+      32929
+    ],
+    [
+      32851,
+      32866,
+      33129,
+      32929
+    ],
+    [
+      32915,
+      32866,
+      32809,
+      32929
+    ],
+    [
+      32915,
+      32866,
+      32873,
+      32929
+    ],
+    [
+      32915,
+      32866,
+      32937,
+      32929
+    ],
+    [
+      32915,
+      32866,
+      33001,
+      32929
+    ],
+    [
+      32915,
+      32866,
+      33065,
+      32929
+    ],
+    [
+      32915,
+      32866,
+      33129,
+      32929
+    ],
+    [
+      32979,
+      32850,
+      32849,
+      32905
+    ],
+    [
+      32979,
+      32850,
+      32913,
+      32905
+    ],
+    [
+      32979,
+      32978,
+      32849,
+      32841
+    ],
+    [
+      32979,
+      32978,
+      32913,
+      32841
+    ],
+    [
+      32979,
+      32852,
+      32781,
+      32908
+    ],
+    [
+      32979,
+      32802,
+      33068,
+      32885
+    ],
+    [
+      32979,
+      32866,
+      32809,
+      32929
+    ],
+    [
+      32979,
+      32866,
+      32873,
+      32929
+    ],
+    [
+      32979,
+      32866,
+      32937,
+      32929
+    ],
+    [
+      32979,
+      32866,
+      33001,
+      32929
+    ],
+    [
+      32979,
+      32866,
+      33065,
+      32929
+    ],
+    [
+      32979,
+      32866,
+      33129,
+      32929
+    ],
+    [
+      33107,
+      32850,
+      32849,
+      32905
+    ],
+    [
+      33107,
+      32850,
+      32913,
+      32905
+    ],
+    [
+      33107,
+      32978,
+      32849,
+      32841
+    ],
+    [
+      33107,
+      32978,
+      32913,
+      32841
+    ],
+    [
+      33107,
+      32852,
+      32781,
+      32908
+    ],
+    [
+      33107,
+      32802,
+      33004,
+      32885
+    ],
+    [
+      33107,
+      32802,
+      33068,
+      32885
+    ],
+    [
+      33107,
+      32866,
+      32809,
+      32929
+    ],
+    [
+      33107,
+      32866,
+      32873,
+      32929
+    ],
+    [
+      33107,
+      32866,
+      32937,
+      32929
+    ],
+    [
+      33107,
+      32866,
+      33001,
+      32929
+    ],
+    [
+      33107,
+      32866,
+      33065,
+      32929
+    ],
+    [
+      33107,
+      32866,
+      33129,
+      32929
+    ],
+    [
+      32794,
+      32850,
+      32842,
+      32905
+    ],
+    [
+      32794,
+      32850,
+      32906,
+      32905
+    ],
+    [
+      32794,
+      32978,
+      32842,
+      32841
+    ],
+    [
+      32794,
+      32978,
+      32906,
+      32841
+    ],
+    [
+      32858,
+      32866,
+      32809,
+      32929
+    ],
+    [
+      32858,
+      32866,
+      32937,
+      32929
+    ],
+    [
+      32858,
+      32866,
+      33001,
+      32929
+    ],
+    [
+      32858,
+      32866,
+      33065,
+      32929
+    ],
+    [
+      32858,
+      32866,
+      33129,
+      32929
+    ],
+    [
+      32922,
+      32866,
+      32809,
+      32929
+    ],
+    [
+      32922,
+      32866,
+      32873,
+      32929
+    ],
+    [
+      32922,
+      32866,
+      32937,
+      32929
+    ],
+    [
+      32922,
+      32866,
+      33001,
+      32929
+    ],
+    [
+      32922,
+      32866,
+      33065,
+      32929
+    ],
+    [
+      32922,
+      32866,
+      33129,
+      32929
+    ],
+    [
+      32986,
+      32850,
+      32842,
+      32905
+    ],
+    [
+      32986,
+      32850,
+      32906,
+      32905
+    ],
+    [
+      32986,
+      32978,
+      32842,
+      32841
+    ],
+    [
+      32986,
+      32978,
+      32906,
+      32841
+    ],
+    [
+      32986,
+      32866,
+      32809,
+      32929
+    ],
+    [
+      32986,
+      32866,
+      32873,
+      32929
+    ],
+    [
+      32986,
+      32866,
+      32937,
+      32929
+    ],
+    [
+      32986,
+      32866,
+      33001,
+      32929
+    ],
+    [
+      32986,
+      32866,
+      33065,
+      32929
+    ],
+    [
+      32986,
+      32866,
+      33129,
+      32929
+    ],
+    [
+      33114,
+      32850,
+      32842,
+      32905
+    ],
+    [
+      33114,
+      32850,
+      32906,
+      32905
+    ],
+    [
+      33114,
+      32978,
+      32842,
+      32841
+    ],
+    [
+      33114,
+      32978,
+      32906,
+      32841
+    ],
+    [
+      33114,
+      32866,
+      32809,
+      32929
+    ],
+    [
+      33114,
+      32866,
+      32873,
+      32929
+    ],
+    [
+      33114,
+      32866,
+      32937,
+      32929
+    ],
+    [
+      33114,
+      32866,
+      33001,
+      32929
+    ],
+    [
+      33114,
+      32866,
+      33065,
+      32929
+    ],
+    [
+      33114,
+      32866,
+      33129,
+      32929
+    ],
+    [
+      32805,
+      32875,
+      33074,
+      32947
+    ],
+    [
+      32805,
+      32877,
+      33013,
+      32950
+    ],
+    [
+      32805,
+      32877,
+      33077,
+      32950
+    ],
+    [
+      32805,
+      32877,
+      33141,
+      32950
+    ],
+    [
+      32869,
+      32875,
+      32818,
+      32947
+    ],
+    [
+      32869,
+      32875,
+      32946,
+      32947
+    ],
+    [
+      32869,
+      32875,
+      33010,
+      32947
+    ],
+    [
+      32869,
+      32875,
+      33074,
+      32947
+    ],
+    [
+      32869,
+      32875,
+      33138,
+      32947
+    ],
+    [
+      32869,
+      32813,
+      32821,
+      32886
+    ],
+    [
+      32869,
+      32813,
+      32949,
+      32886
+    ],
+    [
+      32869,
+      32813,
+      33013,
+      32886
+    ],
+    [
+      32869,
+      32813,
+      33077,
+      32886
+    ],
+    [
+      32869,
+      32813,
+      33141,
+      32886
+    ],
+    [
+      32869,
+      32877,
+      32821,
+      32950
+    ],
+    [
+      32869,
+      32877,
+      32949,
+      32950
+    ],
+    [
+      32869,
+      32877,
+      33013,
+      32950
+    ],
+    [
+      32869,
+      32877,
+      33077,
+      32950
+    ],
+    [
+      32869,
+      32877,
+      33141,
+      32950
+    ],
+    [
+      32869,
+      33005,
+      32821,
+      32886
+    ],
+    [
+      32869,
+      33005,
+      32949,
+      32886
+    ],
+    [
+      32869,
+      33005,
+      33013,
+      32886
+    ],
+    [
+      32869,
+      33005,
+      33077,
+      32886
+    ],
+    [
+      32869,
+      33005,
+      33141,
+      32886
+    ],
+    [
+      32869,
+      33133,
+      32821,
+      32886
+    ],
+    [
+      32869,
+      33133,
+      32949,
+      32886
+    ],
+    [
+      32869,
+      33133,
+      33013,
+      32886
+    ],
+    [
+      32869,
+      33133,
+      33077,
+      32886
+    ],
+    [
+      32869,
+      33133,
+      33141,
+      32886
+    ],
+    [
+      32933,
+      32875,
+      32818,
+      32947
+    ],
+    [
+      32933,
+      32875,
+      32882,
+      32947
+    ],
+    [
+      32933,
+      32875,
+      32946,
+      32947
+    ],
+    [
+      32933,
+      32875,
+      33010,
+      32947
+    ],
+    [
+      32933,
+      32875,
+      33074,
+      32947
+    ],
+    [
+      32933,
+      32875,
+      33138,
+      32947
+    ],
+    [
+      32933,
+      32813,
+      32821,
+      32886
+    ],
+    [
+      32933,
+      32813,
+      32885,
+      32886
+    ],
+    [
+      32933,
+      32813,
+      32949,
+      32886
+    ],
+    [
+      32933,
+      32813,
+      33013,
+      32886
+    ],
+    [
+      32933,
+      32813,
+      33077,
+      32886
+    ],
+    [
+      32933,
+      32813,
+      33141,
+      32886
+    ],
+    [
+      32933,
+      32877,
+      32821,
+      32950
+    ],
+    [
+      32933,
+      32877,
+      32885,
+      32950
+    ],
+    [
+      32933,
+      32877,
+      32949,
+      32950
+    ],
+    [
+      32933,
+      32877,
+      33013,
+      32950
+    ],
+    [
+      32933,
+      32877,
+      33077,
+      32950
+    ],
+    [
+      32933,
+      32877,
+      33141,
+      32950
+    ],
+    [
+      32933,
+      33005,
+      32821,
+      32886
+    ],
+    [
+      32933,
+      33005,
+      32885,
+      32886
+    ],
+    [
+      32933,
+      33005,
+      32949,
+      32886
+    ],
+    [
+      32933,
+      33005,
+      33013,
+      32886
+    ],
+    [
+      32933,
+      33005,
+      33077,
+      32886
+    ],
+    [
+      32933,
+      33005,
+      33141,
+      32886
+    ],
+    [
+      32933,
+      33133,
+      32821,
+      32886
+    ],
+    [
+      32933,
+      33133,
+      32885,
+      32886
+    ],
+    [
+      32933,
+      33133,
+      32949,
+      32886
+    ],
+    [
+      32933,
+      33133,
+      33013,
+      32886
+    ],
+    [
+      32933,
+      33133,
+      33077,
+      32886
+    ],
+    [
+      32933,
+      33133,
+      33141,
+      32886
+    ],
+    [
+      32997,
+      32875,
+      32818,
+      32947
+    ],
+    [
+      32997,
+      32875,
+      32882,
+      32947
+    ],
+    [
+      32997,
+      32875,
+      32946,
+      32947
+    ],
+    [
+      32997,
+      32875,
+      33010,
+      32947
+    ],
+    [
+      32997,
+      32875,
+      33074,
+      32947
+    ],
+    [
+      32997,
+      32875,
+      33138,
+      32947
+    ],
+    [
+      32997,
+      32813,
+      32885,
+      32886
+    ],
+    [
+      32997,
+      32813,
+      32949,
+      32886
+    ],
+    [
+      32997,
+      32877,
+      32821,
+      32950
+    ],
+    [
+      32997,
+      32877,
+      32885,
+      32950
+    ],
+    [
+      32997,
+      32877,
+      32949,
+      32950
+    ],
+    [
+      32997,
+      32877,
+      33013,
+      32950
+    ],
+    [
+      32997,
+      32877,
+      33077,
+      32950
+    ],
+    [
+      32997,
+      32877,
+      33141,
+      32950
+    ],
+    [
+      32997,
+      33005,
+      32821,
+      32886
+    ],
+    [
+      32997,
+      33005,
+      32885,
+      32886
+    ],
+    [
+      32997,
+      33005,
+      32949,
+      32886
+    ],
+    [
+      32997,
+      33005,
+      33013,
+      32886
+    ],
+    [
+      32997,
+      33005,
+      33077,
+      32886
+    ],
+    [
+      32997,
+      33005,
+      33141,
+      32886
+    ],
+    [
+      32997,
+      33133,
+      32821,
+      32886
+    ],
+    [
+      32997,
+      33133,
+      32885,
+      32886
+    ],
+    [
+      32997,
+      33133,
+      32949,
+      32886
+    ],
+    [
+      32997,
+      33133,
+      33013,
+      32886
+    ],
+    [
+      32997,
+      33133,
+      33077,
+      32886
+    ],
+    [
+      32997,
+      33133,
+      33141,
+      32886
+    ],
+    [
+      33061,
+      32875,
+      32818,
+      32947
+    ],
+    [
+      33061,
+      32875,
+      32882,
+      32947
+    ],
+    [
+      33061,
+      32875,
+      32946,
+      32947
+    ],
+    [
+      33061,
+      32875,
+      33010,
+      32947
+    ],
+    [
+      33061,
+      32875,
+      33074,
+      32947
+    ],
+    [
+      33061,
+      32875,
+      33138,
+      32947
+    ],
+    [
+      33125,
+      32875,
+      32818,
+      32947
+    ],
+    [
+      33125,
+      32875,
+      32882,
+      32947
+    ],
+    [
+      33125,
+      32875,
+      32946,
+      32947
+    ],
+    [
+      33125,
+      32875,
+      33010,
+      32947
+    ],
+    [
+      33125,
+      32875,
+      33074,
+      32947
+    ],
+    [
+      33125,
+      32875,
+      33138,
+      32947
+    ],
+    [
+      33125,
+      32813,
+      32885,
+      32886
+    ],
+    [
+      33125,
+      32813,
+      32949,
+      32886
+    ],
+    [
+      33125,
+      32877,
+      32821,
+      32950
+    ],
+    [
+      33125,
+      32877,
+      32885,
+      32950
+    ],
+    [
+      33125,
+      32877,
+      32949,
+      32950
+    ],
+    [
+      33125,
+      32877,
+      33013,
+      32950
+    ],
+    [
+      33125,
+      32877,
+      33077,
+      32950
+    ],
+    [
+      33125,
+      32877,
+      33141,
+      32950
+    ],
+    [
+      33125,
+      33005,
+      32821,
+      32886
+    ],
+    [
+      33125,
+      33005,
+      32885,
+      32886
+    ],
+    [
+      33125,
+      33005,
+      32949,
+      32886
+    ],
+    [
+      33125,
+      33005,
+      33013,
+      32886
+    ],
+    [
+      33125,
+      33005,
+      33077,
+      32886
+    ],
+    [
+      33125,
+      33005,
+      33141,
+      32886
+    ],
+    [
+      33125,
+      33133,
+      32821,
+      32886
+    ],
+    [
+      33125,
+      33133,
+      32885,
+      32886
+    ],
+    [
+      33125,
+      33133,
+      32949,
+      32886
+    ],
+    [
+      33125,
+      33133,
+      33013,
+      32886
+    ],
+    [
+      33125,
+      33133,
+      33077,
+      32886
+    ],
+    [
+      33125,
+      33133,
+      33141,
+      32886
+    ],
+    [
+      32812,
+      32877,
+      33006,
+      32950
+    ],
+    [
+      32812,
+      32877,
+      33070,
+      32950
+    ],
+    [
+      32812,
+      32877,
+      33134,
+      32950
+    ],
+    [
+      32876,
+      32877,
+      32814,
+      32950
+    ],
+    [
+      32876,
+      32877,
+      33006,
+      32950
+    ],
+    [
+      32876,
+      32877,
+      33070,
+      32950
+    ],
+    [
+      32876,
+      32877,
+      33134,
+      32950
+    ],
+    [
+      32876,
+      33005,
+      32814,
+      32886
+    ],
+    [
+      32940,
+      32875,
+      32818,
+      32947
+    ],
+    [
+      32940,
+      32875,
+      32882,
+      32947
+    ],
+    [
+      32940,
+      32875,
+      32946,
+      32947
+    ],
+    [
+      32940,
+      32875,
+      33010,
+      32947
+    ],
+    [
+      32940,
+      32875,
+      33074,
+      32947
+    ],
+    [
+      32940,
+      32875,
+      33138,
+      32947
+    ],
+    [
+      32940,
+      32877,
+      32814,
+      32950
+    ],
+    [
+      32940,
+      32877,
+      33006,
+      32950
+    ],
+    [
+      32940,
+      32877,
+      33070,
+      32950
+    ],
+    [
+      32940,
+      32877,
+      33134,
+      32950
+    ],
+    [
+      32940,
+      33005,
+      32814,
+      32886
+    ],
+    [
+      33004,
+      32877,
+      32814,
+      32950
+    ],
+    [
+      33004,
+      32877,
+      33006,
+      32950
+    ],
+    [
+      33004,
+      32877,
+      33070,
+      32950
+    ],
+    [
+      33004,
+      32877,
+      33134,
+      32950
+    ],
+    [
+      33004,
+      33005,
+      32814,
+      32886
+    ],
+    [
+      33132,
+      32877,
+      32814,
+      32950
+    ],
+    [
+      33132,
+      32877,
+      33006,
+      32950
+    ],
+    [
+      33132,
+      32877,
+      33070,
+      32950
+    ],
+    [
+      33132,
+      32877,
+      33134,
+      32950
+    ],
+    [
+      33132,
+      33005,
+      32814,
+      32886
+    ]
+  ],
+  "winsBoth": [
+    [
+      32787,
+      32802,
+      33133,
+      32853
+    ],
+    [
+      32979,
+      32802,
+      33068,
+      32885
+    ],
+    [
+      32979,
+      33058,
+      33068,
+      32885
+    ],
+    [
+      33107,
+      32802,
+      33004,
+      32885
+    ],
+    [
+      33107,
+      32802,
+      33068,
+      32885
+    ],
+    [
+      33107,
+      32802,
+      32813,
+      32853
+    ],
+    [
+      33107,
+      32802,
+      33133,
+      32853
+    ],
+    [
+      33107,
+      33058,
+      33004,
+      32885
+    ],
+    [
+      33107,
+      33058,
+      33068,
+      32885
+    ],
+    [
+      32794,
+      32802,
+      33133,
+      32853
+    ],
+    [
+      32986,
+      32802,
+      32813,
+      32853
+    ],
+    [
+      32986,
+      32802,
+      33133,
+      32853
+    ],
+    [
+      33114,
+      32802,
+      32813,
+      32853
+    ],
+    [
+      33114,
+      32802,
+      33133,
+      32853
+    ]
+  ]
+}

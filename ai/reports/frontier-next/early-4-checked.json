@@ -1,0 +1,174 @@
+{
+  "settings": {
+    "id": "frontier-b1",
+    "chessMinimum": 3,
+    "bothSafe": false,
+    "natural": false,
+    "firstFrom": 0,
+    "secondFrom": 3,
+    "earlyFlip": 0,
+    "earlyResponse": 0,
+    "reversiPoints": 5,
+    "komi": 2.5
+  },
+  "checked": 11881,
+  "winCount": 222,
+  "answers": 296,
+  "quiet": 3,
+  "levels": [
+    {
+      "lines": 24,
+      "offers": 0,
+      "mates": 0
+    },
+    {
+      "lines": 432,
+      "offers": 348,
+      "mates": 0
+    },
+    {
+      "lines": 11424,
+      "offers": 0,
+      "mates": 0
+    },
+    {
+      "lines": 282064,
+      "offers": 264281,
+      "mates": 222
+    }
+  ],
+  "examples": [
+    {
+      "path": "32787,32850,32849,32905",
+      "check": true,
+      "line": [
+        "K@d3",
+        "Q@c3",
+        "Q@b3",
+        "R@b2"
+      ],
+      "answers": [
+        [
+          "Kb3-a4",
+          "Qc3-b4"
+        ]
+      ]
+    },
+    {
+      "path": "32787,32850,32913,32905",
+      "check": true,
+      "line": [
+        "K@d3",
+        "Q@c3",
+        "R@b3",
+        "R@b2"
+      ],
+      "answers": [
+        [
+          "Kb3-a4",
+          "Qc3-b4"
+        ]
+      ]
+    },
+    {
+      "path": "32787,32978,32849,32841",
+      "check": true,
+      "line": [
+        "K@d3",
+        "B@c3",
+        "Q@b3",
+        "Q@b2"
+      ],
+      "answers": [
+        [
+          "Kb3-a4",
+          "Qb2-b4"
+        ]
+      ]
+    },
+    {
+      "path": "32979,32802,33068,32885",
+      "check": false,
+      "line": [
+        "B@d3",
+        "K@c5",
+        "N@e6",
+        "Q@f7"
+      ],
+      "answers": [
+        [
+          "Bd3-e2",
+          "Qf7-f4"
+        ],
+        [
+          "Bd3-f1",
+          "Qf7-f4"
+        ],
+        [
+          "Bd3-c4",
+          "Qf7-f4"
+        ],
+        [
+          "Bd3-b5",
+          "Qf7-f4"
+        ],
+        [
+          "Bd3-a6",
+          "Qf7-f4"
+        ],
+        [
+          "Bd3-c2",
+          "Qf7-f4"
+        ],
+        [
+          "Bd3-b1",
+          "Qf7-f4"
+        ],
+        [
+          "e4-e3",
+          "Qf7-f4"
+        ]
+      ]
+    },
+    {
+      "path": "33107,32802,33004,32885",
+      "check": false,
+      "line": [
+        "P@d3",
+        "K@c5",
+        "B@e6",
+        "Q@f7"
+      ],
+      "answers": [
+        [
+          "d3-d2",
+          "Qf7-f5"
+        ],
+        [
+          "e4-e3",
+          "Qf7-f5"
+        ]
+      ]
+    },
+    {
+      "path": "33107,32802,33068,32885",
+      "check": false,
+      "line": [
+        "P@d3",
+        "K@c5",
+        "N@e6",
+        "Q@f7"
+      ],
+      "answers": [
+        [
+          "d3-d2",
+          "Qf7-f4"
+        ],
+        [
+          "e4-e3",
+          "Qf7-f4"
+        ]
+      ]
+    }
+  ]
+}

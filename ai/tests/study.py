@@ -1201,5 +1201,62 @@ class Shore(unittest.TestCase):
         self.assertTrue((a[-2:,C["wins"]]==0).all())
         self.assertRaises(ValueError,scan,seq[:1]*2)
 
+class FirstChance(unittest.TestCase):
+    def test_first_not_same_as_win(self):
+        from frontier.early import forced
+        # 黒2通り、白は各2通り。白はどちらの黒手に対しても4手目までに先に切れる。
+        parent=np.array([-1,-1,0,0,1,1,2,3,4,5,6,7,8,9])
+        levels=[np.arange(2),np.arange(2,6),np.arange(6,10),np.arange(10,14)]
+        ready=np.zeros(len(parent),bool)
+        ready[[3,10,11,12,13]]=True
+        mate=np.zeros(len(parent),bool)
+        mate[3]=True
+        self.assertTrue(forced(parent,levels,ready,ready,0)[0])
+        self.assertFalse(forced(parent,levels,ready,ready,1)[0])
+        self.assertFalse(forced(parent,levels,ready,mate,0)[0])
+        ready[1]=True
+        self.assertTrue(forced(parent,levels,ready,ready,1)[0])
+        self.assertFalse(forced(parent,levels,ready,mate,1)[0])
+
+    def test_thresholds(self):
+        from frontier.early import calculate,stats
+        x=calculate(False)
+        a=stats(x,3,1)
+        self.assertEqual([r["lines"] for r in a["byDepth"]],[24,432,11424,282064])
+        self.assertEqual([r["offers"] for r in a["byDepth"]],[0,348,0,264281])
+        self.assertEqual(a["byDepth"][-1]["firstForcesMate"],6)
+        self.assertEqual(a["beforeFourth"],222)
+        self.assertTrue(a["ownership"]["W"]["canForceFirst"])
+        self.assertFalse(a["ownership"]["W"]["canForceMateAtFirst"])
+        self.assertTrue(stats(x,2,3)["ownership"]["B"]["canForceFirst"])
+
+class FourthTurn(unittest.TestCase):
+    def test_mix_and_unfinished(self):
+        from frontier.fourth import metrics
+        rows=[{"3":dict(white=[[0,1],[1,.5]],missing=[[False,False],[False,True]])},
+              {"3":dict(white=[[1,0],[.5,0]],missing=[[False,False],[False,False]])}]
+        one=metrics(rows,3,[1,0])
+        self.assertEqual(one["value"],1)
+        self.assertEqual(one["bounds"],[0,.5])
+        both=metrics(rows,3,[1,1])
+        self.assertEqual(both["hold"],.375)
+        self.assertEqual(both["use"],.5)
+        self.assertEqual(both["value"],.125)
+        self.assertEqual(both["bounds"],[-.375,-.125])
+        self.assertRaises(ValueError,metrics,rows,3,[0,0])
+
+    def test_actor_was_white(self):
+        from frontier.fourth_net import summarize,C
+        x=np.zeros((8,max(C.values())+1))
+        x[:,C["result"]]=[-1,1,0,-1, 1,0,1,1]
+        x[6,C["reason"]]=9
+        a=summarize(x,[1,0])
+        self.assertEqual(a["complete"],1)
+        self.assertEqual(a["fire"],1)
+        self.assertEqual(a["points"],[1,0,.5,1])
+        self.assertEqual(a["contrasts"]["now"]["value"],1.)
+        self.assertEqual(a["contrasts"]["now"]["bounds"],[.25,.25])
+        self.assertEqual(a["contrasts"]["later"]["bounds"],[-.5,0])
+
 if __name__=="__main__":
     unittest.main()

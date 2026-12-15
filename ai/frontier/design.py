@@ -172,6 +172,16 @@ def deuce():
     return items
 
 
+def adjacent():
+    """学習なしの着手探索で優先課題の傾向を比較する。"""
+    d=deuce()
+    c=crossing()
+    items={k:d[k] for k in ("v13","wave","k3h3","k3h0","k3h5","h3a3","k2h3","k4h3","k8h3")}
+    items.update({k:c[k] for k in ("c13h3","c8h21")})
+    items["p044"]=dict(V13,hold1=12,hold2=21,limit2=0,nocheck=1,crown=13,spark=4,heirs=1)
+    return items
+
+
 def college():
     # 再学習の分布。対局試験とは種も記録も分ける。
     import random
@@ -201,7 +211,7 @@ def school():
 
 def main():
     name = sys.argv[1]
-    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing,deuce)}[name]())
+    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing,deuce,adjacent)}[name]())
 
 
 if __name__ == "__main__":

@@ -28,6 +28,7 @@ def steps(tag,threads,key=None):
         yield ["frontier.glance",tag,key,*pool,"--report"]
         yield ["frontier.reserve",tag,"--keys",key,"--report"]
         yield ["frontier.trump",tag,key,*pool,"--report"]
+        yield ["frontier.cues",tag,key,*pool,"--report"]
 
 
 def review(tag,threads):

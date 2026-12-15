@@ -1892,6 +1892,42 @@ class Confrontation(unittest.TestCase):
         self.assertEqual(sum('even_from' in v for v in opts.values()),2)
 
 
+class DeclareCues(unittest.TestCase):
+    def test_scores_and_lack_of_cases(self):
+        from frontier.cues import summary
+        def row(game,move,correct,check):
+            return dict(sample='s',game=game,token=move,cut=correct,check=check,
+                        replies=2,mate=False)
+        data=[row(1,3,True,True),row(1,3,True,True),row(1,6,False,False),row(3,6,False,True)]
+        s=summary(data)
+        self.assertEqual((s["games"],s["turns"],s["rows"]),(2,3,4))
+        self.assertEqual(s["check"]["mean"],.75)
+        self.assertEqual(s["check"]["byGame"],.5)
+        self.assertIsNone(summary([])["one"]["mean"])
+        self.assertIsNone(summary(data[:2])["one"]["balanced"])
+        self.assertEqual(summary(data[:3])["mate"]["balanced"],.5)
+
+    def test_proofs_replay_without_local_matches(self):
+        from frontier.kind_pair import build,swap
+        from frontier.cues import signs
+        from frontier.design import window
+        ru=rules(**window()['wave'])
+        paired=build()
+        self.assertEqual(len(paired),3)
+        for q in paired:
+            p=swap(q["origin"],q["first"])
+            v=swap(p,q["second"])
+            for line,call in [(p,q["change"]),(v,not q["change"])]:
+                check,n,w,b=signs(ru,line+[q["move"]])
+                self.assertEqual(bool(check),call)
+                self.assertEqual(n==1,call)
+                self.assertNotEqual(w,b)
+        with self.assertRaises(ValueError):
+            signs(ru,[KEEP])
+        with self.assertRaises(ValueError):
+            swap([32768,32768+64],(0,1))
+
+
 class Cup(unittest.TestCase):
     def test_after_review(self):
         from frontier.cup_review import steps
@@ -1907,6 +1943,7 @@ class Cup(unittest.TestCase):
             if trial:
                 self.assertLess(tools.index("frontier.force"),tools.index("frontier.trump"))
                 self.assertLess(tools.index("frontier.force"),tools.index("frontier.glance"))
+                self.assertLess(tools.index("frontier.trump"),tools.index("frontier.cues"))
             self.assertEqual(scope[tools.index("frontier.precision")][1:4],[tag,str(n),",".join(groups)])
         with self.assertRaises(ValueError):
             list(steps("trial64",2))

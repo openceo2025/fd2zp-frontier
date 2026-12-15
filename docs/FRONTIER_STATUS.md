@@ -51,3 +51,11 @@
 |最後まで楽しいか|宣言後の手数、反撃の残り方、同一局面からの決め手|最後の種目を指した楽しさと選択肢の5段階評価を組にする|
 
 値は[測定計画](FRONTIER_EXPERIMENT.md)と[検証結果](FRONTIER_FINDINGS.md)に残す。ネットβでの提供は任意。開始・先後を抽選する再戦は希望者同士だけ。自分で選んだ開始、CPUへの挑戦、同じ相手との再戦を混ぜない。
+
+## 2026年12月15日 23時46分の中断点（日本時間）
+
+依頼でここまで。GPUの実験は停止済みで、自動再開はしない。通常版はv1.3、開発サイトは b2141c5 まで配信済み。以後は研究資料と途中保存の変更だけ。直近は[第142〜144節](FRONTIER_FINDINGS.md)と[配置の下限](FRONTIER_BREADTH.md)。
+
+- 応答15の独立確認は64回読みの24,000局中19,200局を8組、16区切りで保存。専用AIの呼出し183,737、記録済みの応答エラー0。1-2の未完分は数えない。残りは1-2、1-3の4,800局。その後に3回・256回各12,000局。未完のため採否は未判定。
+- 次の再開指示があれば、PowerShellで ai へ移り、`$env:FRONTIER_THREADS="6"` と `$env:OPENBLAS_NUM_THREADS="1"` を設定し、`.venv/Scripts/python.exe -B -u -m frontier.cup --run`。既存のGPU監視を通す。必要なら新しい終了時刻を FRONTIER_UNTIL_UTC で指定。既存の棋譜と重みはそのまま使う。trial64、trial3、trial256 それぞれ完了後に `python -m frontier.cup_review trial64` 等。routes と portfolio は FRONTIER_EVEN=1。
+- その後の調査候補は囲碁の初手 rook_queen、白Bf4の追試 responses、専門比較 domains、切り札の指し直し commitment、1枚返し one、王の学習 royal_train と twins、route_grid の順。第144節の両隅の王は手元の検算まで。サイトでの出題・人とAIの比較は次の候補。

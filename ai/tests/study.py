@@ -2044,6 +2044,28 @@ class GlanceTests(unittest.TestCase):
         self.assertEqual(b["examples"][0]["move"],32819)
 
 
+class WebCross(unittest.TestCase):
+    def test_cross_dimensions(self):
+        from frontier.short_cross import schedule
+        schedule=list(schedule())
+        self.assertEqual(len(schedule),256)
+        self.assertEqual(set(schedule),{(i,n,s)for i in range(64)for n in (64,256)for s in (0,1)})
+
+    def test_cross_threshold(self):
+        from frontier.short_cross_stats import diff,table
+        def game(score):
+            return dict(score=score,finish=dict(reason="checkmate"),tactics=dict(reader=[]))
+        sample=[game(int(i<8 and seat==i%2))for i in range(32)for seat in range(2)]
+        good=table(sample)
+        self.assertEqual([good[k] for k in ("win_boards","win_both","mates","replicated")],[8,0,8,True])
+        sample[0]=game(None)
+        self.assertFalse(table(sample)["replicated"])
+        baseline=[game(0)]*64
+        d=diff(sample,baseline)
+        self.assertEqual((d["min"]["mean"],d["max"]["mean"]),(7/64,8/64))
+        self.assertEqual([d[k]for k in ("same","improved","missing")],[56,7,1])
+
+
 class WaitExperiment(unittest.TestCase):
     def test_first_is_white_only_for_chess(self):
         from frontier.narrow import takes_first

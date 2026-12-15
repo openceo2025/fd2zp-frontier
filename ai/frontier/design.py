@@ -153,6 +153,25 @@ def crossing():
     return items
 
 
+def deuce():
+    """王を各色3枚から継承。1手、3手、5手の交換条件と、解禁手数をそろえる案。"""
+    v=dict(V13,limit2=0)
+    items={"v13":V13,"wave":dict(v,crown=13,hold2=23)}
+    for k in (1,2,3,4,5,6,8):
+        for h in (0,3,5):
+            items[f"k{k}h{h}"]=dict(v,crown=k,hold2=h)
+    for h in (0,3,5):
+        base=dict(v,crown=3,hold2=h)
+        for c in (1.5,2.,3.,3.5):
+            items[f"h{h}c{int(c*2)}"]=dict(base,komi=c)
+        for a in (3,8):
+            items[f"h{h}a{a}"]=dict(base,hold1=a)
+        for s in (5,7):
+            items[f"h{h}s{s-1}"]=dict(base,safe=s)
+    items["both"]=dict(v,crown=3,hold2=3,nocheck=1)
+    return items
+
+
 def college():
     # 再学習の分布。対局試験とは種も記録も分ける。
     import random
@@ -182,7 +201,7 @@ def school():
 
 def main():
     name = sys.argv[1]
-    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing)}[name]())
+    plan(name, {fn.__name__:fn for fn in (rounds,grid,wave,tempo,spark,school,compass,depth,reply,college,openhand,crossing,deuce)}[name]())
 
 
 if __name__ == "__main__":

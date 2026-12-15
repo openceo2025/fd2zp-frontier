@@ -1074,5 +1074,115 @@ class Study(unittest.TestCase):
             self.assertEqual(played[:len(paths[k])].tolist(),paths[k])
             check(cfg,played,row,len(paths[k]),drop[k])
 
+class KomiChange(unittest.TestCase):
+    def test_decomposition(self):
+        from frontier.komi_flow import split
+        a=np.array([1.,0.,.5])
+        b=np.array([1.,1.,.5])
+        c=np.array([0.,.5,1.])
+        d=np.array([0.,.5,1.])
+        rate,path=split(a,b,c,d)
+        np.testing.assert_allclose(rate,[0,.5,0])
+        np.testing.assert_allclose(path,[-1,0,.5])
+        self.assertRaises(ValueError,split,b,a,c,d)
+
+    def test_uid_correspondence(self):
+        from frontier.komi_flow import align,pairs
+        from frontier.measure import C
+        x=np.zeros((6,42))
+        x[:,C["uid"]]=np.arange(1,7)
+        x[:,0]=np.arange(6)%2
+        x[:,1]=np.arange(6)//2
+        x=x[[3,0,2,4,5,1]]
+        a,b=align(x,[[]]*6,2,0,1)
+        self.assertEqual(a.tolist(),[1,2,3])
+        self.assertEqual(b.tolist(),[5,0,4])
+        x[4,1]=1
+        self.assertRaises(ValueError,align,x,[[]]*6,2,0,1)
+        variants=dict(a=dict(komi=2.5),b=dict(komi=2.),c=dict(komi=3.5,komi_to=1))
+        self.assertEqual(pairs(variants),[((2.,1,"b"),(2.5,0,"a"))])
+
+class Openings(unittest.TestCase):
+    def test_prefix(self):
+        from frontier.repertoire import fragment,diversity
+        from frontier.core import TO,KEEP,PASS
+        a=[1,TO+1,2,KEEP,3,PASS]
+        self.assertEqual(fragment(a,1),(1,TO+1))
+        self.assertEqual(fragment(a,2),tuple(a[:4]))
+        self.assertEqual(fragment(a,3),tuple(a[:5]))
+        self.assertEqual(fragment(a,0),tuple(a))
+        self.assertEqual(fragment(a,9),tuple(a))
+        r=diversity([(a,1),(a,None),([1,KEEP],0)],1)
+        self.assertEqual(r["distinct"],2)
+        self.assertEqual(r["score"],1)
+        self.assertEqual(r["cut"],1)
+        self.assertAlmostEqual(r["identical"],1/3)
+
+    def test_paired_models(self):
+        from frontier.repertoire import analyze
+        jobs=[dict(i=i,key="wave",depth=5,start=2,src=g) for i in range(4) for g in ("0-0","1-1")]
+        r=analyze(jobs,dict(a50=[1,0]*4,b52=[1,.5]*3+[1,None]))["wave"]["reversi"]["5"]
+        self.assertEqual(r["missing"],1)
+        self.assertEqual(r["missingGames"],1)
+        self.assertEqual(r["difference"]["value"],.75)
+        self.assertEqual(r["interaction"]["value"],.5)
+        self.assertTrue(r["priority"])
+
+class Outlook(unittest.TestCase):
+    def test_diagnose(self):
+        from frontier.outlook import diagnose
+        r=diagnose([.48,.48,.48,None],[.52,.5,.49,.2],[.01,.01,.01,.03],.5)
+        self.assertEqual(r["n"],3)
+        self.assertAlmostEqual(r["error"]["bias"],.07/3)
+        self.assertAlmostEqual(r["match"],2/3)
+        self.assertAlmostEqual(r["rms_se"],.01)
+        self.assertNotIn("r",r)
+        self.assertEqual(diagnose([None],[.34]),{"n":0})
+        self.assertRaises(ValueError,diagnose,[.52],[.5,.5])
+
+    def test_gate_with_missing_results(self):
+        from frontier.outlook import measured,contrast
+        x=np.zeros((300,6))
+        x[:,1]=x[:,5]=np.arange(300)%3
+        x[:10,4]=9
+        x[:,3]=0
+        near=measured(x)
+        self.assertLess(near["excess"],0)
+        self.assertGreater(near["conservative"],0)
+        self.assertEqual(near["cut"],10)
+        x[:,4]=0
+        exact=measured(x)
+        both={"a":{"x":exact,"y":near},"b":{"x":exact,"y":exact}}
+        self.assertEqual(contrast(both,["x","y"])["point"],["x"])
+
+class RevisitRights(unittest.TestCase):
+    def test_monotone(self):
+        from frontier.rights import merge,shape
+        a=np.full((3,10),-1)
+        a[0,:3]=[0,1,1]
+        z=merge(a,np.array([0,1,-1]))
+        self.assertEqual(z[0,[0,3,6]].tolist(),[0]*3)
+        self.assertEqual(z[1,6:9].tolist(),[1]*3)
+        self.assertEqual(shape(z)["full"]["bounds"],[[1,2],[1,3],[1,3]])
+        a[2,3]=1
+        self.assertRaises(ValueError,merge,a,[0,1,0])
+        a[2,8]=0
+        self.assertRaises(ValueError,merge,a,[0,1,1])
+        a[2,6]=1
+        self.assertRaises(ValueError,merge,a,[0,1,0])
+
+    def test_repeat_history(self):
+        from frontier.entry_study import unique,decision
+        rows=[(0,0,"A",[1,2]),(0,1,"B",[1,2]),(1,0,"C",[1,2,4])]
+        seen=set()
+        keep,counts=unique(rows,seen)
+        self.assertEqual(keep,[rows[0],rows[2]])
+        self.assertEqual(counts,dict(total=3,repeatEarlier=0,repeatHere=1,retained=2))
+        self.assertEqual(unique(rows,seen)[1]["repeatEarlier"],3)
+        a=np.ones((200,10),int)
+        a[0,1]=-1
+        self.assertTrue(decision(a)["passes"])
+        self.assertFalse(decision(a[:199])["passes"])
+
 if __name__=="__main__":
     unittest.main()

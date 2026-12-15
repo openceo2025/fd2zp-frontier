@@ -37,6 +37,14 @@ def ladder():
             if (k,h,n)!=(13,5,0)}
 
 
+def early_access():
+    """王の最低枚数と、権利を持つ人の2回目・3回目の着手での解禁を組み合わせる。"""
+    opts={f"k{k}h{h}":dict(crown=k,hold2=h) for k in (1,6,8,10,12,13) for h in (3,5)}
+    opts.update({f"k{k}h3both":dict(crown=k,hold2=3,nocheck=1) for k in (8,13)})
+    opts.update({f"k{k}h3natural":dict(crown=k,hold2=3,heirs=1) for k in (8,13)})
+    return opts
+
+
 def probe(s,r,budget):
     out=np.empty(len(FIELDS),np.int32)
     if not lib.st_door(s.h,ptr(r),budget,ptr(out)):
@@ -135,8 +143,11 @@ def summarize(data,records,options,keys):
             return {k:describe(x[ids,j]) for j,k in enumerate(options)}
         on=at_set(np.ones(len(x),bool))
         paired={}
-        for a,b in [("classic","inherit"),("inherit","both13"),("both13","beta1"),
-                    ("beta1","five"),("beta1","early"),("beta1","either"),("beta1","after")]:
+        comparisons=[("classic","inherit"),("inherit","both13"),("both13","beta1"),
+                     ("beta1","five"),("beta1","early"),("beta1","either"),("beta1","after")]
+        comparisons.extend((f"k{k}h5",f"k{k}h3") for k in (1,6,8,10,12,13))
+        comparisons.extend((f"k13h{h}",f"k8h{h}") for h in (3,5))
+        for a,b in comparisons:
             if a not in options or b not in options:continue
             u,v=(x[:,list(options).index(k)] for k in (a,b))
             paired[a+"-"+b]=dict(closed_to_possible=int(((u[:,1]==0)&(v[:,1]==1)).sum()),
@@ -153,7 +164,7 @@ def summarize(data,records,options,keys):
 def run(o):
     low_priority()
     meta,specs,records=sources(o.tag,o.keys)
-    opts=dict(OPTIONS)
+    opts=early_access() if getattr(o,"early_access",False) else dict(OPTIONS)
     if o.ladder:opts.update(ladder())
     if o.include:
         allow={"crown","hold2","heirs","spark","response","nocheck"}
@@ -224,6 +235,7 @@ if __name__=="__main__":
     p.add_argument("--sample",type=int,default=0)
     p.add_argument("--include")
     p.add_argument("--ladder",action="store_true")
+    p.add_argument("--early-access",action="store_true")
     p.add_argument("--verify",action="store_true",help="入口の状態・即時宣言・構造的封鎖をWeb版と照合")
     p.add_argument("--report",action="store_true")
     run(p.parse_args())

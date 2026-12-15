@@ -1,0 +1,316 @@
+{
+  "hash": "15cb827dfc4763a6399b9d98eeca8f0b20f49f1019a9eecd7cda0e302efc8857",
+  "entries": 3349,
+  "forceOffer": 3348,
+  "winOrOfferOnly": 1,
+  "examples": [
+    {
+      "index": 652,
+      "source": "v13",
+      "line": [
+        32844,
+        32888,
+        32967,
+        32959,
+        32960,
+        32936,
+        32928,
+        33136,
+        32920,
+        33094,
+        33102,
+        33103,
+        33111,
+        33101,
+        33031,
+        33110,
+        33029,
+        33055,
+        32774,
+        32975,
+        33109,
+        33047,
+        33126,
+        32807,
+        33134,
+        33135,
+        33142,
+        33143,
+        33118,
+        33005,
+        33150,
+        33108,
+        49156
+      ],
+      "actor": "B",
+      "value": 1,
+      "rows": [
+        {
+          "move": "P@d3",
+          "value": 1,
+          "rows": [
+            {
+              "move": "P@a3",
+              "value": 1,
+              "rows": [
+                {
+                  "move": "P@e5",
+                  "value": 1
+                },
+                {
+                  "move": "P@e6",
+                  "value": 1
+                },
+                {
+                  "move": "P@e7",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "move": "P@h4",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e5",
+                  "value": 2
+                },
+                {
+                  "move": "P@e6",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "move": "P@h6",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e5",
+                  "value": 2
+                },
+                {
+                  "move": "P@e7",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "move": "P@h8",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e6",
+                  "value": 2
+                },
+                {
+                  "move": "P@e7",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "move": "P@e4",
+          "value": 1,
+          "rows": [
+            {
+              "move": "P@a3",
+              "value": 1,
+              "rows": [
+                {
+                  "move": "P@e5",
+                  "value": 1
+                },
+                {
+                  "move": "P@e6",
+                  "value": 1
+                },
+                {
+                  "move": "P@e7",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "move": "P@h4",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e5",
+                  "value": 2
+                },
+                {
+                  "move": "P@e6",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "move": "P@h6",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e5",
+                  "value": 2
+                },
+                {
+                  "move": "P@e7",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "move": "P@h8",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e6",
+                  "value": 2
+                },
+                {
+                  "move": "P@e7",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "move": "P@e5",
+          "value": 1,
+          "rows": [
+            {
+              "move": "P@e1",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@d1",
+                  "value": 2
+                },
+                {
+                  "move": "P@d3",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "move": "P@a3",
+              "value": 1,
+              "rows": [
+                {
+                  "move": "P@d3",
+                  "value": 1
+                },
+                {
+                  "move": "P@e4",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "move": "P@g3",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e4",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "move": "P@e6",
+          "value": 1,
+          "rows": [
+            {
+              "move": "P@e1",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@d1",
+                  "value": 2
+                },
+                {
+                  "move": "P@d3",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "move": "P@a3",
+              "value": 1,
+              "rows": [
+                {
+                  "move": "P@d3",
+                  "value": 1
+                },
+                {
+                  "move": "P@e4",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "move": "P@g3",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e4",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "move": "P@e7",
+          "value": 1,
+          "rows": [
+            {
+              "move": "P@e1",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@d1",
+                  "value": 2
+                },
+                {
+                  "move": "P@d3",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "move": "P@a3",
+              "value": 1,
+              "rows": [
+                {
+                  "move": "P@d3",
+                  "value": 1
+                },
+                {
+                  "move": "P@e4",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "move": "P@g3",
+              "value": 2,
+              "rows": [
+                {
+                  "move": "P@e4",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visited": 90364
+}

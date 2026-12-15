@@ -60,7 +60,7 @@ def source():
     return src
 
 
-def build():
+def headers():
     data=source()
     digest=hashlib.sha256(b"".join(data.values())).hexdigest()[:20]
     root=ROOT/"data"/"even"/digest
@@ -69,4 +69,8 @@ def build():
         p=root/name
         if not p.exists():p.write_bytes(raw)
         if p.read_bytes()!=raw:raise ValueError("実験ソースが不一致")
-    return compile_dll(root)
+    return root
+
+
+def build():
+    return compile_dll(headers())

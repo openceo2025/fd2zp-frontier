@@ -46,7 +46,7 @@ try {
   assert.ok(!(await a.locator('.rules').innerText()).includes('35手目までに必ず'));
   await click(a,'戻る');
   await a.locator('.trial-study-link').click();
-  assert.equal(await a.locator('.study-index .study-exercises button').count(),19);
+  assert.equal(await a.locator('.study-index .study-exercises button').count(),20);
   await a.locator('.study-guard-link').click();
   await a.locator('.trial-guard').waitFor();
   await click(a,'戻る');
@@ -220,6 +220,26 @@ try {
     s=after;
   }
   assert.ok(reached);
+  // 白が権利を使った。白番では黒にだけ権利がある。第2種目の3手目を指し直す。
+  await click(c,'g3');await click(c,'g2');
+  await text(c,'変更権は黒だけ');
+  await click(c,'f1');await click(c,'f2');
+  await click(c,'e3');await click(c,'f2');
+  await click(c,'投了');await click(c,'投了する');
+  await click(c,'切り札を振り返る');
+  const saved=await c.evaluate(()=>localStorage.getItem('three-rules.records'));
+  await click(c,'この棋譜で早い切り返しを試す');
+  const e3=c.locator('.trial-even');
+  await e3.getByText(/チェスの3手目/).waitFor();
+  assert.equal(await e3.locator('nav option, .study-nav option').count(),1);
+  assert.match(await e3.getByRole('radio',{name:/E3/}).innerText(),/18通り/);
+  await e3.getByRole('radio',{name:/β1/}).click();
+  assert.match(await e3.getByRole('radio',{name:/β1/}).innerText(),/0通り/);
+  await fits(c);
+  await click(c,'戻る');
+  await c.getByRole('button',{name:'この棋譜で早い切り返しを試す'}).waitFor();
+  assert.equal(await c.evaluate(()=>localStorage.getItem('three-rules.records')),saved);
+  console.log('OK compare the third ply from a played game without changing the record');
   const local=await page(375,750);
   await local.addInitScript(() => { Math.random = () => .25; });
   await local.goto(app.url);

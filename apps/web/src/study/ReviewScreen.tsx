@@ -11,8 +11,10 @@ import { alternatives, compareLines, firstDifference, nearest, LIMIT, type Revie
 import { RetryScreen, type Practice } from './RetryScreen';
 import { ShortWinScreen } from './ShortWinScreen';
 import { playable } from './one';
+import { windows } from './even';
 
 const OneScreen = lazy(() => import('./OneScreen').then(m=>({default:m.OneScreen})));
+const EvenScreen = lazy(() => import('./EvenScreen').then(m=>({default:m.EvenScreen})));
 
 const none = new Set<number>();
 const actions = ['actual','change','keep'] as const;
@@ -29,6 +31,8 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
   const [retry,setRetry] = useState(false);
   const [verify,setVerify] = useState(false);
   const [one,setOne] = useState(false);
+  const [even,setEven] = useState(false);
+  const replays=windows(data.actual);
   const [model,setModel] = useState<LocalModel>(WEB_OPPONENT);
   const cache = useRef(new Map<string, Lines>());
   const job = useRef<AbortController | null>(null);
@@ -82,6 +86,9 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
       if (!ctrl.signal.aborted) setBusy(false);
     }
   }
+  if (even) return <Suspense fallback={<div className="page"><PageHead title={t('切り返しを指し比べる')} onBack={()=>setEven(false)} /></div>}>
+    <EvenScreen profiles={profiles} source={replays} onBack={()=>setEven(false)}/>
+  </Suspense>;
   if (one) return <Suspense fallback={<div className="page"><PageHead title={t('一手でAIに挑む')} onBack={()=>setOne(false)} /></div>}>
     <OneScreen source={data.actual} cursor={fork.ply-1} onBack={()=>setOne(false)}/>
   </Suspense>;
@@ -124,6 +131,8 @@ export function ReviewScreen({ data, cursor, onBack, Game, profiles }: Practice 
       onClick={()=>setVerify(true)}>{t('両方の勝ち筋を5手まで調べる')}</button>}
     {possible&&playable(data.actual[fork.ply-1]!)&&<button className="btn" disabled={busy}
       onClick={()=>setOne(true)}>{t('この棋譜で一手勝負')}</button>}
+    {possible&&replays.length>0&&<button className="btn" disabled={busy}
+      onClick={()=>setEven(true)}>{t('この棋譜で早い切り返しを試す')}</button>}
     {possible && <ModelPicker model={model} disabled={busy} onChange={value=>select(index,value)} />}
     {paired && (difference!==null ? <button className="btn" onClick={()=>setDepth(difference)}>
       {t('2つのAIが初めて違う手を選んだ{n}手後へ',{n:difference})}

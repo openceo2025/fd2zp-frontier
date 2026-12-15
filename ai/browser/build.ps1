@@ -1,6 +1,6 @@
 # Zig 0.14.1 を使って自己対局AIの配布候補を作る。既存の配布物には上書きしない。
 [CmdletBinding()]
-param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50)
+param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50, [switch] $Replies)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 try {
@@ -12,12 +12,19 @@ try {
   if ($A50) {
     $shape, $model, $name, $player = @('-DFRONTIER_LARGE'), 'lab/school-a/s050', 'a50', 'a50'
   }
+  $headers = 'engine'
+  if ($Replies) {
+    $headers = & .venv/Scripts/python.exe -B -c "from frontier.even_build import headers; print(headers())"
+    if ($LASTEXITCODE -or -not (Test-Path -LiteralPath "$headers/rules.hpp")) { throw 'Missing reply rules' }
+    $shape += '-DFRONTIER_REPLIES'
+    $player = "reply-$name"
+  }
   $oldGlobal = $env:ZIG_GLOBAL_CACHE_DIR
   $oldLocal = $env:ZIG_LOCAL_CACHE_DIR
   try {
     $env:ZIG_GLOBAL_CACHE_DIR = Join-Path $build 'zig-cache'
     $env:ZIG_LOCAL_CACHE_DIR = Join-Path $build 'zig-local'
-    & $compiler c++ @shape -O3 -std=c++20 -target wasm32-wasi -fno-exceptions -fno-rtti -ffp-contract=off -msimd128 -mexec-model=reactor '-Wl,--strip-all' '-Wl,-z,stack-size=2097152' -Iengine browser/player.cpp -o "$build/$player.wasm"
+    & $compiler c++ @shape -O3 -std=c++20 -target wasm32-wasi -fno-exceptions -fno-rtti -ffp-contract=off -msimd128 -mexec-model=reactor '-Wl,--strip-all' '-Wl,-z,stack-size=2097152' "-I$headers" browser/player.cpp -o "$build/$player.wasm"
     if ($LASTEXITCODE) { throw 'Wasm build failed' }
   } finally {
     $env:ZIG_GLOBAL_CACHE_DIR = $oldGlobal

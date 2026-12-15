@@ -16,10 +16,12 @@ import {
   nextMode,
   opensIn,
   opposite,
+  phasePly,
   placementTargets,
   playTurn,
   previewMove,
   squareName,
+  trialSettings,
 } from '@three-rules/engine';
 import type { Profile, TimeControl } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
@@ -158,6 +160,8 @@ export function GameScreen(props: Props) {
   const canReserve = !watch && hasChange(state, viewer);
   /** 変える期限の手まで、あと何手か */
   const deadline = changeDeadline(state);
+  const from = state.modes.length === 2 && trialSettings(state.edition)?.evenFrom;
+  const evenIn = from ? Math.max(1, from - phasePly(state)) : 0;
   /** 変える期限の手番。予約しなくても、変えられる手ならルールが変わる */
   const due = myTurn && mustChange(state);
 
@@ -174,11 +178,11 @@ export function GameScreen(props: Props) {
   const option: ChangeOption | null = useMemo(() => {
     const o = canReserve ? changeOption(state, viewer) : null;
     // 相手の手番のあいだは、相手が指すまで分からない
-    if (!o || (opensIn(state) > 1 && !earlyCount(state))) return o;
+    if (!o || (opensIn(state) > 1 && !earlyCount(state) && evenIn !== 1)) return o;
     if (!myTurn || works(kinds.at(-1)) || kinds.some((k) => k !== kinds.at(-1) && works(k)))
       return { mode: o.mode, available: true };
-    return { mode: o.mode, available: false, reason: o.reason ?? '次の一手では、どう指しても変えられません' };
-  }, [state, myTurn, canReserve]);
+    return { mode: o.mode, available: false, reason: (evenIn===1 ? null : o.reason) ?? '次の一手では、どう指しても変えられません' };
+  }, [state, myTurn, canReserve, evenIn]);
   /** 印を付ける手。予約したときと期限の手番では、ルールが変わる手だけ。期限の手番で変わる手がなければ、全部の手 */
   const fit = useMemo(() => {
     if (reservation) return moves.filter((m) => changeAfter(m)?.available !== false);
@@ -227,7 +231,15 @@ export function GameScreen(props: Props) {
     const to = reservation || due ? changeAfter(move) : null;
     if (to?.available) return commitChange(move, to.mode);
     // 予約したルールに変えられない手は、指さずに理由を見せる
-    if (to && reservation) return setToast(t(to.reason!));
+    if (to && reservation) {
+      if (evenIn===1 && opensIn(state)>1) {
+        const after=previewMove(state,move)!;
+        const mine=countOnBoard(after.board,mover), theirs=countOnBoard(after.board,opposite(mover));
+        if (mine>theirs)
+          return setToast(t('この手だと自分が{mine}個、相手が{theirs}個。今は切り返せません。',{mine,theirs}));
+      }
+      return setToast(t(to.reason!));
+    }
     onTurn(move);
   }
 
@@ -303,7 +315,8 @@ export function GameScreen(props: Props) {
         <div>
           <ModeTrail state={state} />
           <strong className="ply-now">
-            {state.edition && <small className="trial-tag">β{state.edition.split('-b')[1]}</small>}
+            {state.edition && <small className="trial-tag">{state.edition.startsWith('frontier-b')
+              ? 'β'+state.edition.split('-b')[1] : state.edition.split('-').at(-1)?.toUpperCase()}</small>}
             {state.log.length + (state.result ? 0 : 1)}
             <small>{t('手目')}</small>
           </strong>
@@ -335,6 +348,7 @@ export function GameScreen(props: Props) {
             deadline={deadline}
             opens={opensIn(state)}
             early={earlyCount(state)}
+            evenIn={evenIn}
             onToggle={() => (reservation ? setReservation(null) : reserve(option!))}
           />
         ) : (
@@ -347,7 +361,8 @@ export function GameScreen(props: Props) {
               {!nextMode(state)
                 ? t('{mode}で決着', { mode: MODE_LABEL[state.mode] })
                 : deadline === null
-                  ? t('2人とも使えます')
+                  ? state.modes.length===1 ? t('2人とも使えます')
+                    : t('変更権は{color}だけ', {color:COLOR_LABEL[hasChange(state,'B')?'B':'W']})
                   : t(watch ? 'あと{n}手までに変える' : '相手があと{n}手までに変える', { n: deadline })}
             </small>
           </div>

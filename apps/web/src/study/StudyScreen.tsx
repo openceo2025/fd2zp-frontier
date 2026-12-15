@@ -30,9 +30,10 @@ const FortressScreen = lazy(() => import('./FortressScreen').then(m => ({default
 const ElevenScreen = lazy(() => import('./ElevenScreen').then(m => ({default:m.ElevenScreen})));
 const OneScreen = lazy(() => import('./OneScreen').then(m => ({default:m.OneScreen})));
 const D7Screen = lazy(() => import('./D7Screen').then(m => ({default:m.D7Screen})));
+const EvenScreen = lazy(() => import('./EvenScreen').then(m => ({default:m.EvenScreen})));
 
 // 公開した番号と問題番号の組は配信後も固定する。
-const exercises=['duel','deadline','puzzles','tempo','branches','initial','five','guard','capture','double','find','versus','shore','both','hold','fortress','eleven','one','d7'] as const;
+const exercises=['duel','deadline','puzzles','tempo','branches','initial','five','guard','capture','double','find','versus','shore','both','hold','fortress','eleven','one','d7','even'] as const;
 export type StudyExercise=(typeof exercises)[number];
 export function studyExercise(raw:string|null) {
   return raw && /^[1-9]\d*$/.test(raw) ? exercises[Number(raw)-1] : undefined;
@@ -115,7 +116,7 @@ export function StudyScreen({ profiles, onBack, exercise, problem }: Props) {
     const Component={
       initial:InitialScreen,guard:InitialScreen,five:FiveScreen,puzzles:PuzzlesScreen,tempo:TempoScreen,
       capture:CaptureScreen,double:DoubleScreen,find:FindScreen,versus:DoubleScreen,shore:ShoreScreen,
-      both:ForkScreen,fortress:FortressScreen,eleven:ElevenScreen,one:OneScreen,d7:D7Screen,
+      both:ForkScreen,fortress:FortressScreen,eleven:ElevenScreen,one:OneScreen,d7:D7Screen,even:EvenScreen,
     }[section];
     return <Suspense fallback={<div className="page"><PageHead title={t('切り札の研究')} onBack={backToStudy} /></div>}>
       <Component profiles={profiles} onBack={backToStudy} problem={number} defend={section==='guard'} versus={section==='versus'} />

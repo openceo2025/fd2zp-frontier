@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { warm, type Challenge } from '../game/lab';
 
 /** 読み込み中に研究を閉じることも、別の練習に移ることもできる。 */
-export function useDuel(challenge: Challenge) {
+export function useDuel(challenge: Challenge, expanded = false) {
   const [seq,setSeq] = useState(0);
   const [status,setStatus] = useState<'ready'|'waiting'|'error'>('ready');
   const job = useRef<AbortController | null>(null);
@@ -13,7 +13,7 @@ export function useDuel(challenge: Challenge) {
     job.current=ctrl;
     setStatus('waiting');
     try {
-      await warm(challenge,ctrl.signal);
+      await warm(challenge,ctrl.signal,expanded);
       if (ctrl.signal.aborted) return;
       setStatus('ready');
       setSeq(1);

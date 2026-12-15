@@ -80,20 +80,23 @@ interface ChangeProps {
   deadline: number | null;
   opens: number;
   early: number;
+  evenIn: number;
   onToggle: () => void;
 }
 
 /** ルールチェンジの予約。押しておくと、次の着手と同時にルールが変わる */
-export function RuleChange({ option, reserved, due, forced, some, deadline, opens, early, onToggle }: ChangeProps) {
+export function RuleChange({ option, reserved, due, forced, some, deadline, opens, early, evenIn, onToggle }: ChangeProps) {
   const { mode, available } = option;
   const on = reserved || forced;
   return (
     <div className={`rc${on ? ' armed' : ''}`}>
       <span className="rc-head">
         <ChangeIcon />
-        {opens>1 && early>0 && !reserved
+        {opens>1 && evenIn>0 && !reserved
+          ? evenIn>1 ? t('あと{n}手で条件つき解禁',{n:evenIn}) : t('着手後に同数以下なら変更可')
+          : opens>1 && early>0 && !reserved
           ? mode==='chess' ? t('{k}枚返すか、あと{n}手', { k: early, n: opens }) : t('駒を取るか、あと{n}手', { n: opens })
-          : opens > 1 && !early ? t('あと{n}手で解禁', { n: opens }) : forced
+          : opens > 1 && !early && !evenIn ? t('あと{n}手で解禁', { n: opens }) : forced
           ? some
             ? t('期限です。印の所で変わります')
             : t('期限です。この手で変わります')
@@ -108,7 +111,7 @@ export function RuleChange({ option, reserved, due, forced, some, deadline, open
       <div className="rc-row">
         <button
           className={`gem${on ? ' on' : ''}${available ? '' : ' hard'}`}
-          disabled={forced || (opens>1 && !early)}
+          disabled={forced || (opens>1 && !early && evenIn!==1)}
           onClick={onToggle}
           aria-pressed={on}
         >

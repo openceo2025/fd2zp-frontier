@@ -48,6 +48,9 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
         : t('最初のルールは、いつでも変えられます。変えずに終わってもかまいません。'),
       beta ? t('2番目のルールは、変わってから{n}手目以降に、まだ使っていない人が変えられます。使わずに終わってもかまいません。', { n: beta.secondFrom })
         : t('2番目のルールは、{n}手目までに必ず変えます。変えるのは、まだ使っていない人です。', { n: CHANGE_BY }),
+      ...(beta?.evenFrom ? [
+        t('ただし、2番目のルールの{n}手目からは、指したあとに盤上の自分の駒が相手と同数以下なら、早く切り返せます。次のルールに入れる形が必要です。',{n:beta.evenFrom}),
+      ] : []),
       ...(beta?.counter === 1 ? [
         t('研究案Rでは、囲碁からリバーシに変えるとき、相手が最初の1手でチェスに変えられる手を最低1つ残します。'),
         t('その1手だけは待ち時間と駒数の条件を免除します。王の安全と、勝負が続く形は必要です。'),
@@ -104,7 +107,9 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
       </div>
     ),
     text: beta ? [
-      beta.counter === 1
+      beta.evenFrom
+        ? t('通常は白黒ともに{n}個以上の駒が必要です。同数以下で切り返せるときは、各色1個以上で王を継げます。',{n:beta.chessMinimum})
+        : beta.counter === 1
         ? t('リバーシで切り返す1手を除き、白黒ともに{n}個以上の駒が必要です。キングが消えたり隣り合ったりしたときは盤上の別の駒が王冠を継ぎます。',{n:beta.chessMinimum})
         : beta.natural
         ? t('今のキングで始められないとき、白黒ともに{n}個以上の駒があれば、別の駒が王冠を継げます。', { n: beta.chessMinimum })

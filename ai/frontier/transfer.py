@@ -58,6 +58,45 @@ def select(o,ru):
     return output
 
 
+def third(o,ru):
+    """同じ実戦の第2種目3手目。着手前、宣言前、E3で変更後を一組で検査する。"""
+    from .core import EVEN
+    from .material import sources,data
+    from .design import even
+    if (not EVEN or not o.replies or o.tag!='pure' or o.variant!='wave' or
+            not np.array_equal(ru,rules(**even()['even3'])) or o.n<5):
+        raise ValueError("FRONTIER_EVEN=1, pure wave, E3, --replies, n>=5")
+    src=sources()
+    _,_,_,x,sizes=data(1,True)
+    rng=np.random.default_rng(o.seed)
+    pool=defaultdict(list)
+    for g,((v,line),j,size) in enumerate(zip(src,np.cumsum(sizes)-sizes,sizes,strict=True)):
+        if size<2:continue
+        z=x[j+1]
+        if z[0]!=3:raise ValueError('3手目')
+        if (z[6]|z[7])&2 and (z[10]|z[11])&1:
+            pool[int(v[1])].append((g,line[:int(z[4])+1]))
+    out=[]
+    for m,featured in enumerate([2094,3165,18]):
+        pairs=dict(pool[m])
+        chosen=[featured,*rng.choice([g for g in pairs if g!=featured],o.n-1,replace=False)]
+        for i,g in enumerate(chosen):
+            line=pairs[g]
+            to=TO+(m+2)%3
+            a=np.append(line,np.uint16(to))
+            s=State(m,ru)
+            for v in a:
+                if v not in s.moves():raise ValueError(('宣言不一致',g,v))
+                s.apply(v)
+            if s.info()['phase']!=3:raise ValueError('最終種目')
+            for stage,prefix in enumerate([a[:-2],a[:-1],a]):
+                t=replay(prefix)
+                case=dict(start=m,turns=t,sims=(8,8,64,64,256)[i%5],source=int(g),step=stage)
+                if stage==1:case['last']=t.pop()[0]
+                out.append((case,prefix))
+    return out
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("tag")
@@ -66,18 +105,22 @@ def main():
     p.add_argument("--seed",type=int,default=801234)
     p.add_argument("--model")
     p.add_argument("--large",action="store_true")
+    p.add_argument("--replies",action="store_true",help="枚数による切り返しに対応したWasm")
+    p.add_argument("--third",action="store_true",help="E3が発動する最初の手を前後で検査")
     p.add_argument("--bin-dir")
     p.add_argument("--edition",help="検証する試験版。省略時は現行版")
     o=p.parse_args()
     if not o.model:
         o.model="lab/school-a/s050" if o.large else "lab/seed-b/s040"
     mod,coeff=("a50.wasm","a50.bin") if o.large else ("player.wasm","b40.bin")
+    if o.replies:
+        mod="reply-"+coeff.replace(".bin",".wasm")
     bin_dir=Path(o.bin_dir).resolve() if o.bin_dir else ROOT.parent/"apps"/"web"/"src"/"game"/"portable"
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     trial=edition(o.edition)
     ru=rules(**game_rules(trial))
-    cases=select(o,ru)
+    cases=third(o,ru) if o.third else select(o,ru)
     if o.large:
         ru[23]=2
     file=ROOT/"models"/(o.model+".pt")
@@ -124,7 +167,13 @@ def main():
                 by_depth={str(j):measure([c["sims"]==j for c,_ in cases]) for j in (8,64,256)},
                 by_kind={k:measure([("last" in c)==b for c,_ in cases]) for k,b in (("move",False),("choice",True))})
     print(report["all"],report["by_kind"])
-    prefix="a50-" if o.large else ""
+    if o.third:
+        report["by_step"]={str(step):measure([c['step']==step for c,_ in cases]) for step in range(3)}
+        report["sources"]=[c["source"] for c,_ in cases if not c["step"]]
+        from .evidence import store
+        store("transfer-e3-"+("a50" if o.large else "b40"),report)
+        return
+    prefix=("reply-" if o.replies else "")+("a50-" if o.large else "")
     path=ROOT/"data"/"insight"/f"transfer-{prefix}{trial['id']}.json"
     path.parent.mkdir(exist_ok=True,parents=True)
     path.write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf8")

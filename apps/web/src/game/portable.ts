@@ -4,6 +4,8 @@ import modelUrl from './portable/b40.bin?url';
 import engineUrl from './portable/player.wasm?url';
 import largeModel from './portable/a50.bin?url';
 import largeEngine from './portable/a50.wasm?url';
+import replyLarge from './portable/reply-a50.wasm?url';
+import replySmall from './portable/reply-b40.wasm?url';
 
 export const WEB_OPPONENT = 'B40';
 export const WEB_LARGE = 'A50';
@@ -14,6 +16,7 @@ export function isLocalModel(id: string): id is LocalModel {
 
 type Answer = { move: number; to: number | null };
 let selected: LocalModel | undefined;
+let replies = false;
 let current: Worker | undefined;
 let loading: Promise<Worker> | undefined;
 let controller: AbortController | undefined;
@@ -79,14 +82,18 @@ async function asset(url: string, checksum: string, signal: AbortSignal) {
   }
   return bytes;
 }
-async function create(id: LocalModel, slot: AbortController) {
+async function create(id: LocalModel, slot: AbortController, expanded: boolean) {
   const { signal } = slot;
   const timer = setTimeout(() => slot.abort(),45000);
   const [binary,model] = await Promise.all(id === WEB_LARGE ? [
-    asset(largeEngine,'b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d',signal),
+    expanded
+      ? asset(replyLarge,'82f0793c959e194c25442b703ae035f198378a45b2a692fd9314b6ac075bdc7b',signal)
+      : asset(largeEngine,'b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d',signal),
     asset(largeModel,'8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae',signal),
   ] : [
-    asset(engineUrl,'18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4',signal),
+    expanded
+      ? asset(replySmall,'49859a94c05966e6fb062a2b8570139431f17e5e70cb8f3912fe76f2708788d0',signal)
+      : asset(engineUrl,'18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4',signal),
     asset(modelUrl,'0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972',signal),
   ]).finally(() => clearTimeout(timer));
   if (signal.aborted) throw Error('Cancelled');
@@ -97,14 +104,15 @@ async function create(id: LocalModel, slot: AbortController) {
   return worker;
 }
 
-export async function ready(id: LocalModel, signal: AbortSignal) {
+export async function ready(id: LocalModel, signal: AbortSignal, expanded = false) {
   if (signal.aborted) throw Error('Cancelled');
   // 同時に残す重みは1組。前の読み込みの失敗で、後から選んだAIを終了させない。
-  if (selected !== id || !loading) {
+  if (selected !== id || replies !== expanded || !loading) {
     release();
     const slot = controller = new AbortController();
     selected = id;
-    loading = create(id, slot).catch((error) => {
+    replies = expanded;
+    loading = create(id, slot, expanded).catch((error) => {
       if (slot === controller) release();
       throw error;
     });
@@ -116,7 +124,7 @@ export async function ready(id: LocalModel, signal: AbortSignal) {
 }
 
 export async function compute(id: LocalModel, rule: Readonly<TrialSettings>, start: number, turns: [number,number|null][], sims: number, signal: AbortSignal) {
-  const worker = await ready(id,signal);
+  const worker = await ready(id,signal,!!rule.evenFrom);
   if (worker !== current) throw Error('Cancelled');
   return message<Answer>(worker,{game:{ rule, start, turns, sims }},[],signal);
 }

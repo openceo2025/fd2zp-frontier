@@ -6,6 +6,7 @@ interface ModuleAPI {
   weights: () => number;
   size: () => number;
   prepare: () => void;
+  replyRules?: () => number;
   openGame: (...args: number[]) => number;
   put: (move: number, to: number) => number;
   view: () => number;
@@ -42,8 +43,9 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
   api.prepare();
   return {
     load(rule: TrialSettings, start: number, moves: [number, number | null][]) {
-      if (rule.evenFrom) throw Error('This study requires the piece-count engine');
-      if (rule.counter) {
+      const supportsReply = api.replyRules?.() === 1;
+      if (rule.evenFrom && !supportsReply) throw Error('This study requires the piece-count engine');
+      if (rule.counter && !supportsReply) {
         // 試案Rのリバーシ初手に双方の権利が尽きた棋譜のみ。囲碁中には王を継がず、
         // 宣言後のチェスにも必要枚数と解禁手数は影響しない。これ以外は試案非対応。
         const i = moves.findIndex(t => t[1] !== null);
@@ -52,8 +54,11 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
         }
         rule = { ...rule, chessMinimum: 1, secondFrom: 1 };
       }
+      if (rule.evenFrom && rule.counter) throw Error('Incompatible reply options');
+      const response = rule.evenFrom ? -rule.evenFrom : rule.counter && supportsReply
+        ? rule.counter+3 : rule.earlyResponse ?? 0;
       const ok = api.openGame(start, rule.chessMinimum, +rule.bothSafe, +rule.natural,
-        rule.firstFrom, rule.secondFrom, rule.earlyFlip, rule.reversiPoints, rule.komi, rule.earlyResponse ?? 0);
+        rule.firstFrom, rule.secondFrom, rule.earlyFlip, rule.reversiPoints, rule.komi, response);
       if (!ok) throw Error('Invalid trial');
       for (const [move, to] of moves) {
         if (api.put(move, to ?? -1) !== 0) throw Error('Position mismatch');

@@ -742,6 +742,58 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     }
     assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
     console.log('OK A50 mate, ten defenses, king reserve, final five plies, full-game practice');
+    // 2番目に入った実戦の、同じ3手目。説明中はモデル不要。
+    await page.goto(url+'&challenge=20');
+    const even=page.locator('.trial-even');
+    const boards=even.getByLabel('指し始める局面');
+    await boards.waitFor();
+    assert.equal(await boards.locator('option').count(),6);
+    for (const [i,n] of [16,21,30,20,0,0].entries()){
+      await boards.selectOption(String(i));
+      assert.match(await even.getByRole('radio',{name:/E3/}).innerText(),new RegExp(n+'通り'));
+    }
+    await boards.selectOption('0');
+    await even.getByRole('radio',{name:/β1/}).click();
+    assert.match(await even.innerText(),/23手目から/);
+    await even.getByRole('radio',{name:/E3/}).click();
+    assert.equal(downloaded.length,18);
+    if(shots)await page.screenshot({path:join(shots,'even-start.png')});
+    await click('E3でA50と指す');
+    const rc=page.locator('.game .rc button');
+    await rc.waitFor({timeout:60000});
+    assert.equal(await page.locator('.game .trial-tag').innerText(),'E3');
+    assert.ok(downloaded.slice(-2).some(p=>p.includes('/reply-a50-')));
+    await page.locator('.game .tray .kind').first().click();
+    await rc.click();
+    await click('c8');
+    await page.locator('.game .toast').filter({hasText:/自分が7個、相手が6個/}).waitFor();
+    await click('b4');
+    await page.locator('.trial-confirm').getByText(/白王 c6.*黒王 b4/).waitFor();
+    await click('確定する');
+    await page.locator('.game .ply-now').filter({hasText:'15手目'}).waitFor({timeout:60000});
+    await click('d6');await click('c7');
+    assert.match(await page.locator('.game .result').innerText(),/勝ち[\s\S]*チェックメイト/);
+    await click('同じ盤をβ1で見る');
+    await even.getByText(/前の対局.*勝ち/).waitFor();
+    await click('β1でA50と指す');
+    await rc.waitFor({timeout:60000});
+    assert.ok(await rc.isDisabled());
+    assert.equal(await page.locator('.game .trial-tag').innerText(),'β1');
+    assert.equal(downloaded.length,22);
+    await click('メニュー');await click('研究に戻る');
+    await boards.selectOption('2');
+    await even.getByRole('radio',{name:/E3/}).click();
+    await even.getByLabel('対局するAI').selectOption('B40');
+    await even.getByLabel('AIの読み').selectOption('8');
+    await click('E3でB40と指す');
+    await rc.click({timeout:60000});await click('パス');
+    await page.locator('.game .board.mode-reversi').waitFor();
+    await page.locator('.area-near .player.active').waitFor({timeout:60000});
+    assert.equal(downloaded.length,24);
+    assert.ok(downloaded.slice(-2).some(p=>p.includes('/reply-b40-')));
+    assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
+    assert.equal(await number(),2);
+    console.log('OK E3 and β1 on the same opening, 3-ply mate, pass and two portable models');
     assert.deepEqual(errors,[]);
     assert.deepEqual(sent,[]);
     console.log('OK B40 opt-in, isolated worker, two downloads per session, legal reply, no moves sent');

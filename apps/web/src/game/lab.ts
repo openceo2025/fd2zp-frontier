@@ -22,9 +22,9 @@ async function ask(challenge: Challenge, args: object, signal: AbortSignal) {
   return await response.json();
 }
 
-export async function warm(challenge: Challenge, signal: AbortSignal) {
+export async function warm(challenge: Challenge, signal: AbortSignal, expanded = false) {
   if (isLocalModel(challenge.id)) {
-    await ready(challenge.id,signal);
+    await ready(challenge.id,signal,expanded);
     return;
   }
   if (!(await ask(challenge, { hello: true }, signal)).ready) throw Error('No model');

@@ -54,7 +54,7 @@ try {
   await page.locator('.study-path').waitFor();
   assert.equal(await page.locator('.study-exercises').count(),0);
   await click('戻る');
-  assert.equal(await page.locator('.study-index .study-exercises button').count(),27);
+  assert.equal(await page.locator('.study-index .study-exercises button').count(),28);
   await page.locator('.study-mate-link').click();
   await click('f2');
   await click('白 e1–f1');

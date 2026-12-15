@@ -12,7 +12,7 @@ function choose(s:GameState,at:string):Move {
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中6局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中7局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
     expect(isMatchEdition(variants.beta)).toBe(true);
@@ -24,11 +24,11 @@ describe('試案で一局',()=>{
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3][i]!);
           expect(s.edition).toBe(variants[plan]);
-          if(i===2 || i===3){
+          if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
-            expect(legalMoves(s)).toHaveLength(i===2 ? 18 : 20);
+            expect(legalMoves(s)).toHaveLength(i===2 ? 18 : i===7 ? 36 : 20);
           }
         }
       });

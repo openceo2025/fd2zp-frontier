@@ -1,0 +1,891 @@
+{
+  "spec": {
+    "komi": 2.5,
+    "komi_to": 0,
+    "hold1": 0,
+    "hold2": 15,
+    "limit1": 0,
+    "limit2": 0,
+    "right1": 2,
+    "right2": 3,
+    "changes": 2,
+    "again": 0,
+    "kingp": 8,
+    "nocheck": 0,
+    "cdraw": 0,
+    "revkomi": 0,
+    "safe": 6,
+    "order": 1,
+    "kpass": 1,
+    "free2": 0,
+    "kingback": 0,
+    "crown": 8,
+    "spark": 4,
+    "heirs": 0,
+    "response": 1
+  },
+  "source": "bf472cb0e1cc4b5a81b55c43e3253f44f02f5503835da8f8d4b64fdc2209cc62",
+  "reader": "84f3e2fadd379b22d02e84c5c61c4f2a466161e49ed9c2dfc07484949ed007e6",
+  "checked": {
+    "Rf1": {
+      "counts": {
+        "white": 24,
+        "black": 24,
+        "last": 1204
+      },
+      "wins": []
+    },
+    "Bf1": {
+      "counts": {
+        "white": 24,
+        "black": 24,
+        "last": 1204
+      },
+      "wins": []
+    },
+    "Nf1": {
+      "counts": {
+        "white": 24,
+        "black": 24,
+        "last": 1204
+      },
+      "wins": []
+    },
+    "Pf1": {
+      "counts": {
+        "white": 24,
+        "black": 24,
+        "last": 1204
+      },
+      "wins": []
+    },
+    "Rg1": {
+      "counts": {
+        "white": 28,
+        "black": 28,
+        "last": 1638
+      },
+      "wins": []
+    },
+    "Bg1": {
+      "counts": {
+        "white": 28,
+        "black": 28,
+        "last": 1638
+      },
+      "wins": []
+    },
+    "Ng1": {
+      "counts": {
+        "white": 28,
+        "black": 28,
+        "last": 1638
+      },
+      "wins": []
+    },
+    "Pg1": {
+      "counts": {
+        "white": 28,
+        "black": 28,
+        "last": 1638
+      },
+      "wins": []
+    },
+    "Rd3": {
+      "counts": {
+        "white": 52,
+        "black": 52,
+        "last": 3115
+      },
+      "wins": []
+    },
+    "Bd3": {
+      "counts": {
+        "white": 52,
+        "black": 52,
+        "last": 3095
+      },
+      "wins": []
+    },
+    "Nd3": {
+      "counts": {
+        "white": 52,
+        "black": 56,
+        "last": 3124
+      },
+      "wins": []
+    },
+    "Pd3": {
+      "counts": {
+        "white": 52,
+        "black": 52,
+        "last": 3087
+      },
+      "wins": []
+    },
+    "Rg4": {
+      "counts": {
+        "white": 44,
+        "black": 44,
+        "last": 1790
+      },
+      "wins": []
+    },
+    "Bg4": {
+      "counts": {
+        "white": 44,
+        "black": 44,
+        "last": 1789
+      },
+      "wins": []
+    },
+    "Ng4": {
+      "counts": {
+        "white": 44,
+        "black": 44,
+        "last": 1780
+      },
+      "wins": []
+    },
+    "Pg4": {
+      "counts": {
+        "white": 44,
+        "black": 44,
+        "last": 1790
+      },
+      "wins": []
+    },
+    "Rf5": {
+      "counts": {
+        "white": 36,
+        "black": 36,
+        "last": 1778
+      },
+      "wins": []
+    },
+    "Bf5": {
+      "counts": {
+        "white": 36,
+        "black": 36,
+        "last": 1778
+      },
+      "wins": []
+    },
+    "Nf5": {
+      "counts": {
+        "white": 36,
+        "black": 36,
+        "last": 1778
+      },
+      "wins": []
+    },
+    "Pf5": {
+      "counts": {
+        "white": 36,
+        "black": 36,
+        "last": 1778
+      },
+      "wins": []
+    },
+    "Rd6": {
+      "counts": {
+        "white": 64,
+        "black": 64,
+        "last": 2492
+      },
+      "wins": [
+        {
+          "first": [
+            "Nf5",
+            true
+          ],
+          "defenses": [
+            {
+              "black": [
+                "g3–g2",
+                false
+              ],
+              "wins": [
+                [
+                  "f4–h4",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Bd6": {
+      "counts": {
+        "white": 64,
+        "black": 64,
+        "last": 2512
+      },
+      "wins": [
+        {
+          "first": [
+            "Nf5",
+            true
+          ],
+          "defenses": [
+            {
+              "black": [
+                "g3–g2",
+                false
+              ],
+              "wins": [
+                [
+                  "f4–h4",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Nd6": {
+      "counts": {
+        "white": 64,
+        "black": 64,
+        "last": 2513
+      },
+      "wins": [
+        {
+          "first": [
+            "Nf5",
+            true
+          ],
+          "defenses": [
+            {
+              "black": [
+                "g3–g2",
+                false
+              ],
+              "wins": [
+                [
+                  "f4–h4",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Pd6": {
+      "counts": {
+        "white": 64,
+        "black": 64,
+        "last": 2514
+      },
+      "wins": [
+        {
+          "first": [
+            "Nf5",
+            true
+          ],
+          "defenses": [
+            {
+              "black": [
+                "g3–g2",
+                false
+              ],
+              "wins": [
+                [
+                  "f4–h4",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Rf6": {
+      "counts": {
+        "white": 52,
+        "black": 52,
+        "last": 1781
+      },
+      "wins": []
+    },
+    "Bf6": {
+      "counts": {
+        "white": 52,
+        "black": 52,
+        "last": 1795
+      },
+      "wins": []
+    },
+    "Nf6": {
+      "counts": {
+        "white": 52,
+        "black": 52,
+        "last": 1795
+      },
+      "wins": []
+    },
+    "Pf6": {
+      "counts": {
+        "white": 52,
+        "black": 52,
+        "last": 1795
+      },
+      "wins": []
+    }
+  },
+  "other": [
+    [
+      "h3–g3",
+      false
+    ],
+    [
+      "h3–h4",
+      false
+    ]
+  ],
+  "short": {
+    "11": {
+      "2": {
+        "1": {
+          "chosen": [
+            "Bg4",
+            false
+          ],
+          "units": 28,
+          "considered": [
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Rf1",
+              false
+            ]
+          ]
+        },
+        "2": {
+          "chosen": [
+            "Bg4",
+            false
+          ],
+          "units": 96,
+          "considered": [
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Rf1",
+              false
+            ]
+          ]
+        },
+        "3": {
+          "chosen": [
+            "Rf1",
+            false
+          ],
+          "units": 259,
+          "considered": [
+            [
+              "Rf1",
+              false
+            ],
+            [
+              "Bg4",
+              false
+            ]
+          ]
+        },
+        "5": {
+          "chosen": [
+            "Rf1",
+            false
+          ],
+          "units": 1526,
+          "considered": [
+            [
+              "Rf1",
+              false
+            ],
+            [
+              "Bg4",
+              false
+            ]
+          ]
+        }
+      },
+      "6": {
+        "1": {
+          "chosen": [
+            "Bg4",
+            false
+          ],
+          "units": 28,
+          "considered": [
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Rf1",
+              false
+            ],
+            [
+              "Rf6",
+              false
+            ],
+            [
+              "Rg1",
+              false
+            ],
+            [
+              "Nd3",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ]
+          ]
+        },
+        "2": {
+          "chosen": [
+            "Bg4",
+            false
+          ],
+          "units": 264,
+          "considered": [
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Rf6",
+              false
+            ],
+            [
+              "Rf1",
+              false
+            ],
+            [
+              "Rg1",
+              false
+            ],
+            [
+              "Nd3",
+              false
+            ]
+          ]
+        },
+        "3": {
+          "chosen": [
+            "Rf1",
+            false
+          ],
+          "units": 860,
+          "considered": [
+            [
+              "Rf1",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Rg1",
+              false
+            ],
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Nd3",
+              false
+            ],
+            [
+              "Rf6",
+              false
+            ]
+          ]
+        },
+        "5": {
+          "chosen": [
+            "Rf1",
+            false
+          ],
+          "units": 7120,
+          "considered": [
+            [
+              "Rf1",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Rg1",
+              false
+            ],
+            [
+              "Nd3",
+              false
+            ],
+            [
+              "Rf6",
+              false
+            ]
+          ]
+        }
+      }
+    },
+    "12": {
+      "2": {
+        "1": {
+          "chosen": [
+            "Bf5",
+            false
+          ],
+          "units": 64,
+          "considered": [
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Bg5",
+              false
+            ],
+            [
+              "Nf5",
+              true
+            ],
+            [
+              "Bg5",
+              true
+            ]
+          ]
+        },
+        "2": {
+          "chosen": [
+            "Bg5",
+            false
+          ],
+          "units": 99,
+          "considered": [
+            [
+              "Bg5",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Nf5",
+              true
+            ],
+            [
+              "Bg5",
+              true
+            ]
+          ]
+        },
+        "3": {
+          "chosen": [
+            "Nf5",
+            true
+          ],
+          "units": 342,
+          "considered": [
+            [
+              "Nf5",
+              true
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Bg5",
+              false
+            ],
+            [
+              "Bg5",
+              true
+            ]
+          ]
+        },
+        "5": {
+          "chosen": [
+            "Nf5",
+            true
+          ],
+          "units": 1312,
+          "considered": [
+            [
+              "Nf5",
+              true
+            ],
+            [
+              "Bg5",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Bg5",
+              true
+            ]
+          ]
+        }
+      },
+      "6": {
+        "1": {
+          "chosen": [
+            "Bf5",
+            false
+          ],
+          "units": 64,
+          "considered": [
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Bg5",
+              false
+            ],
+            [
+              "Be6",
+              false
+            ],
+            [
+              "Bf6",
+              false
+            ],
+            [
+              "Pb2",
+              false
+            ],
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Nf5",
+              true
+            ],
+            [
+              "Bg5",
+              true
+            ],
+            [
+              "Bb4",
+              true
+            ],
+            [
+              "Bb2",
+              true
+            ],
+            [
+              "Bf6",
+              true
+            ],
+            [
+              "Be6",
+              true
+            ]
+          ]
+        },
+        "2": {
+          "chosen": [
+            "Bf6",
+            false
+          ],
+          "units": 198,
+          "considered": [
+            [
+              "Bf6",
+              false
+            ],
+            [
+              "Be6",
+              false
+            ],
+            [
+              "Bg5",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Pb2",
+              false
+            ],
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Bb4",
+              true
+            ],
+            [
+              "Nf5",
+              true
+            ],
+            [
+              "Bg5",
+              true
+            ],
+            [
+              "Be6",
+              true
+            ],
+            [
+              "Bb2",
+              true
+            ],
+            [
+              "Bf6",
+              true
+            ]
+          ]
+        },
+        "3": {
+          "chosen": [
+            "Nf5",
+            true
+          ],
+          "units": 1477,
+          "considered": [
+            [
+              "Nf5",
+              true
+            ],
+            [
+              "Bf6",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Bg5",
+              false
+            ],
+            [
+              "Be6",
+              false
+            ],
+            [
+              "Pb2",
+              false
+            ],
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Bb4",
+              true
+            ],
+            [
+              "Bg5",
+              true
+            ],
+            [
+              "Bb2",
+              true
+            ],
+            [
+              "Be6",
+              true
+            ],
+            [
+              "Bf6",
+              true
+            ]
+          ]
+        },
+        "5": {
+          "chosen": [
+            "Nf5",
+            true
+          ],
+          "units": 11175,
+          "considered": [
+            [
+              "Nf5",
+              true
+            ],
+            [
+              "Bg5",
+              false
+            ],
+            [
+              "Pb2",
+              false
+            ],
+            [
+              "Bg4",
+              false
+            ],
+            [
+              "Bf6",
+              false
+            ],
+            [
+              "Bf5",
+              false
+            ],
+            [
+              "Be6",
+              false
+            ],
+            [
+              "Bb4",
+              true
+            ],
+            [
+              "Bb2",
+              true
+            ],
+            [
+              "Be6",
+              true
+            ],
+            [
+              "Bg5",
+              true
+            ],
+            [
+              "Bf6",
+              true
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

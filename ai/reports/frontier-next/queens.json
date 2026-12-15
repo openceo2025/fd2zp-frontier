@@ -1,0 +1,1723 @@
+{
+  "rule": {
+    "id": "frontier-study-15",
+    "chessMinimum": 8,
+    "bothSafe": false,
+    "natural": false,
+    "firstFrom": 0,
+    "secondFrom": 15,
+    "earlyFlip": 4,
+    "earlyResponse": 1,
+    "reversiPoints": 5,
+    "komi": 2.5
+  },
+  "path": [
+    [
+      32922,
+      null
+    ],
+    [
+      33108,
+      null
+    ],
+    [
+      32789,
+      null
+    ],
+    [
+      33042,
+      null
+    ],
+    [
+      33098,
+      null
+    ],
+    [
+      32918,
+      null
+    ],
+    [
+      33102,
+      null
+    ],
+    [
+      32925,
+      null
+    ],
+    [
+      32855,
+      null
+    ],
+    [
+      32839,
+      null
+    ],
+    [
+      32939,
+      null
+    ],
+    [
+      33061,
+      0
+    ],
+    [
+      918,
+      null
+    ],
+    [
+      2013,
+      null
+    ]
+  ],
+  "defenses": [
+    {
+      "black": [
+        "Rf1",
+        false
+      ],
+      "whiteCandidates": 24,
+      "win": []
+    },
+    {
+      "black": [
+        "Bf1",
+        false
+      ],
+      "whiteCandidates": 24,
+      "win": []
+    },
+    {
+      "black": [
+        "Nf1",
+        false
+      ],
+      "whiteCandidates": 24,
+      "win": []
+    },
+    {
+      "black": [
+        "Pf1",
+        false
+      ],
+      "whiteCandidates": 24,
+      "win": []
+    },
+    {
+      "black": [
+        "Rg1",
+        false
+      ],
+      "whiteCandidates": 28,
+      "win": []
+    },
+    {
+      "black": [
+        "Bg1",
+        false
+      ],
+      "whiteCandidates": 28,
+      "win": []
+    },
+    {
+      "black": [
+        "Ng1",
+        false
+      ],
+      "whiteCandidates": 28,
+      "win": []
+    },
+    {
+      "black": [
+        "Pg1",
+        false
+      ],
+      "whiteCandidates": 28,
+      "win": []
+    },
+    {
+      "black": [
+        "Rd3",
+        false
+      ],
+      "whiteCandidates": 52,
+      "win": []
+    },
+    {
+      "black": [
+        "Bd3",
+        false
+      ],
+      "whiteCandidates": 52,
+      "win": []
+    },
+    {
+      "black": [
+        "Nd3",
+        false
+      ],
+      "whiteCandidates": 52,
+      "win": []
+    },
+    {
+      "black": [
+        "Pd3",
+        false
+      ],
+      "whiteCandidates": 52,
+      "win": []
+    },
+    {
+      "black": [
+        "Rg4",
+        false
+      ],
+      "whiteCandidates": 44,
+      "win": []
+    },
+    {
+      "black": [
+        "Bg4",
+        false
+      ],
+      "whiteCandidates": 44,
+      "win": []
+    },
+    {
+      "black": [
+        "Ng4",
+        false
+      ],
+      "whiteCandidates": 44,
+      "win": []
+    },
+    {
+      "black": [
+        "Pg4",
+        false
+      ],
+      "whiteCandidates": 44,
+      "win": []
+    },
+    {
+      "black": [
+        "Rf5",
+        false
+      ],
+      "whiteCandidates": 36,
+      "win": []
+    },
+    {
+      "black": [
+        "Bf5",
+        false
+      ],
+      "whiteCandidates": 36,
+      "win": []
+    },
+    {
+      "black": [
+        "Nf5",
+        false
+      ],
+      "whiteCandidates": 36,
+      "win": []
+    },
+    {
+      "black": [
+        "Pf5",
+        false
+      ],
+      "whiteCandidates": 36,
+      "win": []
+    },
+    {
+      "black": [
+        "Rd6",
+        false
+      ],
+      "whiteCandidates": 64,
+      "win": [
+        [
+          "Nf5",
+          true
+        ]
+      ]
+    },
+    {
+      "black": [
+        "Bd6",
+        false
+      ],
+      "whiteCandidates": 64,
+      "win": [
+        [
+          "Nf5",
+          true
+        ]
+      ]
+    },
+    {
+      "black": [
+        "Nd6",
+        false
+      ],
+      "whiteCandidates": 64,
+      "win": [
+        [
+          "Nf5",
+          true
+        ]
+      ]
+    },
+    {
+      "black": [
+        "Pd6",
+        false
+      ],
+      "whiteCandidates": 64,
+      "win": [
+        [
+          "Nf5",
+          true
+        ]
+      ]
+    },
+    {
+      "black": [
+        "Rf6",
+        false
+      ],
+      "whiteCandidates": 52,
+      "win": []
+    },
+    {
+      "black": [
+        "Bf6",
+        false
+      ],
+      "whiteCandidates": 52,
+      "win": []
+    },
+    {
+      "black": [
+        "Nf6",
+        false
+      ],
+      "whiteCandidates": 52,
+      "win": []
+    },
+    {
+      "black": [
+        "Pf6",
+        false
+      ],
+      "whiteCandidates": 52,
+      "win": []
+    }
+  ],
+  "rows": [
+    {
+      "white": [
+        "Kb2",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "c2–c1=Q",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kb2",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Ba1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bb2",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bb2",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Ba1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nb2",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nb2",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Ba1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pb2",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pb2",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Ba1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kb4",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "c2–c1=Q",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kb4",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bb4",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bb4",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nb4",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nb4",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pb4",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pb4",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kg4",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        true
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bg4",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        true
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Ng4",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        true
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pg4",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        true
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kf5",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kf5",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bf5",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "c2–c1=Q",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bf5",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nf5",
+        true
+      ],
+      "forced": true,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": [
+        [
+          "f4–h4",
+          false
+        ]
+      ]
+    },
+    {
+      "white": [
+        "Nf5",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pf5",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pf5",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kg5",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "c2–c1=Q",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kg5",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bg5",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bg5",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Ng5",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "c2–c1=Q",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Ng5",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pg5",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pg5",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kc6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kc6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bc6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bc6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nc6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nc6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pc6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pc6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Ke6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Ke6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Be6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "h3–h4",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Be6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Ne6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Ne6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pe6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pe6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kf6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kf6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bf6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bf6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nf6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nf6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pf6",
+        true
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "g3–g2",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pf6",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        false
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Kd7",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        true
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Bd7",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        true
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Nd7",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        true
+      ],
+      "mates": []
+    },
+    {
+      "white": [
+        "Pd7",
+        false
+      ],
+      "forced": false,
+      "lines": 1,
+      "reply": [
+        "Bf1",
+        true
+      ],
+      "mates": []
+    }
+  ],
+  "runs": [
+    {
+      "name": "a50",
+      "sims": 8,
+      "blackDeviation": 5,
+      "whiteDeviation": 2,
+      "moves": [
+        {
+          "ply": 1,
+          "move": "Rc4",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 2,
+          "move": "Pc5",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 3,
+          "move": "Kf3",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 4,
+          "move": "Qc5",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 5,
+          "move": "Qc2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 6,
+          "move": "Bb2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 7,
+          "move": "Pg2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 8,
+          "move": "Qb2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 9,
+          "move": "Qg4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 10,
+          "move": "Qh1",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 11,
+          "move": "Nd6",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 12,
+          "move": "Bg4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 13,
+          "move": "g3–g2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 14,
+          "move": "f4–h4",
+          "to": null,
+          "matched": true
+        }
+      ],
+      "wasm": "b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d",
+      "model": "8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae"
+    },
+    {
+      "name": "a50",
+      "sims": 64,
+      "blackDeviation": null,
+      "whiteDeviation": 2,
+      "moves": [
+        {
+          "ply": 1,
+          "move": "Rc4",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 2,
+          "move": "Pc3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 3,
+          "move": "Kf3",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 4,
+          "move": "Nc5",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 5,
+          "move": "Pc2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 6,
+          "move": "Qb2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 7,
+          "move": "Pg2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 8,
+          "move": "Nf4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 9,
+          "move": "Qh3",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 10,
+          "move": "Ph2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 11,
+          "move": "Rd6",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 12,
+          "move": "Ng4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 13,
+          "move": "g3–g2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 14,
+          "move": "f4–h4",
+          "to": null,
+          "matched": true
+        }
+      ],
+      "wasm": "b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d",
+      "model": "8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae"
+    },
+    {
+      "name": "a50",
+      "sims": 256,
+      "blackDeviation": null,
+      "whiteDeviation": 2,
+      "moves": [
+        {
+          "ply": 1,
+          "move": "Rc4",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 2,
+          "move": "Pc5",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 3,
+          "move": "Kf3",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 4,
+          "move": "Nc5",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 5,
+          "move": "Pc2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 6,
+          "move": "Qb2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 7,
+          "move": "Pg2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 8,
+          "move": "Qb2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 9,
+          "move": "Qh3",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 10,
+          "move": "Nh2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 11,
+          "move": "Rd6",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 12,
+          "move": "Nf5",
+          "to": 0,
+          "matched": true
+        },
+        {
+          "ply": 13,
+          "move": "g3–g2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 14,
+          "move": "f4–h4",
+          "to": null,
+          "matched": true
+        }
+      ],
+      "wasm": "b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d",
+      "model": "8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae"
+    },
+    {
+      "name": "b40",
+      "sims": 8,
+      "blackDeviation": 1,
+      "whiteDeviation": 2,
+      "moves": [
+        {
+          "ply": 1,
+          "move": "Nc4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 2,
+          "move": "Rc3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 3,
+          "move": "Rf2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 4,
+          "move": "Rc3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 5,
+          "move": "Nd3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 6,
+          "move": "Nc5",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 7,
+          "move": "Re2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 8,
+          "move": "Rf4",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 9,
+          "move": "Rg4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 10,
+          "move": "Nh1",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 11,
+          "move": "Rf1",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 12,
+          "move": "Ng4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 13,
+          "move": "g3–g2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 14,
+          "move": "f4–h4",
+          "to": null,
+          "matched": true
+        }
+      ],
+      "wasm": "18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4",
+      "model": "0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972"
+    },
+    {
+      "name": "b40",
+      "sims": 64,
+      "blackDeviation": 3,
+      "whiteDeviation": 2,
+      "moves": [
+        {
+          "ply": 1,
+          "move": "Rc4",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 2,
+          "move": "Rc3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 3,
+          "move": "Rf2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 4,
+          "move": "Nc3",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 5,
+          "move": "Nd3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 6,
+          "move": "Rg3",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 7,
+          "move": "Rd3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 8,
+          "move": "Rf4",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 9,
+          "move": "Rf6",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 10,
+          "move": "Qh1",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 11,
+          "move": "Rf1",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 12,
+          "move": "Nf5",
+          "to": 0,
+          "matched": true
+        },
+        {
+          "ply": 13,
+          "move": "g3–g2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 14,
+          "move": "f4–h4",
+          "to": null,
+          "matched": true
+        }
+      ],
+      "wasm": "18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4",
+      "model": "0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972"
+    },
+    {
+      "name": "b40",
+      "sims": 256,
+      "blackDeviation": 3,
+      "whiteDeviation": 2,
+      "moves": [
+        {
+          "ply": 1,
+          "move": "Rc4",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 2,
+          "move": "Rc3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 3,
+          "move": "Rf2",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 4,
+          "move": "Nc3",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 5,
+          "move": "Nd3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 6,
+          "move": "Rc5",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 7,
+          "move": "Rd3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 8,
+          "move": "Nf4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 9,
+          "move": "Nd3",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 10,
+          "move": "Qh1",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 11,
+          "move": "Rg4",
+          "to": null,
+          "matched": false
+        },
+        {
+          "ply": 12,
+          "move": "Nf5",
+          "to": 0,
+          "matched": true
+        },
+        {
+          "ply": 13,
+          "move": "g3–g2",
+          "to": null,
+          "matched": true
+        },
+        {
+          "ply": 14,
+          "move": "f4–h4",
+          "to": null,
+          "matched": true
+        }
+      ],
+      "wasm": "18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4",
+      "model": "0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972"
+    }
+  ]
+}

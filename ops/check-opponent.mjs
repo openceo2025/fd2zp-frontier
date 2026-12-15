@@ -1106,6 +1106,54 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     assert.equal(await number(),2);
     assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
     console.log('OK Trial Room 20/16/0, alternate king and mate vs A50, Reply 15 vs B40, two on one device');
+    await page.goto(url+'&challenge=28');
+    const queens=page.locator('.two-queens');
+    const playSquare=at=>page.locator('.cell[aria-label="'+at+'"]').first().click();
+    const placeKind=k=>page.locator('.tray button').nth(k).click();
+    await placeKind(4);
+    await playSquare('f5');
+    await click('リバーシを続ける');
+    await click('黒の応手後を盤で見る');
+    assert.match(await queens.locator('.study-title').innerText(),/白が1手で勝つ方法はありません/);
+    await click('白の手を選び直す');
+    await placeKind(4);
+    await playSquare('f5');
+    await click('チェスの盤を見る');
+    assert.match(await queens.locator('.both-kings').innerText(),/h3[^]*h1/);
+    await click('チェスに変える');await click('黒の応手を見る');
+    await playSquare('f4');await playSquare('h4');await click('この手を指す');
+    await click('同じf5にポーンなら？');
+    for (const sq of ['g3','h4']) {
+      await playSquare('h3');await playSquare(sq);await click('この手を指す');
+      if (sq==='g3') await click('もう一つの逃げ方を探す');
+    }
+    assert.match(await queens.locator('.study-title').innerText(),/2\/2/);
+    await click('ナイトの詰みに戻る');
+    await click('一手前の黒を持つ');await playSquare('d6');await click('ここに置く');
+    assert.match(await queens.locator('.study-title').innerText(),/3手勝ちを許します/);
+    await click('別の受けを探す');await playSquare('f1');await click('ここに置く');
+    assert.match(await queens.locator('.study-title').innerText(),/先の勝敗はまだ不明/);
+    assert.equal(downloaded.length,32);
+    await queens.locator('.queen-nav button').nth(2).click();
+    await click('初手からA50に挑む');
+    const atPly=async n=>{await page.locator('.ply-now').filter({hasText:n+'手目'}).waitFor();};
+    for (const [n,k,at] of [[2,5,'e3'],[4,4,'c3'],[6,2,'g3'],[8,2,'f4'],[10,1,'h1'],[12,4,'f5']]) {
+      await atPly(n);await placeKind(k);
+      if(n===12)await page.locator('.rc button').click();
+      await playSquare(at);
+      if(n===12){
+        assert.match(await page.locator('.trial-confirm p').innerText(),/h1.*h3/);
+        await click('確定する');
+      }
+    }
+    await atPly(14);
+    await playSquare('f4');await playSquare('h4');
+    await click('手本との分岐を見る');
+    assert.match(await queens.locator('.study-title').innerText(),/指した手は手本と一致/);
+    assert.equal(downloaded.length,34);
+    assert.equal(await number(),2);
+    assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
+    console.log('OK both sides, only knight wins, both king escapes, all 14 moves against A50-256 from scratch');
     assert.deepEqual(errors,[]);
     assert.deepEqual(sent,[]);
     console.log('OK B40 opt-in, isolated worker, two downloads per session, legal reply, no moves sent');

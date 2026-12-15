@@ -29,6 +29,7 @@ export const positions: Exercise[] = [
   { start:'go', moves:[32838,32894,32944,33129,33137,33130,33138,33139,33064,32992,33121,49153,32967,49156,33048,32824,33145,33040], recommended:'answer' },
   { start:'reversi', moves:[32922,33106,32915,32866,33130,32818,33057,32916,32781,32936,33082,33073,32849,49154,2209,1812], recommended:'answer', only:'answer' },
   { start:'go', moves:king(3), recommended:'twin', only:'twin' },
+  { start:'reversi', moves:rc4.slice(0,3), recommended:'answer' },
 ];
 
 export function trialStart(index: number, variant: Variant, start: Mode) {

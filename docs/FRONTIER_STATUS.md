@@ -8,6 +8,7 @@
 |---|---|
 |[初手から新しい案で一局](https://play.mind-atlas.org/?beta=1&challenge=27)|A50・B40に挑むか、端末1台で2人。最初のルールと白黒も選べる。練習用。|
 |[69手目から黒を持つ](https://play.mind-atlas.org/?beta=1&challenge=27&problem=2)|ポーンをg4に置いてチェスへ。王を選んで、この局面でAIも逃した勝ち筋を探す。|
+|[AIが入った罠](https://play.mind-atlas.org/?beta=1&challenge=28)|白で3手の決着を探し、1手前から黒で守る。初手から同じ相手に挑むこともできる。|
 |[一手だけ](https://play.mind-atlas.org/?beta=1&challenge=25&problem=3)|配信AIと同じ重みの研究用AIが、探索量を3通りに変えても逃した詰みを見つける。|
 |[どちらが自分の王？](https://play.mind-atlas.org/?beta=1&challenge=26)|同じポーンの一手で、詰む側が入れ替わる瞬間を試す。|
 |[50手目の一撃](https://play.mind-atlas.org/?beta=1&challenge=25)|リバーシからチェスまでの5手を読み、最後の駒を一局の始まりまでたどる。|

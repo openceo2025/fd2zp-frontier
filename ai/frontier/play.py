@@ -39,7 +39,32 @@ class Duty:
         self.t=time.monotonic()
 
 
+class Domains:
+    """手を考えている側の専門分野に限り、探索中のその種目の盤を別の重みで読む。"""
+    def __init__(self,roles):
+        self.roles=np.asarray(roles)
+        if self.roles.shape!=(2,) or not np.isin(self.roles,[0,1,2,3]).all():
+            raise ValueError("専門の指定はチェス0・囲碁1・リバーシ2・共通のみ3")
+        self.calls=np.zeros((2,3,2),np.int64)
+
+    def select(self,who,gl,active):
+        modes=gl.numpy()[active,:3]
+        side=who[active]
+        if (np.any(side>1) or not np.all(modes.sum(1)==1) or
+                not np.all((modes==0)|(modes==1))):
+            raise ValueError("プレイヤーと種目が不明")
+        mode=modes.argmax(1)
+        net=(self.roles[side]==mode).astype(np.uint8)
+        out=np.zeros_like(who)
+        out[active]=net
+        key=side*6+mode*2+net
+        self.calls+=np.bincount(key,minlength=12).reshape(2,3,2)
+        return out
+
+
 class Runner:
+    domains=None
+
     def __init__(self, games=4096, slots=2, threads=20, seed=1, cap=0):
         self.h = lib.fr_new(games, slots, threads, seed)
         self.per, self.slots = games // slots, slots
@@ -112,6 +137,8 @@ class Runner:
         n = len(act)
         self.evals += n
         pl, gl, ix, who, sel = b["pl"], b["gl"], b["idx"][:, :m], b["net"], None
+        if self.domains is not None:
+            who=self.domains.select(who,gl,act)
         size = 1 << max(6, (n - 1).bit_length())
         if size < self.per:  # 残りの対局が少なくなったら、動いている分だけを計算する
             sel = torch.from_numpy(np.resize(act, size))

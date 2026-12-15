@@ -95,6 +95,11 @@ def run(nets, cfg, offset=0):
         r = Runner(2 * min(1536, max(96, (len(jobs) + 1)//2)), 2,
                    int(os.getenv("FRONTIER_THREADS", 12)), seed=seed)
     lib.fr_research(r.h, seed)
+    if "domains" in cfg:
+        from .play import Domains
+        if len(nets)!=2 or cfg["consult"] or cfg["pro"] or not cfg.get("full_reads"):
+            raise ValueError("同じ探索量の2モデルが必要")
+        r.domains=Domains(cfg["domains"])
     lib.fr_strategy(r.h, cfg.get("strategy",0))
     lib.fr_full_reads(r.h,cfg.get("full_reads",False))
     r.config(sims=cfg["sims"], m=cfg.get("width",16), noise_plies=cfg["noise_plies"], noise=cfg["noise"],
@@ -138,7 +143,11 @@ def run(nets, cfg, offset=0):
     if after[1]!=count[1]:
         raise RuntimeError(("teacher errors", after-count))
     x[:,C["uid"]]+=offset
-    return dict(x=x, calls=after-count, evals=r.evals, **pack(lines))
+    data=dict(x=x, calls=after-count, evals=r.evals, **pack(lines))
+    if r.domains is not None:
+        data["routing"]=r.domains.calls
+        if int(data["routing"].sum())!=r.evals:raise ValueError("評価数が不一致")
+    return data
 
 
 def portions(n,k,budget):
@@ -160,6 +169,7 @@ def resume(nets,cfg,path,budget):
     lines=[]
     calls=np.zeros(2,np.uint64)
     evals=0
+    routing=np.zeros((2,3,2),np.int64)
     for offset,n in parts:
         # 未完成の区切りは、集計するフォルダの直下には置かない。
         cache=path.parent/"pieces"/f"{path.stem}-{offset}-{n}.npz"
@@ -180,7 +190,10 @@ def resume(nets,cfg,path,budget):
             lines.extend(moves[i:j] for i,j in zip(points,points[1:]))
             calls+=a["calls"]
             evals+=int(a["evals"])
-    return dict(x=np.concatenate(result),calls=calls,evals=evals,**pack(lines))
+            if "domains" in cfg:routing+=a["routing"]
+    data=dict(x=np.concatenate(result),calls=calls,evals=evals,**pack(lines))
+    if "domains" in cfg:data["routing"]=routing
+    return data
 
 
 def summary(cfg, x):
@@ -226,11 +239,15 @@ def series(o):
                 for b in o.policies:
                     variants[f"{name}@{a}_{b}"]=rule
                     matrix.append([a,b])
+    domains=getattr(o,"domains",False)
+    if domains and (matrix or o.strategy or o.pro or o.consult or len(o.nets)!=2 or
+                    len(set(o.nets))!=2 or not o.full_reads or np.any(o.focus)):
+        raise ValueError("専門比較は --nets 共通 専門 --no-pro --consult 0 --full-reads で行います")
     nets={}
     version=feature_version(STORE/o.tag,getattr(o,"legacy_features",False))
     prepare(o.cpu)
     for q,g in enumerate(o.groups.split(",")):
-        names = list(dict.fromkeys(o.nets[int(i)] for i in g.split("-")))
+        names = list(o.nets) if domains else list(dict.fromkeys(o.nets[int(i)] for i in g.split("-")))
         paths = [ROOT/"models"/(n+".pt") for n in names]
         for b,n,block in batches(o,len(variants),g):
             path=STORE/o.tag/f"{g}-{block}.npz"
@@ -239,6 +256,8 @@ def series(o):
                       nets=names,checksums=[sha(p) for p in paths],pro=o.pro,judge=o.judge,focus=o.focus)
             if o.strategy:
                 spec["strategy"]=o.strategy
+            if domains:
+                spec["domains"]=[int(v) for v in g.split("-")]
             if version!="legacy":
                 spec["features"]=version
             if matrix:
@@ -253,6 +272,8 @@ def series(o):
                 spec["width"]=o.width
             if path.exists():
                 saved=read(path)[0]
+                if saved.get("domains")!=spec.get("domains"):
+                    raise RuntimeError(f"専門設定が違います {path}")
                 if saved.get("features","legacy")!=version:
                     raise RuntimeError(f"入力形式が違います {path}")
                 if saved.get("matrix",[])!=matrix or saved.get("width",16)!=o.width or saved.get("full_reads",False)!=o.full_reads:
@@ -317,6 +338,7 @@ def main():
     a.add_argument("--paired-variants",action="store_true",help="同一組・席・開始の各案に同じ乱数の種を使う")
     a.add_argument("--legacy-features",action="store_true",help="以前の入力で再現試験を行う")
     a.add_argument("--full-reads",action="store_true",help="宣言時・大差判定後も読みを減らさない")
+    a.add_argument("--domains",action="store_true",help="--groups の各席に専門(0,1,2)または共通(3)を指定")
     a.add_argument("--width",type=int,choices=range(2,64),default=16)
     a.add_argument("--no-pro",action="store_true")
     a.add_argument("--cpu",type=int,default=0,help="CPUだけで対局する場合のスレッド数")

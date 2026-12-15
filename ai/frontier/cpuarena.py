@@ -29,8 +29,9 @@ class CpuRunner(Runner):
         if not m:
             return 0
         num=0
+        who=self.net if self.domains is None else self.domains.select(self.net,self.gl,np.flatnonzero(self.cnt))
         for k,net in enumerate(nets):
-            ids=np.flatnonzero((self.net==k)&(self.cnt>0))
+            ids=np.flatnonzero((who==k)&(self.cnt>0))
             if not len(ids):
                 continue
             num+=len(ids)

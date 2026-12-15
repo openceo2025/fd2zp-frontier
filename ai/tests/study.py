@@ -1019,6 +1019,53 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             rescore(x,V13,2.5,0,0)
 
+    def test_domain_qualification(self):
+        from frontier.domains import choose,skill,metrics,PAIRS
+        x=np.zeros((120,6))
+        x[:,1]=x[:,5]=np.repeat([0,1,2],40)
+        x[:,2]=np.arange(len(x))%2
+        x[:,3]=2*x[:,2]-1
+        self.assertTrue(skill(x)["passed"])
+        x[0,4]=9
+        a=metrics(x,[0])
+        self.assertAlmostEqual(a["low"]["value"],39/40)
+        self.assertEqual(a["high"]["value"],1.)
+        x[40:80,3]=0
+        self.assertFalse(skill(x)["passed"])
+        p={k:dict(passed=True,gap=.15,points=[.6,.6,.75]) for k in PAIRS}
+        p["1-3"]=dict(passed=False,gap=0.,points=[.51]*3)
+        p["2-0"]=dict(passed=True,gap=.02,points=[.62,.60,.61])
+        self.assertEqual(choose(p),"2-0")
+        for v in p.values():v["passed"]=False
+        self.assertIsNone(choose(p))
+
+    def test_domains_evaluator_assignment(self):
+        import torch
+        from frontier.play import Domains
+        d=Domains([0,2])
+        x=torch.eye(3).repeat((2,1))
+        who=np.array([0,0,0,1,1,1],np.uint8)
+        np.testing.assert_array_equal(d.select(who,x,np.arange(6)),[1,0,0,0,0,1])
+        np.testing.assert_array_equal(who,[0,0,0,1,1,1])
+        self.assertEqual(d.calls.sum(),6)
+        self.assertEqual(d.calls[:,:,1].sum(),2)
+        np.testing.assert_array_equal(d.select(who,x,np.array([1,2,5])),[0,0,0,0,0,1])
+        self.assertEqual(d.calls.sum(),9)
+        with self.assertRaises(ValueError):
+            Domains([4,1])
+        with self.assertRaises(ValueError):
+            d.select(who,x*2,np.arange(6))
+
+    def test_reading_does_not_invent_a_win_before_a_proof(self):
+        from frontier.legible import labels
+        x=np.array([[[4,3,550,2],[-1,0,2,2]],[[0,2,60000,1],[0,5,300,2]]])
+        np.testing.assert_array_equal(labels(x,2),[[0,-1],[0,0]])
+        np.testing.assert_array_equal(labels(x,3),[[0,-1],[2,0]])
+        np.testing.assert_array_equal(labels(x,5),[[1,-1],[2,0]])
+        x[0,0,1]=2
+        with self.assertRaises(ValueError):
+            labels(x,5)
+
     def test_shortlist_independent_units(self):
         from frontier.shortlist import estimate,observations,outcome
         x=np.zeros((2,4,3,6),np.int32)

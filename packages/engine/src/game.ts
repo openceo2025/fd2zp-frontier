@@ -30,8 +30,8 @@ import {
 } from './chess';
 import { goLegalPoints, goPlace, goResult, zeroLibertyStones } from './go';
 import { reversiFlips, reversiLegalPoints } from './reversi';
-import { trialSettings, type Edition } from './edition';
-import { succession } from './crown';
+import { GUARD_STUDY_ID, trialSettings, type Edition } from './edition';
+import { quietSuccessor, succession } from './crown';
 
 export const INITIAL_RESERVE: Readonly<Reserve> = Object.freeze({ K: 1, Q: 1, R: 2, B: 2, N: 2 });
 /** 盤上の自分のポーンがこの数になったら、次はキングを置く（第7.1節） */
@@ -534,7 +534,17 @@ export function switchMode(s: GameState, mode: Mode): GameState {
   return enter(s, mode, s.log.at(-1)!.color, true);
 }
 
-function enter(s: GameState, mode: Mode, by: Color, record: boolean): GameState {
+/** 2回目の変更を使う研究局面だけ。宣言できなければ王を替えるだけの操作もできない。 */
+export function tryQuietChange(s: GameState): GameState | null {
+  if (s.edition !== GUARD_STUDY_ID || s.modes.length !== 2 || s.mode !== 'reversi' ||
+    s.stage !== 'change' || s.result || !changeOption(s)?.available) return null;
+  const rule = trialSettings(s.edition)!;
+  const other = quietSuccessor(s.board, s.turn, earlyReply(s, rule) ? 1 : rule.chessMinimum);
+  return other && enter(s, 'chess', s.turn, true, other);
+}
+
+function enter(s: GameState, mode: Mode, by: Color, record: boolean,
+  chosen?: NonNullable<ReturnType<typeof succession>>): GameState {
   const ns = cloneState(s);
   ns.mode = mode;
   ns.modes.push(mode);
@@ -544,7 +554,7 @@ function enter(s: GameState, mode: Mode, by: Color, record: boolean): GameState 
   const rule = trialSettings(s.edition);
   if (mode === 'chess' && rule) {
     const needed = earlyReply(s, rule) ? 1 : rule.chessMinimum;
-    const pair = succession(ns.board, by, needed, rule.bothSafe, opposite(by), rule.natural);
+    const pair = chosen ?? succession(ns.board, by, needed, rule.bothSafe, opposite(by), rule.natural);
     if (!pair) throw new RuleError('changeNotAllowed', 'チェスを始められるキングの組み合わせがありません');
     ns.board = pair.board;
     for (const color of ['W', 'B'] as const) {

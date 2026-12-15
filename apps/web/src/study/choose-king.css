@@ -1,0 +1,39 @@
+.king-pages,.king-tags,.king-pair,.king-again,.king-result label {
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+}
+.king-tags { color:var(--gold); font-size:clamp(12px,3.3cqw,15px); }
+.king-tags span:last-child { color:var(--teal); }
+.king-pages button,.king-pair button,.king-again button,.king-result select {
+  background:#0c1727; border:1px solid #89774c9c; color:var(--ivory);
+  min-height:40px; border-radius:7px; font-size:clamp(13px,3.6cqw,16px); font-weight:700;
+}
+.king-pages button,.king-pair button,.king-again button {
+  flex:1; display:flex; align-items:center; justify-content:center; padding:5px 3px;
+}
+.king-pages button[aria-pressed=true],.king-pair button[aria-pressed=true] {
+  background:#17373a; border-color:var(--teal); color:var(--teal);
+}
+.king-pages button span { margin-left:4px; color:var(--teal); }
+.king-pair button { gap:10px; min-height:55px; }
+.king-pair b { font:700 clamp(22px,6.6cqw,30px)/1 Georgia,serif; color:var(--gold); }
+.king-pair span { text-align:left; font-size:clamp(13px,3.55cqw,16px); }
+.king-pair small { display:block; color:#b0c5d7; margin-top:2px; font-size:12px; }
+.king-pick,.king-result { display:flex; flex-direction:column; gap:8px; }
+.king-result label { color:var(--ivory); font-size:14px; }
+.king-result select { padding:4px 8px; min-width:42%; text-align:center; }
+.king-result .both-guide,.king-pick .both-guide { min-height:40px; }
+.king-again button:last-child { color:var(--gold); }
+.king-rule { font-size:14px; line-height:1.58; color:#becfde; padding-bottom:14px; }
+.king-rule summary { padding:9px 2px; cursor:pointer; }
+.king-rule p { margin:5px 0 9px; }
+.choose-king .study-title p { font-size:clamp(12px,3.28cqw,15px); line-height:1.35; }
+@container (max-width:350px) {
+  .king-pages button { font-size:12px; }
+  .king-pair button { gap:7px; }
+  .king-again button { font-size:12px; }
+}
+
+.king-insight {
+  margin:0; font-size:clamp(13px,3.5cqw,15px); line-height:1.58; color:var(--ivory);
+  border-inline-start:2px solid var(--teal); padding:3px 10px; background:#18343860;
+}

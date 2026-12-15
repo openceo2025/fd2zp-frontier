@@ -27,10 +27,14 @@ SRC=hashlib.sha256(b"".join(s.read_bytes() for s in (ROOT/"proof/regent.cpp",ROO
 WIDTH=len(TESTS)*2*len(METRICS)+len(WORK)
 
 
-@lru_cache(maxsize=1)
-def compiled():
+QUIET=(b"if(alternative(t,base,alt)){",b"if(alternative(t,base,alt) && !alt.inCheck(alt.turn)){")
+GUARD=hashlib.sha256(SRC.encode("ascii")+b"".join(QUIET)).hexdigest()
+
+
+@lru_cache(maxsize=2)
+def compiled(guard=False):
     if not EVEN:raise ValueError("FRONTIER_EVEN=1")
-    lib=proof_library("regent",SRC)
+    lib=proof_library("regent",GUARD if guard else SRC,replacement=QUIET if guard else None)
     if lib.regent_size()!=WIDTH:raise ValueError("項目の数")
     p,i=ct.c_void_p,ct.c_int
     lib.regent_solve.argtypes=[p,p,i,p]
@@ -38,12 +42,12 @@ def compiled():
     return lib
 
 
-def solve(line):
+def solve(line,guard=False):
     if not len(line) or np.ndim(line)!=1 or np.min(line)<0 or np.max(line)>KEEP+3:raise ValueError("手順")
     param=rules(**even()["open3"])
     m=np.ascontiguousarray(line,dtype=np.uint16)
     x=np.empty(WIDTH,np.int32)
-    rc=compiled().regent_solve(ptr(param),ptr(m),len(m),ptr(x))
+    rc=compiled(guard).regent_solve(ptr(param),ptr(m),len(m),ptr(x))
     if rc!=1:raise ValueError(("問題の入口",rc))
     return x
 
@@ -103,12 +107,27 @@ def table(x,records):
     return out
 
 
-def run(tag,threads=2,report=False):
+def guard_check(tag,x):
+    unbounded=json.loads((ROOT/f"reports/frontier-next/regent-{tag}.json").read_text(encoding="utf8"))
+    parts0=[]
+    for path in sorted((ROOT/"data/regent"/tag/SRC[:12]).glob("*.npz")):
+        with np.load(path,allow_pickle=False) as prev:parts0.append(prev["x"])
+    y=np.concatenate(parts0)
+    if hashlib.sha256(y.tobytes()).hexdigest()!=unbounded["sha"]:raise ValueError("二択対照")
+    a,b=parts(x)
+    c,d=parts(y)
+    if not np.array_equal(a[:,:,0],c[:,:,0]) or np.any(b>d):raise ValueError("一択の結果と手数")
+    if np.any(a[:,:,:,:3]>c[:,:,:,:3]) or np.any(a[:,:,:,4]>c[:,:,:,4]) or np.any(
+            a[:,:,:,1]+a[:,:,:,3]>c[:,:,:,1]+c[:,:,:,3]):raise ValueError("王手を含む二択")
+
+
+def run(tag,threads=2,report=False,guard=False):
     meta,_,records=sources(tag,GROUPS[tag])
     g,f=compare(tag,meta,records)
-    cfg=dict(inputs=meta,source=SRC,rule=even()["open3"])
+    source=GUARD if guard else SRC
+    cfg=dict(inputs=meta,source=source,rule=even()["open3"])
     if not 1<=threads<=4:raise ValueError("並列数")
-    compiled()
+    compiled(guard)
     begin=time.monotonic()
     rows=[]
     with ThreadPoolExecutor(threads) as pool:
@@ -116,9 +135,9 @@ def run(tag,threads=2,report=False):
             check_stop()
             part=records[j:j+20]
             info=dict(cfg,idx=[list(r[:3]) for r in part])
-            name=ROOT/"data/regent"/tag/SRC[:12]/f"{j:05d}.npz"
+            name=ROOT/"data/regent"/tag/source[:12]/f"{j:05d}.npz"
             if not name.exists():
-                x=np.stack(list(pool.map(solve,[r[3] for r in part])))
+                x=np.stack(list(pool.map(lambda r:solve(r[3],guard),part)))
                 verify(x,g[j:j+len(x)],f[j:j+len(x)])
                 save(name,cfg=json.dumps(info),x=x)
             with np.load(name,allow_pickle=False) as f0:
@@ -127,8 +146,9 @@ def run(tag,threads=2,report=False):
             if j%100==0:print(tag,len(rows),round(time.monotonic()-begin,1),flush=True)
     x=np.stack(rows)
     verify(x,g,f)
+    if guard:guard_check(tag,x)
     results=table(x,records)
-    if report:store("regent-"+tag,dict(cfg,results=results,order=["usual","either"],
+    if report:store(("regent-quiet-" if guard else "regent-")+tag,dict(cfg,results=results,order=["usual","either"],
                                        sha=hashlib.sha256(x.tobytes()).hexdigest()))
     return x,records
 
@@ -138,6 +158,7 @@ if __name__=="__main__":
     p.add_argument("tags",nargs="+",choices=list(GROUPS))
     p.add_argument("--threads",type=int,default=2)
     p.add_argument("--report",action="store_true")
+    p.add_argument("--guard",action="store_true")
     opt=p.parse_args()
     low_priority()
-    for tag in opt.tags:run(tag,opt.threads,opt.report)
+    for tag in opt.tags:run(tag,opt.threads,opt.report,opt.guard)

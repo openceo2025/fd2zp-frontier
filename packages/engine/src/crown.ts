@@ -38,6 +38,20 @@ export function succession(
   next = opposite(by),
   natural = false,
 ): Succession | null {
+  return findPair(original, by, least, bothSafe, next, natural, false);
+}
+
+/** 研究用。通常の組とは異なる自分の王で最初の合法な組だけを試す。その組で王手なら替えられない。 */
+export function quietSuccessor(original: Board, by: Color, least: number): Succession | null {
+  const next = opposite(by);
+  const pair = findPair(original, by, least, false, next, false, true);
+  return pair && !isInCheck(pair.board, next) ? pair : null;
+}
+
+function findPair(
+  original: Board, by: Color, least: number, bothSafe: boolean, next: Color, natural: boolean,
+  skipFirst: boolean,
+): Succession | null {
   const a = candidates(original, by);
   const b = candidates(original, opposite(by));
   const short = a.all.length < least || b.all.length < least;
@@ -60,6 +74,10 @@ export function succession(
       for (const s of crowned) board[s] = { ...original[s]!, kind: 'K' };
       if (isInCheck(board, opposite(next)) || (bothSafe && isInCheck(board, next))) continue;
       if (insufficientMaterial(board) || !hasChessMove(board, next, cs)) continue;
+      if (skipFirst) {
+        skipFirst = false;
+        break;
+      }
       const kings = by === 'W' ? { W: from, B: to } : { W: to, B: from };
       return { board, kings, retired, crowned };
     }

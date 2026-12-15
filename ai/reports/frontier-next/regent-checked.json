@@ -1,0 +1,15 @@
+{
+  "n": 44,
+  "input": "69885bbb22e649be0f9e947f60250db2d1a56d5cfa05b6ea4d2e36b2db461eb7",
+  "output": "2a2a794035dff8b70a97343d67db9357c635b92c3deeabe82ec699ea551fe886",
+  "totals": {
+    "first": 353,
+    "second": 4539,
+    "third": 54543,
+    "chess": 61919,
+    "fourth": 1601078,
+    "fifth": 4623362,
+    "offered": 34547,
+    "choice": 27372
+  }
+}

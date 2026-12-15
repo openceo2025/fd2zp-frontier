@@ -46,7 +46,7 @@ try {
   assert.ok(!(await a.locator('.rules').innerText()).includes('35手目までに必ず'));
   await click(a,'戻る');
   await a.locator('.trial-study-link').click();
-  assert.equal(await a.locator('.study-index .study-exercises button').count(),25);
+  assert.equal(await a.locator('.study-index .study-exercises button').count(),26);
   await a.locator('.study-guard-link').click();
   await a.locator('.trial-guard').waitFor();
   await click(a,'戻る');

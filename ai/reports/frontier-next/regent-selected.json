@@ -1,0 +1,57 @@
+{
+  "checked": "2a2a794035dff8b70a97343d67db9357c635b92c3deeabe82ec699ea551fe886",
+  "totals": {
+    "avoid-second": 4369,
+    "avoid-first": 1327,
+    "mate-first": 784,
+    "mate-second": 403,
+    "reversal-first": 34,
+    "reversal-second": 26
+  },
+  "entries": {
+    "avoid-second": 41,
+    "avoid-first": 30,
+    "mate-first": 16,
+    "mate-second": 4,
+    "reversal-first": 10,
+    "reversal-second": 1
+  },
+  "selected": [
+    [
+      "pure",
+      2522,
+      [
+        33120,
+        33112,
+        33118
+      ]
+    ],
+    [
+      "pure",
+      55,
+      [
+        33099,
+        33100,
+        33106
+      ]
+    ],
+    [
+      "pure",
+      219,
+      [
+        33125,
+        33112,
+        33113
+      ]
+    ],
+    [
+      "pure",
+      475,
+      [
+        32812,
+        32813,
+        33121
+      ]
+    ]
+  ]
+}

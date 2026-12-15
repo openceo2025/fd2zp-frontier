@@ -8,8 +8,10 @@ export const EVEN3_ID = 'frontier-study-e3' as const;
 export const SINGLE3_ID = 'frontier-study-single3' as const;
 /** 初手の切り返しを調べる局面用。対局の受付やレーティングには使わない。 */
 export const REPLY_STUDY = ['frontier-study-r','frontier-study-j','frontier-study-a','frontier-study-u'] as const;
+/** 3手目から同数以下か1枚。チェスに移る人は王手をかけずに次の王も選べる。研究専用。 */
+export const GUARD_STUDY_ID = 'frontier-study-guard' as const;
 export const BETA_ID = BETA1_ID;
-export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof SINGLE3_ID | typeof REPLY_STUDY[number];
+export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof SINGLE3_ID | typeof GUARD_STUDY_ID | typeof REPLY_STUDY[number];
 
 export interface TrialSettings {
   id: Edition;
@@ -58,6 +60,7 @@ export const STUDY3: Readonly<TrialSettings> = Object.freeze({
 export const TRIALS: Readonly<Record<Edition, Readonly<TrialSettings>>> = Object.freeze({
   [BETA1_ID]: BETA1,
   [STUDY3_ID]: STUDY3,
+  [GUARD_STUDY_ID]: Object.freeze({ ...BETA1, id: GUARD_STUDY_ID, evenFrom: 3, singleFrom: 3 }),
   [SINGLE3_ID]: Object.freeze({ ...BETA1, id: SINGLE3_ID, singleFrom: 3 }),
   [EVEN3_ID]: Object.freeze({ ...BETA1, id: EVEN3_ID, evenFrom: 3 }),
   [REPLY_STUDY[0]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[0], counter: 1 }),

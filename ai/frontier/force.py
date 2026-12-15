@@ -34,14 +34,19 @@ def fingerprint():
         ROOT/"proof/force.cpp",HEADER])).hexdigest()
 
 
-def proof_library(name,digest):
+def proof_library(name,digest,*,replacement=None):
     # 独立の検算用DLL。対局中の探索本体や再開時のハッシュは変更しない。
     src=ROOT/("proof/"+name+".cpp")
+    if replacement and not (WINDOW and name=="regent"):raise ValueError("検算版の条件")
     if WINDOW:
         if name not in ("reader","force","mate","capture","continuation","fortress","intro","joker",
                         "race","shore","reserve","rights","after","threat","glance","cues","gate","fifth","later","regent"):
             raise ValueError("この集計は切り返し版に未対応です "+name)
         data=src.read_bytes()
+        if replacement:
+            before,after=replacement
+            if data.count(before)!=1:raise ValueError("検算の置換箇所")
+            data=data.replace(before,after)
         extra={"reserve":"force.cpp","threat":"after.cpp","fifth":"force.cpp","regent":"force.cpp"}.get(name)
         if extra:
             # 別の検算ファイルを経由しているときも同じ規則で構築。

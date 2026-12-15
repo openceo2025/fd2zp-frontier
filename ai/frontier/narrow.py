@@ -161,17 +161,23 @@ def plan(tag,key):
     return path,doc
 
 def verify_policy(ru,r,line,k):
-    """選手Aは常に対象者。Hだけは本人が変更を使っていないことも確認。"""
+    """選手Aは常に対象者。H・Lは温存期間中に本人が変更していないことも確認。"""
     start=len(r["prefix"])
     step=r["branches"][k]
     if line[:start+len(step)].tolist()!=r["prefix"]+step:
         raise ValueError("開始手順が違います")
-    if k=="H":
+    if k in ("H","L"):
         s=State(r["start"],ru)
         for i,m in enumerate(line):
-            if i>=start and m>=TO and s.info()["turn"]==r["actor"]:
+            if (i>=start and m>=TO and s.info()["turn"]==r["actor"]
+                    and (k=="H" or s.info()["phasePly"]<31)):
                 raise ValueError("宣言をしない側が切りました")
             s.apply(m)
+
+
+def takes_first(r):
+    """着手時点の本人の色を、開始種目で決まる先後へ戻す。"""
+    return int(r["actor"]==int(r["start"]!=0))
 
 
 def run_net(cfg,records,net):
@@ -181,9 +187,9 @@ def run_net(cfg,records,net):
     for index,r in enumerate(records):
         salt=index+cfg["offset"]+1
         for k,turn in r["branches"].items():
-            jobs.append((ru,len(jobs),r["start"],int(r["actor"]==1)))
+            jobs.append((ru,len(jobs),r["start"],takes_first(r)))
             salts.append(salt)
-            policies.append([4 if k=="H" else 0,0])
+            policies.append([4 if k=="H" else 3 if k=="L" else 0,0])
             prefixes.append(r["prefix"]+turn)
             which.append((index,k))
     n=len(jobs)
@@ -204,7 +210,7 @@ def run_net(cfg,records,net):
     lines=[player.line(int(k))for k in order]
     for (index,k),row,line in zip(which,x,lines):
         r=records[index]
-        if row[1]!=r["start"] or row[2]!=int(r["actor"]==1):
+        if row[1]!=r["start"] or row[2]!=takes_first(r):
             raise ValueError(("手番",row[:3],r["start"],r["actor"]))
         verify_policy(ru,r,line,k)
         verify(cfg["rule"],row,line)

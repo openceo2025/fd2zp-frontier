@@ -2026,5 +2026,37 @@ class GlanceTests(unittest.TestCase):
         self.assertEqual(b["examples"][0]["move"],32819)
 
 
+class WaitExperiment(unittest.TestCase):
+    def test_first_is_white_only_for_chess(self):
+        from frontier.narrow import takes_first
+        self.assertEqual([takes_first(dict(start=m,actor=0)) for m in range(3)],[1,0,0])
+        self.assertEqual([takes_first(dict(start=m,actor=1)) for m in range(3)],[0,1,1])
+
+    def test_late_strata(self):
+        from frontier.late_stats import contrast,value,strata,joint,MODELS
+        fields=np.repeat(np.array([(i,j) for i in range(3) for j in range(2)]),48,axis=0)
+        groups=strata(fields,False)
+        x=(fields[:,1]==1).astype(float)
+        diff=contrast(x,1-x)
+        expected=100*(2*(51/417+426/1457+296/969)/3-1)
+        self.assertAlmostEqual(value(diff,groups)["min"],expected,places=3)
+        self.assertEqual(value(diff,groups)["minSE"],0)
+        r=joint({m:diff for m in MODELS},groups,np.arange(288))
+        self.assertEqual(r["plus"]["count"],144)
+        self.assertAlmostEqual(r["plus"]["pct"],50+expected/2,places=3)
+        with self.assertRaises(ValueError):
+            strata(fields[:-1],False)
+
+    def test_late_bounds(self):
+        from frontier.late_stats import contrast,classify,value
+        d=contrast([0,None,1,1],[0,1,None,0])
+        res=value(d,[(np.arange(4),1,4)])
+        self.assertEqual((res["min"],res["max"],res["plus"],res["equal"],res["unresolved"]),(0,50,1,1,2))
+        self.assertEqual([classify(i,3) for i in (3,30,31,None)],["now","middle","end","unused"])
+        self.assertEqual(classify(31,31),"now")
+        with self.assertRaises(ValueError):
+            classify(29,31)
+
+
 if __name__=="__main__":
     unittest.main()

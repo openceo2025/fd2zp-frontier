@@ -1,9 +1,11 @@
 import {
-  applyMove, declareChange, declineChange, legalMoves, newGame, STUDY3_ID, playTurn, squareName,
-  type Color, type GameState, type Move,
+  declareChange, declineChange, legalMoves, newGame, STUDY3_ID, playTurn,
+  type Color, type GameState,
 } from '@three-rules/engine';
 import problems from '../../../../ai/reports/frontier-next/fork-verified.json';
 import { perform } from './read';
+import { token } from './study-move';
+export { token, pass, notation, preview } from './study-move';
 
 export type Plan = {
   move:number;
@@ -14,16 +16,6 @@ export type Plan = {
 export type Second = {second:number; hold:boolean; cut:boolean; options:Plan[]};
 export type Task = {first:number; history:number[]; owner:Color; guards:number[][]; replies:Second[]};
 export const tasks=problems.tasks as Task[];
-export const pass=0xc000;
-const kind=(k:string)=>'KQRBNP'.indexOf(k);
-export const token=(m:Move)=>m.type==='pass'?pass:m.type==='place'?0x8000|(kind(m.kind)<<6)|m.at:
-  m.from|(m.to<<6)|(m.promotion?kind(m.promotion)<<12:0);
-export function notation(code:number) {
-  if(code<0)return '';
-  if(code===pass)return '—';
-  if(code&0x8000)return 'KQRBNP'[(code>>6)&7]!+squareName(code&63);
-  return squareName(code&63)+'–'+squareName((code>>6)&63)+(code>>12?'='+ 'KQRBNP'[code>>12]:'');
-}
 export function position(q:Task) {
   let s=newGame('go',STUDY3_ID);
   for(const [i,n] of q.history.entries()) {
@@ -37,11 +29,6 @@ export function tryMove(s:GameState,code:number,fire=false) {
   const m=legalMoves(s).find(m=>token(m)===code);
   if(!m)throw Error('No such move');
   return playTurn(s,m,fire?'chess':undefined);
-}
-export function preview(s:GameState,m:Move) {
-  const after=applyMove(s,m);
-  if(after.stage==='change')return {stay:declineChange(after),fire:declareChange(after,'chess')};
-  return {stay:after};
 }
 export interface Run {
   first?:number;

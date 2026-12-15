@@ -1,0 +1,84 @@
+import { useMemo, useState } from 'react';
+import {
+  allowedKinds, findKing, inCheck, legalMoves, opposite, squareName,
+  type Color, type GameState, type Kind, type Move, type Square,
+} from '@three-rules/engine';
+import { t } from '../i18n';
+import { Board } from '../game/Board';
+import { PieceTray } from '../game/Controls';
+import { COLOR_LABEL, KIND_LABEL } from '../labels';
+import { token, notation, preview } from './study-move';
+
+interface TurnProps {
+  state:GameState;
+  owner:Color;
+  canPlay:boolean;
+  choose:boolean;
+  submit:(m:Move,change:boolean)=>void;
+}
+export function StudyTurn({state:s,owner,canPlay,choose,submit}:TurnProps) {
+  const moves=useMemo(()=>canPlay?legalMoves(s):[],[s,canPlay]);
+  const chess=s.mode==='chess';
+  const kinds=canPlay&&!chess?allowedKinds(s):[];
+  const [piece,pick]=useState<Kind>(kinds.includes('P')?'P':kinds[0]??'P');
+  const [sel,select]=useState<Square|null>(null);
+  const [to,dest]=useState<Square|null>(null);
+  const [promotion,promote]=useState<Kind>();
+  const [show,reveal]=useState(false);
+  const pass=moves.find(m=>m.type==='pass');
+  const origins=new Set(moves.flatMap(m=>m.type==='move'?[m.from]:[]));
+  const targets=new Set(moves.flatMap(m=>m.type==='move'?m.from===sel?[m.to]:[]:m.type==='place'?[m.at]:[]));
+  const moving=moves.filter(m=>m.type==='move'&&m.from===sel&&m.to===to);
+  const action=chess?moving.find(m=>m.type==='move'&&m.promotion===promotion):
+    pass??moves.find(m=>m.type==='place'&&m.at===sel&&m.kind===piece);
+  const candidate=useMemo(()=>canPlay&&action&&choose?preview(s,action):undefined,[canPlay,s,action,choose]);
+  const fire=show&&candidate?.fire;
+  const shown=fire||s;
+  const defender=shown.result?opposite(shown.log.at(-1)!.color):shown.turn;
+  const check=shown.mode==='chess'&&inCheck(shown,defender)?findKing(shown.board,defender):null;
+  function tap(a:Square) {
+    if(!canPlay||fire)return;
+    if(chess){
+      if(targets.has(a)){
+        dest(a);promote(undefined);
+      } else if(origins.has(a)||sel===a){
+        select(sel===a?null:a);dest(null);promote(undefined);
+      }
+    } else if(targets.has(a)) select(sel===a?null:a);
+  }
+  const go=(switching:boolean)=>{ if(action)submit(action,switching); };
+  return <>
+    <div className={'study-board'+(fire?' both-preview':'')} inert={!canPlay||!!fire}>
+      <Board key={shown.mode} board={shown.board} mode={shown.mode} flip={owner==='B'} onTap={tap}
+        marks={{selected:fire?null:sel,targets:chess&&sel===null?origins:targets,showTargets:canPlay&&!fire,
+          last:shown.log.at(-1)?.squares??[],check}}/>
+    </div>
+    {canPlay&&!chess&&!pass&&kinds.length>1&&<PieceTray state={s} color={s.turn} selected={piece} allowed={kinds}
+      onSelect={k=>{pick(k);reveal(false)}}/>}
+    {canPlay&&moving.length>1&&<div className="study-stops">
+      {moving.map(m=>m.type==='move'&&m.promotion?
+        <button key={m.promotion} aria-pressed={m.promotion===promotion} onClick={()=>promote(m.promotion)}>
+          {m.promotion}　{KIND_LABEL[m.promotion]}</button>:null)}
+    </div>}
+    {canPlay&&<div className="both-choice" aria-live="polite">
+      <span>{pass?t('パス'):action?notation(token(action)):chess?
+        sel===null?t('動かす駒を選ぶ'):to===null?t('行き先を選ぶ'):t('昇格先を選ぶ'):
+        KIND_LABEL[piece]+'　'+t('置くマスを選ぶ')}</span>
+      {candidate?.fire?<button aria-pressed={show} onClick={()=>reveal(!show)}>
+        {show?t('置く前に戻る'):t('チェスの盤を見る')}</button>:candidate&&
+        <span>{candidate.stay.result?t('石数で決着'):t('今は切れません')}</span>}
+    </div>}
+    {fire&&<p className="both-hint both-kings" role="status">
+      <b>{t('変更後の王')}</b>
+      <span>{COLOR_LABEL.B} {squareName(findKing(fire.board,'B')!)}</span>
+      <span>{COLOR_LABEL.W} {squareName(findKing(fire.board,'W')!)}</span>
+      {check!==null&&<span>{t('王手')}</span>}
+    </p>}
+    {canPlay&&(choose?<div className="tempo-options double-routes">
+      <button disabled={!candidate?.fire} onClick={()=>go(true)}>{t('チェスに変える')}</button>
+      <button disabled={!action} onClick={()=>go(false)}>{candidate?.stay.result?t('石数で決着'):t('リバーシを続ける')}</button>
+    </div>:<button className="btn both-move" disabled={!action} onClick={()=>go(false)}>
+      {pass?t('パス'):chess?t('この手を指す'):t('ここに置く')}
+    </button>)}
+  </>;
+}

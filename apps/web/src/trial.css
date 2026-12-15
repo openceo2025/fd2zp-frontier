@@ -557,3 +557,38 @@
   .trial-both .tempo-options button { min-height:42px; }
   .trial-both .both-stage { padding-block:3px; }
 }
+
+.study-exercises .study-hold-link {
+  grid-column:1/-1;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  color:#ffe3b5;
+  background:#302618;
+  gap:5px;
+  min-height:44px;
+  border-color:#ab874b;
+}
+.study-hold-link small { color:#edd5a5; }
+.trial-hold .study-title { min-height:0; }
+.trial-hold .page-head h1 { font-size:clamp(18px,5.85cqw,23px); }
+.trial-hold .study-title strong { font-size:clamp(13px,4.1cqw,17px); }
+.trial-hold .hold-mate button { padding:0; font-size:clamp(12px,3.4cqw,15px); }
+.trial-hold .hold-reply button { min-height:37px; font-size:16px; }
+.trial-hold .hold-opening { display:grid; gap:6px; }
+.trial-hold .hold-other { display:flex; gap:6px; }
+.hold-other > button { flex:1; padding-inline:4px; }
+.hold-review strong { color:var(--teal); }
+.hold-review .both-select { margin-block:8px; }
+.hold-review table {
+  text-align:center;
+  width:100%;
+  font-size:clamp(11px,3.4cqw,16px);
+  border-collapse:collapse;
+}
+.hold-review th,.hold-review td { padding:6px 2px; border-bottom:1px solid #c8b38a55; }
+.hold-review th { color:var(--gold); }
+@container (max-height:710px) {
+  .page.trial-hold { gap:5px; }
+  .trial-hold > .study-board { max-width:clamp(230px,44cqh,350px); }
+}

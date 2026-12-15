@@ -52,6 +52,7 @@ export function StudyIndex({ position, actor, version, current, last, open, onBa
     <section>
       <h2>{t('ルールをまたぐ一手')}</h2>
       <div className="study-exercises">
+        {link('hold', t('65手目のジョーカー'), t('黒の切り札で4手勝負'))}
         {link('capture', t('チェス → 囲碁'), t('石を取る　24問'))}
         {link('shore', t('囲碁 → リバーシ'), t('空きを残して勝つ　17問'))}
         {link('mate', t('リバーシ → チェス'), t('王を継ぐ3手詰め'))}

@@ -2387,5 +2387,32 @@ class ExitSearch(unittest.TestCase):
         with self.assertRaises(ValueError):solve(item["line"][:-1])
 
 
+    def test_guarded_interval(self):
+        import numpy as np
+        from frontier.guarded import tighten,combine,interval
+        b=interval(np.array([[[-1,-1,-1],[1,0,1],[1,0,1],[1,1,1]]]))
+        self.assertEqual(b.tolist(),[[[0,1],[1,1],[1,1],[1,2],[1,2],[1,2],[1,2],[2,2]]])
+        c=np.tile([0,2],(1,8,1));c[0,4]=2
+        self.assertEqual(combine(c,b)[0,5].tolist(),[2,2])
+        c[0,6]=1
+        with self.assertRaises(ValueError):tighten(c)
+        c[0,6]=2;c[0,0]=2
+        with self.assertRaises(ValueError):combine(c,b)
+
+    def test_guarded_witness(self):
+        from frontier.core import ONE
+        if not ONE:self.skipTest("1枚返しの実験版")
+        from frontier.guarded import solve,ROOT
+        r=json.loads((ROOT/"reports/frontier-next/later-witness.json").read_text(encoding="utf8"))
+        line=lambda i:next(x["line"] for x in r["cases"] if x["index"]==i)
+        self.assertEqual(solve("one3",line(3022),524288,False)[-1,:2].tolist(),[0,0])
+        self.assertEqual(solve("one3",line(3022),524288)[0,:2].tolist(),[2,2])
+        self.assertEqual(solve("one3",line(3207),524288)[-1,:2].tolist(),[0,0])
+        self.assertEqual(solve("plus3",line(3207),524288)[:6,:2].tolist(),[[0,0]]*5+[[2,2]])
+        self.assertEqual(solve("plus3",line(3207),1)[-1,:2].tolist(),[0,2])
+        with self.assertRaises(ValueError):solve("one3",line(3207)[:-1],5000)
+        with self.assertRaises(ValueError):solve("even3",line(3207),5000)
+
+
 if __name__=="__main__":
     unittest.main()

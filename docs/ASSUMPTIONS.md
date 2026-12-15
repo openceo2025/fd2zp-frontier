@@ -41,3 +41,9 @@ v1.3 の裁定は維持する。試験のための新しい境界条件と操作
 ## 対応する主なテスト
 
 `packages/engine/test/acceptance.test.ts` に IMPLEMENTATION_NOTES 第4章の T01〜T30 と T35〜T37 を実装済み（T31〜T34 はUI表示の項目のため手動確認）。`modes.test.ts` にチェスの perft（初期局面 深さ4 = 197,281、Kiwipete 深さ3 = 97,862）と囲碁・リバーシの基本規則。
+
+### 5手の研究用局面（開発中、対戦受付には使わない）
+
+- `frontier-study-3` はβ1のチェス移行の必要枚数を各色3枚、2回目の解禁を3手目にした検証専用の設定。両にらみの問題をその発見時のルールで再生する。王の選び方、宣言より先に終局する順序もβ1と同じ。
+- 従来版の棋譜は変更しない。対局を新しく受け付ける試験版のIDは変更しない。ネット対局の復帰にもこの研究用のIDは使わない。将来の一般対局への採用は別途判断する。
+- 検算は `ai/proof/verify-intro.mjs`、`ai/tests/study.py` の Intro、`packages/engine/test/succession.test.ts`。

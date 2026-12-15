@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   BETA1 as BETA,
   BETA1_ID as BETA_ID,
+  STUDY3,
+  STUDY3_ID,
   isEdition, trialSettings, TRIALS,
   applyMove,
   changeDeadline,
@@ -28,6 +30,17 @@ function put(s: GameState, notation: string) {
 }
 
 describe('β 王の継承', () => {
+  it('研究局面では3枚・3手で解禁し、β1の条件を変えない', () => {
+    expect(trialSettings(STUDY3_ID)).toBe(STUDY3);
+    expect(STUDY3).toEqual({...BETA,id:STUDY3_ID,chessMinimum:3,secondFrom:3});
+    expect([BETA.chessMinimum,BETA.secondFrom]).toEqual([13,23]);
+    expect(STUDY3_ID).not.toBe(BETA_ID);
+    const s = newGame('reversi',STUDY3_ID);
+    const a = put(s,'Kd3');
+    expect(applyMove(a,{ type:'place',kind:'Q',at:parseSquare('c3') }).stage).toBe('change');
+    const b = put(newGame('reversi',BETA_ID),'Kd3');
+    expect(applyMove(b,{ type:'place',kind:'Q',at:parseSquare('c3') }).stage).toBe('move');
+  });
   it('旧版の番号を固定し、未定義の試験版を別の版として再生しない', () => {
     expect(trialSettings(undefined)).toBeUndefined();
     expect(trialSettings('frontier-b1')).toBe(BETA);

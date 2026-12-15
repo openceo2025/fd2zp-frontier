@@ -1335,5 +1335,58 @@ class Precision(unittest.TestCase):
             validate(cfg,x,1,4)
 
 
+class Equivalent(unittest.TestCase):
+    def test_alias(self):
+        from frontier.equivalent import effective,classes,divergence
+        a=design.deuce()["k3h3"]
+        b=dict(a,crown=1,nocheck=1)
+        c=dict(a,hold1=2,hold2=2,safe=8)
+        self.assertEqual(effective(a,0),effective(b,0))
+        self.assertNotEqual(effective(a,1),effective(b,1))
+        self.assertEqual(effective(a,2),effective(c,2))
+        self.assertNotEqual(effective(a,2),effective(dict(c,heirs=1),2))
+        self.assertEqual(classes(dict(a=a,b=b,c=c),0),[["a","b"],["c"]])
+        self.assertEqual(divergence([np.array([3,KEEP,7,TO+1,3,TO+2,i],np.uint16).tobytes()
+                                     for i in (7,8)]),(2,3))
+
+    def test_common_effect(self):
+        from frontier.equivalent import ranges,impact
+        rows=np.zeros((2,4,3,2))
+        rows[:,1:3,:,0]=1
+        rows[0,3,0,0]=1
+        rows[1,3,1,1]=1
+        means,low,high,center=impact(rows)
+        self.assertEqual(ranges(low,high),[0,.25])
+        self.assertAlmostEqual(means[1,1],2/3)
+        self.assertAlmostEqual(center[0],.625)
+        self.assertAlmostEqual(center[1],.5625)
+
+
+class Intro(unittest.TestCase):
+    def test_both_finishes(self):
+        from frontier.intro import scan,MATE,DISC,WIN,group_stats,run_one
+        spec=design.deuce()["k3h3"]
+        prefix=[32851,32866,32905,32941,32926,32988,33013,32977,32996,32780,TO+2]
+        r=scan(spec,prefix,33061,33050,True)
+        self.assertEqual((r["moves"],r["replies"],r["mate"],r["disc"],r["force"]),(15,6,0,0,3))
+        self.assertEqual((r["played"],r["save"],r["actual"]),(WIN,0,WIN|MATE))
+        self.assertEqual({a[1] for a in r["answers"]},{WIN|MATE,WIN|DISC})
+        a=run_one((spec,dict(prefix=prefix,reply=[33061,33050],owner=1,reason=2,score=1,after=5)))
+        self.assertEqual(group_stats([a])["mixed_only"],1)
+        with self.assertRaises(ValueError):
+            scan(dict(spec,hold2=5),prefix)
+        with self.assertRaises(ValueError):
+            scan(spec,prefix,4)
+        with self.assertRaises(ValueError):
+            scan(spec,prefix[:-1])
+
+    def test_no_early_chess(self):
+        from frontier.intro import scan
+        spec=design.deuce()["k3h3"]
+        prefix=[32851,32866,32905,32941,32926,32988,33013,32977,32996,32780,TO+2]
+        r=scan(dict(spec,crown=13),prefix)
+        self.assertEqual((r["mate"],r["force"]),(0,r["disc"]))
+
+
 if __name__=="__main__":
     unittest.main()

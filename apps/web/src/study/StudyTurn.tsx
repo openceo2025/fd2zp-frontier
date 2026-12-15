@@ -15,9 +15,10 @@ interface TurnProps {
   canPlay:boolean;
   choose:boolean;
   compare?: boolean;
+  focus?: Square;
   submit:(m:Move,change:boolean)=>void;
 }
-export function StudyTurn({state:s,owner,canPlay,choose,submit,compare}:TurnProps) {
+export function StudyTurn({state:s,owner,canPlay,choose,submit,compare,focus}:TurnProps) {
   const moves=useMemo(()=>canPlay?legalMoves(s):[],[s,canPlay]);
   const chess=s.mode==='chess';
   const kinds=canPlay&&!chess?allowedKinds(s):[];
@@ -54,7 +55,7 @@ export function StudyTurn({state:s,owner,canPlay,choose,submit,compare}:TurnProp
   return <>
     <div className={'study-board'+(fire?' both-preview':'')} inert={!canPlay||!!fire}>
       <Board key={shown.mode} board={shown.board} mode={shown.mode} flip={owner==='B'} onTap={tap}
-        marks={{selected:fire?null:sel,targets:chess&&sel===null?origins:targets,showTargets:canPlay&&!fire,
+        marks={{selected:fire?null:canPlay?sel:focus??null,targets:chess&&sel===null?origins:targets,showTargets:canPlay&&!fire,
           last:shown.log.at(-1)?.squares??[],check}}/>
     </div>
     {canPlay&&!chess&&targets.size>0&&kinds.length>1&&<PieceTray state={s} color={s.turn} selected={piece} allowed={kinds}

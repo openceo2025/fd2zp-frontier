@@ -784,3 +784,16 @@
 .one-proof button[aria-pressed=true] { background:#143b3e; border-color:var(--teal); }
 .one-proof p { font-size:13px; margin:0; }
 .one-switch button { color:var(--teal); }
+
+/* 最後の5手を、攻め・受け・その前の一手に分けて読む。 */
+.study-exercises .study-d7-link { grid-column:1/-1; }
+.trial-d7 .d7-tabs, .trial-d7 .d7-kind { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%; gap:4px; }
+.trial-d7 .d7-kind { grid-template-columns:1fr 1fr; }
+.trial-d7 .d7-tabs button { min-width:0; padding:5px 0; font-size:clamp(11px,3.4cqw,16px); line-height:1.32; min-height:42px; }
+.trial-d7 .study-title strong { font-size:clamp(13px,4cqw,19px); }
+.trial-d7 .d7-grid { width:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+.d7-grid button { min-height:49px; line-height:1.35; background:#172840; color:#d9e4ee; border:1px solid #55687e; border-radius:5px; }
+.d7-grid button[aria-pressed=true] { border-color:var(--gold); background:#354860; }
+.d7-grid span { display:block; color:var(--gold); font-size:clamp(10px,3cqw,14px); }
+.trial-d7 input[type=range] { width:100%; min-height:32px; accent-color:var(--gold); }
+.trial-d7 .eleven-practice .btn { white-space:normal; line-height:1.3; min-height:42px; height:auto; padding:6px; }

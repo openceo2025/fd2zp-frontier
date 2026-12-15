@@ -674,6 +674,74 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     assert.equal(downloaded.length,16);
     assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
     console.log('OK one move from own replay, paired A50 continuations and both mate replies');
+    await page.goto(url+'&challenge=19');
+    const d7=page.locator('.trial-d7');
+    const d7Shot=async name=>{if(shots)await page.screenshot({path:join(shots,'d7-'+name+'.png'),animations:'disabled'});};
+    await d7.getByText(/ここから3手で/).waitFor();
+    await d7Shot('start');
+    await d7.locator('button.kind').first().click();
+    await click('d7');
+    await click('チェスの盤を見る');
+    await d7.getByText('黒 f7',{exact:true}).waitFor();
+    await d7Shot('preview');
+    await click('チェスに変える');
+    await click('黒の応手を見る');
+    await click('d5');await click('e6');await click('この手を指す');
+    await d7.getByText('正解。白の3手詰めです。',{exact:true}).waitFor();
+    await d7Shot('mate');
+    await click('1手戻って黒で防ぐ');
+    await click('d2');await click('ここに置く');
+    await d7.getByText(/黒のPd2には白のKd7/).waitFor();
+    assert.equal(await d7.locator('.d7-grid button').count(),10);
+    await d7.locator('.d7-grid button').filter({hasText:'Pg6'}).click();
+    await d7.getByText(/黒のPg6からは/).waitFor();
+    await click('もう1手戻って白で誘う');
+    await d7Shot('plan');
+    await click('Kをf6に置く');
+    assert.equal(await d7.locator('.d7-grid button').filter({hasText:'防ぐ'}).count(),10);
+    await click('Pをf6に置く');
+    assert.equal(await d7.locator('.d7-grid button').filter({hasText:'詰みあり'}).count(),4);
+    await d7Shot('trap');
+    await click('実戦の残り5手を見る');
+    for(let i=0;i<5;i++)await click('1手進む');
+    await d7.getByText(/28手で白の勝ち/).waitFor();
+    await d7Shot('review');
+    assert.equal(downloaded.length,16);
+    await click('初手から白でA50に挑む');
+    await page.locator('.game').getByText(/1手目/).first().waitFor({timeout:30000});
+    assert.match(await page.locator('.game').innerText(),/AI A50 · 64/);
+    assert.equal(downloaded.length,18);
+    if (process.env.FRONTIER_FULL_D7==='1') {
+      // 例題のリプレイを離れ、ブラウザ上の実モデルを黒にして指す。
+      const hand=n=>page.waitForFunction(n=>document.querySelector('.game .ply-now')
+        ?.childNodes[1]?.textContent===String(n),n,{timeout:90000});
+      const record='P@e6 Q@f4 P@e3 B@d6 P@c5 B@f3 P@g3 N@d3 R@c3 R@f7 P@g5 N@g4 R@h5 R@c2 Q@c1 P@b3 K@a3 P@b1 N@c7 P@d1 N@c6 P@f5 B@g8 P@f6 P@d2 K@d7 Nc7xe6 d5xe6'.split(' ');
+      for(let ply=2;ply<=26;ply+=2) {
+        await hand(ply);
+        const m=record[ply-1];
+        await page.locator('.game .tray .kind').nth('KQRBNP'.indexOf(m[0])).click();
+        if(ply===26) await page.locator('.game .rc button').click();
+        await click(m.slice(2));
+        if(ply===26) {
+          const preview=await page.locator('.trial-confirm').innerText();
+          assert.match(preview,/白王 d7.*黒王 f7/);
+          await click('確定する');
+        }
+      }
+      await hand(28);
+      await click('d5');await click('e6');
+      const result=await page.locator('.game .result').innerText();
+      assert.match(result,/勝ち/);assert.match(result,/チェックメイト/);
+      assert.doesNotMatch(result,/棋譜を提供/);
+      await click('盤面を見る');
+      await click('棋譜を開く');
+      await page.locator('.game .log li').last().waitFor();
+      assert.deepEqual(await page.locator('.game .log li span:not(.ply)').allTextContents(),record);
+      assert.equal(await page.locator('.game .log em').count(),1);
+      console.log('OK 28 plies from the opening against live A50, all black moves verified');
+    }
+    assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
+    console.log('OK A50 mate, ten defenses, king reserve, final five plies, full-game practice');
     assert.deepEqual(errors,[]);
     assert.deepEqual(sent,[]);
     console.log('OK B40 opt-in, isolated worker, two downloads per session, legal reply, no moves sent');

@@ -1,0 +1,2072 @@
+{
+  "source": "d0037f4b3678f79b51435b1dc00788e6f43ecc647c83903971d96c628ec07d0c",
+  "inspected": 2384,
+  "wide": {
+    "P": [
+      {
+        "choice": [
+          32971,
+          null
+        ],
+        "legal": 38,
+        "ways": [
+          {
+            "move": [
+              32815,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1875,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33135,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1875,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32819,
+              0
+            ],
+            "kings": [
+              51,
+              53
+            ],
+            "responses": 1,
+            "tests": [
+              {
+                "reply": [
+                  2866,
+                  null
+                ],
+                "mates": [
+                  2851
+                ]
+              }
+            ],
+            "forced": true
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 49,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33099,
+          null
+        ],
+        "legal": 38,
+        "ways": [
+          {
+            "move": [
+              32815,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1875,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33135,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1875,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32819,
+              0
+            ],
+            "kings": [
+              51,
+              53
+            ],
+            "responses": 1,
+            "tests": [
+              {
+                "reply": [
+                  2866,
+                  null
+                ],
+                "mates": [
+                  2851
+                ]
+              }
+            ],
+            "forced": true
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 49,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          32986,
+          null
+        ],
+        "legal": 34,
+        "ways": [
+          {
+            "move": [
+              32791,
+              0
+            ],
+            "kings": [
+              23,
+              39
+            ],
+            "responses": 39,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32819,
+              0
+            ],
+            "kings": [
+              51,
+              53
+            ],
+            "responses": 1,
+            "tests": [
+              {
+                "reply": [
+                  2866,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 48,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": [
+                  275
+                ]
+              },
+              {
+                "reply": [
+                  593,
+                  null
+                ],
+                "mates": [
+                  275
+                ]
+              },
+              {
+                "reply": [
+                  657,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32826,
+              0
+            ],
+            "kings": [
+              58,
+              16
+            ],
+            "responses": 1,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": [
+                  2138,
+                  1114
+                ]
+              }
+            ],
+            "forced": true
+          },
+          {
+            "move": [
+              33146,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 36,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": [
+                  275,
+                  1770
+                ]
+              },
+              {
+                "reply": [
+                  593,
+                  null
+                ],
+                "mates": [
+                  275,
+                  1770
+                ]
+              },
+              {
+                "reply": [
+                  657,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33114,
+          null
+        ],
+        "legal": 34,
+        "ways": [
+          {
+            "move": [
+              32791,
+              0
+            ],
+            "kings": [
+              23,
+              39
+            ],
+            "responses": 37,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32819,
+              0
+            ],
+            "kings": [
+              51,
+              53
+            ],
+            "responses": 1,
+            "tests": [
+              {
+                "reply": [
+                  2866,
+                  null
+                ],
+                "mates": [
+                  2851
+                ]
+              }
+            ],
+            "forced": true
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 45,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": [
+                  275
+                ]
+              },
+              {
+                "reply": [
+                  593,
+                  null
+                ],
+                "mates": [
+                  275
+                ]
+              },
+              {
+                "reply": [
+                  657,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32826,
+              0
+            ],
+            "kings": [
+              58,
+              16
+            ],
+            "responses": 1,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33146,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 36,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": [
+                  275,
+                  1770
+                ]
+              },
+              {
+                "reply": [
+                  593,
+                  null
+                ],
+                "mates": [
+                  275,
+                  1770
+                ]
+              },
+              {
+                "reply": [
+                  657,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33006,
+          null
+        ],
+        "legal": 42,
+        "ways": [
+          {
+            "move": [
+              32781,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33101,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32791,
+              0
+            ],
+            "kings": [
+              23,
+              39
+            ],
+            "responses": 41,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32819,
+              0
+            ],
+            "kings": [
+              51,
+              53
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  2866,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 48,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33134,
+          null
+        ],
+        "legal": 42,
+        "ways": [
+          {
+            "move": [
+              32781,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33101,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32791,
+              0
+            ],
+            "kings": [
+              23,
+              39
+            ],
+            "responses": 40,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32819,
+              0
+            ],
+            "kings": [
+              51,
+              53
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  2866,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 47,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33012,
+          null
+        ],
+        "legal": 40,
+        "ways": [
+          {
+            "move": [
+              32781,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33101,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32791,
+              0
+            ],
+            "kings": [
+              23,
+              39
+            ],
+            "responses": 36,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32819,
+              0
+            ],
+            "kings": [
+              51,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 46,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33140,
+          null
+        ],
+        "legal": 40,
+        "ways": [
+          {
+            "move": [
+              32781,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33101,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32791,
+              0
+            ],
+            "kings": [
+              23,
+              39
+            ],
+            "responses": 34,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              32819,
+              0
+            ],
+            "kings": [
+              51,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 44,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33014,
+          null
+        ],
+        "legal": 24,
+        "ways": []
+      },
+      {
+        "choice": [
+          33142,
+          null
+        ],
+        "legal": 24,
+        "ways": []
+      }
+    ],
+    "K": [
+      {
+        "choice": [
+          32971,
+          null
+        ],
+        "legal": 19,
+        "ways": [
+          {
+            "move": [
+              33135,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1875,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 49,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33099,
+          null
+        ],
+        "legal": 19,
+        "ways": [
+          {
+            "move": [
+              33135,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1875,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 49,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          32986,
+          null
+        ],
+        "legal": 17,
+        "ways": [
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 48,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": [
+                  275
+                ]
+              },
+              {
+                "reply": [
+                  593,
+                  null
+                ],
+                "mates": [
+                  275
+                ]
+              },
+              {
+                "reply": [
+                  657,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33146,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 36,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": [
+                  275,
+                  1770
+                ]
+              },
+              {
+                "reply": [
+                  593,
+                  null
+                ],
+                "mates": [
+                  275,
+                  1770
+                ]
+              },
+              {
+                "reply": [
+                  657,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33114,
+          null
+        ],
+        "legal": 17,
+        "ways": [
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              16
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  1552,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 45,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": [
+                  275
+                ]
+              },
+              {
+                "reply": [
+                  593,
+                  null
+                ],
+                "mates": [
+                  275
+                ]
+              },
+              {
+                "reply": [
+                  657,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33146,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 36,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": [
+                  275,
+                  1770
+                ]
+              },
+              {
+                "reply": [
+                  593,
+                  null
+                ],
+                "mates": [
+                  275,
+                  1770
+                ]
+              },
+              {
+                "reply": [
+                  657,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33006,
+          null
+        ],
+        "legal": 21,
+        "ways": [
+          {
+            "move": [
+              33101,
+              0
+            ],
+            "kings": [
+              3,
+              45
+            ],
+            "responses": 5,
+            "tests": [
+              {
+                "reply": [
+                  2334,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              45
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  3501,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 48,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33134,
+          null
+        ],
+        "legal": 21,
+        "ways": [
+          {
+            "move": [
+              33101,
+              0
+            ],
+            "kings": [
+              3,
+              45
+            ],
+            "responses": 5,
+            "tests": [
+              {
+                "reply": [
+                  2334,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              45
+            ],
+            "responses": 2,
+            "tests": [
+              {
+                "reply": [
+                  3501,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 47,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33012,
+          null
+        ],
+        "legal": 20,
+        "ways": [
+          {
+            "move": [
+              33101,
+              0
+            ],
+            "kings": [
+              3,
+              45
+            ],
+            "responses": 4,
+            "tests": [
+              {
+                "reply": [
+                  2334,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              45
+            ],
+            "responses": 1,
+            "tests": [
+              {
+                "reply": [
+                  3501,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 46,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33140,
+          null
+        ],
+        "legal": 20,
+        "ways": [
+          {
+            "move": [
+              33101,
+              0
+            ],
+            "kings": [
+              3,
+              45
+            ],
+            "responses": 4,
+            "tests": [
+              {
+                "reply": [
+                  2334,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33111,
+              0
+            ],
+            "kings": [
+              3,
+              45
+            ],
+            "responses": 1,
+            "tests": [
+              {
+                "reply": [
+                  3501,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          },
+          {
+            "move": [
+              33139,
+              0
+            ],
+            "kings": [
+              3,
+              21
+            ],
+            "responses": 44,
+            "tests": [
+              {
+                "reply": [
+                  528,
+                  null
+                ],
+                "mates": []
+              }
+            ],
+            "forced": false
+          }
+        ]
+      },
+      {
+        "choice": [
+          33014,
+          null
+        ],
+        "legal": 12,
+        "ways": []
+      },
+      {
+        "choice": [
+          33142,
+          null
+        ],
+        "legal": 12,
+        "ways": []
+      }
+    ]
+  },
+  "checks": {
+    "24": {
+      "d2": {
+        "move": "Ph4",
+        "change": null
+      },
+      "d3": {
+        "move": "Ph4",
+        "change": null
+      },
+      "d5": {
+        "move": "Pf6",
+        "change": null
+      },
+      "A50-64": {
+        "move": "Pf2",
+        "change": null
+      },
+      "A50-256": {
+        "move": "Pf2",
+        "change": null
+      },
+      "B40-64": {
+        "move": "Pd7",
+        "change": null
+      },
+      "B40-256": {
+        "move": "Pd7",
+        "change": null
+      },
+      "A50-8": {
+        "move": "Ph4",
+        "change": null
+      },
+      "B40-8": {
+        "move": "Ph4",
+        "change": null
+      }
+    },
+    "25": {
+      "d2": {
+        "move": "Pc4",
+        "change": null,
+        "allForced": [
+          "Kd7"
+        ]
+      },
+      "d3": {
+        "move": "Pc4",
+        "change": null,
+        "allForced": [
+          "Kd7"
+        ]
+      },
+      "d5": {
+        "move": "Pg6",
+        "change": null,
+        "allForced": []
+      },
+      "A50-64": {
+        "move": "Pd2",
+        "change": null,
+        "allForced": [
+          "Kd7"
+        ]
+      },
+      "A50-256": {
+        "move": "Pd2",
+        "change": null,
+        "allForced": [
+          "Kd7"
+        ]
+      },
+      "B40-64": {
+        "move": "Bd2",
+        "change": null,
+        "allForced": [
+          "Kd7"
+        ]
+      },
+      "B40-256": {
+        "move": "Bd2",
+        "change": null,
+        "allForced": [
+          "Kd7"
+        ]
+      },
+      "A50-8": {
+        "move": "Pd2",
+        "change": null,
+        "allForced": [
+          "Kd7"
+        ]
+      },
+      "B40-8": {
+        "move": "Bg7",
+        "change": null,
+        "allForced": []
+      }
+    },
+    "26": {
+      "d2": {
+        "move": "Pf8",
+        "change": null,
+        "hit": false
+      },
+      "d3": {
+        "move": "Kd7",
+        "change": "chess",
+        "hit": true
+      },
+      "d5": {
+        "move": "Kd7",
+        "change": "chess",
+        "hit": true
+      },
+      "A50-64": {
+        "move": "Kd7",
+        "change": "chess",
+        "hit": true
+      },
+      "A50-256": {
+        "move": "Kd7",
+        "change": "chess",
+        "hit": true
+      },
+      "B40-64": {
+        "move": "Ph4",
+        "change": null,
+        "hit": false
+      },
+      "B40-256": {
+        "move": "Pb6",
+        "change": null,
+        "hit": false
+      },
+      "A50-8": {
+        "move": "Kd7",
+        "change": "chess",
+        "hit": true
+      },
+      "B40-8": {
+        "move": "Kb8",
+        "change": null,
+        "hit": false
+      }
+    },
+    "27": {
+      "d2": {
+        "move": "c7–e6",
+        "change": null
+      },
+      "d3": {
+        "move": "c7–e6",
+        "change": null
+      },
+      "d5": {
+        "move": "c7–e6",
+        "change": null
+      },
+      "A50-64": {
+        "move": "c7–e6",
+        "change": null
+      },
+      "A50-256": {
+        "move": "c7–e6",
+        "change": null
+      },
+      "B40-64": {
+        "move": "c7–e6",
+        "change": null
+      },
+      "B40-256": {
+        "move": "c7–e6",
+        "change": null
+      },
+      "A50-8": {
+        "move": "c7–e6",
+        "change": null
+      },
+      "B40-8": {
+        "move": "c7–e6",
+        "change": null
+      }
+    },
+    "28": {
+      "d2": {
+        "move": "d5–e6",
+        "change": null
+      },
+      "d3": {
+        "move": "d5–e6",
+        "change": null
+      },
+      "d5": {
+        "move": "d5–e6",
+        "change": null
+      },
+      "A50-64": {
+        "move": "d5–e6",
+        "change": null
+      },
+      "A50-256": {
+        "move": "d5–e6",
+        "change": null
+      },
+      "B40-64": {
+        "move": "d5–e6",
+        "change": null
+      },
+      "B40-256": {
+        "move": "d5–e6",
+        "change": null
+      },
+      "A50-8": {
+        "move": "d5–e6",
+        "change": null
+      },
+      "B40-8": {
+        "move": "d5–e6",
+        "change": null
+      }
+    },
+    "25k": {
+      "d2": {
+        "move": "Pc4",
+        "change": null,
+        "allForced": []
+      },
+      "d3": {
+        "move": "Pc4",
+        "change": null,
+        "allForced": []
+      },
+      "d5": {
+        "move": "Pc4",
+        "change": null,
+        "allForced": []
+      },
+      "A50-64": {
+        "move": "Bg7",
+        "change": null,
+        "allForced": []
+      },
+      "A50-256": {
+        "move": "Pc4",
+        "change": null,
+        "allForced": []
+      },
+      "B40-64": {
+        "move": "Bd2",
+        "change": null,
+        "allForced": []
+      },
+      "B40-256": {
+        "move": "Bd2",
+        "change": null,
+        "allForced": []
+      },
+      "A50-8": {
+        "move": "Pd2",
+        "change": null,
+        "allForced": []
+      },
+      "B40-8": {
+        "move": "Pd2",
+        "change": null,
+        "allForced": []
+      }
+    },
+    "26k": {
+      "d2": {
+        "move": "Pf8",
+        "change": null
+      },
+      "d3": {
+        "move": "Pc4",
+        "change": null
+      },
+      "d5": {
+        "move": "Pc4",
+        "change": null
+      },
+      "A50-64": {
+        "move": "Ph6",
+        "change": null
+      },
+      "A50-256": {
+        "move": "Ph6",
+        "change": null
+      },
+      "B40-64": {
+        "move": "Pb8",
+        "change": null
+      },
+      "B40-256": {
+        "move": "Ph4",
+        "change": null
+      },
+      "A50-8": {
+        "move": "Pb2",
+        "change": null
+      },
+      "B40-8": {
+        "move": "Pb8",
+        "change": null
+      }
+    }
+  },
+  "notation": [
+    "Pe6",
+    "Qf4",
+    "Pe3",
+    "Bd6",
+    "Pc5",
+    "Bf3",
+    "Pg3",
+    "Nd3",
+    "Rc3",
+    "Rf7",
+    "Pg5",
+    "Ng4",
+    "Rh5",
+    "Rc2",
+    "Qc1",
+    "Pb3",
+    "Ka3",
+    "Pb1",
+    "Nc7",
+    "Pd1",
+    "Nc6",
+    "Pf5",
+    "Bg8",
+    "Pf6",
+    "Pd2",
+    "Kd7 → chess",
+    "c7–e6",
+    "d5–e6"
+  ]
+}

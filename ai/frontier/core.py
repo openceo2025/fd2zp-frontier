@@ -7,9 +7,12 @@ import traceback
 
 import numpy as np
 
-EVEN = os.getenv("FRONTIER_EVEN") == "1"
+ONE = os.getenv("FRONTIER_ONE") == "1"
+EVEN = ONE or os.getenv("FRONTIER_EVEN") == "1"
 WINDOW = EVEN or os.getenv("FRONTIER_WINDOW") == "1"
-if EVEN:
+if ONE:
+    from .one_build import build, encode, decode
+elif EVEN:
     from .even_build import build, encode, decode
 elif WINDOW:
     from .window_build import build, encode, decode

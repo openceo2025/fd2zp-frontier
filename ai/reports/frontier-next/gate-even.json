@@ -1,0 +1,556 @@
+{
+  "inputs": {
+    "0-0-000-00.npz": "994f5c40b952ff33e456b413478d6a25c718cfe34e16a184569e93383e67c6e0",
+    "0-0-000-01.npz": "5251529fe8b319adca2bf6b10c65b262679f3d6ab99aede27e600d38c86e3072",
+    "1-1-000-00.npz": "98369e16090c16b4573d5472620e1a2b436aa77017b234ec6d671f87e700d3d0",
+    "1-1-000-01.npz": "d7ab7317a8747aa69eb019fd0d48035280b12c03a60e8b99fb36e6166b403c0d"
+  },
+  "rule": {
+    "komi": 2.5,
+    "komi_to": 0,
+    "hold1": 0,
+    "hold2": 23,
+    "limit1": 0,
+    "limit2": 0,
+    "right1": 2,
+    "right2": 3,
+    "changes": 2,
+    "again": 0,
+    "kingp": 8,
+    "nocheck": 0,
+    "cdraw": 0,
+    "revkomi": 0,
+    "safe": 6,
+    "order": 1,
+    "kpass": 1,
+    "free2": 0,
+    "kingback": 0,
+    "crown": 13,
+    "spark": 0,
+    "heirs": 0,
+    "response": 0,
+    "even_from": 3,
+    "count_test": 3
+  },
+  "src": "725fb58394f0527af7822e5e04c609b9f6d6d014d99724af3bd1fbd956f81fff",
+  "results": {
+    "even3": {
+      "full": {
+        "n": 226,
+        "work": {
+          "first": 2841,
+          "second": 49070,
+          "third": 734519,
+          "fourth": 1251168
+        },
+        "all": {
+          "legal": 28,
+          "pre": 143,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 79,
+            "3": 141,
+            "4": 163,
+            "6": 196,
+            "8": 206
+          },
+          "threshold80": 6,
+          "open": 226,
+          "either": 222,
+          "one": 216,
+          "two": 225,
+          "saved": 28
+        },
+        "ownMin": {
+          "legal": 28,
+          "pre": 143,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 78,
+            "3": 141,
+            "4": 163,
+            "6": 195,
+            "8": 206
+          },
+          "threshold80": 6,
+          "open": 226,
+          "either": 212,
+          "one": 199,
+          "two": 222,
+          "saved": 28
+        },
+        "ownMax": {
+          "legal": 15,
+          "pre": 62,
+          "safe": {
+            "0": 15,
+            "1": 26,
+            "2": 38,
+            "3": 64,
+            "4": 82,
+            "6": 148,
+            "8": 171
+          },
+          "threshold80": null,
+          "open": 224,
+          "either": 190,
+          "one": 186,
+          "two": 209,
+          "saved": 15
+        },
+        "oppMin": {
+          "legal": 28,
+          "pre": 143,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 82,
+            "3": 142,
+            "4": 163,
+            "6": 196,
+            "8": 206
+          },
+          "threshold80": 6,
+          "open": 226,
+          "either": 225,
+          "one": 225,
+          "two": 226,
+          "saved": 28
+        },
+        "oppMax": {
+          "legal": 187,
+          "pre": 203,
+          "safe": {
+            "0": 187,
+            "1": 199,
+            "2": 201,
+            "3": 203,
+            "4": 211,
+            "6": 216,
+            "8": 218
+          },
+          "threshold80": 0,
+          "open": 226,
+          "either": 226,
+          "one": 226,
+          "two": 226,
+          "saved": 187
+        },
+        "firstSquares": {
+          "e3": [
+            198,
+            7,
+            21
+          ],
+          "one": [
+            10,
+            9,
+            207
+          ],
+          "either": [
+            4,
+            7,
+            215
+          ]
+        },
+        "bothLost": 6
+      },
+      "unique": {
+        "n": 226,
+        "work": {
+          "first": 2841,
+          "second": 49070,
+          "third": 734519,
+          "fourth": 1251168
+        },
+        "all": {
+          "legal": 28,
+          "pre": 143,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 79,
+            "3": 141,
+            "4": 163,
+            "6": 196,
+            "8": 206
+          },
+          "threshold80": 6,
+          "open": 226,
+          "either": 222,
+          "one": 216,
+          "two": 225,
+          "saved": 28
+        },
+        "ownMin": {
+          "legal": 28,
+          "pre": 143,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 78,
+            "3": 141,
+            "4": 163,
+            "6": 195,
+            "8": 206
+          },
+          "threshold80": 6,
+          "open": 226,
+          "either": 212,
+          "one": 199,
+          "two": 222,
+          "saved": 28
+        },
+        "ownMax": {
+          "legal": 15,
+          "pre": 62,
+          "safe": {
+            "0": 15,
+            "1": 26,
+            "2": 38,
+            "3": 64,
+            "4": 82,
+            "6": 148,
+            "8": 171
+          },
+          "threshold80": null,
+          "open": 224,
+          "either": 190,
+          "one": 186,
+          "two": 209,
+          "saved": 15
+        },
+        "oppMin": {
+          "legal": 28,
+          "pre": 143,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 82,
+            "3": 142,
+            "4": 163,
+            "6": 196,
+            "8": 206
+          },
+          "threshold80": 6,
+          "open": 226,
+          "either": 225,
+          "one": 225,
+          "two": 226,
+          "saved": 28
+        },
+        "oppMax": {
+          "legal": 187,
+          "pre": 203,
+          "safe": {
+            "0": 187,
+            "1": 199,
+            "2": 201,
+            "3": 203,
+            "4": 211,
+            "6": 216,
+            "8": 218
+          },
+          "threshold80": 0,
+          "open": 226,
+          "either": 226,
+          "one": 226,
+          "two": 226,
+          "saved": 187
+        },
+        "firstSquares": {
+          "e3": [
+            198,
+            7,
+            21
+          ],
+          "one": [
+            10,
+            9,
+            207
+          ],
+          "either": [
+            4,
+            7,
+            215
+          ]
+        },
+        "bothLost": 6
+      },
+      "low": {
+        "n": 133,
+        "work": {
+          "first": 1853,
+          "second": 33367,
+          "third": 490461,
+          "fourth": 729720
+        },
+        "all": {
+          "legal": 28,
+          "pre": 133,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 76,
+            "3": 131,
+            "4": 133,
+            "6": 133,
+            "8": 133
+          },
+          "threshold80": 3,
+          "open": 133,
+          "either": 131,
+          "one": 127,
+          "two": 133,
+          "saved": 28
+        },
+        "ownMin": {
+          "legal": 28,
+          "pre": 133,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 75,
+            "3": 131,
+            "4": 133,
+            "6": 133,
+            "8": 133
+          },
+          "threshold80": 3,
+          "open": 133,
+          "either": 128,
+          "one": 117,
+          "two": 131,
+          "saved": 28
+        },
+        "ownMax": {
+          "legal": 15,
+          "pre": 60,
+          "safe": {
+            "0": 15,
+            "1": 26,
+            "2": 38,
+            "3": 62,
+            "4": 73,
+            "6": 114,
+            "8": 121
+          },
+          "threshold80": 6,
+          "open": 132,
+          "either": 115,
+          "one": 111,
+          "two": 124,
+          "saved": 15
+        },
+        "oppMin": {
+          "legal": 28,
+          "pre": 133,
+          "safe": {
+            "0": 28,
+            "1": 51,
+            "2": 79,
+            "3": 132,
+            "4": 133,
+            "6": 133,
+            "8": 133
+          },
+          "threshold80": 3,
+          "open": 133,
+          "either": 133,
+          "one": 133,
+          "two": 133,
+          "saved": 28
+        },
+        "oppMax": {
+          "legal": 129,
+          "pre": 133,
+          "safe": {
+            "0": 129,
+            "1": 133,
+            "2": 133,
+            "3": 133,
+            "4": 133,
+            "6": 133,
+            "8": 133
+          },
+          "threshold80": 0,
+          "open": 133,
+          "either": 133,
+          "one": 133,
+          "two": 133,
+          "saved": 129
+        },
+        "firstSquares": {
+          "e3": [
+            105,
+            7,
+            21
+          ],
+          "one": [
+            6,
+            5,
+            122
+          ],
+          "either": [
+            2,
+            3,
+            128
+          ]
+        },
+        "bothLost": 4
+      },
+      "high": {
+        "n": 93,
+        "work": {
+          "first": 988,
+          "second": 15703,
+          "third": 244058,
+          "fourth": 521448
+        },
+        "all": {
+          "legal": 0,
+          "pre": 10,
+          "safe": {
+            "0": 0,
+            "1": 0,
+            "2": 3,
+            "3": 10,
+            "4": 30,
+            "6": 63,
+            "8": 73
+          },
+          "threshold80": null,
+          "open": 93,
+          "either": 91,
+          "one": 89,
+          "two": 92,
+          "saved": 0
+        },
+        "ownMin": {
+          "legal": 0,
+          "pre": 10,
+          "safe": {
+            "0": 0,
+            "1": 0,
+            "2": 3,
+            "3": 10,
+            "4": 30,
+            "6": 62,
+            "8": 73
+          },
+          "threshold80": null,
+          "open": 93,
+          "either": 84,
+          "one": 82,
+          "two": 91,
+          "saved": 0
+        },
+        "ownMax": {
+          "legal": 0,
+          "pre": 2,
+          "safe": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 9,
+            "6": 34,
+            "8": 50
+          },
+          "threshold80": null,
+          "open": 92,
+          "either": 75,
+          "one": 75,
+          "two": 85,
+          "saved": 0
+        },
+        "oppMin": {
+          "legal": 0,
+          "pre": 10,
+          "safe": {
+            "0": 0,
+            "1": 0,
+            "2": 3,
+            "3": 10,
+            "4": 30,
+            "6": 63,
+            "8": 73
+          },
+          "threshold80": null,
+          "open": 93,
+          "either": 92,
+          "one": 92,
+          "two": 93,
+          "saved": 0
+        },
+        "oppMax": {
+          "legal": 58,
+          "pre": 70,
+          "safe": {
+            "0": 58,
+            "1": 66,
+            "2": 68,
+            "3": 70,
+            "4": 78,
+            "6": 83,
+            "8": 85
+          },
+          "threshold80": 4,
+          "open": 93,
+          "either": 93,
+          "one": 93,
+          "two": 93,
+          "saved": 58
+        },
+        "firstSquares": {
+          "e3": [
+            93,
+            0,
+            0
+          ],
+          "one": [
+            4,
+            4,
+            85
+          ],
+          "either": [
+            2,
+            4,
+            87
+          ]
+        },
+        "bothLost": 2
+      }
+    }
+  },
+  "values": [
+    "legal",
+    "safe",
+    "before",
+    "flip",
+    "either",
+    "save"
+  ],
+  "teams": [
+    "all",
+    "ownMin",
+    "ownMax",
+    "oppMin",
+    "oppMax"
+  ],
+  "other": [
+    "owner",
+    "gap",
+    "squares",
+    "e3",
+    "one",
+    "either",
+    "first",
+    "second",
+    "third",
+    "fourth"
+  ],
+  "sha": "beefc6a1f872c54d0a41d89ad36f57947d6a5e0e003559480b8d7be59b2e4246"
+}

@@ -2268,5 +2268,34 @@ class ThirdTurnGate(unittest.TestCase):
             test(r["line"][:-1])
 
 
+class OneFlipRules(unittest.TestCase):
+    def test_timing_is_counted_after_play(self):
+        from frontier.one_check import eligible
+        from frontier.core import REV,GO
+        self.assertTrue(eligible("one3",3,REV,3,1,4,1))
+        self.assertFalse(eligible("one5",5,REV,3,1,4,1))
+        self.assertFalse(eligible("one3",3,REV,5,-5,0,2))
+        self.assertFalse(eligible("one3",3,REV,5,-1,-1,0))
+        self.assertFalse(eligible("once3",3,REV,5,1,4,1))
+        self.assertTrue(eligible("onceplus3",3,REV,5,-5,0,2))
+        self.assertTrue(eligible("before3",3,REV,5,-1,4,2))
+        self.assertFalse(eligible("one3",3,GO,3,0,-1,0))
+        self.assertTrue(eligible("mix3",3,GO,3,0,-1,0))
+
+    def test_distinct_opt_in(self):
+        from frontier.one_build import encode,plan,decode
+        from frontier.even_build import encode as classic
+        choices=plan()
+        self.assertEqual(len(choices),16)
+        for key,spec in choices.items():
+            if "even_from" not in spec:continue
+            normal=decode(encode(spec))
+            self.assertEqual(normal,{"count_test":0,**spec})
+        with self.assertRaises(ValueError):classic(choices["one3"])
+        with self.assertRaises(ValueError):encode(dict(choices["once3"],even_from=5))
+        with self.assertRaises(ValueError):encode(dict(choices["one3"],even_from=2))
+        with self.assertRaises(ValueError):encode(dict(choices["one3"],spark=1))
+
+
 if __name__=="__main__":
     unittest.main()

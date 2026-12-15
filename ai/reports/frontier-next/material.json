@@ -1,0 +1,719 @@
+{
+  "digest": "d956e4174051ea9ed12c0f1caffa36cd48a6564c067469b5dac192bc0ab2e87e",
+  "files": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "n": 4828,
+  "opportunities": 64353,
+  "source": [
+    {
+      "n": 1328,
+      "lost_no_reply": 435,
+      "behind": 1108,
+      "ahead": 228
+    },
+    {
+      "n": 1728,
+      "lost_no_reply": 751,
+      "behind": 1568,
+      "ahead": 138
+    },
+    {
+      "n": 1772,
+      "lost_no_reply": 916,
+      "behind": 1305,
+      "ahead": 673
+    }
+  ],
+  "plans": {
+    "regular": [
+      {
+        "possible": 882,
+        "played": 842,
+        "safe": 882,
+        "safe_on_1": 0,
+        "safe_by_5": 0,
+        "gain": 0,
+        "gain_against_loss": 0,
+        "early": 0,
+        "behind": 0,
+        "ahead": 0
+      },
+      {
+        "possible": 873,
+        "played": 864,
+        "safe": 831,
+        "safe_on_1": 0,
+        "safe_by_5": 0,
+        "gain": 0,
+        "gain_against_loss": 0,
+        "early": 0,
+        "behind": 0,
+        "ahead": 0
+      },
+      {
+        "possible": 727,
+        "played": 719,
+        "safe": 727,
+        "safe_on_1": 0,
+        "safe_by_5": 0,
+        "gain": 0,
+        "gain_against_loss": 0,
+        "early": 0,
+        "behind": 0,
+        "ahead": 0
+      }
+    ],
+    "min13": [
+      {
+        "possible": 1328,
+        "played": 1322,
+        "safe": 1328,
+        "safe_on_1": 350,
+        "safe_by_5": 1241,
+        "gain": 446,
+        "gain_against_loss": 435,
+        "early": 1327,
+        "behind": 1108,
+        "ahead": 212
+      },
+      {
+        "possible": 1552,
+        "played": 1548,
+        "safe": 1546,
+        "safe_on_1": 1046,
+        "safe_by_5": 1277,
+        "gain": 675,
+        "gain_against_loss": 581,
+        "early": 1471,
+        "behind": 1317,
+        "ahead": 114
+      },
+      {
+        "possible": 1772,
+        "played": 1772,
+        "safe": 1772,
+        "safe_on_1": 1772,
+        "safe_by_5": 1772,
+        "gain": 1045,
+        "gain_against_loss": 916,
+        "early": 1772,
+        "behind": 1305,
+        "ahead": 673
+      }
+    ],
+    "free": [
+      {
+        "possible": 1328,
+        "played": 1322,
+        "safe": 1328,
+        "safe_on_1": 350,
+        "safe_by_5": 1241,
+        "gain": 446,
+        "gain_against_loss": 435,
+        "early": 1327,
+        "behind": 1108,
+        "ahead": 212
+      },
+      {
+        "possible": 1728,
+        "played": 1728,
+        "safe": 1727,
+        "safe_on_1": 1725,
+        "safe_by_5": 1727,
+        "gain": 854,
+        "gain_against_loss": 751,
+        "early": 1727,
+        "behind": 1563,
+        "ahead": 137
+      },
+      {
+        "possible": 1772,
+        "played": 1772,
+        "safe": 1772,
+        "safe_on_1": 1772,
+        "safe_by_5": 1772,
+        "gain": 1045,
+        "gain_against_loss": 916,
+        "early": 1772,
+        "behind": 1305,
+        "ahead": 673
+      }
+    ],
+    "after1": [
+      {
+        "possible": 1020,
+        "played": 921,
+        "safe": 1020,
+        "safe_on_1": 37,
+        "safe_by_5": 165,
+        "gain": 138,
+        "gain_against_loss": 134,
+        "early": 437,
+        "behind": 410,
+        "ahead": 17
+      },
+      {
+        "possible": 1652,
+        "played": 1634,
+        "safe": 1646,
+        "safe_on_1": 217,
+        "safe_by_5": 799,
+        "gain": 775,
+        "gain_against_loss": 718,
+        "early": 1470,
+        "behind": 1360,
+        "ahead": 42
+      },
+      {
+        "possible": 1228,
+        "played": 1175,
+        "safe": 1228,
+        "safe_on_1": 762,
+        "safe_by_5": 877,
+        "gain": 501,
+        "gain_against_loss": 439,
+        "early": 953,
+        "behind": 857,
+        "ahead": 161
+      }
+    ],
+    "before1": [
+      {
+        "possible": 1025,
+        "played": 1006,
+        "safe": 1025,
+        "safe_on_1": 116,
+        "safe_by_5": 277,
+        "gain": 143,
+        "gain_against_loss": 139,
+        "early": 449,
+        "behind": 421,
+        "ahead": 20
+      },
+      {
+        "possible": 1704,
+        "played": 1704,
+        "safe": 1700,
+        "safe_on_1": 835,
+        "safe_by_5": 1308,
+        "gain": 828,
+        "gain_against_loss": 744,
+        "early": 1633,
+        "behind": 1477,
+        "ahead": 68
+      },
+      {
+        "possible": 1272,
+        "played": 1269,
+        "safe": 1272,
+        "safe_on_1": 842,
+        "safe_by_5": 926,
+        "gain": 545,
+        "gain_against_loss": 481,
+        "early": 997,
+        "behind": 890,
+        "ahead": 176
+      }
+    ],
+    "even1": [
+      {
+        "possible": 1315,
+        "played": 1006,
+        "safe": 1315,
+        "safe_on_1": 124,
+        "safe_by_5": 457,
+        "gain": 433,
+        "gain_against_loss": 426,
+        "early": 1092,
+        "behind": 1013,
+        "ahead": 60
+      },
+      {
+        "possible": 1669,
+        "played": 1652,
+        "safe": 1662,
+        "safe_on_1": 311,
+        "safe_by_5": 955,
+        "gain": 791,
+        "gain_against_loss": 726,
+        "early": 1525,
+        "behind": 1409,
+        "ahead": 50
+      },
+      {
+        "possible": 1422,
+        "played": 1375,
+        "safe": 1422,
+        "safe_on_1": 1104,
+        "safe_by_5": 1211,
+        "gain": 695,
+        "gain_against_loss": 613,
+        "early": 1246,
+        "behind": 1076,
+        "ahead": 277
+      }
+    ],
+    "lead1": [
+      {
+        "possible": 1265,
+        "played": 1231,
+        "safe": 1265,
+        "safe_on_1": 235,
+        "safe_by_5": 984,
+        "gain": 383,
+        "gain_against_loss": 374,
+        "early": 1077,
+        "behind": 847,
+        "ahead": 200
+      },
+      {
+        "possible": 1657,
+        "played": 1609,
+        "safe": 1653,
+        "safe_on_1": 1584,
+        "safe_by_5": 1605,
+        "gain": 782,
+        "gain_against_loss": 681,
+        "early": 1620,
+        "behind": 1357,
+        "ahead": 130
+      },
+      {
+        "possible": 1278,
+        "played": 1253,
+        "safe": 1278,
+        "safe_on_1": 843,
+        "safe_by_5": 893,
+        "gain": 551,
+        "gain_against_loss": 466,
+        "early": 946,
+        "behind": 536,
+        "ahead": 523
+      }
+    ],
+    "open1": [
+      {
+        "possible": 1328,
+        "played": 1322,
+        "safe": 1328,
+        "safe_on_1": 350,
+        "safe_by_5": 1241,
+        "gain": 446,
+        "gain_against_loss": 435,
+        "early": 1327,
+        "behind": 1108,
+        "ahead": 212
+      },
+      {
+        "possible": 1728,
+        "played": 1728,
+        "safe": 1727,
+        "safe_on_1": 1725,
+        "safe_by_5": 1727,
+        "gain": 854,
+        "gain_against_loss": 751,
+        "early": 1727,
+        "behind": 1563,
+        "ahead": 137
+      },
+      {
+        "possible": 1772,
+        "played": 1772,
+        "safe": 1772,
+        "safe_on_1": 1772,
+        "safe_by_5": 1772,
+        "gain": 1045,
+        "gain_against_loss": 916,
+        "early": 1772,
+        "behind": 1305,
+        "ahead": 673
+      }
+    ],
+    "after3": [
+      {
+        "possible": 1020,
+        "played": 921,
+        "safe": 1020,
+        "safe_on_1": 0,
+        "safe_by_5": 164,
+        "gain": 138,
+        "gain_against_loss": 134,
+        "early": 437,
+        "behind": 410,
+        "ahead": 17
+      },
+      {
+        "possible": 1652,
+        "played": 1633,
+        "safe": 1645,
+        "safe_on_1": 0,
+        "safe_by_5": 790,
+        "gain": 774,
+        "gain_against_loss": 717,
+        "early": 1468,
+        "behind": 1355,
+        "ahead": 42
+      },
+      {
+        "possible": 1133,
+        "played": 1089,
+        "safe": 1133,
+        "safe_on_1": 0,
+        "safe_by_5": 770,
+        "gain": 406,
+        "gain_against_loss": 345,
+        "early": 852,
+        "behind": 768,
+        "ahead": 126
+      }
+    ],
+    "before3": [
+      {
+        "possible": 1025,
+        "played": 1006,
+        "safe": 1025,
+        "safe_on_1": 0,
+        "safe_by_5": 277,
+        "gain": 143,
+        "gain_against_loss": 139,
+        "early": 449,
+        "behind": 421,
+        "ahead": 18
+      },
+      {
+        "possible": 1693,
+        "played": 1693,
+        "safe": 1686,
+        "safe_on_1": 0,
+        "safe_by_5": 1252,
+        "gain": 815,
+        "gain_against_loss": 735,
+        "early": 1614,
+        "behind": 1462,
+        "ahead": 62
+      },
+      {
+        "possible": 1149,
+        "played": 1145,
+        "safe": 1149,
+        "safe_on_1": 0,
+        "safe_by_5": 789,
+        "gain": 422,
+        "gain_against_loss": 361,
+        "early": 868,
+        "behind": 781,
+        "ahead": 130
+      }
+    ],
+    "even3": [
+      {
+        "possible": 1315,
+        "played": 1006,
+        "safe": 1315,
+        "safe_on_1": 0,
+        "safe_by_5": 457,
+        "gain": 433,
+        "gain_against_loss": 426,
+        "early": 1092,
+        "behind": 1013,
+        "ahead": 58
+      },
+      {
+        "possible": 1669,
+        "played": 1652,
+        "safe": 1661,
+        "safe_on_1": 0,
+        "safe_by_5": 934,
+        "gain": 790,
+        "gain_against_loss": 725,
+        "early": 1522,
+        "behind": 1404,
+        "ahead": 50
+      },
+      {
+        "possible": 1253,
+        "played": 1213,
+        "safe": 1253,
+        "safe_on_1": 0,
+        "safe_by_5": 1027,
+        "gain": 526,
+        "gain_against_loss": 448,
+        "early": 1070,
+        "behind": 933,
+        "ahead": 211
+      }
+    ],
+    "lead3": [
+      {
+        "possible": 1265,
+        "played": 1230,
+        "safe": 1265,
+        "safe_on_1": 0,
+        "safe_by_5": 983,
+        "gain": 383,
+        "gain_against_loss": 374,
+        "early": 1076,
+        "behind": 847,
+        "ahead": 195
+      },
+      {
+        "possible": 1486,
+        "played": 1433,
+        "safe": 1477,
+        "safe_on_1": 0,
+        "safe_by_5": 1286,
+        "gain": 609,
+        "gain_against_loss": 512,
+        "early": 1334,
+        "behind": 1091,
+        "ahead": 116
+      },
+      {
+        "possible": 1096,
+        "played": 1069,
+        "safe": 1096,
+        "safe_on_1": 0,
+        "safe_by_5": 700,
+        "gain": 369,
+        "gain_against_loss": 289,
+        "early": 756,
+        "behind": 439,
+        "ahead": 404
+      }
+    ],
+    "open3": [
+      {
+        "possible": 1328,
+        "played": 1322,
+        "safe": 1328,
+        "safe_on_1": 0,
+        "safe_by_5": 1241,
+        "gain": 446,
+        "gain_against_loss": 435,
+        "early": 1327,
+        "behind": 1108,
+        "ahead": 205
+      },
+      {
+        "possible": 1719,
+        "played": 1719,
+        "safe": 1716,
+        "safe_on_1": 0,
+        "safe_by_5": 1709,
+        "gain": 843,
+        "gain_against_loss": 742,
+        "early": 1714,
+        "behind": 1545,
+        "ahead": 124
+      },
+      {
+        "possible": 1478,
+        "played": 1472,
+        "safe": 1478,
+        "safe_on_1": 0,
+        "safe_by_5": 1478,
+        "gain": 751,
+        "gain_against_loss": 622,
+        "early": 1478,
+        "behind": 1116,
+        "ahead": 515
+      }
+    ],
+    "after5": [
+      {
+        "possible": 1020,
+        "played": 921,
+        "safe": 1020,
+        "safe_on_1": 0,
+        "safe_by_5": 159,
+        "gain": 138,
+        "gain_against_loss": 134,
+        "early": 437,
+        "behind": 409,
+        "ahead": 17
+      },
+      {
+        "possible": 1649,
+        "played": 1630,
+        "safe": 1643,
+        "safe_on_1": 0,
+        "safe_by_5": 747,
+        "gain": 772,
+        "gain_against_loss": 716,
+        "early": 1463,
+        "behind": 1348,
+        "ahead": 38
+      },
+      {
+        "possible": 1050,
+        "played": 1007,
+        "safe": 1050,
+        "safe_on_1": 0,
+        "safe_by_5": 666,
+        "gain": 323,
+        "gain_against_loss": 265,
+        "early": 763,
+        "behind": 688,
+        "ahead": 104
+      }
+    ],
+    "before5": [
+      {
+        "possible": 1025,
+        "played": 1006,
+        "safe": 1025,
+        "safe_on_1": 0,
+        "safe_by_5": 273,
+        "gain": 143,
+        "gain_against_loss": 139,
+        "early": 448,
+        "behind": 419,
+        "ahead": 18
+      },
+      {
+        "possible": 1684,
+        "played": 1684,
+        "safe": 1676,
+        "safe_on_1": 0,
+        "safe_by_5": 1175,
+        "gain": 805,
+        "gain_against_loss": 726,
+        "early": 1596,
+        "behind": 1441,
+        "ahead": 54
+      },
+      {
+        "possible": 1059,
+        "played": 1050,
+        "safe": 1059,
+        "safe_on_1": 0,
+        "safe_by_5": 678,
+        "gain": 332,
+        "gain_against_loss": 274,
+        "early": 772,
+        "behind": 695,
+        "ahead": 106
+      }
+    ],
+    "even5": [
+      {
+        "possible": 1315,
+        "played": 1006,
+        "safe": 1315,
+        "safe_on_1": 0,
+        "safe_by_5": 447,
+        "gain": 433,
+        "gain_against_loss": 426,
+        "early": 1089,
+        "behind": 1008,
+        "ahead": 57
+      },
+      {
+        "possible": 1666,
+        "played": 1647,
+        "safe": 1659,
+        "safe_on_1": 0,
+        "safe_by_5": 878,
+        "gain": 788,
+        "gain_against_loss": 724,
+        "early": 1515,
+        "behind": 1392,
+        "ahead": 46
+      },
+      {
+        "possible": 1146,
+        "played": 1105,
+        "safe": 1146,
+        "safe_on_1": 0,
+        "safe_by_5": 890,
+        "gain": 419,
+        "gain_against_loss": 342,
+        "early": 954,
+        "behind": 831,
+        "ahead": 174
+      }
+    ],
+    "lead5": [
+      {
+        "possible": 1262,
+        "played": 1228,
+        "safe": 1262,
+        "safe_on_1": 0,
+        "safe_by_5": 968,
+        "gain": 380,
+        "gain_against_loss": 371,
+        "early": 1066,
+        "behind": 834,
+        "ahead": 184
+      },
+      {
+        "possible": 1355,
+        "played": 1310,
+        "safe": 1341,
+        "safe_on_1": 0,
+        "safe_by_5": 1004,
+        "gain": 476,
+        "gain_against_loss": 383,
+        "early": 1098,
+        "behind": 869,
+        "ahead": 99
+      },
+      {
+        "possible": 1010,
+        "played": 975,
+        "safe": 1010,
+        "safe_on_1": 0,
+        "safe_by_5": 594,
+        "gain": 283,
+        "gain_against_loss": 210,
+        "early": 662,
+        "behind": 376,
+        "ahead": 345
+      }
+    ],
+    "open5": [
+      {
+        "possible": 1328,
+        "played": 1322,
+        "safe": 1328,
+        "safe_on_1": 0,
+        "safe_by_5": 1237,
+        "gain": 446,
+        "gain_against_loss": 435,
+        "early": 1327,
+        "behind": 1102,
+        "ahead": 194
+      },
+      {
+        "possible": 1708,
+        "played": 1708,
+        "safe": 1704,
+        "safe_on_1": 0,
+        "safe_by_5": 1683,
+        "gain": 831,
+        "gain_against_loss": 733,
+        "early": 1701,
+        "behind": 1526,
+        "ahead": 109
+      },
+      {
+        "possible": 1311,
+        "played": 1292,
+        "safe": 1311,
+        "safe_on_1": 0,
+        "safe_by_5": 1311,
+        "gain": 584,
+        "gain_against_loss": 461,
+        "early": 1311,
+        "behind": 985,
+        "ahead": 432
+      }
+    ]
+  }
+}

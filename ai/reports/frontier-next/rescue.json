@@ -1,0 +1,491 @@
+{
+  "digest": "3f884508e2854c02a6377681dab2f8f5b37df70da818a44c2beddd51276f8565",
+  "files": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "n": 4828,
+  "decisions": 64353,
+  "plans": {
+    "regular": {
+      "opportunities": 115,
+      "games": [
+        0,
+        101,
+        0
+      ],
+      "extra": 0,
+      "new": [
+        0,
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        0,
+        0
+      ],
+      "early": [
+        0,
+        0,
+        0
+      ],
+      "lost_early": [
+        0,
+        0,
+        0
+      ]
+    },
+    "all": {
+      "opportunities": 2377,
+      "games": [
+        0,
+        794,
+        0
+      ],
+      "extra": 2241,
+      "new": [
+        0,
+        774,
+        0
+      ],
+      "lost": [
+        0,
+        545,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        692,
+        0
+      ],
+      "early": [
+        0,
+        712,
+        0
+      ],
+      "lost_early": [
+        0,
+        509,
+        0
+      ]
+    },
+    "after1": {
+      "opportunities": 1032,
+      "games": [
+        0,
+        481,
+        0
+      ],
+      "extra": 916,
+      "new": [
+        0,
+        438,
+        0
+      ],
+      "lost": [
+        0,
+        314,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        380,
+        0
+      ],
+      "early": [
+        0,
+        344,
+        0
+      ],
+      "lost_early": [
+        0,
+        259,
+        0
+      ]
+    },
+    "after3": {
+      "opportunities": 996,
+      "games": [
+        0,
+        473,
+        0
+      ],
+      "extra": 880,
+      "new": [
+        0,
+        430,
+        0
+      ],
+      "lost": [
+        0,
+        308,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        372,
+        0
+      ],
+      "early": [
+        0,
+        336,
+        0
+      ],
+      "lost_early": [
+        0,
+        253,
+        0
+      ]
+    },
+    "after5": {
+      "opportunities": 919,
+      "games": [
+        0,
+        441,
+        0
+      ],
+      "extra": 803,
+      "new": [
+        0,
+        398,
+        0
+      ],
+      "lost": [
+        0,
+        281,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        340,
+        0
+      ],
+      "early": [
+        0,
+        301,
+        0
+      ],
+      "lost_early": [
+        0,
+        223,
+        0
+      ]
+    },
+    "even1": {
+      "opportunities": 1121,
+      "games": [
+        0,
+        504,
+        0
+      ],
+      "extra": 1003,
+      "new": [
+        0,
+        462,
+        0
+      ],
+      "lost": [
+        0,
+        331,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        402,
+        0
+      ],
+      "early": [
+        0,
+        369,
+        0
+      ],
+      "lost_early": [
+        0,
+        276,
+        0
+      ]
+    },
+    "even3": {
+      "opportunities": 1070,
+      "games": [
+        0,
+        491,
+        0
+      ],
+      "extra": 952,
+      "new": [
+        0,
+        449,
+        0
+      ],
+      "lost": [
+        0,
+        320,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        389,
+        0
+      ],
+      "early": [
+        0,
+        355,
+        0
+      ],
+      "lost_early": [
+        0,
+        265,
+        0
+      ]
+    },
+    "even5": {
+      "opportunities": 974,
+      "games": [
+        0,
+        454,
+        0
+      ],
+      "extra": 856,
+      "new": [
+        0,
+        412,
+        0
+      ],
+      "lost": [
+        0,
+        288,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        352,
+        0
+      ],
+      "early": [
+        0,
+        314,
+        0
+      ],
+      "lost_early": [
+        0,
+        229,
+        0
+      ]
+    },
+    "lead1": {
+      "opportunities": 1476,
+      "games": [
+        0,
+        604,
+        0
+      ],
+      "extra": 1342,
+      "new": [
+        0,
+        563,
+        0
+      ],
+      "lost": [
+        0,
+        380,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        502,
+        0
+      ],
+      "early": [
+        0,
+        548,
+        0
+      ],
+      "lost_early": [
+        0,
+        376,
+        0
+      ]
+    },
+    "lead3": {
+      "opportunities": 1114,
+      "games": [
+        0,
+        446,
+        0
+      ],
+      "extra": 980,
+      "new": [
+        0,
+        393,
+        0
+      ],
+      "lost": [
+        0,
+        244,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        344,
+        0
+      ],
+      "early": [
+        0,
+        376,
+        0
+      ],
+      "lost_early": [
+        0,
+        240,
+        0
+      ]
+    },
+    "lead5": {
+      "opportunities": 876,
+      "games": [
+        0,
+        359,
+        0
+      ],
+      "extra": 742,
+      "new": [
+        0,
+        299,
+        0
+      ],
+      "lost": [
+        0,
+        167,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        256,
+        0
+      ],
+      "early": [
+        0,
+        282,
+        0
+      ],
+      "lost_early": [
+        0,
+        163,
+        0
+      ]
+    },
+    "open1": {
+      "opportunities": 2377,
+      "games": [
+        0,
+        794,
+        0
+      ],
+      "extra": 2241,
+      "new": [
+        0,
+        774,
+        0
+      ],
+      "lost": [
+        0,
+        545,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        692,
+        0
+      ],
+      "early": [
+        0,
+        712,
+        0
+      ],
+      "lost_early": [
+        0,
+        509,
+        0
+      ]
+    },
+    "open3": {
+      "opportunities": 1978,
+      "games": [
+        0,
+        689,
+        0
+      ],
+      "extra": 1842,
+      "new": [
+        0,
+        667,
+        0
+      ],
+      "lost": [
+        0,
+        457,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        587,
+        0
+      ],
+      "early": [
+        0,
+        592,
+        0
+      ],
+      "lost_early": [
+        0,
+        415,
+        0
+      ]
+    },
+    "open5": {
+      "opportunities": 1658,
+      "games": [
+        0,
+        610,
+        0
+      ],
+      "extra": 1522,
+      "new": [
+        0,
+        583,
+        0
+      ],
+      "lost": [
+        0,
+        387,
+        0
+      ],
+      "not_elsewhere": [
+        0,
+        507,
+        0
+      ],
+      "early": [
+        0,
+        500,
+        0
+      ],
+      "lost_early": [
+        0,
+        337,
+        0
+      ]
+    }
+  }
+}

@@ -20,6 +20,9 @@
 .trial-room .even-turn b { text-align:center; }
 .trial-room .even-condition { min-height:2.9em; }
 .trial-room .hint { max-width:none; width:100%; }
+.trial-room .corner-solution { width:100%; color:#d7e0eb; font-size:14px; line-height:1.65; }
+.trial-room .corner-solution summary { color:#aae6d5; padding:9px 0; cursor:pointer; }
+.trial-room .corner-solution p { margin:0 0 10px; }
 @container (max-height:600px) {
   .trial-room .even-desk .study-board { max-width:clamp(136px,26cqh,152px); }
   .trial-room .even-turn button { padding-block:3px; }

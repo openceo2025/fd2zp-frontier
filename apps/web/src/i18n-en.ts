@@ -7,6 +7,13 @@ import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
   "4手目　黒のキングを受ける": "4 · Facing Black’s king",
+  "19手目　両隅の王": "19 · Kings in the corners",
+  "黒の次の一手で、白の逃げ道を一つに絞れます。白の応手を含めて3手で詰ませよう。": "Leave White just one escape. Find mate in three plies, including White’s reply.",
+  "両隅の王の答えを見る": "Show the solution to Kings in the corners",
+  "チェスへの変更を予約して、黒のナイトをc2に置きます。白王はa1からb1に逃げるしかありません。黒のクイーンでc3からb2を取ると、a3の黒ポーンが支えて詰みです。": "Select a switch to chess and place a black knight on c2. White’s king must move from a1 to b1. Take b2 with the queen on c3. The black pawn on a3 protects the queen. Checkmate.",
+  "ほかの詰みもあります。ナイトで裏返したd2のポーンをd1かe1へ進めて、クイーンかルークに昇格させてみよう。": "There are four more mates. Try moving the pawn your knight flipped on d2 to d1 or e1 and promoting to a queen or rook.",
+  "同じc2でも、ルーク、ビショップ、ポーンで王を替えずに宣言すると、白のクイーンがg2を取って黒が詰みます。": "If Black places a rook, bishop or pawn on c2 and switches without changing kings, White can take g2 with the queen for mate.",
+  "この局面でA50とB40は、どちらも64回と256回の探索でこの3手詰めを逃しました。": "A50 and B40 both missed this forced mate at 64 and 256 simulations.",
   "黒がc2にキング。6か所に6種類、白の36通りから受けを探そう。": "Black has a king on c2. Six squares, six pieces. Find a defense among White’s 36 moves.",
   "同じf5にポーンなら？": "What if f5 were a pawn?",
   "白のルークがh4に。今度は詰みません。黒王を動かしてください。": "White’s rook is on h4. This time it’s not mate. Move Black’s king.",

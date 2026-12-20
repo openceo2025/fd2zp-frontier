@@ -1,0 +1,651 @@
+{
+  "edition": "frontier-study-guard",
+  "archive": [
+    [
+      32775,
+      null
+    ],
+    [
+      32768,
+      null
+    ],
+    [
+      32850,
+      null
+    ],
+    [
+      32853,
+      null
+    ],
+    [
+      33100,
+      null
+    ],
+    [
+      33093,
+      null
+    ],
+    [
+      33102,
+      null
+    ],
+    [
+      33096,
+      null
+    ],
+    [
+      33104,
+      null
+    ],
+    [
+      33097,
+      null
+    ],
+    [
+      33108,
+      null
+    ],
+    [
+      33099,
+      null
+    ],
+    [
+      33120,
+      null
+    ],
+    [
+      33101,
+      null
+    ],
+    [
+      33121,
+      null
+    ],
+    [
+      33110,
+      2
+    ],
+    [
+      33094,
+      null
+    ],
+    [
+      33092,
+      null
+    ]
+  ],
+  "totals": {
+    "B21": [
+      "Nc2+"
+    ],
+    "W20": [
+      "Rc2+",
+      "Bc2+",
+      "Pc2+"
+    ],
+    "open": [
+      "Rc1",
+      "Bc1",
+      "Nc1",
+      "Pc1",
+      "Rd1",
+      "Bd1",
+      "Nd1",
+      "Pd1",
+      "Rc2",
+      "Rc2*",
+      "Bc2",
+      "Bc2*",
+      "Nc2",
+      "Pc2",
+      "Pc2*",
+      "Rh3",
+      "Bh3",
+      "Nh3",
+      "Ph3",
+      "Re4",
+      "Re4+",
+      "Re4*",
+      "Be4",
+      "Be4+",
+      "Be4*",
+      "Ne4",
+      "Ne4+",
+      "Ne4*",
+      "Pe4",
+      "Pe4+",
+      "Pe4*",
+      "Rg4",
+      "Bg4",
+      "Ng4",
+      "Pg4"
+    ]
+  },
+  "picks": [
+    {
+      "name": "a50",
+      "reads": 3,
+      "action": "Nd1",
+      "result": "open"
+    },
+    {
+      "name": "a50",
+      "reads": 64,
+      "action": "Ne4+",
+      "result": "open"
+    },
+    {
+      "name": "a50",
+      "reads": 256,
+      "action": "Re4+",
+      "result": "open"
+    },
+    {
+      "name": "b40",
+      "reads": 3,
+      "action": "Rd1",
+      "result": "open"
+    },
+    {
+      "name": "b40",
+      "reads": 64,
+      "action": "Rd1",
+      "result": "open"
+    },
+    {
+      "name": "b40",
+      "reads": 256,
+      "action": "Rd1",
+      "result": "open"
+    }
+  ],
+  "rows": [
+    {
+      "action": "Rc1",
+      "result": "open",
+      "replies": 36,
+      "wins": [],
+      "escape": "Rd1",
+      "proof": []
+    },
+    {
+      "action": "Bc1",
+      "result": "open",
+      "replies": 36,
+      "wins": [],
+      "escape": "Rd1",
+      "proof": []
+    },
+    {
+      "action": "Nc1",
+      "result": "open",
+      "replies": 36,
+      "wins": [],
+      "escape": "Rd1",
+      "proof": []
+    },
+    {
+      "action": "Pc1",
+      "result": "open",
+      "replies": 36,
+      "wins": [],
+      "escape": "Rd1",
+      "proof": []
+    },
+    {
+      "action": "Rd1",
+      "result": "open",
+      "replies": 24,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Bd1",
+      "result": "open",
+      "replies": 24,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Nd1",
+      "result": "open",
+      "replies": 24,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Pd1",
+      "result": "open",
+      "replies": 24,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Rc2",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rd1",
+      "proof": []
+    },
+    {
+      "action": "Rc2+",
+      "result": "W20",
+      "replies": 22,
+      "wins": [
+        "f3–h5",
+        "f3–g2"
+      ],
+      "escape": null,
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 7
+        },
+        "retired": [],
+        "crowned": []
+      }
+    },
+    {
+      "action": "Rc2*",
+      "result": "open",
+      "replies": 22,
+      "wins": [],
+      "escape": "f3–f5",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 33
+        },
+        "retired": [
+          7
+        ],
+        "crowned": [
+          33
+        ],
+        "alternate": true
+      }
+    },
+    {
+      "action": "Bc2",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rd1",
+      "proof": []
+    },
+    {
+      "action": "Bc2+",
+      "result": "W20",
+      "replies": 21,
+      "wins": [
+        "f3–h5",
+        "f3–g2"
+      ],
+      "escape": null,
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 7
+        },
+        "retired": [],
+        "crowned": []
+      }
+    },
+    {
+      "action": "Bc2*",
+      "result": "open",
+      "replies": 21,
+      "wins": [],
+      "escape": "f3–f5",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 33
+        },
+        "retired": [
+          7
+        ],
+        "crowned": [
+          33
+        ],
+        "alternate": true
+      }
+    },
+    {
+      "action": "Nc2",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rd1",
+      "proof": []
+    },
+    {
+      "action": "Nc2+",
+      "result": "B21",
+      "replies": 1,
+      "wins": [],
+      "escape": null,
+      "proof": [
+        [
+          "a1–b1",
+          [
+            "d2–d1=Q",
+            "d2–d1=R",
+            "d2–e1=Q",
+            "d2–e1=R",
+            "c3–b2"
+          ]
+        ]
+      ],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 7
+        },
+        "retired": [],
+        "crowned": []
+      }
+    },
+    {
+      "action": "Pc2",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rd1",
+      "proof": []
+    },
+    {
+      "action": "Pc2+",
+      "result": "W20",
+      "replies": 21,
+      "wins": [
+        "f3–h5",
+        "f3–g2"
+      ],
+      "escape": null,
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 7
+        },
+        "retired": [],
+        "crowned": []
+      }
+    },
+    {
+      "action": "Pc2*",
+      "result": "open",
+      "replies": 21,
+      "wins": [],
+      "escape": "f3–f5",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 33
+        },
+        "retired": [
+          7
+        ],
+        "crowned": [
+          33
+        ],
+        "alternate": true
+      }
+    },
+    {
+      "action": "Rh3",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Bh3",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Nh3",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Ph3",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Re4",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Re4+",
+      "result": "open",
+      "replies": 9,
+      "wins": [],
+      "escape": "b2–c3",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 7
+        },
+        "retired": [],
+        "crowned": []
+      }
+    },
+    {
+      "action": "Re4*",
+      "result": "open",
+      "replies": 9,
+      "wins": [],
+      "escape": "b2–c3",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 33
+        },
+        "retired": [
+          7
+        ],
+        "crowned": [
+          33
+        ],
+        "alternate": true
+      }
+    },
+    {
+      "action": "Be4",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Be4+",
+      "result": "open",
+      "replies": 8,
+      "wins": [],
+      "escape": "b2–c3",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 7
+        },
+        "retired": [],
+        "crowned": []
+      }
+    },
+    {
+      "action": "Be4*",
+      "result": "open",
+      "replies": 8,
+      "wins": [],
+      "escape": "b2–c3",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 33
+        },
+        "retired": [
+          7
+        ],
+        "crowned": [
+          33
+        ],
+        "alternate": true
+      }
+    },
+    {
+      "action": "Ne4",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Ne4+",
+      "result": "open",
+      "replies": 9,
+      "wins": [],
+      "escape": "b2–c3",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 7
+        },
+        "retired": [],
+        "crowned": []
+      }
+    },
+    {
+      "action": "Ne4*",
+      "result": "open",
+      "replies": 9,
+      "wins": [],
+      "escape": "b2–c3",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 33
+        },
+        "retired": [
+          7
+        ],
+        "crowned": [
+          33
+        ],
+        "alternate": true
+      }
+    },
+    {
+      "action": "Pe4",
+      "result": "open",
+      "replies": 32,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Pe4+",
+      "result": "open",
+      "replies": 9,
+      "wins": [],
+      "escape": "b2–c3",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 7
+        },
+        "retired": [],
+        "crowned": []
+      }
+    },
+    {
+      "action": "Pe4*",
+      "result": "open",
+      "replies": 9,
+      "wins": [],
+      "escape": "b2–c3",
+      "proof": [],
+      "crown": {
+        "kings": {
+          "W": 0,
+          "B": 33
+        },
+        "retired": [
+          7
+        ],
+        "crowned": [
+          33
+        ],
+        "alternate": true
+      }
+    },
+    {
+      "action": "Rg4",
+      "result": "open",
+      "replies": 36,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Bg4",
+      "result": "open",
+      "replies": 36,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Ng4",
+      "result": "open",
+      "replies": 36,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    },
+    {
+      "action": "Pg4",
+      "result": "open",
+      "replies": 36,
+      "wins": [],
+      "escape": "Rh2",
+      "proof": []
+    }
+  ]
+}

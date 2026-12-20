@@ -6,7 +6,7 @@ const E=await import('@three-rules/engine');
 const {parseSquare:p,legalMoves,playTurn,newGame,GUARD_STUDY_ID}=E;
 const {token,notation}=await import('../../apps/web/src/study/study-move.ts');
 const bottom=['Kh1 Qc3 Pe2 Pg2 Pa3 Pe3'.split(' '),'Ka1 Qf3 Pf1 Pa2 Pb2 Pd2 Pf2 Pg3'.split(' ')];
-function setup(extra=[['Pa5','Pb5'],[]],version=GUARD_STUDY_ID) {
+export function setup(extra=[['Pa5','Pb5'],[]],version=GUARD_STUDY_ID) {
  let sides=bottom.map((a,i)=>a.concat(extra[i]));
  let s=newGame('go',version);
  if(sides[0].length!==sides[1].length)throw Error('sides');

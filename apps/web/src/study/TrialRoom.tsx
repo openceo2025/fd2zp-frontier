@@ -22,6 +22,7 @@ function labels() {
     t('初手から指す'), t('69手目　黒王の行方'), t('2手目　黒のRc4を受ける'),
     t('6手目　白の分岐点'), t('17手目　4枚返された直後'), t('16手目　駒を取られた直後'),
     t('34手目　二人の王が変わる'), t('4手目　黒のキングを受ける'),
+    t('19手目　両隅の王'),
   ];
 }
 
@@ -36,6 +37,7 @@ function advice(index: number, plan: Variant) {
     case 5: return t('黒に駒を取られました。囲碁への変更を予約すると、変えられる手に印が付きます。');
     case 6: return t('チェスへの変更を予約してポーンをb5に。自分の王を替えると黒王も変わります。');
     case 7: return t('黒がc2にキング。6か所に6種類、白の36通りから受けを探そう。');
+    case 8: return t('黒の次の一手で、白の逃げ道を一つに絞れます。白の応手を含めて3手で詰ませよう。');
     default: return '';
   }
 }
@@ -134,6 +136,13 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
       <button className="btn gold even-start" onClick={()=>cpu ? void begin() : setSeq(1)}>
         {waiting?t('AIを準備しています'):cpu?t('{version}で{model}と指す',{version:names[plan],model}):t('この端末で2人で指す')}
       </button>
+      {index===8&&<details className="corner-solution">
+        <summary>{t('両隅の王の答えを見る')}</summary>
+        <p>{t('チェスへの変更を予約して、黒のナイトをc2に置きます。白王はa1からb1に逃げるしかありません。黒のクイーンでc3からb2を取ると、a3の黒ポーンが支えて詰みです。')}</p>
+        <p>{t('ほかの詰みもあります。ナイトで裏返したd2のポーンをd1かe1へ進めて、クイーンかルークに昇格させてみよう。')}</p>
+        <p>{t('同じc2でも、ルーク、ビショップ、ポーンで王を替えずに宣言すると、白のクイーンがg2を取って黒が詰みます。')}</p>
+        <p>{t('この局面でA50とB40は、どちらも64回と256回の探索でこの3手詰めを逃しました。')}</p>
+      </details>}
       {cpu && status==='error'&&<p role="alert" className="hint">{t('AIを準備できませんでした')}</p>}
       <p className="hint">{t('5分＋毎手5秒。練習用です。成績に残らず、棋譜は送信しません。')}</p>
       {index>0&&<p className="hint">{descriptions[plan]} {mark.pass&&t('この局面はパスでも変更できます。')}</p>}

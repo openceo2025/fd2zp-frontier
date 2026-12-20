@@ -12,7 +12,7 @@ function choose(s:GameState,at:string):Move {
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中7局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中8局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
     expect(isMatchEdition(variants.beta)).toBe(true);
@@ -24,7 +24,7 @@ describe('試案で一局',()=>{
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18][i]!);
           expect(s.edition).toBe(variants[plan]);
           if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
@@ -34,6 +34,22 @@ describe('試案で一局',()=>{
       });
     }
     expect(()=>trialStart(-1,'beta','go')).toThrow();
+  });
+  it('両隅の王。c2の駒の種類で詰む側が変わる',()=>{
+    const s=trialStart(8,'twin','go');
+    expect(s.turn).toBe('B');
+    expect(s.mode).toBe('reversi');
+    const a=playTurn(s,choose(s,'Nc2'),'chess');
+    expect(legalMoves(a).map(m=>notation(token(m)))).toEqual(['a1–b1']);
+    const b=playTurn(a,choose(a,'a1–b1'));
+    expect(a.board[11]).toMatchObject({kind:'P',color:'B'});
+    expect(s.board[11]).toMatchObject({kind:'P',color:'W'});
+    const mates=legalMoves(b).filter(m=>playTurn(b,m).result?.winner==='B').map(m=>notation(token(m)));
+    expect(mates.sort()).toEqual(['c3–b2','d2–d1=Q','d2–d1=R','d2–e1=Q','d2–e1=R']);
+    for(const other of ['Rc2','Bc2','Pc2']){
+      const c=playTurn(s,choose(s,other),'chess');
+      expect(playTurn(c,choose(c,'f3–g2')).result).toMatchObject({winner:'W',reason:'checkmate'});
+    }
   });
   it('1枚返しのあと通常の王と別の王を確定でき、元の盤は上書きしない',()=>{
     for(const [i,mine,move] of [[1,'B','Pg4'],[6,'W','Pb5']] as const){

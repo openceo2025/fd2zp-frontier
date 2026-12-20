@@ -30,6 +30,8 @@ export const positions: Exercise[] = [
   { start:'reversi', moves:[32922,33106,32915,32866,33130,32818,33057,32916,32781,32936,33082,33073,32849,49154,2209,1812], recommended:'answer', only:'answer' },
   { start:'go', moves:king(3), recommended:'twin', only:'twin' },
   { start:'reversi', moves:rc4.slice(0,3), recommended:'answer' },
+  // 両隅の王。ai/browser/corner-tree.mjs で全応手を検査した出題用の局面。
+  { start:'go', moves:[32775,32768,32850,32853,33100,33093,33102,33096,33104,33097,33108,33099,49153,33120,49153,33101,49153,33121,49153,33110,49156,33094,33092], recommended:'twin', only:'twin' },
 ];
 
 export function trialStart(index: number, variant: Variant, start: Mode) {

@@ -70,6 +70,25 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
   assert.deepEqual(failures,[]);
   console.log('OK',url,'64 Pe1 65 fxg5 66 Bxg7#, no transmitted moves');
+  await page.goto(url+'&challenge=27&problem=11');
+  assert.equal(await room.locator('.study-nav select').inputValue(),'10');
+  assert.match(await room.locator('.even-condition').innerText(),/256回探索/);
+  assert.ok(!(await details.locator('p').first().isVisible()));
+  await snap('gift');
+  await room.locator('.even-start').click();
+  await page.locator('.rc button').click();
+  await page.locator('.tray button').nth(3).click();
+  await square('d2');
+  if(await confirm.isVisible())await confirm.getByRole('button',{name:'確定する'}).click();
+  await page.locator('.ply-now').filter({hasText:'19手目'}).waitFor();
+  await square('f2');
+  await square('g4');
+  await page.getByText('白黒を入れ替えて再戦').waitFor();
+  await snap('gift-finish');
+  assert.match(await page.locator('body').innerText(),/チェス・チェックメイト/);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
+  assert.deepEqual(failures,[]);
+  console.log('OK',url,'17 Bd2 18 Kxe2 19 Ng4#, no transmitted moves');
 }catch(e){
   console.log((await page.locator('body').innerText()).slice(-380));
   await snap('corners-interrupted');

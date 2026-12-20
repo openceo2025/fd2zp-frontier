@@ -1,0 +1,129 @@
+{
+  "tag": "trial256",
+  "key": "reply15f4",
+  "sources": {
+    "0-0-000.npz": "30a09806264955b4e812688b84f728d1193cc23747a07159d954252924ffb670",
+    "0-1-000.npz": "306af0ff87c5a1dcf0cbe2df75a8ea54ad811ea4efb25bc42aed197ef14b8def",
+    "0-2-000.npz": "a96ae0b006babf299504791c26e7b868501eb710e831285013a42a61711dcf3e",
+    "0-3-000.npz": "2853771308125fdd498391015d2a7c338e3d35def8db6a51106b1b11c892231f",
+    "1-1-000.npz": "31cea39b8b032873f291e26c3eff141910f5dd64927190ed8c883348b795d321",
+    "1-2-000.npz": "7231bbf8b97d228bb5c7b1ee1c33b48593ddfe47e35c729077b02da6d66767c3",
+    "1-3-000.npz": "684bd2a56d93cdfc1f89b8984c348cee92da1d12c41bd7a2c37be7a820e60519",
+    "2-2-000.npz": "3b94f81ed6ef96008c39ec0e08dd1170a7ed501fc1cac57b321a7c29d80d78c5",
+    "2-3-000.npz": "2234a8991e9577b1860a43f9f23620c307f536a3fd80d3e55eb0ebf176326e77",
+    "3-3-000.npz": "8e71ee5f8d327dacda81fb3ed890d028c05b384dc95a8ca5f370f998483cb0a0"
+  },
+  "proof": "0f668a8bfe9ce442d7665acf65b5ff1bd62c4b77cf9ae2d2ff70034505bf55ce",
+  "groups": {
+    "1": {
+      "games": 4000,
+      "cut": 0,
+      "seats": 8000,
+      "windows": {
+        "1-15": {
+          "opportunities": 5000,
+          "three": 679,
+          "now": 988,
+          "wait": 223,
+          "both": 105,
+          "needRightToWinByWaiting": 223,
+          "loseWithoutRight": 8,
+          "lossToWinNow": 2,
+          "lossToWinLater": 0,
+          "lossToWinEither": 2,
+          "mustCutToAvoidLoss": 8,
+          "mustWaitToAvoidLoss": 51,
+          "holdNarrows": 633,
+          "heldAndNarrowed": 56
+        },
+        "16-30": {
+          "opportunities": 1634,
+          "three": 288,
+          "now": 419,
+          "wait": 114,
+          "both": 63,
+          "needRightToWinByWaiting": 114,
+          "loseWithoutRight": 17,
+          "lossToWinNow": 4,
+          "lossToWinLater": 0,
+          "lossToWinEither": 4,
+          "mustCutToAvoidLoss": 16,
+          "mustWaitToAvoidLoss": 11,
+          "holdNarrows": 173,
+          "heldAndNarrowed": 18
+        },
+        "31+": {
+          "opportunities": 8,
+          "three": 3,
+          "now": 3,
+          "wait": 0,
+          "both": 0,
+          "needRightToWinByWaiting": 0,
+          "loseWithoutRight": 0,
+          "lossToWinNow": 0,
+          "lossToWinLater": 0,
+          "lossToWinEither": 0,
+          "mustCutToAvoidLoss": 0,
+          "mustWaitToAvoidLoss": 0,
+          "holdNarrows": 0,
+          "heldAndNarrowed": 0
+        }
+      }
+    },
+    "2": {
+      "games": 3998,
+      "cut": 2,
+      "seats": 3998,
+      "windows": {
+        "1-15": {
+          "opportunities": 3235,
+          "three": 381,
+          "now": 601,
+          "wait": 108,
+          "both": 54,
+          "needRightToWinByWaiting": 42,
+          "loseWithoutRight": 80,
+          "lossToWinNow": 7,
+          "lossToWinLater": 3,
+          "lossToWinEither": 8,
+          "mustCutToAvoidLoss": 43,
+          "mustWaitToAvoidLoss": 227,
+          "holdNarrows": 87,
+          "heldAndNarrowed": 2
+        },
+        "16-30": {
+          "opportunities": 1697,
+          "three": 30,
+          "now": 40,
+          "wait": 33,
+          "both": 13,
+          "needRightToWinByWaiting": 8,
+          "loseWithoutRight": 111,
+          "lossToWinNow": 0,
+          "lossToWinLater": 0,
+          "lossToWinEither": 0,
+          "mustCutToAvoidLoss": 56,
+          "mustWaitToAvoidLoss": 285,
+          "holdNarrows": 17,
+          "heldAndNarrowed": 1
+        },
+        "31+": {
+          "opportunities": 745,
+          "three": 2,
+          "now": 4,
+          "wait": 6,
+          "both": 1,
+          "needRightToWinByWaiting": 3,
+          "loseWithoutRight": 116,
+          "lossToWinNow": 0,
+          "lossToWinLater": 0,
+          "lossToWinEither": 0,
+          "mustCutToAvoidLoss": 51,
+          "mustWaitToAvoidLoss": 137,
+          "holdNarrows": 6,
+          "heldAndNarrowed": 1
+        }
+      }
+    }
+  }
+}

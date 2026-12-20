@@ -2641,6 +2641,21 @@ class MatchAssignmentTests(unittest.TestCase):
 
 
 class ChancesTests(unittest.TestCase):
+    def test_stay_by_wait_length_has_paired_bounds(self):
+        from frontier.doorpair import compare
+        a=np.zeros((8,26),dtype=np.int32)
+        a[:,25]=np.arange(1,9)
+        a[:,0]=np.arange(8)%2
+        a[:,2]=(np.arange(8)//2)%2
+        a[:,4]=[1,1,1,1,1,1,9,1]
+        a[:,7]=[1,3,1,2,2,1,1,1]
+        out=compare(a)
+        self.assertEqual(out["stay15by23"],[[0,1],[2,0]])
+        self.assertEqual(out["bounds"],[0,.5])
+        a[-1,25]=18
+        with self.assertRaises(ValueError):
+            compare(a)
+
     def test_first_per_seat_and_period(self):
         from frontier.chances import first_indices
         t=np.zeros((8,len(FORCE)),np.int32)

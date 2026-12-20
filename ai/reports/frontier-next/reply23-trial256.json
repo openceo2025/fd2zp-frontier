@@ -1,0 +1,1660 @@
+{
+  "tag": "trial256",
+  "proof": "0f668a8bfe9ce442d7665acf65b5ff1bd62c4b77cf9ae2d2ff70034505bf55ce",
+  "sources": {
+    "0-0-000.npz": "30a09806264955b4e812688b84f728d1193cc23747a07159d954252924ffb670",
+    "0-1-000.npz": "306af0ff87c5a1dcf0cbe2df75a8ea54ad811ea4efb25bc42aed197ef14b8def",
+    "0-2-000.npz": "a96ae0b006babf299504791c26e7b868501eb710e831285013a42a61711dcf3e",
+    "0-3-000.npz": "2853771308125fdd498391015d2a7c338e3d35def8db6a51106b1b11c892231f",
+    "1-1-000.npz": "31cea39b8b032873f291e26c3eff141910f5dd64927190ed8c883348b795d321",
+    "1-2-000.npz": "7231bbf8b97d228bb5c7b1ee1c33b48593ddfe47e35c729077b02da6d66767c3",
+    "1-3-000.npz": "684bd2a56d93cdfc1f89b8984c348cee92da1d12c41bd7a2c37be7a820e60519",
+    "2-2-000.npz": "3b94f81ed6ef96008c39ec0e08dd1170a7ed501fc1cac57b321a7c29d80d78c5",
+    "2-3-000.npz": "2234a8991e9577b1860a43f9f23620c307f536a3fd80d3e55eb0ebf176326e77",
+    "3-3-000.npz": "8e71ee5f8d327dacda81fb3ed890d028c05b384dc95a8ca5f370f998483cb0a0"
+  },
+  "settings": {
+    "komi": 2.5,
+    "komi_to": 0,
+    "hold1": 0,
+    "hold2": 23,
+    "limit1": 0,
+    "limit2": 0,
+    "right1": 2,
+    "right2": 3,
+    "changes": 2,
+    "again": 0,
+    "kingp": 8,
+    "nocheck": 0,
+    "cdraw": 0,
+    "revkomi": 0,
+    "safe": 6,
+    "order": 1,
+    "kpass": 1,
+    "free2": 0,
+    "kingback": 0,
+    "crown": 8,
+    "spark": 4,
+    "heirs": 0,
+    "response": 1
+  },
+  "n": 80,
+  "totals": {
+    "answer15": {
+      "offer": 80,
+      "now": 7,
+      "wait": 3,
+      "win": 8,
+      "lose": 9
+    },
+    "answer23": {
+      "offer": 65,
+      "now": 7,
+      "wait": 2,
+      "win": 8,
+      "lose": 19
+    }
+  },
+  "records": [
+    {
+      "file": "0-0-000",
+      "row": 83,
+      "step": 3,
+      "nodes": 46862,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 111,
+      "step": 15,
+      "nodes": 30,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 118,
+      "step": 15,
+      "nodes": 38,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 172,
+      "step": 15,
+      "nodes": 12,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 181,
+      "step": 13,
+      "nodes": 61,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 653,
+      "step": 9,
+      "nodes": 2063,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 655,
+      "step": 15,
+      "nodes": 19,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 741,
+      "step": 13,
+      "nodes": 1547,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 892,
+      "step": 9,
+      "nodes": 4367,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 940,
+      "step": 7,
+      "nodes": 25907,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 950,
+      "step": 11,
+      "nodes": 2257,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 1024,
+      "step": 15,
+      "nodes": 273,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 1036,
+      "step": 15,
+      "nodes": 914,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 1127,
+      "step": 13,
+      "nodes": 324,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 1165,
+      "step": 9,
+      "nodes": 2120,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 1192,
+      "step": 11,
+      "nodes": 3439,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-0-000",
+      "row": 1195,
+      "step": 11,
+      "nodes": 709,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-1-000",
+      "row": 94,
+      "step": 15,
+      "nodes": 2725,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-1-000",
+      "row": 717,
+      "step": 15,
+      "nodes": 114,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-1-000",
+      "row": 762,
+      "step": 15,
+      "nodes": 78,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 216,
+      "step": 15,
+      "nodes": 475,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 235,
+      "step": 15,
+      "nodes": 1441,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 245,
+      "step": 11,
+      "nodes": 2616,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 712,
+      "step": 15,
+      "nodes": 49,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 716,
+      "step": 11,
+      "nodes": 3566,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 721,
+      "step": 15,
+      "nodes": 5,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 798,
+      "step": 13,
+      "nodes": 758,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 1068,
+      "step": 11,
+      "nodes": 1272,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 1101,
+      "step": 15,
+      "nodes": 1167,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-2-000",
+      "row": 1161,
+      "step": 7,
+      "nodes": 8105,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "0-3-000",
+      "row": 118,
+      "step": 15,
+      "nodes": 209,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "0-3-000",
+      "row": 779,
+      "step": 9,
+      "nodes": 1503,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 178,
+      "step": 9,
+      "nodes": 997,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 366,
+      "step": 7,
+      "nodes": 206,
+      "answer15": {
+        "offer": true,
+        "now": true,
+        "wait": true,
+        "win": true,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": true,
+        "wait": true,
+        "win": true,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 452,
+      "step": 11,
+      "nodes": 191697,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 475,
+      "step": 7,
+      "nodes": 8998,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": true,
+        "win": true,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": true,
+        "win": true,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 771,
+      "step": 11,
+      "nodes": 2323,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 776,
+      "step": 9,
+      "nodes": 1318,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 967,
+      "step": 9,
+      "nodes": 5369,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 1000,
+      "step": 15,
+      "nodes": 46,
+      "answer15": {
+        "offer": true,
+        "now": true,
+        "wait": true,
+        "win": true,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 1008,
+      "step": 11,
+      "nodes": 1674,
+      "answer15": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 1011,
+      "step": 11,
+      "nodes": 5924,
+      "answer15": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 1017,
+      "step": 9,
+      "nodes": 8161,
+      "answer15": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 1083,
+      "step": 9,
+      "nodes": 8726,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-1-000",
+      "row": 1194,
+      "step": 11,
+      "nodes": 952,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-2-000",
+      "row": 588,
+      "step": 7,
+      "nodes": 1270,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-2-000",
+      "row": 706,
+      "step": 15,
+      "nodes": 266,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "1-3-000",
+      "row": 173,
+      "step": 7,
+      "nodes": 33462,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "1-3-000",
+      "row": 360,
+      "step": 15,
+      "nodes": 2109,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "1-3-000",
+      "row": 463,
+      "step": 13,
+      "nodes": 1585,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-3-000",
+      "row": 599,
+      "step": 11,
+      "nodes": 1510,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-3-000",
+      "row": 800,
+      "step": 15,
+      "nodes": 36,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-3-000",
+      "row": 829,
+      "step": 7,
+      "nodes": 6136,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-3-000",
+      "row": 1047,
+      "step": 11,
+      "nodes": 2328,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "1-3-000",
+      "row": 1052,
+      "step": 13,
+      "nodes": 1036,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 125,
+      "step": 15,
+      "nodes": 132,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 151,
+      "step": 15,
+      "nodes": 33,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 211,
+      "step": 9,
+      "nodes": 6640,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 433,
+      "step": 15,
+      "nodes": 16938,
+      "answer15": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 595,
+      "step": 7,
+      "nodes": 3927,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 597,
+      "step": 7,
+      "nodes": 1361,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 730,
+      "step": 15,
+      "nodes": 591,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 747,
+      "step": 15,
+      "nodes": 2988,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 799,
+      "step": 13,
+      "nodes": 9343,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 826,
+      "step": 15,
+      "nodes": 4280,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-2-000",
+      "row": 844,
+      "step": 15,
+      "nodes": 2107,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-3-000",
+      "row": 500,
+      "step": 15,
+      "nodes": 3199,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-3-000",
+      "row": 599,
+      "step": 15,
+      "nodes": 1330,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-3-000",
+      "row": 726,
+      "step": 15,
+      "nodes": 173,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": false,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "2-3-000",
+      "row": 1135,
+      "step": 5,
+      "nodes": 10280,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "2-3-000",
+      "row": 1198,
+      "step": 9,
+      "nodes": 5156,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 187,
+      "step": 15,
+      "nodes": 704,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 214,
+      "step": 13,
+      "nodes": 10,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": true
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 319,
+      "step": 9,
+      "nodes": 4,
+      "answer15": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": true,
+        "wait": false,
+        "win": true,
+        "lose": false
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 397,
+      "step": 11,
+      "nodes": 1529,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 462,
+      "step": 11,
+      "nodes": 11051,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 793,
+      "step": 11,
+      "nodes": 2231,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 817,
+      "step": 11,
+      "nodes": 2824,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 819,
+      "step": 11,
+      "nodes": 3393,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    },
+    {
+      "file": "3-3-000",
+      "row": 1056,
+      "step": 13,
+      "nodes": 7708,
+      "answer15": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      },
+      "answer23": {
+        "offer": true,
+        "now": false,
+        "wait": false,
+        "win": false,
+        "lose": false
+      }
+    }
+  ]
+}

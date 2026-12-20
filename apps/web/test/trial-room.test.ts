@@ -12,7 +12,7 @@ function choose(s:GameState,at:string):Move {
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中9局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中10局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
     expect(isMatchEdition(variants.later)).toBe(false);
@@ -25,7 +25,7 @@ describe('試案で一局',()=>{
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16][i]!);
           expect(s.edition).toBe(variants[plan]);
           if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
@@ -35,6 +35,31 @@ describe('試案で一局',()=>{
       });
     }
     expect(()=>trialStart(-1,'beta','go')).toThrow();
+  });
+  it('白の置き土産。黒の48通りの変更の中で3手詰めは1通り。ナイトの開き王手は4通り',()=>{
+    for(const plan of ['answer','later'] as const){
+      const s=trialStart(10,plan,'reversi');
+      expect(s.turn).toBe('B');
+      expect(s.log.at(-1)!.squares[0]).toBe(13);
+      expect(s.board[13]).toMatchObject({kind:'N',color:'W'});
+      const all=options(s).turns;
+      expect(all).toHaveLength(48);
+      const win=all.filter(m=>{
+        const a=playTurn(s,m,'chess');
+        return legalMoves(a).every(r=>{
+          const b=playTurn(a,r);
+          return legalMoves(b).some(f=>playTurn(b,f).result?.winner==='B');
+        });
+      });
+      expect(win.map(m=>notation(token(m)))).toEqual(['Bd2']);
+      const q=playTurn(s,win[0]!,'chess');
+      expect(q.board[13]).toEqual({...s.board[13],color:'B'});
+      expect(q.board[12]).toMatchObject({kind:'R',color:'B'});
+      expect(legalMoves(q).map(m=>notation(token(m)))).toEqual(['e3–e2']);
+      const next=playTurn(q,legalMoves(q)[0]!);
+      expect(legalMoves(next).filter(f=>playTurn(next,f).result?.winner==='B')
+        .map(f=>notation(token(f))).sort()).toEqual(['f2–d1','f2–d3','f2–g4','f2–h3']);
+    }
   });
   it('残り二マス。応答23では10枚返しに応じて、白がどちらに置いても3手詰み',()=>{
     expect(()=>trialStart(9,'twin','go')).toThrow();

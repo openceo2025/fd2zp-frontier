@@ -2651,6 +2651,20 @@ class ChancesTests(unittest.TestCase):
         self.assertEqual(list(first_indices(t)),[(0,1,"1-15"),(2,1,"1-15"),(3,1,"16-30"),
                                                  (5,1,"31+"),(6,1,"1-15"),(7,2,"16-30")])
 
+    def test_later_unlock_with_no_offer_does_not_discard_a_loss(self):
+        from frontier.reply23 import describe,F
+        a=np.zeros((2,len(F)),np.int32)
+        a[:,F["cLoss"]]=1
+        a[:,F["bLoss"]]=1
+        self.assertEqual(describe(a),dict(offer=False,now=False,wait=False,lose=True,win=False))
+        a[0,F["bLoss"]]=0
+        self.assertFalse(describe(a)["lose"])
+        a[0,F["b5"]]=1
+        self.assertTrue(describe(a)["win"])
+        a[0,F["cLoss"]]=0
+        with self.assertRaises(ValueError):
+            describe(a)
+
     def test_win_proof_and_unresolved_are_distinct(self):
         from frontier.chances import facts,F
         a=np.zeros((2,len(F)),np.int32)

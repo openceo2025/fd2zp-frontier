@@ -14,11 +14,13 @@ registerHooks({resolve(s,c,next) {
 const {newGame,legalMoves,playTurn,ANSWER15_ID,ANSWER23_ID,BETA1_ID,MODES,TRIALS}=await import('@three-rules/engine');
 const {token,notation}=await import('../../apps/web/src/study/study-move.ts');
 const later=process.argv.includes('--reply23');
+const fresh=process.argv.includes('--fresh');
+assert.ok(!(later&&fresh));
 const replyId=later?ANSWER23_ID:ANSWER15_ID;
-const folder=new URL(later?'../data/web-reply23/':'../data/web-same-start/',import.meta.url);
+const folder=new URL(fresh?'../data/web-fresh/':later?'../data/web-reply23/':'../data/web-same-start/',import.meta.url);
 const reports=new URL('../reports/frontier-next/',import.meta.url);
-const source=new URL('web-starts-frontier-b1.json',reports);
-const target=new URL(later?'same-start-23.json':'same-start.json',reports);
+const source=new URL(fresh?'web-starts-frontier-b1-fresh.json':'web-starts-frontier-b1.json',reports);
+const target=new URL(fresh?'fresh-pair.json':later?'same-start-23.json':'same-start.json',reports);
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const verify=process.argv.includes('--verify');
@@ -29,7 +31,9 @@ const {trial,starts}=read(source);
 const {spec,matches}=read(new URL('web-match-frontier-b1.json',reports));
 assert.deepEqual(trial,spec.trial);
 assert.deepEqual(trial,TRIALS[BETA1_ID]);
-assert.equal(hash(readFileSync(source,'utf8').replace(/\r?\n/g,'\r\n')),spec.starts);
+const openingHash=hash(readFileSync(source,'utf8').replace(/\r?\n/g,'\r\n'));
+if(fresh)spec.starts=openingHash;
+else assert.equal(openingHash,spec.starts);
 assert.equal(new Set(starts.map(s=>s.rank)).size,96);
 assert.equal(starts.length,96);
 const engines={};
@@ -42,7 +46,7 @@ for(const name of ['a50','b40']) {
   const wasm=bytes(name==='a50'?'a50.wasm':'player.wasm'),model=bytes(name+'.bin');
   if(!verify) engines[name]=await mobilePlayer(wasm,model);
 }
-const settings=TRIALS[replyId];
+const settings=fresh?[TRIALS[ANSWER15_ID],TRIALS[ANSWER23_ID]]:TRIALS[replyId];
 const early=later?read(new URL('chess-exit.json',reports)):null;
 if(later)assert.deepEqual({...early.spec.settings.reply23,id:replyId},settings);
 const key=hash(JSON.stringify({settings,spec}));
@@ -113,7 +117,7 @@ function saved(id,args){
   return value;
 }
 const games={};
-if(!later){
+if(!later&&!fresh){
 const deflect=read(new URL('deflect.json',reports));
 assert.deepEqual(deflect.rule,settings);
 const base=deflect.opening.slice(0,3).map(m=>[m,null]);
@@ -155,7 +159,38 @@ function compare(pairs){
 const order=MODES.map((_,m)=>starts.map((s,j)=>s.start===m?j:-1).filter(j=>j>=0));
 for(const indices of order)assert.equal(indices.length,32);
 const comparisons={};
-for(const level of [8,64]) {
+if(fresh){
+  const groups=[[],[],[]];
+  for(let k=0;k<32;k++)for(let m=0;m<3;m++){
+    const j=order[m][k],trunk=starts[j].turns;
+    assert.equal(trunk.length,6);
+    groups[m].push([0,1].map(seat=>{
+      const players=seat?['b40','a50']:['a50','b40'];
+      return [ANSWER15_ID,ANSWER23_ID].map(edition=>{
+        const id=[edition,j,seat].join('-');
+        return games[id]=saved(id,[edition,m,trunk,players,[64,64],400]);
+      });
+    }));
+    if(m===2&&k%2===1)console.log(k+1,'/32',new Date().toISOString());
+  }
+  for(const [name,choice] of Object.entries({reply15:[0,0,0],reply23:[1,1,1],byMode:[1,0,0]})){
+    const byStart=groups.map((pairs,m)=>summarize(pairs.flat().map(row=>row[choice[m]])));
+    const all=summarize(groups.flatMap((pairs,m)=>pairs.flat().map(row=>row[choice[m]])));
+    comparisons[name]={byStart,all};
+  }
+  const stayed=g=>g.first===null?null:+(g.switches.length===0);
+  const limits=groups[0].map(pair=>pair.map(([x,y])=>[stayed(x),stayed(y)]));
+  const values=[0,1].map(side=>limits.map(pair=>mean(pair.map(([a,b])=>(a??side)-(b??(1-side))))));
+  const bounds=values.map(mean);
+  let interval=null;
+  if(bounds[0]===bounds[1]){
+    const x=bounds[0],h=1.96*Math.sqrt(mean(values[0].map(d=>(d-x)**2))/(limits.length-1));
+    interval=[x-h,x+h];
+  }
+  comparisons.chessStay15Minus23={bounds,interval};
+  console.log(JSON.stringify(comparisons.chessStay15Minus23));
+}
+else for(const level of [8,64]) {
   const pairs=[[],[],[]];
   const archive=matches[level+'-'+level].rows;
   for(let k=0;k<32;k++)for(let m=0;m<3;m++){

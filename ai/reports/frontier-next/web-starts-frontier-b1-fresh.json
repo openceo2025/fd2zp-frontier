@@ -1,0 +1,3002 @@
+{
+  "trial": {
+    "id": "frontier-b1",
+    "chessMinimum": 13,
+    "bothSafe": false,
+    "natural": false,
+    "firstFrom": 0,
+    "secondFrom": 23,
+    "earlyFlip": 0,
+    "earlyResponse": 0,
+    "reversiPoints": 5,
+    "komi": 2.5
+  },
+  "inputs": {
+    "0-1-000-00.npz": "70328303e79511abb23b290038ebe2628c3dfaf807c69ceec3fc8d1370803f8e",
+    "0-1-000-01.npz": "bfb037533f09f6aa39e754ce3c0936880e4997a4afe17de0c76b2ec778586ff5"
+  },
+  "exclude": {
+    "0-0-000-00.npz": "9a5a80df660f3d92708df1c4eb905d9ec6bfc43c582e360174783f4bd6aac66c",
+    "0-0-000-01.npz": "103e66fa2feb6b96b29eccaf9d04cb488150cbe1f045cb5f0f6bd6a6236533ad",
+    "1-1-000-00.npz": "492df9fddfe45d9c888ec6926c316f9f3ad8a6aad548b68febfaad71fecff1f1",
+    "1-1-000-01.npz": "d2cef22d63accb24f27e2900b4672618b4b419b7b775edd63cdf027c5baaabdd"
+  },
+  "starts": [
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "00edb85cb899a97c48b90f6428611410004d7e3c10082af4b8b034d655ae0c34",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2803,
+          null
+        ],
+        [
+          1674,
+          null
+        ],
+        [
+          2942,
+          null
+        ],
+        [
+          1539,
+          null
+        ],
+        [
+          2745,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0275ecae914291dca1341d0ca158116c08fb745c674b0b8d28574ec910953f9c",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1153,
+          null
+        ],
+        [
+          2868,
+          null
+        ],
+        [
+          1858,
+          null
+        ],
+        [
+          2486,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "01856e2dd58a046d1606a6fb376bd7c63204f63d50e2f11d71249fcfe97c0de5",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1544,
+          null
+        ],
+        [
+          2426,
+          null
+        ],
+        [
+          1609,
+          null
+        ],
+        [
+          1957,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "02ddb10430d7d7f8809fa2c952b3597bcf063a5a719f48e9791b9e54d7cdf0e9",
+      "turns": [
+        [
+          1804,
+          null
+        ],
+        [
+          2356,
+          null
+        ],
+        [
+          1669,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          2268,
+          null
+        ],
+        [
+          2096,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "05f6d66f5e190420eeb5167bcad8a0900805ec0f366f6db90938ed8b21bf4806",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2803,
+          null
+        ],
+        [
+          1609,
+          null
+        ],
+        [
+          2283,
+          null
+        ],
+        [
+          1739,
+          null
+        ],
+        [
+          3321,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0322aeb01f200096be1c0425867848b91717b0d43e26d7a6515c440e07749a10",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1153,
+          null
+        ],
+        [
+          2551,
+          null
+        ],
+        [
+          64,
+          null
+        ],
+        [
+          2421,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "06d998db00bedd894e717fa9abb5f371c1188bd74939bb4edaf0aa19a33abf63",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2738,
+          null
+        ],
+        [
+          1162,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1539,
+          null
+        ],
+        [
+          1978,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "04cf0277d257ab1d8eb6cd4994aceb61ba7882da112e472cf11e38449954522a",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          2434,
+          null
+        ],
+        [
+          2096,
+          null
+        ],
+        [
+          705,
+          null
+        ],
+        [
+          1568,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "075b6a5e33c5be3ad81ac08a41c610b0218db449d412f8271b4a34fa7447ceb3",
+      "turns": [
+        [
+          1609,
+          null
+        ],
+        [
+          2745,
+          null
+        ],
+        [
+          1869,
+          1
+        ],
+        [
+          33116,
+          null
+        ],
+        [
+          33126,
+          null
+        ],
+        [
+          33125,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0607b714edc22261f33744e68f762f96b69446b9f15cd489c719ecac1680e3c7",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2096,
+          null
+        ],
+        [
+          1350,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1032,
+          null
+        ],
+        [
+          2421,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "09b15e0dcb1678af415a955bacdcda8106ac55d372f534740574a2d17f9a7805",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2745,
+          null
+        ],
+        [
+          1674,
+          null
+        ],
+        [
+          2868,
+          null
+        ],
+        [
+          1934,
+          1
+        ],
+        [
+          33115,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "064d59fbbd4382a589a22bd86838e79a834fd110d0466357b54889c19d3dda1d",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2738,
+          null
+        ],
+        [
+          1804,
+          null
+        ],
+        [
+          2107,
+          null
+        ],
+        [
+          1153,
+          null
+        ],
+        [
+          2356,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "0d577cdedb3455c8cb08807d108f64e470eac3905ba776988ceef906405d007e",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2803,
+          null
+        ],
+        [
+          1674,
+          null
+        ],
+        [
+          2745,
+          null
+        ],
+        [
+          1739,
+          1
+        ],
+        [
+          33124,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "08df6c71ff079525ea80463992a909e6823e9cb1bfcc154e99f5b5f11f584b3c",
+      "turns": [
+        [
+          1804,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          2268,
+          null
+        ],
+        [
+          2299,
+          null
+        ],
+        [
+          1227,
+          null
+        ],
+        [
+          2942,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "0eda1e3fc7731700d92ff1919904ee27961c2021f0c09b06aeedd1df1148fb72",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1739,
+          null
+        ],
+        [
+          1978,
+          null
+        ],
+        [
+          1487,
+          null
+        ],
+        [
+          2846,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "09ec2d4ea2afdd2f5b2715e0516b66d2205e08a120a6f54479c5b25ea9272f1a",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2096,
+          null
+        ],
+        [
+          2267,
+          null
+        ],
+        [
+          2356,
+          null
+        ],
+        [
+          1350,
+          null
+        ],
+        [
+          1828,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "0ff5cdc8d9e4ff3505a9f7424d0c0cacb7076349ecae56272e846b2ce0a8cb83",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1609,
+          null
+        ],
+        [
+          1763,
+          null
+        ],
+        [
+          1026,
+          null
+        ],
+        [
+          3070,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0a805e1475c31206f7cd5990314959071d8ec70622b967b03b2f577cd8b3d552",
+      "turns": [
+        [
+          1153,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          64,
+          null
+        ],
+        [
+          2356,
+          null
+        ],
+        [
+          1292,
+          null
+        ],
+        [
+          2096,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "10abe7b2694dd01b2731f6d1bb8d3b92e0ce5b07f8776b3400906abdc9f8c2c5",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2942,
+          null
+        ],
+        [
+          1674,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1539,
+          null
+        ],
+        [
+          2745,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0b00d3436a7cb86d4555ad580010a81ab4f678002db714a215cfe501ec0a1944",
+      "turns": [
+        [
+          1804,
+          null
+        ],
+        [
+          2356,
+          null
+        ],
+        [
+          1032,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          2268,
+          null
+        ],
+        [
+          2299,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "117927fb2cab2b86963a4562373790dd5116fb90fe37c3654dcc315aea4ae6fb",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2803,
+          null
+        ],
+        [
+          1609,
+          null
+        ],
+        [
+          2096,
+          null
+        ],
+        [
+          1934,
+          1
+        ],
+        [
+          33116,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0b5529b467625a3b5c0bc69d9cc8028fc8a932667b42567b0ddb68f330d60b0e",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1153,
+          null
+        ],
+        [
+          2096,
+          null
+        ],
+        [
+          64,
+          null
+        ],
+        [
+          2486,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "1285dcb6b4f8d6440b3cabd6ba45427dc2d88bb9accbb0e045c8530af2db879a",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1609,
+          null
+        ],
+        [
+          1978,
+          null
+        ],
+        [
+          1350,
+          null
+        ],
+        [
+          2526,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0e7d238e3122bf7f28766c6a9c0d68a17aab2184e7de46754ffe5174c016eb47",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2356,
+          null
+        ],
+        [
+          2331,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          2788,
+          null
+        ],
+        [
+          2813,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "12f917db3de87dd0502826caab1a8044f23dabbcfe3ba356d2ca67098ec54649",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2942,
+          null
+        ],
+        [
+          1609,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1739,
+          null
+        ],
+        [
+          2426,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0e9b3c575140287afdf675da87a396b34f323232696804f9f0c1a052c305201e",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1153,
+          null
+        ],
+        [
+          2096,
+          null
+        ],
+        [
+          82,
+          null
+        ],
+        [
+          1568,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "133dbfb33d894990f7c71f6979c15b46eb3ea81118aa86621d07f195900e2b8e",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1609,
+          null
+        ],
+        [
+          1763,
+          null
+        ],
+        [
+          1674,
+          null
+        ],
+        [
+          2868,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "0f1649c94b8a5c3633d45b0782078784cce8f051599ef01323c2d9593dfc4d67",
+      "turns": [
+        [
+          1804,
+          null
+        ],
+        [
+          2745,
+          null
+        ],
+        [
+          1669,
+          null
+        ],
+        [
+          2356,
+          null
+        ],
+        [
+          1350,
+          null
+        ],
+        [
+          2291,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "14513835ed3fb20be5979bca5994ce3f98db799bbbfba7a237d0ba1bf558d098",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2226,
+          null
+        ],
+        [
+          1934,
+          null
+        ],
+        [
+          2868,
+          null
+        ],
+        [
+          1609,
+          1
+        ],
+        [
+          33114,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "10ab679ab7b950d655b264100637b380f9f6502063599d97029a815075eda608",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2096,
+          null
+        ],
+        [
+          1153,
+          null
+        ],
+        [
+          2291,
+          null
+        ],
+        [
+          1804,
+          null
+        ],
+        [
+          2942,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 0,
+      "rank": "1469b1cd7532d613352dbe61393cdc170bb03c1053eeecdde4ba12f9b14e9a56",
+      "turns": [
+        [
+          1869,
+          null
+        ],
+        [
+          2745,
+          null
+        ],
+        [
+          1609,
+          1
+        ],
+        [
+          33105,
+          null
+        ],
+        [
+          33114,
+          null
+        ],
+        [
+          33115,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 0,
+      "firstNet": 1,
+      "rank": "11531616f80b237e8be1f1db638384b83aba022c360f5d0eecb81407e031576d",
+      "turns": [
+        [
+          1739,
+          null
+        ],
+        [
+          2161,
+          null
+        ],
+        [
+          1804,
+          null
+        ],
+        [
+          1633,
+          null
+        ],
+        [
+          2499,
+          null
+        ],
+        [
+          2291,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0188774fe71f8625a3b0a73670efd0d0f8d1520aed796c0ad9253bb81e6de275",
+      "turns": [
+        [
+          32895,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          33016,
+          null
+        ],
+        [
+          33044,
+          null
+        ],
+        [
+          32902,
+          null
+        ],
+        [
+          32914,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "00a8f52d79553843dffcbaa50e004632f5d74c5a6713f666617e5d0d17557d30",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32888,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          32953,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32954,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "02fb6cad15ea6945a03ddfdcf7e0de7f32bf9029b64b9092d00775c150cbbf53",
+      "turns": [
+        [
+          32888,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32946,
+          null
+        ],
+        [
+          32931,
+          null
+        ],
+        [
+          32956,
+          null
+        ],
+        [
+          33066,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "00e221236870e32bab9b5ca29d0421a56cae94490f1eeb19f1e4cae4093387fc",
+      "turns": [
+        [
+          32931,
+          null
+        ],
+        [
+          32839,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33023,
+          null
+        ],
+        [
+          32843,
+          null
+        ],
+        [
+          33080,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "03560c203d6f961af1236a791e999257247b7c8cfdc793a47c1ae79003c573fc",
+      "turns": [
+        [
+          32888,
+          null
+        ],
+        [
+          32804,
+          null
+        ],
+        [
+          32959,
+          null
+        ],
+        [
+          32916,
+          null
+        ],
+        [
+          33024,
+          null
+        ],
+        [
+          32851,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "016b472300e2d504c092f66d42c51373bc7d22629368a5f1a09d093153ca1825",
+      "turns": [
+        [
+          32923,
+          null
+        ],
+        [
+          32832,
+          null
+        ],
+        [
+          32867,
+          null
+        ],
+        [
+          32903,
+          null
+        ],
+        [
+          32946,
+          null
+        ],
+        [
+          32904,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0412a7476e4d510f2f76de0fcee1c4a4161c741cd8fff613b885e845cfabd836",
+      "turns": [
+        [
+          32839,
+          null
+        ],
+        [
+          32931,
+          null
+        ],
+        [
+          32952,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          33024,
+          null
+        ],
+        [
+          33066,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "01ab2526c1ef637381de2571d4aa4d09e5811e799b014957f39941f1becd3712",
+      "turns": [
+        [
+          32924,
+          null
+        ],
+        [
+          32888,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          32896,
+          null
+        ],
+        [
+          32875,
+          null
+        ],
+        [
+          32953,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "04b266da8471813ae3433f434835e7135c1b69965c52a2d67fea88b30d343b5a",
+      "turns": [
+        [
+          32888,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          32897,
+          null
+        ],
+        [
+          32851,
+          null
+        ],
+        [
+          32898,
+          null
+        ],
+        [
+          32939,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "04b426c866f4988ac7314af1c16049fe8b96fa4726c2d68286447ff63ec17bcd",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32894,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32896,
+          null
+        ],
+        [
+          32921,
+          null
+        ],
+        [
+          32903,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "050b1294dc9505577564ec3954f5b54d4bd8328c55065682f7c049927ba82351",
+      "turns": [
+        [
+          32832,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          32952,
+          null
+        ],
+        [
+          32932,
+          null
+        ],
+        [
+          32904,
+          null
+        ],
+        [
+          32852,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "057202c3357cc09a4cc314a83d305f1212afda60326dedf432d01ad417b7bc3d",
+      "turns": [
+        [
+          32931,
+          null
+        ],
+        [
+          32832,
+          null
+        ],
+        [
+          32868,
+          null
+        ],
+        [
+          33080,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          32904,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0782c252466cbb9890f5b1fe4df6380cf0e260f5675960f59d2ab07e3eef1f6f",
+      "turns": [
+        [
+          32832,
+          null
+        ],
+        [
+          32932,
+          null
+        ],
+        [
+          32959,
+          null
+        ],
+        [
+          32914,
+          null
+        ],
+        [
+          32977,
+          null
+        ],
+        [
+          32867,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "06c77b4b8f106c6693bcca70e73b8aaee16af14d72c15328abac815b164ba802",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32895,
+          null
+        ],
+        [
+          32922,
+          null
+        ],
+        [
+          33080,
+          null
+        ],
+        [
+          32940,
+          null
+        ],
+        [
+          32958,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0839a2a71e945e9595cb73da0b4bb96155d5e0193d40cd476bf5200ff2309f6c",
+      "turns": [
+        [
+          32895,
+          null
+        ],
+        [
+          32804,
+          null
+        ],
+        [
+          32967,
+          null
+        ],
+        [
+          32931,
+          null
+        ],
+        [
+          33024,
+          null
+        ],
+        [
+          32910,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "076a32593b6e4af441e939fad7d4564226bce819a8c1af1d0d44b7cc23cc757f",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32832,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          32904,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32903,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "090895a3e539f26c89a3ae3dea6f908f71d801b1f21d59e472c119361448a8f3",
+      "turns": [
+        [
+          32839,
+          null
+        ],
+        [
+          32931,
+          null
+        ],
+        [
+          32960,
+          null
+        ],
+        [
+          32932,
+          null
+        ],
+        [
+          32952,
+          null
+        ],
+        [
+          33106,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "0a8fa74f641c1e3178de42722df860a2635841b84bd8bfc39d4d572464408bb5",
+      "turns": [
+        [
+          32923,
+          null
+        ],
+        [
+          32888,
+          null
+        ],
+        [
+          32875,
+          null
+        ],
+        [
+          33138,
+          null
+        ],
+        [
+          32947,
+          null
+        ],
+        [
+          32938,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "097f79abf580492cee47955432f5c395eeac129e78f0daf80e573b3933772d38",
+      "turns": [
+        [
+          32888,
+          null
+        ],
+        [
+          33044,
+          null
+        ],
+        [
+          32902,
+          null
+        ],
+        [
+          32932,
+          null
+        ],
+        [
+          33031,
+          null
+        ],
+        [
+          32859,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "0be16c99a98c80a74fd300ba5ec2cb034ff82c0ea850a6c8e0e46155581d73bd",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32895,
+          null
+        ],
+        [
+          32932,
+          null
+        ],
+        [
+          32960,
+          null
+        ],
+        [
+          32905,
+          null
+        ],
+        [
+          32970,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "09a7240b9efa35e1d70ca177b7f44eced8b0c37864605605a4094f91e955d694",
+      "turns": [
+        [
+          32832,
+          null
+        ],
+        [
+          32931,
+          null
+        ],
+        [
+          33144,
+          null
+        ],
+        [
+          32868,
+          null
+        ],
+        [
+          32959,
+          null
+        ],
+        [
+          32915,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "0dd4fc7938308d74d6b314cda1c285a6819161afaf56e4a2ac16fc3ba6ae4eb0",
+      "turns": [
+        [
+          33059,
+          null
+        ],
+        [
+          32832,
+          null
+        ],
+        [
+          32916,
+          null
+        ],
+        [
+          32952,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          32903,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0aab1e0ab51372343198f03885da38634bc0e9154a995ae5993548bd773c24ec",
+      "turns": [
+        [
+          32832,
+          null
+        ],
+        [
+          32931,
+          null
+        ],
+        [
+          33144,
+          null
+        ],
+        [
+          32851,
+          null
+        ],
+        [
+          32897,
+          null
+        ],
+        [
+          32913,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "0de6842b5e625df94ae30bc8bc901eec47afa26be18308efdd4d5c25e80584eb",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32888,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33074,
+          null
+        ],
+        [
+          32947,
+          null
+        ],
+        [
+          33132,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0c3a9ee6bdc4680dbecc480018525d821637e0a678a9e2a63d39767f07d4bdbe",
+      "turns": [
+        [
+          32832,
+          null
+        ],
+        [
+          32932,
+          null
+        ],
+        [
+          32959,
+          null
+        ],
+        [
+          32924,
+          null
+        ],
+        [
+          32952,
+          null
+        ],
+        [
+          32877,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "0e03ee76a6ea8d8b2f36d5f5c9e7df3032ea95effbaa2da86ebc416a442cdae0",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          33016,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32889,
+          null
+        ],
+        [
+          32905,
+          null
+        ],
+        [
+          32954,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0caaab2c811583fcfd10f39ef9e694cebee3418608c5b6c967e82f3fe1f7c37c",
+      "turns": [
+        [
+          32838,
+          null
+        ],
+        [
+          32859,
+          null
+        ],
+        [
+          32960,
+          null
+        ],
+        [
+          32915,
+          null
+        ],
+        [
+          33098,
+          null
+        ],
+        [
+          32931,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "1000d3336c389361ff0a9fdc96544cf87dde26865f0d17a1ca518e9fd1f108ee",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32895,
+          null
+        ],
+        [
+          32906,
+          null
+        ],
+        [
+          33016,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32953,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0d6f099bb0e87f84021b04479846c14d59b5c93d2dca8a04fe8946effcbc92f2",
+      "turns": [
+        [
+          32832,
+          null
+        ],
+        [
+          32931,
+          null
+        ],
+        [
+          32952,
+          null
+        ],
+        [
+          32915,
+          null
+        ],
+        [
+          33098,
+          null
+        ],
+        [
+          33042,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "119615833e9211cf03d6c281a773875411c0e22a04a485ce3df0988ca2e3754e",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32895,
+          null
+        ],
+        [
+          32932,
+          null
+        ],
+        [
+          33088,
+          null
+        ],
+        [
+          32921,
+          null
+        ],
+        [
+          32952,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 0,
+      "rank": "0e4d41952b5eb1e5b3a353f92b390745177c997eca84faa5c2b597a826c92b66",
+      "turns": [
+        [
+          32888,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          33031,
+          null
+        ],
+        [
+          32932,
+          null
+        ],
+        [
+          32960,
+          null
+        ],
+        [
+          32971,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 1,
+      "firstNet": 1,
+      "rank": "136c2ed209c4e9ec21f30fa2d3ae19671515a9cfb7541f7990ce96ef149827b5",
+      "turns": [
+        [
+          32867,
+          null
+        ],
+        [
+          32888,
+          null
+        ],
+        [
+          32923,
+          null
+        ],
+        [
+          33023,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32953,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "00557bba31d7106b03bcdb6be96241a2d3f1910a8226456869f31a200df15c07",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32925,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          33067,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32949,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "0081b5845fcc98d9cdc48abd92a28c3d8042497b488c6091dda6b267379d5533",
+      "turns": [
+        [
+          33050,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32909,
+          null
+        ],
+        [
+          33130,
+          null
+        ],
+        [
+          32940,
+          null
+        ],
+        [
+          33109,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "007c7e9a746889eb9a47519a5db205981176aa8c4f1c777dc2406f76e0a6cd99",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32877,
+          null
+        ],
+        [
+          32922,
+          null
+        ],
+        [
+          32921,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "0230dd343c04ed7356ad80f3e2b57dbecffe5dd97034858ceed713387b6b833f",
+      "turns": [
+        [
+          32922,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          33101,
+          null
+        ],
+        [
+          32930,
+          null
+        ],
+        [
+          33065,
+          null
+        ],
+        [
+          33107,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "0175137b72e79ed9dbc80524450df906b16a88d4854910cad6a6aa38d8585877",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32875,
+          null
+        ],
+        [
+          33130,
+          null
+        ],
+        [
+          32947,
+          null
+        ],
+        [
+          32882,
+          null
+        ],
+        [
+          32949,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "037c57a1d2a9657cde0ae6d52ccbaa648f945dc4c2316cdd70ebbc03eee2e6c8",
+      "turns": [
+        [
+          32922,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32938,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32845,
+          null
+        ],
+        [
+          32978,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "0254f627037e8529f2f3e1ec0a987c67c9c2bf44d44c84c2677bd338a2e45a48",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          33131,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32877,
+          null
+        ],
+        [
+          32922,
+          null
+        ],
+        [
+          32916,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "038a360f244a922f782f0ef171f42e7b69db7c8d57b1ae55db33058be92f0125",
+      "turns": [
+        [
+          32922,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32909,
+          null
+        ],
+        [
+          33100,
+          null
+        ],
+        [
+          33109,
+          null
+        ],
+        [
+          32902,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "02b388b05fa8fb4d39692864b41c387cf9284eb1284f7772314c934a991695b4",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33130,
+          null
+        ],
+        [
+          32941,
+          null
+        ],
+        [
+          32933,
+          null
+        ],
+        [
+          33065,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "049bfb6d112e786b8d6a1b251c952a557756407e05e3c3cc6c315d83df68b0ce",
+      "turns": [
+        [
+          32922,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32938,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32845,
+          null
+        ],
+        [
+          33100,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "03bfe71fe6ee59c35bf46ac6d501f2bde7f4834b2662d1f638e844c4461f5847",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32994,
+          null
+        ],
+        [
+          32921,
+          null
+        ],
+        [
+          33121,
+          null
+        ],
+        [
+          33065,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "05644a2899cf7c378e24cec720a002548c271ca6c797982a1e003be86205559b",
+      "turns": [
+        [
+          33050,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32909,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          33066,
+          null
+        ],
+        [
+          33106,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "08d0f5c6f993c8b558c49ee7f52ce1ea1ab4bbdec1705d59cb968ada6ec934ed",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32941,
+          null
+        ],
+        [
+          32922,
+          null
+        ],
+        [
+          32850,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "0692b731949d6d0f9be2fe910156f471e8401e29bdee36249f652e3195a3ed3f",
+      "turns": [
+        [
+          32922,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32909,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          33053,
+          null
+        ],
+        [
+          33106,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "0913e76d793cacabc833aff95c69c41ea35b3765afff210545ad674e956bbf16",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32875,
+          null
+        ],
+        [
+          32930,
+          null
+        ],
+        [
+          32941,
+          null
+        ],
+        [
+          32922,
+          null
+        ],
+        [
+          32914,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "06a5dfe5065196c64759444daf33f4cd081b33bdadf2d4da85ef8b30664f96dc",
+      "turns": [
+        [
+          33050,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          33037,
+          null
+        ],
+        [
+          32938,
+          null
+        ],
+        [
+          32941,
+          null
+        ],
+        [
+          32997,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "0a92a8f60faa4fffca7c3c7c140924b43ccac3fb9ebe77aefb0bed45aca553e9",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32941,
+          null
+        ],
+        [
+          32922,
+          null
+        ],
+        [
+          33057,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "08e038207cebcd67acc5825d339c449c5323df4a34a8f1e7f9278b800a56933c",
+      "turns": [
+        [
+          33050,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32781,
+          null
+        ],
+        [
+          32844,
+          null
+        ],
+        [
+          32907,
+          null
+        ],
+        [
+          32964,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "0beb41da2968182b775159814028c0c1b2c60b8d40ff39be5992aab2d4473ab8",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32921,
+          null
+        ],
+        [
+          33121,
+          null
+        ],
+        [
+          33053,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "0a3221c65c191caf6504fd74102e84df8df5bb136062b330e0fd3ce4a5d93e20",
+      "turns": [
+        [
+          33050,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32909,
+          null
+        ],
+        [
+          33130,
+          null
+        ],
+        [
+          33053,
+          null
+        ],
+        [
+          33109,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "0c7cdfe71ef056d8fb0d0f8211a4741127f3228e34ac508723267ac51e6d01ea",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          33069,
+          null
+        ],
+        [
+          33125,
+          null
+        ],
+        [
+          33131,
+          null
+        ],
+        [
+          32914,
+          null
+        ],
+        [
+          32926,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "0bc9967ad5fd5756bb475ad8e8baa01cbbdc0c4877321e66e2a6eb8a264386c4",
+      "turns": [
+        [
+          32922,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          33101,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32938,
+          null
+        ],
+        [
+          33106,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "114f349fbe3bf96f4f7dba3de55066e87b33a65a8176039895f83853f7141320",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33066,
+          null
+        ],
+        [
+          32941,
+          null
+        ],
+        [
+          33125,
+          null
+        ],
+        [
+          33075,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "0c7f777de77b93b1f7ce5e2068e5f4b201f4fcc17100bbe4f4051bb31993529b",
+      "turns": [
+        [
+          33043,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32938,
+          null
+        ],
+        [
+          32946,
+          null
+        ],
+        [
+          32941,
+          null
+        ],
+        [
+          33108,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "1220e93bf56834bed073724e4f650fc3cd73298b89e618dd16a5043d450735b7",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          32930,
+          null
+        ],
+        [
+          32877,
+          null
+        ],
+        [
+          32980,
+          null
+        ],
+        [
+          32921,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "0f1a557c724904b6e77099b58fa60b27c5f7f106b4e77924e0f6366011ed69cd",
+      "turns": [
+        [
+          33050,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32861,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32907,
+          null
+        ],
+        [
+          32921,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "13020d07f3a7d3d2275bd2f6edfd3f07f638a1162df4a8a1f8824710b502ab11",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33130,
+          null
+        ],
+        [
+          32947,
+          null
+        ],
+        [
+          32930,
+          null
+        ],
+        [
+          32873,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "11208cc9958107ab32ad73fb9d32117a66638fb55a755876d0a408c64bdbe844",
+      "turns": [
+        [
+          32858,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32938,
+          null
+        ],
+        [
+          33106,
+          null
+        ],
+        [
+          33043,
+          null
+        ],
+        [
+          32916,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "140ce796dd38e33d7b4efa0008171cc93f75e35150ccbe8dc43ea18b69e75dfe",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32875,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32941,
+          null
+        ],
+        [
+          32916,
+          null
+        ],
+        [
+          32921,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "11ee0a6baa16fd9a481bebff1b05f375633d9ee49b30649588f172ec7658c75f",
+      "turns": [
+        [
+          33050,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          32909,
+          null
+        ],
+        [
+          33122,
+          null
+        ],
+        [
+          32937,
+          null
+        ],
+        [
+          33107,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 0,
+      "rank": "1510f53b435eff186728b6915de4812cfa95bcdfebde68aad63b6935fc285406",
+      "turns": [
+        [
+          33132,
+          null
+        ],
+        [
+          32939,
+          null
+        ],
+        [
+          33130,
+          null
+        ],
+        [
+          32947,
+          null
+        ],
+        [
+          32994,
+          null
+        ],
+        [
+          32877,
+          null
+        ]
+      ]
+    },
+    {
+      "start": 2,
+      "firstNet": 1,
+      "rank": "1982c705ef5f4138eaf616d4c3d2f261e97a70cb21f4ff37d634a0cbcd1f2442",
+      "turns": [
+        [
+          32922,
+          null
+        ],
+        [
+          33108,
+          null
+        ],
+        [
+          33101,
+          null
+        ],
+        [
+          33130,
+          null
+        ],
+        [
+          32940,
+          null
+        ],
+        [
+          33109,
+          null
+        ]
+      ]
+    }
+  ]
+}

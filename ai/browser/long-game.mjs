@@ -14,10 +14,12 @@ const {token}=await import('../../apps/web/src/study/study-move.ts');
 const bytes=f=>Uint8Array.from(readFileSync(new URL('../../apps/web/src/game/portable/'+f,import.meta.url))).buffer;
 const reports=new URL('../reports/frontier-next/',import.meta.url);
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
-const target=new URL('long-game.json',reports);
-const start=json(new URL('web-starts-frontier-b1.json',reports)).starts[40];
-const tag='64-43-0';
-const comparison=new URL('same-start.json',reports);
+const fresh=process.argv.includes('--fresh');
+const target=new URL(fresh?'long-game-fresh.json':'long-game.json',reports);
+const start=json(new URL(fresh?'web-starts-frontier-b1-fresh.json':'web-starts-frontier-b1.json',reports)).starts[fresh?62:40];
+const tag=fresh?'frontier-study-15-62-0':'64-43-0';
+const comparison=new URL(fresh?'fresh-pair.json':'same-start.json',reports);
+if(fresh)assert.ok(existsSync(comparison));
 const stored=existsSync(target)?json(target):null;
 const row=existsSync(comparison)?json(comparison).games[tag]:
   stored?.row??json(new URL('../data/web-same-start/'+tag+'.json',import.meta.url)).value;
@@ -43,7 +45,7 @@ for(const name of names){
   old.load(rule,1,turns.slice(0,399));
   assert.throws(()=>old.load(rule,1,turns),/Position mismatch/);
   old.load(rule,1,turns,true);
-  for(const n of [0,70,73,74,120,399]){
+  for(const n of fresh?[0,18,19,65,66,399]:[0,70,73,74,120,399]){
     old.load(rule,1,turns.slice(0,n));
     net.load(rule,1,turns.slice(0,n));
     assert.deepEqual(net.verify(3).evaluation,old.verify(3).evaluation);

@@ -40,7 +40,7 @@ def proof_library(name,digest,*,replacement=None):
     if replacement and not (WINDOW and name in ("regent","guarded")):raise ValueError("検算版の条件")
     if WINDOW:
         if name not in ("reader","force","mate","capture","continuation","fortress","intro","joker",
-                        "race","shore","reserve","rights","after","threat","glance","cues","gate","fifth","later","regent","guarded"):
+                        "race","shore","reserve","rights","after","threat","glance","cues","gate","fifth","later","regent","guarded","check_exit"):
             raise ValueError("この集計は切り返し版に未対応です "+name)
         data=src.read_bytes()
         if replacement:

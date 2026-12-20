@@ -1,0 +1,140 @@
+{
+  "trial3": {
+    "tag": "trial3",
+    "source": "2fc8555239a893c483e21d535cf19685c09ddc55567ae462d26c35e4ae5838a6",
+    "inputs": {
+      "0-0-000.npz": "c46d785d6b79f4f45f24f6119bbeaf051e65b18118b6b60aaa9ec565d2036406",
+      "0-1-000.npz": "1f593168955800a0d692b76127051f3857cedfd11a6ac260949fbd0d11a9e44d",
+      "0-2-000.npz": "5783342b073e0a11de85d8d80ba8d72c94d0f63c4c1b1acd513a5f6dadcb4af4",
+      "0-3-000.npz": "cb7f44b8c10dbf0daa422077112c37f70c601fba9e34bf3f00e2f6e32ed4d5ba",
+      "1-1-000.npz": "260742295718c6664175df936fef629201051185b9c36efdc8bb01e36e939216",
+      "1-2-000.npz": "29553869d83b91fe3d13fc139062231bc57dd70c471e43a11640c8c76af257fb",
+      "1-3-000.npz": "3a02cc95e9141d5a42003655782eff4474f259af79f944dec37ad72f46232d2c",
+      "2-2-000.npz": "65775fdb9a65b26f2567a61491889817a2603ed4e42758480ac5cecd27727f75",
+      "2-3-000.npz": "0066948480cdd2d8484ab8d96989b2d7cc12f1725b8e2fd5366f4e6d7c69e9a6",
+      "3-3-000.npz": "9e3d0444cb316183038bc81e3df2484aac6f157aa8e16c72cc93ea082405c1f0"
+    },
+    "games": 3984,
+    "never": 665,
+    "recovered": 612,
+    "afterEntryOnly": 219,
+    "cells": [
+      [
+        [
+          53,
+          25
+        ],
+        [
+          393,
+          194
+        ]
+      ],
+      [
+        [
+          388,
+          745
+        ],
+        [
+          493,
+          1693
+        ]
+      ]
+    ],
+    "proven": 1593,
+    "quiet": 53,
+    "positions": 2001,
+    "quietPositions": 56
+  },
+  "trial64": {
+    "tag": "trial64",
+    "source": "2fc8555239a893c483e21d535cf19685c09ddc55567ae462d26c35e4ae5838a6",
+    "inputs": {
+      "0-0-000.npz": "9ee9a503d69350411072d5a0259b75421c3f9532534f3038abdf9bd087a6ac75",
+      "0-1-000.npz": "40c63716033feda9482af6cb3473a6dd70944eda429f9dc3836d559a4727fe2f",
+      "0-2-000.npz": "0e02cb59082ae7ebdd73f7653684c3901d803f3aebaa81b8e3c58de21a537706",
+      "0-3-000.npz": "a549405b4b5020392287098798e80ee6cfaa382ebe303b6376a083cc68c86f87",
+      "1-1-000.npz": "a8aa0e4c6d5c1d6146c95f44c077ac7abac5efa6009578c15696ec95050efad1",
+      "1-2-000.npz": "50b2b9436b3f9594e92b4662a8850e135170d0dbab54402f4f6f9cfa59112bf2",
+      "1-3-000.npz": "4af2fdf7e7c1405074417f4d8b6399415b43fcf91de97aeed712c6e070c6f9c0",
+      "2-2-000.npz": "3f1e791ff50cfac6cd15d91a0dd012645224c3d4069e1e66d4dfb60c2f907002",
+      "2-3-000.npz": "1012b85318f8049a1360a5d9a576f1dd8226cb2220d71ed8c7100fa73c133607",
+      "3-3-000.npz": "bc4fdaaa6c9d621fcdee4bfd5f76cae33145fd952ea1bee304f29ca9b75a71c9"
+    },
+    "games": 7997,
+    "never": 2464,
+    "recovered": 2372,
+    "afterEntryOnly": 860,
+    "cells": [
+      [
+        [
+          92,
+          94
+        ],
+        [
+          1512,
+          766
+        ]
+      ],
+      [
+        [
+          500,
+          1054
+        ],
+        [
+          714,
+          3265
+        ]
+      ]
+    ],
+    "proven": 2723,
+    "quiet": 59,
+    "positions": 3002,
+    "quietPositions": 61
+  },
+  "trial256": {
+    "tag": "trial256",
+    "source": "2fc8555239a893c483e21d535cf19685c09ddc55567ae462d26c35e4ae5838a6",
+    "inputs": {
+      "0-0-000.npz": "30a09806264955b4e812688b84f728d1193cc23747a07159d954252924ffb670",
+      "0-1-000.npz": "306af0ff87c5a1dcf0cbe2df75a8ea54ad811ea4efb25bc42aed197ef14b8def",
+      "0-2-000.npz": "a96ae0b006babf299504791c26e7b868501eb710e831285013a42a61711dcf3e",
+      "0-3-000.npz": "2853771308125fdd498391015d2a7c338e3d35def8db6a51106b1b11c892231f",
+      "1-1-000.npz": "31cea39b8b032873f291e26c3eff141910f5dd64927190ed8c883348b795d321",
+      "1-2-000.npz": "7231bbf8b97d228bb5c7b1ee1c33b48593ddfe47e35c729077b02da6d66767c3",
+      "1-3-000.npz": "684bd2a56d93cdfc1f89b8984c348cee92da1d12c41bd7a2c37be7a820e60519",
+      "2-2-000.npz": "3b94f81ed6ef96008c39ec0e08dd1170a7ed501fc1cac57b321a7c29d80d78c5",
+      "2-3-000.npz": "2234a8991e9577b1860a43f9f23620c307f536a3fd80d3e55eb0ebf176326e77",
+      "3-3-000.npz": "8e71ee5f8d327dacda81fb3ed890d028c05b384dc95a8ca5f370f998483cb0a0"
+    },
+    "games": 4000,
+    "never": 1394,
+    "recovered": 1345,
+    "afterEntryOnly": 535,
+    "cells": [
+      [
+        [
+          49,
+          49
+        ],
+        [
+          810,
+          486
+        ]
+      ],
+      [
+        [
+          250,
+          529
+        ],
+        [
+          336,
+          1491
+        ]
+      ]
+    ],
+    "proven": 1288,
+    "quiet": 30,
+    "positions": 1359,
+    "quietPositions": 30
+  }
+}

@@ -2641,6 +2641,24 @@ class MatchAssignmentTests(unittest.TestCase):
 
 
 class ChancesTests(unittest.TestCase):
+    def test_check_exit_distinguishes_first_check_from_later_check(self):
+        from frontier.core import EVEN
+        if not EVEN:
+            self.skipTest("応答15の検査には FRONTIER_EVEN=1 が必要")
+        from frontier.check_exit import options
+        ru=rules(komi=2.5,hold1=0,hold2=15,limit1=0,limit2=0,right1=2,right2=3,
+                 changes=2,again=0,kingp=8,safe=6,order=1,kpass=1,crown=8,spark=4,response=1)
+        # 17 Bd2 18 Kxe2 19 Ng4。初手の王手を解いた場面だけ、無条件解禁なら逃げられる。
+        gift=[32858,33122,33130,33106,33044,32908,33045,32818,33113,32910,32989,32869,
+              32903,33048,33137,33037,32971,49154,788,1933]
+        self.assertEqual(options(ru,gift),(0,1,0))
+        # 256探索の 0-0-000 行45は移行後に王手が生じる。
+        later=[32986,33122,33130,33106,32788,33138,33105,32844,32890,32945,33061,
+               32814,49154,1307,2926,1827,3365,3834,3697]
+        self.assertEqual(options(ru,later),(0,0,1))
+        with self.assertRaises(ValueError):
+            options(ru,later[:-1])
+
     def test_stay_by_wait_length_has_paired_bounds(self):
         from frontier.doorpair import compare
         a=np.zeros((8,26),dtype=np.int32)

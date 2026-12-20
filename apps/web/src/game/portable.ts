@@ -10,7 +10,10 @@ import replySmall from './portable/reply-b40.wasm?url';
 import twinLarge from './portable/twin-a50.wasm?url';
 import twinSmall from './portable/twin-b40.wasm?url';
 
-export type PortableRules = boolean | 'twin';
+import longLarge from './portable/long-a50.wasm?url';
+import longSmall from './portable/long-b40.wasm?url';
+
+export type PortableRules = boolean | 'twin' | 'long';
 export const WEB_OPPONENT = 'B40';
 export const WEB_LARGE = 'A50';
 export type LocalModel = typeof WEB_OPPONENT | typeof WEB_LARGE;
@@ -90,14 +93,18 @@ async function create(id: LocalModel, slot: AbortController, expanded: PortableR
   const { signal } = slot;
   const timer = setTimeout(() => slot.abort(),45000);
   const [binary,model] = await Promise.all(id === WEB_LARGE ? [
-    expanded === 'twin'
+    expanded === 'long'
+      ? asset(longLarge,'1a48c3ae2c7fc271ee8642511af2b7d8382a1ce051e50594e38a1fad766c8c79',signal)
+      : expanded === 'twin'
       ? asset(twinLarge,'d0c09611c68caaa3da19a11e0938918ea9658965f29e7a8c46a82e420ffd50aa',signal)
       : expanded
       ? asset(replyLarge,'82f0793c959e194c25442b703ae035f198378a45b2a692fd9314b6ac075bdc7b',signal)
       : asset(largeEngine,'b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d',signal),
     asset(largeModel,'8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae',signal),
   ] : [
-    expanded === 'twin'
+    expanded === 'long'
+      ? asset(longSmall,'4c756a3807bf306aa096d13f0264fec2cf8863d31a90cc067d33b8f224b49e3b',signal)
+      : expanded === 'twin'
       ? asset(twinSmall,'723babb0938085cd1ad9605943ee2362135fd464c871aa2cd005be02d71658b2',signal)
       : expanded
       ? asset(replySmall,'49859a94c05966e6fb062a2b8570139431f17e5e70cb8f3912fe76f2708788d0',signal)
@@ -131,8 +138,14 @@ export async function ready(id: LocalModel, signal: AbortSignal, expanded: Porta
   return worker;
 }
 
+// 研究用AIは400手で探索を終える。400手目を指す前から同じ重みで長い棋譜を扱う。
+export function portableRules(rule: Readonly<TrialSettings>, plies: number): PortableRules {
+  if (plies >= 399) return 'long';
+  return rule.quietKing ? 'twin' : !!rule.evenFrom;
+}
+
 export async function compute(id: LocalModel, rule: Readonly<TrialSettings>, start: number, turns: [number,number|null][], sims: number, signal: AbortSignal) {
-  const worker = await ready(id,signal,rule.quietKing ? 'twin' : !!rule.evenFrom);
+  const worker = await ready(id,signal,portableRules(rule,turns.length));
   if (worker !== current) throw Error('Cancelled');
   return message<Answer>(worker,{game:{ rule, start, turns, sims }},[],signal);
 }

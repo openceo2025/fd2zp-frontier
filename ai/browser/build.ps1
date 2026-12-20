@@ -1,6 +1,6 @@
 # Zig 0.14.1 を使って自己対局AIの配布候補を作る。既存の配布物には上書きしない。
 [CmdletBinding()]
-param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50, [switch] $Replies, [switch] $OneFlip, [switch] $Twin)
+param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50, [switch] $Replies, [switch] $OneFlip, [switch] $Twin, [switch] $LongGame)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 try {
@@ -30,6 +30,24 @@ try {
     if ($LASTEXITCODE -or -not (Test-Path -LiteralPath "$headers/rules.hpp")) { throw 'Missing reply rules' }
     $shape += '-DFRONTIER_REPLIES'
     $player = "reply-$name"
+  }
+  if ($LongGame) {
+    if (-not $Twin) { throw 'Use -Twin -LongGame' }
+    # 長い実戦だけ別のWeb用ビルドで指す。学習や確認戦のソース・重みはそのままにする。
+    $longHeaders = (New-Item -ItemType Directory -Path (Join-Path $build 'long-headers') -Force).FullName
+    foreach ($f in (Get-ChildItem -LiteralPath $headers -File -Filter '*.hpp')) {
+      $out = Join-Path $longHeaders $f.Name
+      if ($f.Name -eq 'rules.hpp') {
+        $src = [IO.File]::ReadAllText($f.FullName)
+        $limits = 'HMAX = 400, MAXPLY = 400;'
+        if (-not $src.Contains($limits)) { throw 'Research limit not found' }
+        [IO.File]::WriteAllText($out, $src.Replace($limits, 'HMAX = 4096, MAXPLY = 4096;'), [Text.UTF8Encoding]::new($false))
+      } else {
+        Copy-Item -LiteralPath $f.FullName -Destination $out
+      }
+    }
+    $headers = $longHeaders
+    $player = "long-$name"
   }
   $oldGlobal = $env:ZIG_GLOBAL_CACHE_DIR
   $oldLocal = $env:ZIG_LOCAL_CACHE_DIR

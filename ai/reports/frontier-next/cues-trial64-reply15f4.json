@@ -1,0 +1,5246 @@
+{
+  "tag": "trial64",
+  "key": "reply15f4",
+  "base": {
+    "games": 6719,
+    "turns": 33501,
+    "options": 118857
+  },
+  "all": {
+    "rows": 271,
+    "games": 152,
+    "turns": 192,
+    "cut": 61,
+    "wait": 210,
+    "check": {
+      "cutHit": 52,
+      "waitHit": 185,
+      "mean": 0.8745387453874539,
+      "balanced": 0.8667056986729118,
+      "byGame": 0.8930921052631579
+    },
+    "one": {
+      "cutHit": 35,
+      "waitHit": 207,
+      "mean": 0.8929889298892989,
+      "balanced": 0.7797423887587822,
+      "byGame": 0.8585526315789473
+    },
+    "mate": {
+      "cutHit": 38,
+      "waitHit": 210,
+      "mean": 0.915129151291513,
+      "balanced": 0.8114754098360656,
+      "byGame": 0.8848684210526315
+    }
+  },
+  "withLossIfNever": {
+    "rows": 67,
+    "games": 52,
+    "turns": 55,
+    "cut": 61,
+    "wait": 6,
+    "check": {
+      "cutHit": 52,
+      "waitHit": 5,
+      "mean": 0.8507462686567164,
+      "balanced": 0.842896174863388,
+      "byGame": 0.8653846153846154
+    },
+    "one": {
+      "cutHit": 35,
+      "waitHit": 5,
+      "mean": 0.5970149253731343,
+      "balanced": 0.7035519125683061,
+      "byGame": 0.6057692307692307
+    },
+    "mate": {
+      "cutHit": 38,
+      "waitHit": 6,
+      "mean": 0.6567164179104478,
+      "balanced": 0.8114754098360656,
+      "byGame": 0.6634615384615384
+    }
+  },
+  "played": {
+    "rows": 116,
+    "games": 99,
+    "turns": 116,
+    "cut": 44,
+    "wait": 72,
+    "check": {
+      "cutHit": 39,
+      "waitHit": 64,
+      "mean": 0.8879310344827587,
+      "balanced": 0.8876262626262625,
+      "byGame": 0.8888888888888888
+    },
+    "one": {
+      "cutHit": 28,
+      "waitHit": 71,
+      "mean": 0.853448275862069,
+      "balanced": 0.8112373737373737,
+      "byGame": 0.8333333333333334
+    },
+    "mate": {
+      "cutHit": 31,
+      "waitHit": 72,
+      "mean": 0.8879310344827587,
+      "balanced": 0.8522727272727273,
+      "byGame": 0.8686868686868687
+    }
+  },
+  "playedCorrect": 115,
+  "playedCorrectCut": 43,
+  "records": [
+    {
+      "sample": "0-0-000",
+      "game": 510,
+      "token": 88,
+      "step": 21,
+      "move": 33148,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        58,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 542,
+      "token": 96,
+      "step": 9,
+      "move": 33090,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        20,
+        6
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 542,
+      "token": 99,
+      "step": 11,
+      "move": 33090,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 40,
+      "kings": [
+        20,
+        6
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 551,
+      "token": 108,
+      "step": 19,
+      "move": 33091,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 24,
+      "kings": [
+        12,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 813,
+      "token": 71,
+      "step": 15,
+      "move": 33093,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 813,
+      "token": 71,
+      "step": 15,
+      "move": 33096,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 813,
+      "token": 71,
+      "step": 15,
+      "move": 33104,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 813,
+      "token": 71,
+      "step": 15,
+      "move": 33123,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 39,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 813,
+      "token": 71,
+      "step": 15,
+      "move": 33128,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 37,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 817,
+      "token": 72,
+      "step": 43,
+      "move": 33089,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 58,
+      "kings": [
+        10,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 819,
+      "token": 64,
+      "step": 15,
+      "move": 33092,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        62,
+        47
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-0-000",
+      "game": 819,
+      "token": 64,
+      "step": 15,
+      "move": 33093,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        62,
+        47
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-0-000",
+      "game": 820,
+      "token": 69,
+      "step": 19,
+      "move": 33106,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        14,
+        31
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-0-000",
+      "game": 820,
+      "token": 69,
+      "step": 19,
+      "move": 33114,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        14,
+        31
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-0-000",
+      "game": 821,
+      "token": 58,
+      "step": 13,
+      "move": 33115,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 14,
+      "kings": [
+        56,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 1168,
+      "token": 86,
+      "step": 55,
+      "move": 33096,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 7,
+      "kings": [
+        31,
+        21
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 2029,
+      "token": 83,
+      "step": 47,
+      "move": 33090,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        30,
+        59
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-0-000",
+      "game": 2029,
+      "token": 83,
+      "step": 47,
+      "move": 33099,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        30,
+        59
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-0-000",
+      "game": 2044,
+      "token": 89,
+      "step": 29,
+      "move": 33090,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        22,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-0-000",
+      "game": 2044,
+      "token": 89,
+      "step": 29,
+      "move": 33098,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        22,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-1-000",
+      "game": 978,
+      "token": 69,
+      "step": 21,
+      "move": 33131,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        34,
+        17
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-1-000",
+      "game": 981,
+      "token": 73,
+      "step": 17,
+      "move": 33100,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        12,
+        22
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-1-000",
+      "game": 986,
+      "token": 76,
+      "step": 45,
+      "move": 33121,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 39,
+      "kings": [
+        19,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-1-000",
+      "game": 2182,
+      "token": 77,
+      "step": 45,
+      "move": 33142,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        47,
+        33
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-1-000",
+      "game": 2183,
+      "token": 68,
+      "step": 23,
+      "move": 33114,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        19,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-1-000",
+      "game": 2184,
+      "token": 71,
+      "step": 21,
+      "move": 33142,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        27,
+        33
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-1-000",
+      "game": 2185,
+      "token": 65,
+      "step": 35,
+      "move": 33097,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 24,
+      "kings": [
+        4,
+        62
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 449,
+      "token": 78,
+      "step": 43,
+      "move": 33089,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 12,
+      "kings": [
+        10,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 449,
+      "token": 78,
+      "step": 43,
+      "move": 33118,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 14,
+      "kings": [
+        17,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 449,
+      "token": 81,
+      "step": 45,
+      "move": 33089,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 12,
+      "kings": [
+        10,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 449,
+      "token": 81,
+      "step": 45,
+      "move": 33111,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 20,
+      "kings": [
+        17,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 449,
+      "token": 84,
+      "step": 47,
+      "move": 33089,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 16,
+      "kings": [
+        10,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 476,
+      "token": 41,
+      "step": 23,
+      "move": 33094,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        24,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 476,
+      "token": 45,
+      "step": 27,
+      "move": 33102,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        24,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 476,
+      "token": 45,
+      "step": 27,
+      "move": 33111,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        24,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 476,
+      "token": 45,
+      "step": 27,
+      "move": 33126,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        24,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 511,
+      "token": 68,
+      "step": 21,
+      "move": 33140,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 22,
+      "kings": [
+        3,
+        23
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 511,
+      "token": 68,
+      "step": 21,
+      "move": 33147,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 20,
+      "kings": [
+        3,
+        23
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 511,
+      "token": 68,
+      "step": 21,
+      "move": 33148,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 21,
+      "kings": [
+        3,
+        23
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 511,
+      "token": 71,
+      "step": 23,
+      "move": 33148,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 21,
+      "kings": [
+        3,
+        23
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 561,
+      "token": 94,
+      "step": 19,
+      "move": 33111,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 38,
+      "kings": [
+        23,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 561,
+      "token": 100,
+      "step": 23,
+      "move": 33090,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        4,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 590,
+      "token": 117,
+      "step": 19,
+      "move": 33101,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 16,
+      "kings": [
+        56,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 590,
+      "token": 117,
+      "step": 19,
+      "move": 33127,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 17,
+      "kings": [
+        56,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 590,
+      "token": 120,
+      "step": 21,
+      "move": 33112,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 16,
+      "kings": [
+        56,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 857,
+      "token": 99,
+      "step": 15,
+      "move": 33092,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 28,
+      "kings": [
+        45,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 857,
+      "token": 99,
+      "step": 15,
+      "move": 33093,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 22,
+      "kings": [
+        45,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 857,
+      "token": 99,
+      "step": 15,
+      "move": 33098,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        45,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 857,
+      "token": 99,
+      "step": 15,
+      "move": 33102,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        45,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 870,
+      "token": 81,
+      "step": 51,
+      "move": 33127,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        11,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 871,
+      "token": 76,
+      "step": 45,
+      "move": 33143,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        12,
+        46
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 893,
+      "token": 67,
+      "step": 41,
+      "move": 33100,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        25,
+        40
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 893,
+      "token": 70,
+      "step": 43,
+      "move": 33102,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        25,
+        40
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 1684,
+      "token": 76,
+      "step": 45,
+      "move": 33094,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 56,
+      "kings": [
+        13,
+        19
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 1761,
+      "token": 84,
+      "step": 23,
+      "move": 33110,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 23,
+      "kings": [
+        22,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 1761,
+      "token": 87,
+      "step": 25,
+      "move": 33090,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 16,
+      "kings": [
+        11,
+        37
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 1761,
+      "token": 87,
+      "step": 25,
+      "move": 33091,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 23,
+      "kings": [
+        23,
+        37
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 1761,
+      "token": 87,
+      "step": 25,
+      "move": 33118,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 23,
+      "kings": [
+        19,
+        1
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 1761,
+      "token": 90,
+      "step": 27,
+      "move": 33090,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 20,
+      "kings": [
+        11,
+        1
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 1761,
+      "token": 90,
+      "step": 27,
+      "move": 33091,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 24,
+      "kings": [
+        12,
+        1
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 1761,
+      "token": 90,
+      "step": 27,
+      "move": 33142,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 18,
+      "kings": [
+        19,
+        1
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 2107,
+      "token": 26,
+      "step": 15,
+      "move": 32776,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 59,
+      "kings": [
+        26,
+        24
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-2-000",
+      "game": 2107,
+      "token": 26,
+      "step": 15,
+      "move": 33096,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 59,
+      "kings": [
+        26,
+        24
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 636,
+      "token": 65,
+      "step": 19,
+      "move": 33101,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 38,
+      "kings": [
+        22,
+        5
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 660,
+      "token": 71,
+      "step": 15,
+      "move": 33134,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 31,
+      "kings": [
+        6,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 726,
+      "token": 83,
+      "step": 55,
+      "move": 33142,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 43,
+      "kings": [
+        36,
+        46
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 726,
+      "token": 86,
+      "step": 57,
+      "move": 33142,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        36,
+        46
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1023,
+      "token": 80,
+      "step": 43,
+      "move": 33102,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        26,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1023,
+      "token": 83,
+      "step": 45,
+      "move": 33102,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        4,
+        59
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1029,
+      "token": 76,
+      "step": 47,
+      "move": 33113,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        27,
+        43
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1029,
+      "token": 79,
+      "step": 49,
+      "move": 33112,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        27,
+        43
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1033,
+      "token": 54,
+      "step": 25,
+      "move": 33140,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 46,
+      "kings": [
+        10,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1445,
+      "token": 71,
+      "step": 23,
+      "move": 33138,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 31,
+      "kings": [
+        61,
+        57
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1447,
+      "token": 76,
+      "step": 31,
+      "move": 33105,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 35,
+      "kings": [
+        37,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1447,
+      "token": 79,
+      "step": 33,
+      "move": 33088,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 35,
+      "kings": [
+        0,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1447,
+      "token": 79,
+      "step": 33,
+      "move": 33089,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 44,
+      "kings": [
+        10,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1447,
+      "token": 79,
+      "step": 33,
+      "move": 33090,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 51,
+      "kings": [
+        37,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1453,
+      "token": 75,
+      "step": 39,
+      "move": 33145,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        10,
+        51
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-3-000",
+      "game": 1758,
+      "token": 64,
+      "step": 31,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 37,
+      "kings": [
+        26,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 2360,
+      "token": 77,
+      "step": 39,
+      "move": 33120,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 31,
+      "kings": [
+        2,
+        43
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 2360,
+      "token": 77,
+      "step": 39,
+      "move": 33128,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        2,
+        43
+      ],
+      "mate": false
+    },
+    {
+      "sample": "0-3-000",
+      "game": 2360,
+      "token": 80,
+      "step": 41,
+      "move": 33151,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        2,
+        43
+      ],
+      "mate": true
+    },
+    {
+      "sample": "0-3-000",
+      "game": 2363,
+      "token": 66,
+      "step": 13,
+      "move": 49152,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": false,
+      "replies": 24,
+      "kings": [
+        1,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 309,
+      "token": 118,
+      "step": 5,
+      "move": 33095,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        51,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 332,
+      "token": 123,
+      "step": 13,
+      "move": 33102,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        27,
+        33
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 332,
+      "token": 123,
+      "step": 13,
+      "move": 33148,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        27,
+        33
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 332,
+      "token": 126,
+      "step": 15,
+      "move": 33095,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        27,
+        33
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 332,
+      "token": 126,
+      "step": 15,
+      "move": 33102,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        27,
+        33
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 347,
+      "token": 126,
+      "step": 11,
+      "move": 33089,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 19,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 347,
+      "token": 126,
+      "step": 11,
+      "move": 33119,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 22,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 410,
+      "token": 141,
+      "step": 15,
+      "move": 33088,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        57,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 771,
+      "token": 101,
+      "step": 15,
+      "move": 33098,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        12,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 796,
+      "token": 136,
+      "step": 9,
+      "move": 33088,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        10,
+        42
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 819,
+      "token": 128,
+      "step": 11,
+      "move": 33089,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        0,
+        45
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 819,
+      "token": 128,
+      "step": 11,
+      "move": 33091,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        12,
+        45
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 851,
+      "token": 138,
+      "step": 21,
+      "move": 33142,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 5,
+      "kings": [
+        35,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1084,
+      "token": 139,
+      "step": 9,
+      "move": 33142,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 43,
+      "kings": [
+        6,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1173,
+      "token": 131,
+      "step": 17,
+      "move": 33098,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 25,
+      "kings": [
+        51,
+        62
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1173,
+      "token": 134,
+      "step": 19,
+      "move": 33096,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 23,
+      "kings": [
+        51,
+        62
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1468,
+      "token": 98,
+      "step": 17,
+      "move": 33151,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        41,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1471,
+      "token": 96,
+      "step": 17,
+      "move": 33094,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        5,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1478,
+      "token": 110,
+      "step": 19,
+      "move": 33138,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        44,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1519,
+      "token": 122,
+      "step": 11,
+      "move": 33140,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 55,
+      "kings": [
+        1,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1607,
+      "token": 144,
+      "step": 7,
+      "move": 33094,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 42,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1607,
+      "token": 144,
+      "step": 7,
+      "move": 33147,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        3,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1936,
+      "token": 144,
+      "step": 5,
+      "move": 33148,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        4,
+        51
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-1-000",
+      "game": 1951,
+      "token": 123,
+      "step": 13,
+      "move": 33110,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        1,
+        60
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-1-000",
+      "game": 2008,
+      "token": 110,
+      "step": 13,
+      "move": 33119,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        63,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 2048,
+      "token": 143,
+      "step": 11,
+      "move": 49152,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 2117,
+      "token": 86,
+      "step": 15,
+      "move": 33121,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 54,
+      "kings": [
+        4,
+        42
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 2135,
+      "token": 157,
+      "step": 9,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 66,
+      "kings": [
+        1,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-1-000",
+      "game": 2146,
+      "token": 115,
+      "step": 13,
+      "move": 33096,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 23,
+      "kings": [
+        63,
+        46
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 627,
+      "token": 105,
+      "step": 11,
+      "move": 33146,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        17,
+        42
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 627,
+      "token": 105,
+      "step": 11,
+      "move": 33148,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        17,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 627,
+      "token": 105,
+      "step": 11,
+      "move": 33150,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        17,
+        42
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 627,
+      "token": 108,
+      "step": 13,
+      "move": 33148,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 26,
+      "kings": [
+        45,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 637,
+      "token": 108,
+      "step": 19,
+      "move": 33137,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 28,
+      "kings": [
+        46,
+        42
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 652,
+      "token": 118,
+      "step": 9,
+      "move": 33111,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 42,
+      "kings": [
+        45,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 652,
+      "token": 118,
+      "step": 9,
+      "move": 33120,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        45,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 679,
+      "token": 127,
+      "step": 17,
+      "move": 33142,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 24,
+      "kings": [
+        62,
+        45
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 679,
+      "token": 127,
+      "step": 17,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 25,
+      "kings": [
+        62,
+        45
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 710,
+      "token": 135,
+      "step": 9,
+      "move": 33134,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        12,
+        17
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 713,
+      "token": 136,
+      "step": 15,
+      "move": 33094,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 28,
+      "kings": [
+        29,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 713,
+      "token": 136,
+      "step": 15,
+      "move": 33095,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        29,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 713,
+      "token": 136,
+      "step": 15,
+      "move": 33102,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        29,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 972,
+      "token": 134,
+      "step": 9,
+      "move": 33139,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        2,
+        24
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 977,
+      "token": 154,
+      "step": 9,
+      "move": 49152,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        5,
+        60
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-2-000",
+      "game": 990,
+      "token": 121,
+      "step": 15,
+      "move": 33138,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        2,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 998,
+      "token": 68,
+      "step": 23,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 18,
+      "kings": [
+        11,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 998,
+      "token": 71,
+      "step": 25,
+      "move": 33100,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        11,
+        59
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1001,
+      "token": 139,
+      "step": 9,
+      "move": 49152,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        4,
+        34
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1196,
+      "token": 148,
+      "step": 9,
+      "move": 33121,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        19,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 105,
+      "step": 15,
+      "move": 33101,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        30,
+        48
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 105,
+      "step": 15,
+      "move": 33148,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        30,
+        48
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 105,
+      "step": 15,
+      "move": 33150,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        47,
+        53
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 114,
+      "step": 21,
+      "move": 33092,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 23,
+      "kings": [
+        30,
+        57
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 114,
+      "step": 21,
+      "move": 33146,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 21,
+      "kings": [
+        30,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 114,
+      "step": 21,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 25,
+      "kings": [
+        30,
+        57
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 114,
+      "step": 21,
+      "move": 33149,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 22,
+      "kings": [
+        30,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 117,
+      "step": 23,
+      "move": 33146,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 11,
+      "kings": [
+        30,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1815,
+      "token": 117,
+      "step": 23,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 15,
+      "kings": [
+        30,
+        57
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1819,
+      "token": 114,
+      "step": 15,
+      "move": 33146,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 31,
+      "kings": [
+        8,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1819,
+      "token": 114,
+      "step": 15,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 22,
+      "kings": [
+        8,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1819,
+      "token": 114,
+      "step": 15,
+      "move": 33148,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 25,
+      "kings": [
+        8,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 1839,
+      "token": 120,
+      "step": 15,
+      "move": 33098,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        0,
+        38
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-2-000",
+      "game": 2144,
+      "token": 81,
+      "step": 35,
+      "move": 33090,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        26,
+        48
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-2-000",
+      "game": 2144,
+      "token": 81,
+      "step": 35,
+      "move": 33126,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        26,
+        48
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 318,
+      "token": 119,
+      "step": 27,
+      "move": 33121,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 26,
+      "kings": [
+        2,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 318,
+      "token": 119,
+      "step": 27,
+      "move": 33145,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 37,
+      "kings": [
+        2,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 318,
+      "token": 122,
+      "step": 29,
+      "move": 33145,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 54,
+      "kings": [
+        2,
+        43
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 326,
+      "token": 121,
+      "step": 15,
+      "move": 33091,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 34,
+      "kings": [
+        5,
+        56
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 371,
+      "token": 132,
+      "step": 11,
+      "move": 33102,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 39,
+      "kings": [
+        41,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 386,
+      "token": 131,
+      "step": 9,
+      "move": 33099,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 37,
+      "kings": [
+        0,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 386,
+      "token": 131,
+      "step": 9,
+      "move": 33106,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 36,
+      "kings": [
+        0,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 386,
+      "token": 131,
+      "step": 9,
+      "move": 33151,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        0,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 753,
+      "token": 131,
+      "step": 3,
+      "move": 33117,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 39,
+      "kings": [
+        57,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 754,
+      "token": 133,
+      "step": 7,
+      "move": 33145,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 754,
+      "token": 133,
+      "step": 7,
+      "move": 33146,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        4,
+        45
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 767,
+      "token": 108,
+      "step": 17,
+      "move": 33126,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 35,
+      "kings": [
+        3,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 767,
+      "token": 111,
+      "step": 19,
+      "move": 33148,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 767,
+      "token": 114,
+      "step": 21,
+      "move": 33148,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 44,
+      "kings": [
+        3,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 767,
+      "token": 117,
+      "step": 23,
+      "move": 33146,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 768,
+      "token": 125,
+      "step": 13,
+      "move": 49152,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        8,
+        60
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 769,
+      "token": 117,
+      "step": 15,
+      "move": 33106,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 34,
+      "kings": [
+        3,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 769,
+      "token": 117,
+      "step": 15,
+      "move": 33112,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 38,
+      "kings": [
+        3,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 785,
+      "token": 108,
+      "step": 17,
+      "move": 33096,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 44,
+      "kings": [
+        4,
+        56
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 813,
+      "token": 126,
+      "step": 7,
+      "move": 33105,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        4,
+        61
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 813,
+      "token": 126,
+      "step": 7,
+      "move": 33147,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 921,
+      "token": 92,
+      "step": 13,
+      "move": 33133,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 38,
+      "kings": [
+        35,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1199,
+      "token": 64,
+      "step": 19,
+      "move": 33150,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        3,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1510,
+      "token": 114,
+      "step": 7,
+      "move": 33089,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        0,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1510,
+      "token": 117,
+      "step": 9,
+      "move": 33118,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 25,
+      "kings": [
+        0,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1567,
+      "token": 127,
+      "step": 15,
+      "move": 33142,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 24,
+      "kings": [
+        20,
+        35
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1570,
+      "token": 128,
+      "step": 19,
+      "move": 33102,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 27,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1570,
+      "token": 131,
+      "step": 21,
+      "move": 33106,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 33,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1570,
+      "token": 131,
+      "step": 21,
+      "move": 33115,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 27,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1611,
+      "token": 137,
+      "step": 11,
+      "move": 33098,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 57,
+      "kings": [
+        21,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1956,
+      "token": 148,
+      "step": 11,
+      "move": 49152,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        35,
+        63
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1960,
+      "token": 131,
+      "step": 13,
+      "move": 33097,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1965,
+      "token": 129,
+      "step": 19,
+      "move": 33092,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 40,
+      "kings": [
+        7,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1965,
+      "token": 132,
+      "step": 21,
+      "move": 33090,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        7,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 1982,
+      "token": 99,
+      "step": 15,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 28,
+      "kings": [
+        28,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "1-3-000",
+      "game": 2002,
+      "token": 133,
+      "step": 11,
+      "move": 49152,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 3,
+      "kings": [
+        27,
+        59
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 2049,
+      "token": 140,
+      "step": 11,
+      "move": 33113,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        4,
+        63
+      ],
+      "mate": true
+    },
+    {
+      "sample": "1-3-000",
+      "game": 2350,
+      "token": 107,
+      "step": 17,
+      "move": 33099,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 39,
+      "kings": [
+        11,
+        54
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 420,
+      "token": 76,
+      "step": 51,
+      "move": 33089,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 24,
+      "kings": [
+        63,
+        43
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 446,
+      "token": 68,
+      "step": 17,
+      "move": 33091,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 21,
+      "kings": [
+        63,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 446,
+      "token": 71,
+      "step": 19,
+      "move": 33148,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 27,
+      "kings": [
+        63,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 528,
+      "token": 83,
+      "step": 41,
+      "move": 33149,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 51,
+      "kings": [
+        63,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 587,
+      "token": 84,
+      "step": 9,
+      "move": 33118,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        63,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 587,
+      "token": 84,
+      "step": 9,
+      "move": 33126,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 31,
+      "kings": [
+        63,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 587,
+      "token": 84,
+      "step": 9,
+      "move": 33130,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        63,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 622,
+      "token": 102,
+      "step": 23,
+      "move": 33093,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 622,
+      "token": 105,
+      "step": 25,
+      "move": 33096,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 622,
+      "token": 105,
+      "step": 25,
+      "move": 33128,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 32,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 848,
+      "token": 86,
+      "step": 33,
+      "move": 33135,
+      "actor": 0,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        63,
+        60
+      ],
+      "mate": true
+    },
+    {
+      "sample": "2-2-000",
+      "game": 849,
+      "token": 70,
+      "step": 17,
+      "move": 33129,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 24,
+      "kings": [
+        62,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 849,
+      "token": 70,
+      "step": 17,
+      "move": 33149,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        11,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 850,
+      "token": 81,
+      "step": 51,
+      "move": 33088,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        37,
+        52
+      ],
+      "mate": true
+    },
+    {
+      "sample": "2-2-000",
+      "game": 850,
+      "token": 81,
+      "step": 51,
+      "move": 33089,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        37,
+        52
+      ],
+      "mate": true
+    },
+    {
+      "sample": "2-2-000",
+      "game": 868,
+      "token": 66,
+      "step": 15,
+      "move": 33089,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": false,
+      "replies": 17,
+      "kings": [
+        63,
+        0
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 2082,
+      "token": 91,
+      "step": 17,
+      "move": 33110,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        4,
+        59
+      ],
+      "mate": true
+    },
+    {
+      "sample": "2-2-000",
+      "game": 2084,
+      "token": 79,
+      "step": 45,
+      "move": 33149,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 34,
+      "kings": [
+        3,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 2108,
+      "token": 73,
+      "step": 13,
+      "move": 33126,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        4,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 2109,
+      "token": 68,
+      "step": 17,
+      "move": 33113,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": false,
+      "replies": 39,
+      "kings": [
+        4,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 2109,
+      "token": 68,
+      "step": 17,
+      "move": 33117,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 39,
+      "kings": [
+        4,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-2-000",
+      "game": 2109,
+      "token": 68,
+      "step": 17,
+      "move": 33122,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 40,
+      "kings": [
+        4,
+        7
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 619,
+      "token": 113,
+      "step": 13,
+      "move": 33130,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        20,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 635,
+      "token": 120,
+      "step": 11,
+      "move": 33101,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 21,
+      "kings": [
+        49,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 639,
+      "token": 120,
+      "step": 15,
+      "move": 33090,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 43,
+      "kings": [
+        17,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 639,
+      "token": 120,
+      "step": 15,
+      "move": 33104,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 43,
+      "kings": [
+        3,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 639,
+      "token": 120,
+      "step": 15,
+      "move": 33146,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 40,
+      "kings": [
+        17,
+        52
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 688,
+      "token": 139,
+      "step": 13,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        1,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 963,
+      "token": 79,
+      "step": 45,
+      "move": 33089,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        11,
+        42
+      ],
+      "mate": true
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1145,
+      "token": 97,
+      "step": 15,
+      "move": 33120,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 26,
+      "kings": [
+        4,
+        45
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1800,
+      "token": 99,
+      "step": 11,
+      "move": 33095,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 37,
+      "kings": [
+        49,
+        55
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1800,
+      "token": 99,
+      "step": 11,
+      "move": 33104,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 42,
+      "kings": [
+        49,
+        55
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1800,
+      "token": 99,
+      "step": 11,
+      "move": 33112,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 35,
+      "kings": [
+        49,
+        51
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1800,
+      "token": 104,
+      "step": 15,
+      "move": 33094,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 37,
+      "kings": [
+        49,
+        55
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1800,
+      "token": 104,
+      "step": 15,
+      "move": 33095,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        49,
+        55
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1811,
+      "token": 112,
+      "step": 19,
+      "move": 33096,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 25,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1811,
+      "token": 115,
+      "step": 21,
+      "move": 33112,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 27,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1860,
+      "token": 131,
+      "step": 15,
+      "move": 33091,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 18,
+      "kings": [
+        33,
+        61
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1865,
+      "token": 131,
+      "step": 15,
+      "move": 33097,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        51,
+        62
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1865,
+      "token": 131,
+      "step": 15,
+      "move": 33098,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        51,
+        62
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1865,
+      "token": 131,
+      "step": 15,
+      "move": 33099,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        51,
+        62
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 1865,
+      "token": 134,
+      "step": 17,
+      "move": 33099,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        51,
+        62
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 2150,
+      "token": 74,
+      "step": 29,
+      "move": 33145,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        33,
+        50
+      ],
+      "mate": true
+    },
+    {
+      "sample": "2-3-000",
+      "game": 2171,
+      "token": 69,
+      "step": 37,
+      "move": 33100,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 27,
+      "kings": [
+        10,
+        16
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 2171,
+      "token": 69,
+      "step": 37,
+      "move": 33102,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 26,
+      "kings": [
+        10,
+        16
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 2171,
+      "token": 69,
+      "step": 37,
+      "move": 33149,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 22,
+      "kings": [
+        10,
+        16
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 2173,
+      "token": 66,
+      "step": 13,
+      "move": 33109,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        11,
+        43
+      ],
+      "mate": true
+    },
+    {
+      "sample": "2-3-000",
+      "game": 2218,
+      "token": 92,
+      "step": 15,
+      "move": 33121,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 59,
+      "kings": [
+        19,
+        49
+      ],
+      "mate": false
+    },
+    {
+      "sample": "2-3-000",
+      "game": 2218,
+      "token": 92,
+      "step": 15,
+      "move": 33150,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 55,
+      "kings": [
+        19,
+        49
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 290,
+      "token": 99,
+      "step": 27,
+      "move": 33095,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        11,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 290,
+      "token": 102,
+      "step": 29,
+      "move": 33088,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 36,
+      "kings": [
+        6,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 410,
+      "token": 140,
+      "step": 7,
+      "move": 33089,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 50,
+      "kings": [
+        3,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 410,
+      "token": 143,
+      "step": 9,
+      "move": 33089,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 44,
+      "kings": [
+        3,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 735,
+      "token": 102,
+      "step": 13,
+      "move": 33089,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 58,
+      "kings": [
+        35,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 735,
+      "token": 102,
+      "step": 13,
+      "move": 33097,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 57,
+      "kings": [
+        4,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 735,
+      "token": 102,
+      "step": 13,
+      "move": 33111,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 58,
+      "kings": [
+        35,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 743,
+      "token": 134,
+      "step": 7,
+      "move": 33136,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        19,
+        59
+      ],
+      "mate": true
+    },
+    {
+      "sample": "3-3-000",
+      "game": 750,
+      "token": 139,
+      "step": 11,
+      "move": 49152,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        35,
+        61
+      ],
+      "mate": true
+    },
+    {
+      "sample": "3-3-000",
+      "game": 811,
+      "token": 133,
+      "step": 11,
+      "move": 49152,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        22,
+        36
+      ],
+      "mate": true
+    },
+    {
+      "sample": "3-3-000",
+      "game": 932,
+      "token": 74,
+      "step": 17,
+      "move": 33137,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        12,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 932,
+      "token": 77,
+      "step": 19,
+      "move": 33137,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        12,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 963,
+      "token": 112,
+      "step": 9,
+      "move": 33133,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 42,
+      "kings": [
+        0,
+        35
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1191,
+      "token": 115,
+      "step": 25,
+      "move": 33147,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        7,
+        35
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1191,
+      "token": 115,
+      "step": 25,
+      "move": 33150,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 43,
+      "kings": [
+        7,
+        35
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1497,
+      "token": 99,
+      "step": 27,
+      "move": 33095,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        11,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1497,
+      "token": 102,
+      "step": 29,
+      "move": 33088,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 36,
+      "kings": [
+        6,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1519,
+      "token": 117,
+      "step": 25,
+      "move": 33110,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 47,
+      "kings": [
+        11,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1573,
+      "token": 131,
+      "step": 7,
+      "move": 33135,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 44,
+      "kings": [
+        4,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1573,
+      "token": 134,
+      "step": 9,
+      "move": 33096,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 36,
+      "kings": [
+        4,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1573,
+      "token": 134,
+      "step": 9,
+      "move": 33151,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 59,
+      "kings": [
+        4,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1926,
+      "token": 123,
+      "step": 21,
+      "move": 33121,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 29,
+      "kings": [
+        6,
+        58
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1961,
+      "token": 106,
+      "step": 17,
+      "move": 33089,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 50,
+      "kings": [
+        27,
+        57
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1961,
+      "token": 106,
+      "step": 17,
+      "move": 33150,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 50,
+      "kings": [
+        27,
+        57
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1962,
+      "token": 107,
+      "step": 15,
+      "move": 33139,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        27,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1962,
+      "token": 107,
+      "step": 15,
+      "move": 33145,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 30,
+      "kings": [
+        27,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1969,
+      "token": 135,
+      "step": 3,
+      "move": 33115,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 34,
+      "kings": [
+        4,
+        60
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1975,
+      "token": 102,
+      "step": 21,
+      "move": 33145,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": true,
+      "actualCut": false,
+      "check": false,
+      "replies": 47,
+      "kings": [
+        2,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 1975,
+      "token": 105,
+      "step": 23,
+      "move": 33120,
+      "actor": 0,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 47,
+      "kings": [
+        2,
+        27
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 2018,
+      "token": 112,
+      "step": 29,
+      "move": 33144,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 2,
+      "kings": [
+        3,
+        56
+      ],
+      "mate": true
+    },
+    {
+      "sample": "3-3-000",
+      "game": 2019,
+      "token": 124,
+      "step": 25,
+      "move": 33096,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 1,
+      "kings": [
+        44,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 2063,
+      "token": 136,
+      "step": 7,
+      "move": 33145,
+      "actor": 1,
+      "cut": true,
+      "lossIfNever": true,
+      "sameMove": true,
+      "actualCut": true,
+      "check": true,
+      "replies": 4,
+      "kings": [
+        4,
+        59
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 2172,
+      "token": 92,
+      "step": 13,
+      "move": 33093,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 44,
+      "kings": [
+        10,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 2172,
+      "token": 95,
+      "step": 15,
+      "move": 33102,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 50,
+      "kings": [
+        19,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 2172,
+      "token": 95,
+      "step": 15,
+      "move": 33104,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 51,
+      "kings": [
+        12,
+        63
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 2172,
+      "token": 95,
+      "step": 15,
+      "move": 33145,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 41,
+      "kings": [
+        12,
+        57
+      ],
+      "mate": false
+    },
+    {
+      "sample": "3-3-000",
+      "game": 2172,
+      "token": 95,
+      "step": 15,
+      "move": 33150,
+      "actor": 1,
+      "cut": false,
+      "lossIfNever": false,
+      "sameMove": false,
+      "actualCut": null,
+      "check": false,
+      "replies": 42,
+      "kings": [
+        12,
+        62
+      ],
+      "mate": false
+    }
+  ]
+}

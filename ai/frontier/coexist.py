@@ -63,6 +63,20 @@ def host_room():
     return dict(ram=m.available//1048576,commit_free=m.commit//1048576)
 
 
+def shared_render_until(until, path, now):
+    """ユーザーが指定した一時枠。上限は対局停止時刻と5時間。読めなければ従来通り譲る。"""
+    if not until:
+        return 0
+    try:
+        stamp = datetime.datetime.fromisoformat(path.read_text(encoding="utf-8").strip())
+        if stamp.tzinfo is None:
+            return 0
+        limit = min(stamp.timestamp(), datetime.datetime.fromisoformat(until).timestamp())
+        return limit if now < limit <= now + 5 * 3600 else 0
+    except (OSError, ValueError, OverflowError):
+        return 0
+
+
 def status(g, foreign, running):
     if g.get("ram",65536)<(5120 if running else 11264) or g.get("commit_free",65536)<(8192 if running else 16384):
         return "host-memory"
@@ -70,11 +84,22 @@ def status(g, foreign, running):
         if g["free"]<(6144 if running else 7168):
             return "memory"
         foreign=foreign-set(g["standby"])
+    # 許可された対局の時間帯のみ。学習や名前を識別できないGPU計算には適用しない。
+    render = set(g.get("render", []))
+    shared = g.get("shared_render") and render and foreign <= render
+    if shared:
+        # 600局単位の推論で初期化前後の差は約0.5GiB。開始時は3GiB、
+        # 短い描画ピークでは推論を休止して盤面だけを維持。3分を超えると監督側で解放。
+        if g["free"] < (1280 if running else 3072):
+            return "memory"
+        if running and g["temp"] < 84 and (g["free"] < 2048 or g["temp"] >= 82):
+            return "render-pause"
+        foreign = foreign - render
     if foreign:
         if foreign.issubset(g.get("render",[])) and g["free"]>=4800 and g["temp"]<84:
             return "render-pause"
         return "other-compute"
-    if g["free"] < (3584 if running else 6400):
+    if not shared and g["free"] < (3584 if running else 6400):
         return "memory"
     if g["temp"] >= (84 if running else 78):
         return "heat"
@@ -143,6 +168,9 @@ def supervise(args):
     if until:
         end = min(end, time.monotonic() + datetime.datetime.fromisoformat(until).timestamp() - time.time())
     diag = ROOT / "data" / "gpu-study.jsonl"
+    share_until = 0
+    if args[0] == "frontier.arena" and args[1:2] in (["trial3"], ["trial256"], ["domain-confirm"], ["domain-main"]):
+        share_until = shared_render_until(until, diag.with_name("render-priority-until.txt"), time.time())
     diag.parent.mkdir(exist_ok=True)
     query=None
     standby=Standby()
@@ -176,7 +204,9 @@ def supervise(args):
                 foreign = pids - members(job)
                 # 他のAIが計算を終えてもCUDAの接続を残す場合がある。
                 # 専用メモリに十分な空きがあり、全エンジンが静止中に限り再開する。
-                # 描画アプリは従来通り待つ。測定不能なPIDを待機中と推測しない。
+                # 測定不能なPIDを待機中と推測しない。
+                if share_until and time.time() < share_until:
+                    g["shared_render"] = True
                 peers=foreign-set(g.get("render",[]))
                 if peers and query is None:
                     query=Query()
@@ -195,8 +225,7 @@ def supervise(args):
             if why=="render-pause" and proc is not None:
                 if paused is None:
                     paused = now
-                # 描画アプリの読み込みだけで空きが 6GB を割ることがある。
-                # 4.8GB 以上あれば小さなモデルを待機させ、推論は全停止のままにする。
+                # 待機中は推論を全停止し、再開時に同じ局面に戻る。
                 # ほかの計算プロセス、温度異常、空き不足は status から直ちに解放へ進む。
                 if now-paused>180:
                     why="render-release"
@@ -232,7 +261,8 @@ def supervise(args):
                 reason, last = why, now
             if proc is not None:
                 try:
-                    proc.wait(timeout=1 if g.get("standby") or g.get("commit_free",65536)<20480 else 4)
+                    fast = g.get("shared_render") and g.get("render")
+                    proc.wait(timeout=1 if fast or g.get("standby") or g.get("commit_free",65536)<20480 else 4)
                 except sp.TimeoutExpired:
                     pass
             else:

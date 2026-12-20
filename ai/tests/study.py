@@ -1610,6 +1610,37 @@ class NetworkContest(unittest.TestCase):
         with self.assertRaises(ValueError):
             panel([a,a])
 
+    def test_timed_render_overlap(self):
+        from frontier.coexist import status, shared_render_until
+        import datetime, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"until"
+            end="2026-12-20T08:00:00+00:00"
+            stamp=datetime.datetime.fromisoformat(end).timestamp()
+            self.assertEqual(shared_render_until(end,path,stamp-60),0)
+            path.write_text("2026-12-20T09:00:00+00:00",encoding="utf-8")
+            self.assertEqual(shared_render_until(end,path,stamp-60),stamp)
+            self.assertEqual(shared_render_until(None,path,stamp-60),0)
+            self.assertEqual(shared_render_until(end,path,stamp),0)
+            self.assertEqual(shared_render_until(end,path,stamp-20000),0)
+        g=dict(free=8000,render=[11],temp=70,shared_render=True)
+        self.assertEqual(status(g,{11},False),"")
+        self.assertEqual(status(g,{11},True),"")
+        self.assertEqual(status(g,{11,12},True),"other-compute")
+        self.assertEqual(status(dict(g,shared_render=False),{11},True),"render-pause")
+        self.assertEqual(status(dict(g,temp=84),{11},True),"heat")
+        self.assertEqual(status(dict(g,ram=3000),{11},True),"host-memory")
+        self.assertEqual(status(dict(g,free=3100),{11},False),"")
+        self.assertEqual(status(dict(g,free=3000),{11},False),"memory")
+        self.assertEqual(status(dict(g,free=2250),{11},True),"")
+        self.assertEqual(status(dict(g,free=2047),{11},True),"render-pause")
+        self.assertEqual(status(dict(g,free=1279),{11},True),"memory")
+        self.assertEqual(status(dict(g,free=1400,temp=84),{11},True),"heat")
+        self.assertEqual(status(dict(g,free=3000,temp=82),{11},True),"render-pause")
+        self.assertEqual(status(dict(g,free=2250,render=[]),set(),True),"memory")
+        self.assertEqual(status(dict(g,free=2250,temp=84),{11},True),"heat")
+
     def test_windows_room_before_cuda(self):
         from frontier.coexist import status,host_room
         g=dict(free=10000,temp=48,ram=11264,commit_free=16384)
@@ -2607,6 +2638,39 @@ class MatchAssignmentTests(unittest.TestCase):
         self.assertTrue(report["test"]["pooled"]["point"])
         self.assertEqual(report["other"]["pooled"]["first"],[1.,1.,.5])
         self.assertEqual(report["other"]["games"],30)
+
+
+class ChancesTests(unittest.TestCase):
+    def test_first_per_seat_and_period(self):
+        from frontier.chances import first_indices
+        t=np.zeros((8,len(FORCE)),np.int32)
+        t[:,FORCE["game"]]=[0,0,0,0,0,0,1,2]
+        t[:,FORCE["phase"]]=[1]*7+[2]
+        t[:,FORCE["who"]]=[1,1,0,1,1,1,1,0]
+        t[:,FORCE["step"]]=[13,15,15,16,30,31,3,16]
+        self.assertEqual(list(first_indices(t)),[(0,1,"1-15"),(2,1,"1-15"),(3,1,"16-30"),
+                                                 (5,1,"31+"),(6,1,"1-15"),(7,2,"16-30")])
+
+    def test_win_proof_and_unresolved_are_distinct(self):
+        from frontier.chances import facts,F
+        a=np.zeros((2,len(F)),np.int32)
+        a[1,F["move"]]=1
+        a[0,F["offer"]]=a[0,F["a5"]]=1
+        a[:,F["cLoss"]]=1
+        a[1,F["b5"]]=1
+        d=facts(a,1,False)
+        self.assertEqual([d[k] for k in ("both","lossToWinNow","lossToWinLater","lossToWinEither")],[1]*4)
+        a[1,F["b5"]]=0
+        a[1,F["safeSites0"]]=3
+        a[1,F["safeSites"]]=1
+        d=facts(a,1,False)
+        self.assertEqual((d["lossToWinLater"],d["mustCutToAvoidLoss"],d["heldAndNarrowed"]),(0,0,1))
+        a[:,F["bLoss"]]=1
+        d=facts(a,0,True)
+        self.assertEqual((d["mustCutToAvoidLoss"],d["heldAndNarrowed"]),(1,0))
+        a[1,F["cLoss"]]=0
+        with self.assertRaises(ValueError):
+            facts(a,1,False)
 
 
 if __name__=="__main__":

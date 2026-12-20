@@ -6,6 +6,8 @@
 
 |時間のあるときに|試せること|
 |---|---|
+|[64手目　残り二マス](https://play.mind-atlas.org/?beta=1&challenge=27&problem=10)|白番で黒の10枚返しに応じる。応答23とβ1で同じ盤から指し比べられる。|
+|[19手目　両隅の王](https://play.mind-atlas.org/?beta=1&challenge=27&problem=9)|端末版のAIが2種類とも3・64・256探索で逃した短い勝ちを探す。|
 |[初手から新しい案で一局](https://play.mind-atlas.org/?beta=1&challenge=27)|A50・B40に挑むか、端末1台で2人。最初のルールと白黒も選べる。練習用。|
 |[69手目から黒を持つ](https://play.mind-atlas.org/?beta=1&challenge=27&problem=2)|ポーンをg4に置いてチェスへ。王を選んで、この局面でAIも逃した勝ち筋を探す。|
 |[AIが入った罠](https://play.mind-atlas.org/?beta=1&challenge=28)|白で3手の決着を探し、1手前から黒で守る。初手から同じ相手に挑むこともできる。|

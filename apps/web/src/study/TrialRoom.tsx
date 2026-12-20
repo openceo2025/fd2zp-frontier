@@ -11,7 +11,7 @@ import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import type { Profiles } from '../profile';
 import { RulesScreen } from '../screens/RulesScreen';
 import { options } from './even';
-import { plans, positions, trialStart, type Variant } from './trial-room';
+import { available, plans, positions, trialStart, type Variant } from './trial-room';
 import { useDuel } from './useDuel';
 import './trial-room.css';
 
@@ -22,7 +22,7 @@ function labels() {
     t('初手から指す'), t('69手目　黒王の行方'), t('2手目　黒のRc4を受ける'),
     t('6手目　白の分岐点'), t('17手目　4枚返された直後'), t('16手目　駒を取られた直後'),
     t('34手目　二人の王が変わる'), t('4手目　黒のキングを受ける'),
-    t('19手目　両隅の王'),
+    t('19手目　両隅の王'), t('64手目　残り二マス'),
   ];
 }
 
@@ -31,13 +31,16 @@ function advice(index: number, plan: Variant) {
     case 1: return t('チェスへの変更を予約して、ポーンをg4に。黒王をどちらに置きますか？');
     case 2: return t('黒のルークにどう応じる？　白の置き場所は3か所。種類を替えると18通りです。');
     case 3: return t('Rc4、Pc3、Kc2、Qb2、Pd3。黒の攻めが続く前に白で流れを変えよう。');
-    case 4: return plan==='answer'
+    case 4: return plan==='answer'||plan==='later'
       ? t('白が4枚返しました。次の黒の手でチェスに変えるか、まだ待つか。')
       : t('応答15なら、4枚返された今が切り返すチャンス。この版ではどうでしょう？');
     case 5: return t('黒に駒を取られました。囲碁への変更を予約すると、変えられる手に印が付きます。');
     case 6: return t('チェスへの変更を予約してポーンをb5に。自分の王を替えると黒王も変わります。');
     case 7: return t('黒がc2にキング。6か所に6種類、白の36通りから受けを探そう。');
     case 8: return t('黒の次の一手で、白の逃げ道を一つに絞れます。白の応手を含めて3手で詰ませよう。');
+    case 9: return plan==='beta'
+      ? t('β1では切り返しが間に合いません。応答23に替えて、同じ盤から指し比べてみよう。')
+      : t('黒が一度に10枚返しました。残りは二マス。白が勝つにはどうしますか？');
     default: return '';
   }
 }
@@ -59,10 +62,11 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
   const [sims,chooseDepth] = useState<Challenge['sims']>(64);
   const [help,rules] = useState(false);
   const [results,record] = useState<Record<string,string>>({});
-  const names = {twin:t('王の二択'),answer:t('応答15'),beta:'β1'};
+  const names = {twin:t('王の二択'),answer:t('応答15'),later:t('応答23'),beta:'β1'};
   const descriptions = {
     twin:t('2番目の3手目から、自分の駒が同数以下か、1枚だけ返した手で早く変更。チェスに切り返すときは王を選べる場合があります。'),
     answer:t('2番目は15手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
+    later:t('2番目は23手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
     beta:t('β1は2番目の23手目から変更できます。チェスに入るには白黒それぞれ13個以上が必要です。'),
   };
   const from = useMemo(()=>trialStart(index,plan,start),[index,plan,start]);
@@ -103,7 +107,7 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
         <button disabled={index+1===positions.length} aria-label={t('次の局面')} onClick={()=>open(index+1)}>›</button>
       </div>
       <div className="room-controls" role="group" aria-label={t('指し比べるルール')}>
-        {plans.map(id=><button key={id} type="button" aria-pressed={plan===id} disabled={!!position.only && position.only!==id}
+        {plans.map(id=><button key={id} type="button" aria-pressed={plan===id} disabled={!available(position,id)}
           onClick={()=>select(id)}>
           {names[id]}
           {results[key+id]&&<small>{t('前の対局　{score}',{score:results[key+id]!})}</small>}
@@ -142,6 +146,12 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
         <p>{t('ほかの詰みもあります。ナイトで裏返したd2のポーンをd1かe1へ進めて、クイーンかルークに昇格させてみよう。')}</p>
         <p>{t('同じc2でも、ルーク、ビショップ、ポーンで王を替えずに宣言すると、白のクイーンがg2を取って黒が詰みます。')}</p>
         <p>{t('この局面でA50とB40は、どちらも64回と256回の探索でこの3手詰めを逃しました。')}</p>
+      </details>}
+      {index===9&&<details className="corner-solution">
+        <summary>{t('残り二マスの答えを見る')}</summary>
+        <p>{t('応答23では、チェスへの変更を予約して、白のポーンをe1かf1に置きます。10枚返された直後なので、15手目でも切り返せます。')}</p>
+        <p>{t('黒はf6のポーンでg5を取る一手。白はh8のビショップでg7を取ると、h6の黒王が詰みます。このビショップは囲碁の10手目に白が置いた駒です。')}</p>
+        <p>{t('変更しないと、黒が残りのマスを埋めて白は29対35か23対41で負けます。応答15でも同じ詰みがあり、β1では変更できません。')}</p>
       </details>}
       {cpu && status==='error'&&<p role="alert" className="hint">{t('AIを準備できませんでした')}</p>}
       <p className="hint">{t('5分＋毎手5秒。練習用です。成績に残らず、棋譜は送信しません。')}</p>

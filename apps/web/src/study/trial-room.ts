@@ -1,10 +1,10 @@
-import { ANSWER15_ID, BETA1_ID, GUARD_STUDY_ID, newGame, type Mode } from '@three-rules/engine';
+import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, GUARD_STUDY_ID, newGame, type Mode } from '@three-rules/engine';
 import { kingCases } from './choose-king';
 import { perform } from './read';
 
-export const variants = { twin: GUARD_STUDY_ID, answer: ANSWER15_ID, beta: BETA1_ID } as const;
+export const variants = { twin: GUARD_STUDY_ID, answer: ANSWER15_ID, later: ANSWER23_ID, beta: BETA1_ID } as const;
 export type Variant = keyof typeof variants;
-export const plans = ['twin','answer','beta'] as const;
+export const plans = ['twin','answer','later','beta'] as const;
 
 function king(index: number) {
   const row = kingCases[index]!;
@@ -20,6 +20,7 @@ interface Exercise {
   moves: number[];
   recommended: Variant;
   only?: Variant;
+  except?: Variant;
 }
 export const positions: Exercise[] = [
   { start:'go', moves:[], recommended:'twin' },
@@ -32,11 +33,17 @@ export const positions: Exercise[] = [
   { start:'reversi', moves:rc4.slice(0,3), recommended:'answer' },
   // 両隅の王。ai/browser/corner-tree.mjs で全応手を検査した出題用の局面。
   { start:'go', moves:[32775,32768,32850,32853,33100,33093,33102,33096,33104,33097,33108,33099,49153,33120,49153,33101,49153,33121,49153,33110,49156,33094,33092], recommended:'twin', only:'twin' },
+  // trial64/0-0-000 行819。王の二択では過去の宣言機会が異なり、この手順をそのまま再生できない。
+  { start:'go', moves:[32839,32888,32911,33143,32919,32953,33096,32935,33119,33023,32998,33133,32768,33122,33134,33141,33040,32830,33071,32987,32999,33085,33097,33138,33102,33084,33112,33099,33120,33136,33128,33107,33101,33091,33129,33130,33121,33139,33113,33137,33089,33132,33105,33114,33110,33147,33124,33146,33108,49156,33116,33106,33125,33117,33118,33090,33094,33142,33123,33140,33109,33131,33098,33100], recommended:'later', except:'twin' },
 ];
+
+export function available(p: Exercise, variant: Variant) {
+  return (!p.only || p.only===variant) && p.except!==variant;
+}
 
 export function trialStart(index: number, variant: Variant, start: Mode) {
   const p = positions[index];
-  if (!p || (p.only && p.only !== variant)) throw Error('Unsupported practice position');
+  if (!p || !available(p,variant)) throw Error('Unsupported practice position');
   const state = p.moves.reduce(perform,newGame(index===0 ? start : p.start,variants[variant]));
   if (state.stage !== 'move') throw Error('Not a playable position');
   return state;

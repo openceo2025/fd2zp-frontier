@@ -11,12 +11,14 @@ registerHooks({resolve(s,c,next) {
   if (/^\.\.?\/[^.]+$/.test(s)) s+='.ts';
   return next(s,c);
 }});
-const {newGame,legalMoves,playTurn,ANSWER15_ID,BETA1_ID,MODES,TRIALS}=await import('@three-rules/engine');
+const {newGame,legalMoves,playTurn,ANSWER15_ID,ANSWER23_ID,BETA1_ID,MODES,TRIALS}=await import('@three-rules/engine');
 const {token,notation}=await import('../../apps/web/src/study/study-move.ts');
-const folder=new URL('../data/web-same-start/',import.meta.url);
+const later=process.argv.includes('--reply23');
+const replyId=later?ANSWER23_ID:ANSWER15_ID;
+const folder=new URL(later?'../data/web-reply23/':'../data/web-same-start/',import.meta.url);
 const reports=new URL('../reports/frontier-next/',import.meta.url);
 const source=new URL('web-starts-frontier-b1.json',reports);
-const target=new URL('same-start.json',reports);
+const target=new URL(later?'same-start-23.json':'same-start.json',reports);
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const verify=process.argv.includes('--verify');
@@ -40,7 +42,9 @@ for(const name of ['a50','b40']) {
   const wasm=bytes(name==='a50'?'a50.wasm':'player.wasm'),model=bytes(name+'.bin');
   if(!verify) engines[name]=await mobilePlayer(wasm,model);
 }
-const settings=TRIALS[ANSWER15_ID];
+const settings=TRIALS[replyId];
+const early=later?read(new URL('chess-exit.json',reports)):null;
+if(later)assert.deepEqual({...early.spec.settings.reply23,id:replyId},settings);
 const key=hash(JSON.stringify({settings,spec}));
 function checkTime(){
   if(existsSync(new URL('../models/stop',import.meta.url)) ||
@@ -109,6 +113,7 @@ function saved(id,args){
   return value;
 }
 const games={};
+if(!later){
 const deflect=read(new URL('deflect.json',reports));
 assert.deepEqual(deflect.rule,settings);
 const base=deflect.opening.slice(0,3).map(m=>[m,null]);
@@ -122,6 +127,7 @@ for(const m of ['Bf4','Qb2']){
     games[id]=r;
     console.log(id,r.first,r.ply,r.end,r.switches);
   }
+}
 }
 const mean=xs=>xs.reduce((t,x)=>t+x,0)/xs.length;
 function summarize(rows){
@@ -166,7 +172,13 @@ for(const level of [8,64]) {
       if(a.end) assert.equal(a.end,old.end);
       if(k===0&&!verify)assert.deepEqual(game(BETA1_ID,...args),a);
       const id=[level,i,seat].join('-');
-      const b=saved(id,[ANSWER15_ID,...args]);
+      const b=saved(id,[replyId,...args]);
+      if(later&&m===0&&level===64){
+        const prev=early.data.find(d=>d.i===i&&d.seat===seat).reply23;
+        assert.deepEqual(b.line.slice(0,prev.line.length),prev.line);
+        assert.equal(b.switches[0]??b.ply,prev.ply);
+        assert.equal(b.switches.length>0,prev.result==='switch');
+      }
       games[id]=b;
       return {a,b};
     });

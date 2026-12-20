@@ -3,7 +3,7 @@ import {
   isMatchEdition,legalMoves,playQuietKing,playTurn,opensIn,applyMove,MODES,
   type GameState, type Move,
 } from '@three-rules/engine';
-import {plans,positions,trialStart,variants} from '../src/study/trial-room';
+import {available,plans,positions,trialStart,variants} from '../src/study/trial-room';
 import {notation,token} from '../src/study/study-move';
 import {options} from '../src/study/even';
 
@@ -12,19 +12,20 @@ function choose(s:GameState,at:string):Move {
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中8局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中9局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
+    expect(isMatchEdition(variants.later)).toBe(false);
     expect(isMatchEdition(variants.beta)).toBe(true);
     for(const plan of plans){
       for(const start of MODES) expect(trialStart(0,plan,start).mode).toBe(start);
       positions.forEach((p,i)=>{
         const go=()=>trialStart(i,plan,p.start);
-        if(p.only && plan!==p.only) expect(go).toThrow();
+        if(!available(p,plan)) expect(go).toThrow();
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63][i]!);
           expect(s.edition).toBe(variants[plan]);
           if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
@@ -34,6 +35,35 @@ describe('試案で一局',()=>{
       });
     }
     expect(()=>trialStart(-1,'beta','go')).toThrow();
+  });
+  it('残り二マス。応答23では10枚返しに応じて、白がどちらに置いても3手詰み',()=>{
+    expect(()=>trialStart(9,'twin','go')).toThrow();
+    for(const plan of ['beta','answer','later'] as const){
+      const s=trialStart(9,plan,'go');
+      expect(s.turn).toBe('W');
+      expect(s.log[9]!.squares).toEqual([63]);
+      expect(s.board[63]).toMatchObject({kind:'B',color:'W',id:10});
+      expect(s.log.at(-1)!.flipped).toHaveLength(10);
+      expect(opensIn(s)).toBe(plan==='beta'?9:0);
+      expect(legalMoves(s).map(m=>notation(token(m))).sort()).toEqual(['Pe1','Pf1']);
+      for(const at of ['Pe1','Pf1']){
+        const move=choose(s,at);
+        const keep=playTurn(s,move);
+        expect(legalMoves(keep)).toHaveLength(1);
+        expect(playTurn(keep,legalMoves(keep)[0]!).result).toMatchObject({
+          winner:'B',score:at==='Pe1'?{W:29,B:35}:{W:23,B:41}});
+        if(plan==='beta'){
+          expect(()=>playTurn(s,move,'chess')).toThrow();
+          continue;
+        }
+        const a=playTurn(s,move,'chess');
+        expect(a.board[47]).toMatchObject({kind:'K',color:'B'});
+        expect(legalMoves(a).map(m=>notation(token(m)))).toEqual(['f6–g5']);
+        const b=playTurn(a,legalMoves(a)[0]!);
+        expect(legalMoves(b).filter(m=>playTurn(b,m).result?.winner==='W')
+          .map(m=>notation(token(m)))).toEqual(['h8–g7']);
+      }
+    }
   });
   it('両隅の王。c2の駒の種類で詰む側が変わる',()=>{
     const s=trialStart(8,'twin','go');

@@ -1,4 +1,4 @@
-import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, CHECK_REPLY_ID, GUARD_STUDY_ID, newGame, type Mode } from '@three-rules/engine';
+import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, CHECK_REPLY_ID, GUARD_STUDY_ID, newGame, playTurn, type Mode } from '@three-rules/engine';
 import { kingCases } from './choose-king';
 import { perform } from './read';
 
@@ -39,6 +39,8 @@ export const positions: Exercise[] = [
   { start:'reversi', moves:[32858,33122,33130,33106,33044,32908,33045,32818,33113,32910,32989,32869,32903,33048,33137,33037], recommended:'answer', only:['answer','later','check'] },
   // trial256/2-3-000 行679。白のクイーンがg8からe8へ王手。23手目の前。
   { start:'reversi', moves:[33043,33106,32913,32930,32877,32917,32989,33108,32918,33142,33087,33125,33004,33141,32829,33134,33114,32894,33135,32968,49154,3389,3902], recommended:'check', only:['answer','check'] },
+  // service-scan3/2-2-000-00 行2422。19手目に王手を防いで囲碁へ。実戦の続きは twoPaths に収録。
+  { start:'reversi', moves:[32858,33106,32778,33003,32938,33122,32940,32898,33097,32912,33024,32997,49154,2412,386,640,528,2218,346], recommended:'check', only:['answer','check'] },
 ];
 
 export function available(p: Exercise, variant: Variant) {
@@ -52,4 +54,16 @@ export function trialStart(index: number, variant: Variant, start: Mode) {
   const state = p.moves.reduce(perform,newGame(index===0 ? start : p.start,variants[variant]));
   if (state.stage !== 'move') throw Error('Not a playable position');
   return state;
+}
+
+/** 同じ王手への応手。チェスの続きだけを全合法手から確かめた仮想手順にする。 */
+export function twoPaths() {
+  const start=trialStart(12,'check','reversi');
+  const stay=playTurn(start,{type:'move',from:37,to:36});
+  const changed=perform(perform(start,2341),49155);
+  const actual=[start,changed];
+  for (const m of [33126,33118,33117,33110,33125,33109,49152,49152]) {
+    actual.push(perform(actual.at(-1)!,m));
+  }
+  return {actual,chess:[start,stay,perform(stay,2438)]};
 }

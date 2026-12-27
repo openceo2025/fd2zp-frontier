@@ -11,7 +11,7 @@ registerHooks({resolve(s,c,next) {
   return s.endsWith('.json')?{...result,importAttributes:{type:'json'}}:result;
 }});
 const E=await import('@three-rules/engine');
-const {trialStart,positions,available}=await import('../../apps/web/src/study/trial-room.ts');
+const {trialStart,positions,available,twoPaths}=await import('../../apps/web/src/study/trial-room.ts');
 const {token,playCode}=await import('../../apps/web/src/study/study-move.ts');
 const bytes=f=>Uint8Array.from(readFileSync(new URL('../../apps/web/src/game/portable/'+f,import.meta.url))).buffer;
 const rule=E.TRIALS[E.CHECK_REPLY_ID], prior=E.TRIALS[E.ANSWER15_ID];
@@ -36,6 +36,11 @@ for(const name of ['a50','b40']){
   assert.throws(()=>original.load(prior,2,turns(go)),/Position mismatch/);
   for(const start of E.MODES) load(net,trialStart(0,'check',start));
   for(const [i,p] of positions.entries()) if(available(p,'check')) load(net,trialStart(i,'check',p.start));
+  const stories=twoPaths();
+  for(const s of [...stories.actual,...stories.chess]) load(net,s);
+  assert.equal(stories.actual.at(-1).result.winner,'B');
+  assert.equal(stories.chess.at(-1).result.winner,'W');
+  console.log(name,'g5',stories.actual.at(-1).result.score,'vs mate OK');
   load(net,mate);
   for(const s of [state,chess,go]){
     load(net,s);

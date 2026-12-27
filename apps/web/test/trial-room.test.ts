@@ -3,7 +3,7 @@ import {
   isMatchEdition,legalMoves,playQuietKing,playTurn,opensIn,applyMove,MODES,
   type GameState, type Move,
 } from '@three-rules/engine';
-import {available,plans,positions,trialStart,variants} from '../src/study/trial-room';
+import {available,plans,positions,trialStart,twoPaths,variants} from '../src/study/trial-room';
 import {notation,token} from '../src/study/study-move';
 import {options} from '../src/study/even';
 
@@ -12,7 +12,7 @@ function choose(s:GameState,at:string):Move {
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中11局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中12局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
     expect(isMatchEdition(variants.later)).toBe(false);
@@ -26,7 +26,7 @@ describe('試案で一局',()=>{
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22,18][i]!);
           expect(s.edition).toBe(variants[plan]);
           if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
@@ -36,6 +36,27 @@ describe('試案で一局',()=>{
       });
     }
     expect(()=>trialStart(-1,'beta','go')).toThrow();
+  });
+  it('一手で二枚。19手目に黒王がe5を取り、囲碁ならd5の白も消える。白の次の着点は同じg5',()=>{
+    const {actual,chess}=twoPaths();
+    const s=actual[0]!;
+    expect(s.turn).toBe('B');
+    expect(legalMoves(s)).toEqual([{type:'move',from:37,to:36}]);
+    for(const square of [35,36])expect(s.board[square]).toMatchObject({color:'W',kind:'P'});
+    expect(options(trialStart(12,'answer','reversi')).turns).toHaveLength(0);
+    expect(chess[1]!.board[35]).toMatchObject({color:'W',kind:'P'});
+    expect(chess[1]!.board[36]).toMatchObject({color:'B',kind:'K'});
+    expect(actual[1]!.board[35]).toBeNull();
+    expect(actual[1]!.board[36]).toEqual(chess[1]!.board[36]);
+    expect(legalMoves(chess[1]!).filter(m=>playTurn(chess[1]!,m).result?.reason==='checkmate'))
+      .toEqual([{type:'move',from:6,to:38}]);
+    expect(chess[2]!.result).toMatchObject({reason:'checkmate',winner:'W'});
+    expect(chess[2]!.board[38]).toMatchObject({color:'W',kind:'R'});
+    expect(actual[2]!.board[38]).toMatchObject({color:'W',kind:'P'});
+    expect(actual.map(p=>p.log.at(-1)!.ply)).toEqual([18,19,20,21,22,23,24,25,26,27]);
+    const end=actual.at(-1)!;
+    expect(end.result).toMatchObject({reason:'goScore',winner:'B'});
+    expect(end.result!.score!.B-end.result!.score!.W).toBe(3.5);
   });
   it('王の逃げ道。チェスを続けると一手詰め。王手応答なら同じ手で囲碁に切り返せる',()=>{
     for(const plan of ['answer','check'] as const) {

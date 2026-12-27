@@ -117,6 +117,55 @@ try{
     assert.deepEqual(failures,[]);
     console.log('OK',url,model,plan,change?'Ke7-d6 to Go, move 25':'Ke7-d6 Rc5-c6#','no transmitted moves');
   }
+  await page.goto(url+'&challenge=27&problem=13');
+  assert.equal(await room.locator('.study-nav select').inputValue(),'12');
+  assert.match(await room.locator('.even-condition').innerText(),/白い駒を二枚/);
+  await snap('two-paths-start');
+  await room.locator('.path-answer').click();
+  const replay=room.locator('.two-paths');
+  const step=name=>replay.getByRole('button',{name,exact:true}).click();
+  const caption=()=>replay.locator('.even-condition').innerText();
+  const settled=()=>replay.locator('.study-board').evaluate(async b=>{
+    await Promise.allSettled(b.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished));
+  });
+  await step('次の手');
+  assert.match(await caption(),/ポーン/);
+  await step('次の手');
+  assert.match(await caption(),/g5.*詰み/);
+  await settled();
+  await snap('two-paths-mate');
+  await step('囲碁に変えた実戦');
+  assert.match(await caption(),/石もg5/);
+  await settled();
+  await snap('two-paths-go');
+  await step('前の手');
+  assert.match(await caption(),/d5.*消え/);
+  await step('次の手');
+  for(const t of ['g4','f4','g3','f5','f3','白がパス','黒の3.5目勝ち']) {
+    await step('次の手');
+    assert.ok((await caption()).includes(t));
+  }
+  assert.match(await caption(),/黒12目、白8.5目/);
+  await settled();
+  await snap('two-paths-finish');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),375);
+  await step('チェスを続けたら');
+  assert.match(await caption(),/g5.*詰み/);
+  await step('起点');
+  assert.match(await caption(),/クイーン/);
+  await step('問題に戻る');
+  assert.equal(await room.locator('.study-nav select').inputValue(),'12');
+  await room.getByLabel('対局相手').selectOption('pair');
+  await room.locator('.even-start').click();
+  await page.locator('.rc button').click();
+  await square('f5');
+  await square('e5');
+  if(await confirm.isVisible()) await confirm.getByRole('button',{name:'確定する'}).click();
+  await page.locator('.ply-now').filter({hasText:'20手目'}).waitFor();
+  assert.match(await page.locator('body').innerText(),/囲碁/);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
+  assert.deepEqual(failures,[]);
+  console.log('OK',url,'g5 both branches, replay 18–27, local Kxe5 to Go, no transmitted moves');
 }catch(e){
   console.log((await page.locator('body').innerText()).slice(-380));
   await snap('corners-interrupted');

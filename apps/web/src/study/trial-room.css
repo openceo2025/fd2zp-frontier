@@ -25,6 +25,19 @@
 .trial-room .corner-solution { width:100%; color:#d7e0eb; font-size:14px; line-height:1.65; }
 .trial-room .corner-solution summary { color:#aae6d5; padding:9px 0; cursor:pointer; }
 .trial-room .corner-solution p { margin:0 0 10px; }
+.trial-room .path-answer { color:#aae6d5; min-height:44px; text-align:left; font-size:15px; }
+.trial-room .two-paths { gap:10px; }
+.trial-room .two-paths .study-board { max-width:clamp(180px,45cqh,430px); }
+.two-paths .path-label { display:flex; justify-content:space-between; font-size:15px; color:var(--gold); }
+.two-paths .path-label span { color:#aae6d5; }
+.two-paths .path-steps { display:grid; grid-template-columns:1fr 1.35fr 1.35fr 1fr; gap:4px; }
+.two-paths .path-steps button {
+  min-height:44px; padding:5px 1px; border:1px solid #9c825a88; border-radius:6px;
+  color:var(--ivory); background:#0a1325; font-size:clamp(13px,3.75cqw,16px); line-height:1.2;
+}
+.two-paths .path-steps button:nth-child(3) { background:#103136; color:#aaf3dc; border-color:#62b6a6; }
+.two-paths .path-steps button:disabled { opacity:.42; }
+.two-paths .even-condition { min-height:4.35em; }
 @container (max-height:600px) {
   .trial-room .even-desk .study-board { max-width:clamp(136px,26cqh,152px); }
   .trial-room .even-turn button { padding-block:3px; }

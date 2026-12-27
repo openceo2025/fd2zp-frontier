@@ -175,8 +175,8 @@ class Process(C.Structure):
                 ("name", C.c_wchar * 260)]
 
 
-def images():
-    """WDDM の描画専用アプリも検出。プロセスの起動引数は読まず名前のみ。"""
+def process_table():
+    """WDDM の描画専用アプリも検出。名前と親子関係だけを取得、起動引数は読まない。"""
     k = C.WinDLL("kernel32", use_last_error=True)
     k.CreateToolhelp32Snapshot.restype = W.HANDLE
     snap = k.CreateToolhelp32Snapshot(2, 0)
@@ -188,9 +188,9 @@ def images():
         proc.size = C.sizeof(proc)
         if not k.Process32FirstW(handle, C.byref(proc)):
             raise C.WinError(C.get_last_error())
-        out = set()
+        out = {}
         while True:
-            out.add(proc.name.lower())
+            out[proc.pid]=(proc.name.lower(),proc.parent)
             if not k.Process32NextW(handle, C.byref(proc)):
                 if C.get_last_error() != 18:  # ERROR_NO_MORE_FILES
                     raise C.WinError(C.get_last_error())
@@ -199,19 +199,80 @@ def images():
         k.CloseHandle(handle)
 
 
+def images():
+    return {name for name,_ in process_table().values()}
+
+
+MEDIA = {"ffmpeg.exe", "ffmpeg64.exe", "blender.exe", "unrealeditor-cmd.exe"}
+IRON = Path(__file__).resolve().parents[3]/"mindatlasiron"/"cockpit-lab"/".work"
+
+
 def process_gate(names):
     if "cockpit.exe" in names:
         return "iron-cockpit"
-    if names & {"ffmpeg.exe", "ffmpeg64.exe", "blender.exe", "unrealeditor-cmd.exe"}:
+    if names & MEDIA:
         return "media"
     return ""
 
 
+class Iron:
+    """同じ測定の前後・繰返しの隙間には入らない。外部フォルダからは時刻だけを見る。"""
+    def __init__(self, folder=IRON):
+        self.folder=folder
+        self.parents={}
+        self.tracked=False
+
+    def starting(self,now):
+        # 計測側は新しい出力フォルダを作り、オプションの最大30秒の測定後に本体を起動する。
+        try:
+            age=now-self.folder.stat().st_mtime
+        except FileNotFoundError:
+            return False
+        if not 0<=age<=35:
+            return False
+        if age<=3:
+            return True
+        with os.scandir(self.folder) as entries:
+            for d in entries:
+                try:
+                    if (not d.is_dir(follow_symlinks=False) or
+                            not 0<=now-d.stat(follow_symlinks=False).st_ctime<=35):
+                        continue
+                    root=Path(d.path)
+                    if (root/"identity.json").exists() and not any(
+                            (root/f).exists() for f in ("index.json","blocks.json","config.json")):
+                        return True
+                except FileNotFoundError:
+                    continue
+        return False
+
+    def poll(self,table,now):
+        python={pid for pid,(name,_) in table.items() if name in ("python.exe","pythonw.exe")}
+        # 観測した親の終了を待つ。常駐プログラムだった場合にも永久には待たない。
+        self.parents={p:end for p,end in self.parents.items() if p in python and 0<end-now<=45}
+        for name,p in table.values():
+            if name=="cockpit.exe" and p in python:
+                self.parents[p]=now+45
+        render={p for name,p in table.values() if name=="cockpit.exe" or name in MEDIA}
+        self.tracked=bool(self.parents) and render<=self.parents.keys()
+        reason=process_gate({name for name,_ in table.values()})
+        if reason:
+            return reason
+        if self.parents:
+            if min(self.parents.values())-now<12:
+                self.tracked=False
+            return "iron-measure"
+        if self.starting(now):
+            return "iron-preparing"
+        return ""
+
+
 class Neighbors:
     """稼働中、共用基盤と描画は毎回、予約は2秒、作業履歴は5秒間隔で読む。"""
-    def __init__(self, base=HOME, processes=images):
+    def __init__(self, base=HOME, processes=None):
         self.base = base
         self.processes = processes
+        self.iron = Iron()
         self.turns = Turns()
         self.next_schedule = self.next_turn = 0
         self.scheduled = self.working = ""
@@ -220,7 +281,8 @@ class Neighbors:
         now = time.time() if now is None else now
         if YIELD.exists():
             return "manual-yield"
-        reason = process_gate(self.processes()) or foundation_gate(self.base, now)
+        reason = (process_gate(self.processes()) if self.processes else self.iron.poll(process_table(),now))
+        reason = reason or foundation_gate(self.base, now)
         if reason:
             return reason
         if not now < self.next_schedule <= now + 2:

@@ -39,6 +39,8 @@ footer{color:var(--sub);font-size:12px;margin:24px 0}a{color:var(--a)}[hidden]{d
 <h1>30万局で確かめる、最初の選択</h1>
 <section><div id="progress"></div><div id="total"></div><p class="sub" id="state"></p>
 <details open><summary>対局の内訳</summary><div id="parts"></div></details>
+<details id="work" hidden><summary>GPUを使えた時間と譲った時間</summary><div id="allocation"></div>
+<p class="sub">監視記録からの概算。起動中は対局処理を許可した時間で、準備や検査、終盤のCPU処理を含みます。GPUが計算を続けた時間は分かりません。80秒を超える記録の間隔は空白として扱います。</p></details>
 <p class="note">濃い緑は棋譜まで検算済み、薄い緑は保存済みで検算前。作成時点の記録です。画面を開いても追跡通信は行いません。</p></section>
 <section id="what"><h2>どう判断するか</h2>
 <p>各開始の先手得点率は47〜53%、最高と最低の差は3ポイント以内。決着する種目はそれぞれ20%以上を目標とします。</p>
@@ -65,6 +67,12 @@ el('progress').innerHTML='<div><strong class="num">'+num(d.sum)+'</strong> / 300
 el('total').innerHTML=track(d.sum,d.verified,300000);
 el('state').textContent='記録時の状態　'+d.status+(d.selected.one?'　独立確認の対象　'+variant(d.selected.one[0]):'');
 el('parts').innerHTML=d.stages.map(s=>'<div>'+s.title+track(s.stored,s.verified,s.goal)+'<small>'+num(s.stored)+' / '+num(s.goal)+'局</small></div>').join('');
+if(d.share?.length){
+  const total=d.share.reduce((a,[,s])=>a+s,0);
+  const elapsed=s=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
+  el('work').hidden=false;
+  el('allocation').innerHTML=table(['記録された状態','時:分:秒','割合'],d.share.map(([label,s])=>[label,elapsed(s),pct(s/total)]));
+}
 function bars(series,first) {
   const lo=first?Math.max(0,Math.floor(Math.min(.40,...series.map(r=>r.lo))*20)/20):0;
   const hi=Math.min(1,Math.ceil(Math.max(.60,...series.map(r=>r.hi))*20)/20);

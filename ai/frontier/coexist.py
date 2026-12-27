@@ -151,11 +151,26 @@ def child(name, args):
         return
     if not args[0].startswith("frontier."):
         raise ValueError("frontier 内の再開可能な調査専用です")
+    if (os.getenv("FRONTIER_NEIGHBORS")=="1" and len(args)>=2 and args[0]=="frontier.arena"
+            and args[1].startswith("service-")):
+        from . import service_plan
+        if any(args==s.args() for s in service_plan.STAGES):
+            from .service_pause import main
+            return main(args)
     runpy.run_module(args[0], run_name="__main__")
 
 
 class PriorityRequest(Exception):
     """監視結果により、GPU を検査するまでもなく譲る。"""
+
+
+def release_delay(reason, neighbors):
+    # 計測の親がまだ生きている間は、最長45秒まで iron-measure として引き続き譲る。
+    # 親子関係が切れた後も数秒の余白を取る。OpenCEO や不明の作業は従来のまま。
+    if (reason in ("iron-cockpit","iron-measure","media")
+            and getattr(getattr(neighbors,"iron",None),"tracked",False)):
+        return 10
+    return 25
 
 
 def supervise(args):
@@ -235,7 +250,7 @@ def supervise(args):
                     why = "graphics-load"
             except PriorityRequest:
                 g, foreign, why = {}, set(), priority
-                cool = max(cool, now + 25)
+                cool = max(cool, now + release_delay(priority,neighbors))
                 standby = Standby()
                 if query is not None:
                     query.close()
@@ -269,7 +284,8 @@ def supervise(args):
                 failed.close()
                 k.CloseHandle(H(previous))
                 proc = None
-                cool = max(cool, now + (0 if why=="test-yield" else 25))
+                if not priority:
+                    cool = max(cool, now + (0 if why=="test-yield" else 25))
             if not why and now < cool:
                 why = "cooldown"
             if not why and proc is None:
@@ -305,7 +321,8 @@ def supervise(args):
                 except sp.TimeoutExpired:
                     pass
             else:
-                time.sleep(.1 if why=="test-yield" else 8)
+                wait=2 if neighbors and why in ("iron-cockpit","iron-measure","iron-preparing","media","cooldown") else 8
+                time.sleep(.1 if why=="test-yield" else wait)
     finally:
         if query is not None:
             query.close()

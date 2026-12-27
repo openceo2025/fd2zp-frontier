@@ -26,6 +26,11 @@ try {
     }
   };
   await page.goto(new URL('../data/service-300k/overview.html',import.meta.url).href);
+  if (await page.locator('#work').isVisible()) {
+    await page.locator('#work summary').click();
+    assert.ok(await page.locator('#allocation tr').count()>1);
+    assert.doesNotMatch(await page.locator('#allocation').innerText(),/undefined|NaN|\.exe|[A-Z]:[\\/]/);
+  }
   assert.equal(await page.locator('#parts>.part,#parts>div').count(),9);
   await view();
   if(process.env.FRONTIER_SCREENSHOTS)

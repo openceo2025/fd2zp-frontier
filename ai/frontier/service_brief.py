@@ -10,9 +10,42 @@ TITLE=dict(scan3="予選 3",scan16="予選 16",semi48="準決勝 48",final3="確
 ACTIONS={"office-schedule":"投稿・制作予定の前後","office-queue":"制作依頼の待ち行列","office-working":"投稿・制作が進行中",
          "office-wait":"共用基盤の順番待ち","office-reserved":"共用基盤を確保中","office-unreadable":"予定を確認中",
          "manual-yield":"手動で退避","iron-cockpit":"優先の描画測定","other-compute":"他の計算を優先",
+         "iron-preparing":"描画測定の準備","iron-measure":"計測の合間も退避",
          "media":"映像・素材制作","graphics-load":"描画負荷","cooldown":"明け渡し後の待機","heat":"冷却",
          "run":"対局処理","render-pause":"描画を優先","render-release":"描画を優先",
          "host-memory":"メモリを確保中","memory":"ビデオメモリを確保中","no-monitor":"計測を確認中"}
+
+
+def allocation(log,end):
+    """監視が切れた期間を GPU 作業に含めない。生の引数、他アプリの情報は表示しない。"""
+    if not log.is_file():return []
+    roles=("対局ワーカー起動中","描画測定とその前後","映像などの処理","投稿・制作の予定、予約、作業",
+           "別の計算・負荷・メモリなど","再開時の待ち時間","監視記録の空白")
+    counts=[0]*len(roles)
+    tags={s.tag for s in plan.STAGES}
+    last=None
+    def add(when):
+        if last is None:return
+        stamp,role=last
+        diff=max(0,int(when-stamp))
+        # 通常60〜70秒で状態を再記録。長い間隔の帰属は推測しない。
+        counts[role if diff<=80 else -1]+=diff
+    with log.open("rb") as f:
+        for line in f:
+            try:
+                row=json.loads(line)
+                if row["task"][1] not in tags:continue
+                t=int(datetime.fromisoformat(row["time"]).timestamp())
+                why=row["action"]
+            except (ValueError,KeyError,IndexError,TypeError):
+                continue
+            if t>end:continue
+            role=(0 if why=="run" else 1 if why.startswith("iron-") else 2 if why=="media" else
+                  3 if why.startswith("office-") else 5 if why=="cooldown" else 4)
+            add(t)
+            last=t,role
+    add(end)
+    return [(k,v) for k,v in zip(roles,counts) if v]
 
 
 def status():
@@ -95,7 +128,10 @@ def snapshot():
                 raise ValueError("選抜結果の照合が必要")
             selected[pool]=s["picks"]
     time=datetime.now().astimezone().isoformat(timespec="seconds")
-    return dict(time=time,stages=stages,pages=pages,selected=selected,special=special,decisions=decisions,
+    state=plan.read(plan.BASE/"state.json") if (plan.BASE/"state.json").exists() else {}
+    end=state["at"] if state.get("step")=="verified" else time
+    share=allocation(plan.ROOT/"data"/"gpu-study.jsonl",int(datetime.fromisoformat(end).timestamp()))
+    return dict(time=time,stages=stages,pages=pages,selected=selected,special=special,decisions=decisions,share=share,
                 sum=sum(r["stored"] for r in stages),verified=sum(r["verified"] for r in stages),
                 status=status(),protocol=protocol[:12])
 

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from frontier import sharing as s
+from frontier import sharing as s,coexist
 
 
 def iso(t):
@@ -110,6 +110,40 @@ class Sharing(unittest.TestCase):
             with patch.object(time,"monotonic",return_value=601):
                 s.offer_at_checkpoint()
                 exit_process.assert_called_once_with(s.HANDOFF)
+
+    def test_pair_and_release(self):
+        iron=self.gate.iron=s.Iron(self.path/"lab")
+        launcher={7:("python.exe",3)}
+        app={8:("cockpit.exe",7)}
+        other={9:("ffmpeg.exe",99)}
+        self.assertEqual(iron.poll(app,self.now),"iron-cockpit")
+        self.assertEqual(coexist.release_delay("iron-cockpit",self.gate),25)
+        self.assertEqual(iron.poll(app|launcher,self.now),"iron-cockpit")
+        self.assertEqual(coexist.release_delay("iron-cockpit",self.gate),10)
+        self.assertEqual(coexist.release_delay("office-schedule",self.gate),25)
+        self.assertEqual(iron.poll(launcher,self.now+5),"iron-measure")
+        self.assertEqual(iron.poll(launcher|other,self.now+7),"media")
+        self.assertEqual(coexist.release_delay("media",self.gate),25)
+        self.assertEqual(iron.poll(launcher,self.now+28),"iron-measure")
+        self.assertEqual(iron.poll({},self.now+29),"")
+        self.assertFalse(iron.tracked)
+        self.assertEqual(iron.poll(launcher|app,self.now+32),"iron-cockpit")
+        self.assertEqual(iron.poll(launcher,self.now+74),"iron-measure")
+        self.assertEqual(coexist.release_delay("iron-measure",self.gate),25)
+        self.assertEqual(iron.poll(launcher,self.now+79),"")
+
+    def test_instrumentation_lead(self):
+        path=self.path/"lab"
+        iron=s.Iron(path)
+        (path/"run").mkdir(parents=True)
+        now=time.time()+0.1
+        self.assertEqual(iron.poll({},now),"iron-preparing")
+        self.assertFalse(iron.poll({},now+4))
+        (path/"run"/"identity.json").touch()
+        self.assertEqual(iron.poll({},now+31),"iron-preparing")
+        self.assertFalse(iron.poll({},now+36))
+        (path/"run"/"index.json").touch()
+        self.assertFalse(iron.poll({},now+6))
 
 
 if __name__ == "__main__":

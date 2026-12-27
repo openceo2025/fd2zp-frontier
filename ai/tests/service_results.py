@@ -1,13 +1,16 @@
 """得意・先後・開始と、方針を入れ替えた対局の検算。盤を使わない人工標本。"""
 from pathlib import Path
+from datetime import datetime,timezone
+import json
 import os
 import sys
+import tempfile
 import unittest
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 os.environ.update(FRONTIER_REPLY="1", CUDA_VISIBLE_DEVICES="-1")
-from frontier import service_results as sr
+from frontier import service_results as sr,service_brief
 
 
 def sample(k=1):
@@ -23,6 +26,20 @@ def sample(k=1):
 
 
 class Results(unittest.TestCase):
+    def test_monitor_summary(self):
+        # 監視記録の空白、他の試験、壊れた最終行を「計算中」として水増ししない。
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"log"
+            with path.open("w") as f:
+                for t,run,why in [(1,"service-scan3","run"),(6,"other","media"),
+                      (9,"service-scan3","iron-measure"),(15,"service-scan3","run"),
+                      (122,"service-scan3","office-schedule"),(133,"service-scan3","run")]:
+                    print(json.dumps(dict(time=datetime.fromtimestamp(t,timezone.utc).isoformat(),
+                                          task=["experiment",run],action=why)),file=f)
+                f.write('{"incomplete":')
+            rows=service_brief.allocation(path,132)
+            self.assertEqual([v for _,v in rows],[8,6,10,107])
+
     def test_role_and_start(self):
         v=sample()
         v[:,3]=np.where(v[:,2]==1,1,-1)

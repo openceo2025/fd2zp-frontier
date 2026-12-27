@@ -18,7 +18,10 @@ try {
         for(const k of opts){
           await page.locator('select').selectOption(k);
           assert.equal(await page.locator('.bar').count(),6);
+          assert.equal(await page.locator('.gap tbody tr').count(),3);
+          await page.locator('#result details').evaluateAll(nodes=>nodes.forEach(n=>{n.open=true}));
           assert.doesNotMatch(await page.locator('body').innerText(),/undefined|NaN/);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         }
       }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -37,21 +40,25 @@ try {
     await page.screenshot({path:process.env.FRONTIER_SCREENSHOTS+'/report.png',fullPage:true});
   const template=readFileSync(new URL('service-brief.html',import.meta.url),'utf8');
   const range=v=>({n:100,worst:v,best:v,lo:v-.03,hi:v+.03,mid:v});
-  const stats={length:[[1,2,3],[1,2,3],[1,2,3]],access:{games:15,no_offer:3},
+  const stats={length:[[1,2,3],[1,2,3],[1,2,3]],access:{games:15,no_offer:3},count:[10,32,58],
+    draws:2,short:7,first_switch:[2,4,6,8,10],after_last:[3,5,7,9,11],
     precision:{first:[.39,.48,.61].map(range),final:[.08,.30,.62].map(range),cut:[0,0,0],
+      diff:[[0,1,-.09],[0,2,-.22],[1,2,-.13]].map(([a,b,z])=>({a,b,...range(z)})),
       check:{normal:{passed:false},extreme:{passed:false}}},escape:{avoided:12,saved_wins:7}};
   const mock={choices:{'base-check':stats,'entry4-ordinary':stats},
     assess:{lift:.082,judge:{},length:{}},pairs:{}};
+  const transfer={test_games:100,random:range(.49),global:range(.51),self:range(.53),match:range(.54),match_vs_self:range(.01)};
   const d={status:'TEST',time:'2026-01-01T00:00',sum:200,verified:100,protocol:'TEST',
     stages:['scan3','final3'].map(name=>({name,title:name,goal:300,verified:100,stored:200})),
-    pages:{scan3:mock,final3:mock},selected:{one:['base-check']},decisions:{final3:{tail:{mean:5},last:{options:.2}}},
+    pages:{scan3:mock,final3:{...mock,controls:transfer}},transfer,selected:{one:['base-check']},decisions:{final3:{tail:{mean:5},last:{options:.2}}},
     special:{special:{'0-2':{left:range(.46),first_own:range(.55)}},policy:{payoff:Array(4).fill(Array(4).fill(range(.5)))}}};
   // setContent では前ページの変数が残るため、文書を一度破棄。
   await page.goto('about:blank');
   await page.setContent(template.replace('/*DATA*/',JSON.stringify(d)));
   await view();
   assert.match(await page.locator('body').innerText(),/22.00ポイント/);
-  assert.match(await page.locator('body').innerText(),/8.20ポイント/);
-  assert.equal(await page.locator('#secondary section').count(),2);
+  assert.match(await page.locator('#transfer').innerText(),/\+1.00ポイント/);
+  assert.match(await page.locator('#result').innerText(),/相手のAIを知ると/);
+  assert.equal(await page.locator('#secondary section').count(),3);
   console.log('Local report and layout fixtures OK, 375/950, all options, no requests');
 }finally{await browser.close()}

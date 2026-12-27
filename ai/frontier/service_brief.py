@@ -78,6 +78,14 @@ def checked(file):
     return plan.read(file)
 
 
+def controls(name, sources):
+    doc=checked(plan.REPORT/("controls-"+name+".json"))
+    if doc is None:return None
+    if doc["inputs"]!={k+".json":plan.sha(plan.REPORT/(k+".json")) for k in sources}:
+        raise ValueError(name+" 対照データの更新が必要")
+    return doc["result"]
+
+
 def snapshot():
     protocol=plan.sha(plan.REPORT/"protocol.json")
     stages=[]
@@ -104,8 +112,10 @@ def snapshot():
             assessment=follow("assess")
             if st.name not in ("special","policy","single"):
                 pages[st.name]=dict(n=done,choices={k:dict(precision=v["precision"],access=v["access"],
-                        length=v["length"],after_last=v["after_last"],count=v["count"])
-                    for k,v in info["choices"].items()},pairs=info["pairs"],assess=None)
+                        length=v["length"],after_last=v["after_last"],count=v["count"],
+                        first_switch=v["first_switch"],draws=v["draws"],short=v["short"])
+                    for k,v in info["choices"].items()},pairs=info["pairs"],assess=None,
+                    controls=controls(st.name,(st.name,)))
                 if assessment:
                     result=assessment["result"]
                     pages[st.name]["assess"]=dict(lift=result["identity_opening"]["difference"],
@@ -131,7 +141,9 @@ def snapshot():
     state=plan.read(plan.BASE/"state.json") if (plan.BASE/"state.json").exists() else {}
     end=state["at"] if state.get("step")=="verified" else time
     share=allocation(plan.ROOT/"data"/"gpu-study.jsonl",int(datetime.fromisoformat(end).timestamp()))
+    transfer=controls("transfer",("final64","final256")) if {"final64","final256"}<=pages.keys() else None
     return dict(time=time,stages=stages,pages=pages,selected=selected,special=special,decisions=decisions,share=share,
+                transfer=transfer,
                 sum=sum(r["stored"] for r in stages),verified=sum(r["verified"] for r in stages),
                 status=status(),protocol=protocol[:12])
 

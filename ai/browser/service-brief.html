@@ -57,6 +57,8 @@ footer{color:var(--sub);font-size:12px;margin:24px 0}a{color:var(--a)}[hidden]{d
 const d=/*DATA*/;
 const el=id=>document.getElementById(id),num=v=>v.toLocaleString('ja-JP');
 const pct=x=>x==null?'—':(100*x).toFixed(2)+'%',pt=x=>x==null?'—':(100*x).toFixed(2);
+const signed=x=>x==null?'—':(x>0?'+':'')+pt(x);
+const span=v=>signed(v.lo)+' ～ '+signed(v.hi);
 const names=['チェス','囲碁','リバーシ'],labels={base:'基準',wait11:'解禁11手',wait19:'解禁19手',wait23:'解禁23手',king6:'各色6枚',king10:'各色10枚',flip3:'反転3枚',flip5:'反転5枚',komi15:'コミ1.5目',komi35:'コミ3.5目',entry4:'両者4か所',entry6:'両者6か所'};
 const variant=k=>labels[k.split('-')[0]]+' ・ '+(k.endsWith('check')?'王手応答あり':'王手応答なし');
 const track=(a,b,n)=>'<div class="track"><b style="width:'+a*100/n+'%"></b><b style="width:'+b*100/n+'%"></b></div>';
@@ -82,6 +84,22 @@ function bars(series,first) {
     return '<div class="bar"><span>'+names[i]+'</span><div class="line"><i style="left:'+pos(a)+'%;width:'+(pos(b)-pos(a))+'%"></i><u style="left:'+pos(first?.5:.2)+'%"></u><s style="left:'+pos(r.lo)+'%;width:'+(pos(r.hi)-pos(r.lo))+'%"></s><em class="'+(value<a||value>b?'warn':'')+'" style="left:'+pos(value)+'%"></em></div><b>'+pct(value)+'</b></div>';
   }).join('')+'<div class="axis"><span>'+Math.round(lo*100)+'%</span><span>'+Math.round(hi*100)+'%</span></div></div>';
 }
+function startTest(t,transfer=false){
+  const rows=[['均等抽選',t.random],['全員共通',t.global],['自分で選ぶ',t.self],['相手も見る',t.match]];
+  const title=transfer?'64探索で選んだ開始は、256探索でも有利か':'誰と戦うか分かると有利か';
+  const data=transfer?'64探索の全局で選び、256探索の全局で試しました。':'各組・席・開始ごとに対局を交互に分け、一方で選び、もう一方で試しました。';
+  return '<h2>'+title+'</h2><p class="sub">'+data+' 検査には '+num(t.test_games)+'局を使いました。</p>'+
+    table(['開始の決め方','先手得点率','近似90%区間'],rows.map(([k,v])=>[k,pct(v.mid),pct(v.lo)+' 〜 '+pct(v.hi)]))+
+    '<p class="info">自分のAIに合う開始を選ぶ場合と比べ、相手のAIを知ると <strong>'+signed(t.match_vs_self.mid)+'ポイント</strong>（近似90%区間 '+span(t.match_vs_self)+'）変わりました。</p>'+
+    '<p class="note">自分で選ぶ場合は先手のAIごとに、相手も見る場合は両AIの組み合わせごとに、成績が一番良かった開始を使います。区間は選び方を固定し、検査に使った対局のばらつきを反映します。</p>';
+}
+function comparison(t){
+  const cols=names.map((name,i)=>[name,pct(t[i].same_through_first),pct(t[i].different_result_when_finished),signed(t[i].score_delta.mid)]);
+  return '<details><summary>王手応答の有無で、同じ乱数の対局はどう変わったか</summary>'+
+    '<p class="note">この試験の全数値条件をまとめています。王手応答が使えるのはリバーシ開始だけです。ほかの開始は、条件が変わらなくても生じるばらつきの目安です。</p>'+
+    table(['開始','初回変更まで一致','結果が違う','得点差'],cols)+
+    '<p class="note">初回変更がない場合は終局まで照合。結果の違いは両局とも完了した対で、先手の勝ち、引き分け、負けが違う割合。得点差は、ありからなしを引いた先手のポイント差です。</p></details>';
+}
 let stage='';
 function draw() {
   const page=d.pages[stage],key=el('which').value,r=page.choices[key],p=r.precision;
@@ -91,11 +109,22 @@ function draw() {
   let o='<div class="info '+(p.check.normal.passed?'':'warning')+'"><strong>開始差 '+pt(gap)+'ポイント</strong>　'+gate+'<div class="sub">この案は '+num(n)+'局。打切り '+num(p.cut.reduce((a,b)=>a+b,0))+'局。</div></div>';
   o+='<div class="charts">'+bars(p.first,true)+bars(p.final,false)+'</div><p class="note">緑の帯は目標域、点は得点率や決着率、細い線は打切りの幅を含む近似90%区間です。決着率は下限で判定します。</p>';
   o+=table(['開始','先手得点率の区間','手数の中央値'],p.first.map((s,i)=>[names[i],pct(s.lo)+' 〜 '+pct(s.hi),r.length[i]?.[2]??'—']));
+  o+='<details class="gap"><summary>3ポイント以内か、開始の各組を確かめる</summary>'+
+    table(['左 － 右','差','近似90%区間'],p.diff.map(x=>[names[x.a]+' － '+names[x.b],signed((x.worst+x.best)/2),span(x)]))+
+    '<p class="note">単位はポイント。3組とも区間全体が −3 から +3 に収まるかを調べます。最大差の点推定だけでは均衡を確認できません。</p></details>';
+  if(r.count){
+    const complete=r.count.reduce((a,b)=>a+b,0),changed=r.count[1]+r.count[2];
+    const length=q=>q==null?'—':q[2]+'手（'+q[1]+'〜'+q[3]+'手）';
+    o+='<details><summary>どのくらい遊べるか</summary><p>終局した '+num(complete)+'局のうち、引き分けは '+num(r.draws)+'局。</p>'+
+      table(['変更回数','対局数','割合'],r.count.map((n,i)=>[i+'回',num(n),pct(complete?n/complete:null)]))+
+      '<p>最初の変更は '+length(r.first_switch)+'。最後の変更から終局までは '+length(r.after_last)+'。変更した '+num(changed)+'局のうち '+num(r.short)+'局は最後の変更から6手以内に終わりました。</p><p class="note">中央値と中央50%の範囲です。1手は片方の着手かパスで、人の対局時間は測っていません。</p></details>';
+  }
   const a=r.access;
   if(a)o+='<p>リバーシからチェスへ進んだ '+num(a.games)+'局のうち、囲碁に切り返せる手が一度もなかったのは '+num(a.no_offer)+'局（'+pct(a.no_offer/a.games)+'）。</p>';
   if(r.escape&&key.endsWith('-check')) o+='<p class="note">どの受けでもチェスを続ければ一手詰めになる場面で、実際に囲碁へ切り返したのは '+num(r.escape.avoided)+'局。そのうち '+num(r.escape.saved_wins)+'局で切り返した側が勝ちました。</p>';
   const c=page.assess;
-  if(c)o+='<p class="note">相手と自分のAIを知ってから開始を選んだとき、半数で選び残りで測った上乗せは '+pt(c.lift)+'ポイント。全体の平均で隠れる偏りも考慮します。</p>';
+  if(page.controls) o+=page.controls.match?'<div style="margin-top:1.5em">'+startTest(page.controls)+'</div>':comparison(page.controls);
+  else if(c)o+='<p class="note">相手と自分のAIを知ってから開始を選んだとき、半数で選び残りで測った上乗せは '+signed(c.lift)+'ポイント。全体の平均で隠れる偏りも考慮します。</p>';
   const v=d.decisions[stage];
   if(v)o+='<div class="info">最後の種目で、劣勢と評価した手番に有力な候補が複数残る割合は '+pct(v.last.options)+'。対局の末尾で二つの簡易評価が同じ側を有利とし続けた手数は平均 '+v.tail.mean.toFixed(1)+'手。<p class="note">人が感じる時間や楽しさの測定には、本人の感想が必要です。</p></div>';
   el('result').innerHTML=o;
@@ -118,6 +147,7 @@ if(el('nav').children.length){
   show(el('nav').lastElementChild.dataset.id)
 }
 const a=d.special.special,m=d.special.policy;
+if(d.transfer)el('secondary').innerHTML+='<section id="transfer">'+startTest(d.transfer,true)+'</section>';
 if(a){
   const values=Object.entries(a).map(([k,v])=>[k.split('-').map(i=>names[i]).join(' 対 '),pct(v.left.mid),pct(v.left.lo)+'〜'+pct(v.left.hi),pct(v.first_own.mid)]);
   el('secondary').innerHTML+='<section><h2>得意種目の組み合わせ</h2>'+table(['左 対 右','左の得点','区間','得意で開始した先手'],values)+'<p class="note">左の得点は開始と先後を均等にした結果。右端は先手が得意種目を選んだときの先手得点です。</p></section>';

@@ -1,0 +1,52 @@
+// 対局結果と切り離した表示テスト。人工標本はブラウザ内だけで作り、保存しない。
+import {strict as assert} from 'node:assert';
+import {chromium} from 'playwright-core';
+import {readFileSync} from 'node:fs';
+const browser=await chromium.launch({headless:true,args:['--disable-gpu']});
+try {
+  const errors=[];
+  const page=await browser.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(!r.url().startsWith('file:'))errors.push(r.url())});
+  const view=async()=>{
+    for (const width of [375,950]) {
+      await page.setViewportSize({width,height:850});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      for(const b of await page.locator('nav button').all()) {
+        await b.click();
+        const opts=await page.locator('select option').evaluateAll(list=>list.map(o=>o.value));
+        for(const k of opts){
+          await page.locator('select').selectOption(k);
+          assert.equal(await page.locator('.bar').count(),6);
+          assert.doesNotMatch(await page.locator('body').innerText(),/undefined|NaN/);
+        }
+      }
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      assert.deepEqual(errors,[]);
+    }
+  };
+  await page.goto(new URL('../data/service-300k/overview.html',import.meta.url).href);
+  assert.equal(await page.locator('#parts>.part,#parts>div').count(),9);
+  await view();
+  if(process.env.FRONTIER_SCREENSHOTS)
+    await page.screenshot({path:process.env.FRONTIER_SCREENSHOTS+'/report.png',fullPage:true});
+  const template=readFileSync(new URL('service-brief.html',import.meta.url),'utf8');
+  const range=v=>({n:100,worst:v,best:v,lo:v-.03,hi:v+.03,mid:v});
+  const stats={length:[[1,2,3],[1,2,3],[1,2,3]],access:{games:15,no_offer:3},
+    precision:{first:[.39,.48,.61].map(range),final:[.08,.30,.62].map(range),cut:[0,0,0],
+      check:{normal:{passed:false},extreme:{passed:false}}},escape:{avoided:12,saved_wins:7}};
+  const mock={choices:{'base-check':stats,'entry4-ordinary':stats},
+    assess:{lift:.082,judge:{},length:{}},pairs:{}};
+  const d={status:'TEST',time:'2026-01-01T00:00',sum:200,verified:100,protocol:'TEST',
+    stages:['scan3','final3'].map(name=>({name,title:name,goal:300,verified:100,stored:200})),
+    pages:{scan3:mock,final3:mock},selected:{one:['base-check']},decisions:{final3:{tail:{mean:5},last:{options:.2}}},
+    special:{special:{'0-2':{left:range(.46),first_own:range(.55)}},policy:{payoff:Array(4).fill(Array(4).fill(range(.5)))}}};
+  // setContent では前ページの変数が残るため、文書を一度破棄。
+  await page.goto('about:blank');
+  await page.setContent(template.replace('/*DATA*/',JSON.stringify(d)));
+  await view();
+  assert.match(await page.locator('body').innerText(),/22.00ポイント/);
+  assert.match(await page.locator('body').innerText(),/8.20ポイント/);
+  assert.equal(await page.locator('#secondary section').count(),2);
+  console.log('Local report and layout fixtures OK, 375/950, all options, no requests');
+}finally{await browser.close()}

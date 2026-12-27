@@ -1,0 +1,120 @@
+"""保存済みの棋譜と、検算した結果だけを表示するローカル用の報告ページ。外部通信なし。"""
+from datetime import datetime
+import json
+from pathlib import Path
+from . import service_plan as plan
+
+TEMPLATE=plan.ROOT/"browser"/"service-brief.html"
+TITLE=dict(scan3="予選 3",scan16="予選 16",semi48="準決勝 48",final3="確認 3",final64="確認 64",
+           single="単体対照",special="専門性",policy="変更方針",final256="確認 256")
+ACTIONS={"office-schedule":"投稿・制作予定の前後","office-queue":"制作依頼の待ち行列","office-working":"投稿・制作が進行中",
+         "office-wait":"共用基盤の順番待ち","office-reserved":"共用基盤を確保中","office-unreadable":"予定を確認中",
+         "manual-yield":"手動で退避","iron-cockpit":"優先の描画測定","other-compute":"他の計算を優先",
+         "media":"映像・素材制作","graphics-load":"描画負荷","cooldown":"明け渡し後の待機","heat":"冷却",
+         "run":"対局処理","render-pause":"描画を優先","render-release":"描画を優先",
+         "host-memory":"メモリを確保中","memory":"ビデオメモリを確保中","no-monitor":"計測を確認中"}
+
+
+def status():
+    path=plan.BASE/"state.json"
+    if not path.exists():return "準備中"
+    state=plan.read(path)
+    step=state.get("step")
+    if step=="verified":return "検算済み"
+    if step=="audit":return "棋譜照合の段階"
+    if step!="supervised":return "起動時の確認"
+    log=plan.ROOT/"data"/"gpu-study.jsonl"
+    if log.exists():
+        with log.open("rb") as f:
+            f.seek(max(0,log.stat().st_size-65536))
+            lines=f.readlines()
+        for raw in reversed(lines):
+            try:
+                row=json.loads(raw)
+                if row["task"][1]!="service-"+state["stage"]:continue
+                dt=datetime.now().timestamp()-datetime.fromisoformat(row["time"]).timestamp()
+                if not 0<=dt<=100:break
+                return ACTIONS.get(row["action"],"確認中")
+            except (ValueError,IndexError,KeyError):
+                continue
+    return "稼働状況は未確認"
+
+
+def checked(file):
+    if not file.is_file():return None
+    return plan.read(file)
+
+
+def snapshot():
+    protocol=plan.sha(plan.REPORT/"protocol.json")
+    stages=[]
+    pages={}
+    selected={}
+    special={}
+    decisions={}
+    for st in plan.STAGES:
+        done,part=st.progress()
+        if part+done>st.games:raise ValueError(st.name)
+        source=plan.REPORT/(st.name+".json")
+        info=checked(source)
+        verified=0
+        if info:
+            if (info["protocol"]!=protocol or info["stage"]!=st.name or
+                info["games"]!=st.games or done!=st.games or set(info["blocks"])!=set(dict(st.blocks())) or
+                any(plan.sha(plan.GAMES/st.tag/f)!=b["sha256"] for f,b in info["blocks"].items())):
+                raise ValueError(st.name+" 照合が必要")
+            verified=done
+            def follow(prefix):
+                doc=checked(plan.REPORT/(prefix+"-"+st.name+".json"))
+                if doc and doc["source"]!=plan.sha(source):raise ValueError(st.name+" 集計の更新が必要")
+                return doc
+            assessment=follow("assess")
+            if st.name not in ("special","policy","single"):
+                pages[st.name]=dict(n=done,choices={k:dict(precision=v["precision"],access=v["access"],
+                        length=v["length"],after_last=v["after_last"],count=v["count"])
+                    for k,v in info["choices"].items()},pairs=info["pairs"],assess=None)
+                if assessment:
+                    result=assessment["result"]
+                    pages[st.name]["assess"]=dict(lift=result["identity_opening"]["difference"],
+                         judge=result["judge"]["confidence"],length=result["length"]["total"])
+                detail=follow("decisions")
+                if detail:
+                    s=detail["observer"]
+                    decisions[st.name]=dict(tail=s["summary"]["tails"],last=s["summary"]["last"],
+                        timing=s["discovery"]["sample"]["all"],mate=detail["mate"]["results"]["start"])
+                escape=follow("escapes")
+                if escape:
+                    for key,value in escape["escapes"].items():
+                        pages[st.name]["choices"][key]["escape"]=value
+            elif assessment:special[st.name]=assessment["result"]
+        stages.append(dict(name=st.name,title=TITLE[st.name],goal=st.games,stored=done+part,verified=verified))
+    for pool in ("six","one"):
+        s=checked(plan.REPORT/("select-"+pool+".json"))
+        if s:
+            if any(plan.sha(plan.REPORT/(k+".json"))!=v for k,v in s["inputs"].items()):
+                raise ValueError("選抜結果の照合が必要")
+            selected[pool]=s["picks"]
+    time=datetime.now().astimezone().isoformat(timespec="seconds")
+    return dict(time=time,stages=stages,pages=pages,selected=selected,special=special,decisions=decisions,
+                sum=sum(r["stored"] for r in stages),verified=sum(r["verified"] for r in stages),
+                status=status(),protocol=protocol[:12])
+
+
+def render(data):
+    src=TEMPLATE.read_text(encoding="utf8")
+    if src.count("/*DATA*/")!=1:raise ValueError("template")
+    encoded=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":"))
+    return src.replace("/*DATA*/",encoded.replace("<",r"\u003c").replace("&",r"\u0026"))
+
+
+def main():
+    snap=snapshot()
+    out=plan.BASE/"overview.html"
+    part=out.with_suffix(".pending")
+    part.write_text(render(snap),encoding="utf8")
+    part.replace(out)
+    print(snap["time"],snap["sum"],snap["verified"],snap["status"],out)
+
+
+if __name__=="__main__":
+    main()

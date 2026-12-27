@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'">
+<title>フロンティア　30万局の検証記録</title>
+<style>
+:root{color-scheme:light;--ink:#142a35;--sub:#45606b;--a:#00685b;--line:#d3ddd9;--ochre:#985120;--pale:#e8f1ec}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f7f6f1;font:15px/1.7 system-ui,"Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:36px 24px}header{border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
+header b{color:var(--a);letter-spacing:.14em}h1,h2,p{margin:0}h1{font-family:"Yu Mincho",serif;font-size:clamp(1.55em,4vw,2.35em);line-height:1.5;letter-spacing:.07em;margin:14px 0}
+h2{font-size:1.24em;margin-bottom:12px}small,.sub{font-size:13px;color:var(--sub)}section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
+strong{font-weight:700}#progress{display:flex;justify-content:space-between;gap:1.2em;flex-wrap:wrap;align-items:baseline}
+.num{font-size:clamp(1.65em,4vw,2.5em);line-height:1.2;color:var(--a);letter-spacing:.01em}
+.track{background:#e3e7e5;height:10px;border-radius:3px;overflow:hidden;margin:10px 0;position:relative}
+.track b{display:block;position:absolute;height:100%;top:0;background:#98c2b4}.track b:last-child{background:var(--a)}
+#parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;margin:12px 0}
+#parts .track{height:5px;margin:3px 0}#parts small{display:block}details{margin-top:12px}summary{cursor:pointer;color:var(--a);font-weight:bold}
+nav,.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button,select{color:var(--ink);font:inherit;background:#fff;border-radius:5px;padding:6px 12px;border:1px solid var(--line);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white}select{max-width:100%}button:focus-visible,select:focus-visible{outline:3px solid #dbb26c}
+label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0}
+.charts h3{font-size:1em;border-top:1px solid var(--line);padding-top:12px;margin:0 0 10px}
+.bar{display:grid;grid-template-columns:64px 1fr 74px;align-items:center;gap:6px;min-height:37px}
+.bar b{text-align:right;font-weight:600}.line{position:relative;height:23px;background:#f3f5f4}
+.line i,.line s,.line em,.line u{position:absolute;display:block}.line i{top:0;bottom:0;background:#cae7d9}
+.line s{height:1px;top:11px;background:var(--ink)}.line em{height:11px;width:11px;top:6px;border-radius:50%;background:var(--a);transform:translateX(-50%)}
+.line u{height:100%;border-left:1px dashed #617e72;top:0}.line .warn{background:var(--ochre)}
+.axis{display:flex;justify-content:space-between;margin:0 80px 4px 70px;color:var(--sub);font-size:12px}
+.info{background:var(--pale);padding:12px 14px;border-left:3px solid var(--a);margin:10px 0}.warning{background:#fff2e4;border-left-color:var(--ochre)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 12px}td,th{padding:7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:600;color:var(--sub)}th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto}.label{font-size:12px;color:var(--sub);letter-spacing:.09em}.note{font-size:13px;color:var(--sub);padding:6px 0}
+footer{color:var(--sub);font-size:12px;margin:24px 0}a{color:var(--a)}[hidden]{display:none!important}
+@media(max-width:650px){main{padding:18px 12px}section{padding:14px}#parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 15px}.charts{grid-template-columns:1fr;gap:16px}.bar{font-size:14px}th,td{font-size:13px;padding:5px}#progress{gap:7px}button{font-size:14px;padding:7px 8px}}
+@media print{body{background:white}main{padding:0}section{break-inside:avoid}nav button[aria-pressed=false]{display:none}}
+</style></head>
+<body><main>
+<header><b>FD2ZP　フロンティア</b><small id="stamp"></small></header>
+<h1>30万局で確かめる、最初の選択</h1>
+<section><div id="progress"></div><div id="total"></div><p class="sub" id="state"></p>
+<details open><summary>対局の内訳</summary><div id="parts"></div></details>
+<p class="note">濃い緑は棋譜まで検算済み、薄い緑は保存済みで検算前。作成時点の記録です。画面を開いても追跡通信は行いません。</p></section>
+<section id="what"><h2>どう判断するか</h2>
+<p>各開始の先手得点率は47〜53%、最高と最低の差は3ポイント以内。決着する種目はそれぞれ20%以上を目標とします。</p>
+<p class="note">予選と準決勝で一案に絞り、別の対局で3・64・256探索を個別に判定します。検算前の途中成績は表示しません。正式な採用は別途判断します。</p>
+</section>
+<section id="main" hidden><div class="label">対局条件を選んで比較</div><h2>先手得点と決着の内訳</h2>
+<nav id="nav" aria-label="試験を選ぶ"></nav><label>比較案<select id="which"></select></label>
+<div id="result" aria-live="polite"></div></section>
+<div id="secondary"></div>
+<footer>得点は勝ち1、引き分け0.5。400手の打切りは表示上だけ中点とし、目標の判定は両端を調べます。区間は固定したAIの組と席ごとの近似で、別のAIや人の成績は分かりません。<p id="id"></p></footer>
+</main>
+<script>
+'use strict';
+const d=/*DATA*/;
+const el=id=>document.getElementById(id),num=v=>v.toLocaleString('ja-JP');
+const pct=x=>x==null?'—':(100*x).toFixed(2)+'%',pt=x=>x==null?'—':(100*x).toFixed(2);
+const names=['チェス','囲碁','リバーシ'],labels={base:'基準',wait11:'解禁11手',wait19:'解禁19手',wait23:'解禁23手',king6:'各色6枚',king10:'各色10枚',flip3:'反転3枚',flip5:'反転5枚',komi15:'コミ1.5目',komi35:'コミ3.5目',entry4:'両者4か所',entry6:'両者6か所'};
+const variant=k=>labels[k.split('-')[0]]+' ・ '+(k.endsWith('check')?'王手応答あり':'王手応答なし');
+const track=(a,b,n)=>'<div class="track"><b style="width:'+a*100/n+'%"></b><b style="width:'+b*100/n+'%"></b></div>';
+const table=(titles,body)=>'<div class="scroll"><table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+el('stamp').textContent=d.time.slice(0,16).replace('T',' ')+' （日本時間）';
+el('id').textContent='試験計画の照合番号　'+d.protocol;
+el('progress').innerHTML='<div><strong class="num">'+num(d.sum)+'</strong> / 300,000局を保存</div><div>検算済み <strong>'+num(d.verified)+'</strong> 局</div>';
+el('total').innerHTML=track(d.sum,d.verified,300000);
+el('state').textContent='記録時の状態　'+d.status+(d.selected.one?'　独立確認の対象　'+variant(d.selected.one[0]):'');
+el('parts').innerHTML=d.stages.map(s=>'<div>'+s.title+track(s.stored,s.verified,s.goal)+'<small>'+num(s.stored)+' / '+num(s.goal)+'局</small></div>').join('');
+function bars(series,first) {
+  const lo=first?Math.max(0,Math.floor(Math.min(.40,...series.map(r=>r.lo))*20)/20):0;
+  const hi=Math.min(1,Math.ceil(Math.max(.60,...series.map(r=>r.hi))*20)/20);
+  const pos=x=>Math.max(0,Math.min(100,100*(x-lo)/(hi-lo)));
+  return '<div><h3>'+(first?'先手得点率　47〜53%':'決着する種目　各20%以上')+'</h3>'+series.map((r,i)=>{
+    const value=(r.worst+r.best)/2,a=first ? .47 : .20,b=first ? .53 : hi;
+    return '<div class="bar"><span>'+names[i]+'</span><div class="line"><i style="left:'+pos(a)+'%;width:'+(pos(b)-pos(a))+'%"></i><u style="left:'+pos(first?.5:.2)+'%"></u><s style="left:'+pos(r.lo)+'%;width:'+(pos(r.hi)-pos(r.lo))+'%"></s><em class="'+(value<a||value>b?'warn':'')+'" style="left:'+pos(value)+'%"></em></div><b>'+pct(value)+'</b></div>';
+  }).join('')+'<div class="axis"><span>'+Math.round(lo*100)+'%</span><span>'+Math.round(hi*100)+'%</span></div></div>';
+}
+let stage='';
+function draw() {
+  const page=d.pages[stage],key=el('which').value,r=page.choices[key],p=r.precision;
+  const first=p.first.map(s=>(s.worst+s.best)/2),gap=Math.max(...first)-Math.min(...first);
+  const n=p.first.reduce((a,b)=>a+b.n,0);
+  const gate=p.check.extreme.passed?(p.check.normal.passed?'区間でも3条件の範囲内':'点推定は範囲内。区間では未確認'):'点推定または打切りの両端で目標外';
+  let o='<div class="info '+(p.check.normal.passed?'':'warning')+'"><strong>開始差 '+pt(gap)+'ポイント</strong>　'+gate+'<div class="sub">この案は '+num(n)+'局。打切り '+num(p.cut.reduce((a,b)=>a+b,0))+'局。</div></div>';
+  o+='<div class="charts">'+bars(p.first,true)+bars(p.final,false)+'</div><p class="note">緑の帯は目標域、点は得点率や決着率、細い線は打切りの幅を含む近似90%区間です。決着率は下限で判定します。</p>';
+  o+=table(['開始','先手得点率の区間','手数の中央値'],p.first.map((s,i)=>[names[i],pct(s.lo)+' 〜 '+pct(s.hi),r.length[i]?.[2]??'—']));
+  const a=r.access;
+  if(a)o+='<p>リバーシからチェスへ進んだ '+num(a.games)+'局のうち、囲碁に切り返せる手が一度もなかったのは '+num(a.no_offer)+'局（'+pct(a.no_offer/a.games)+'）。</p>';
+  if(r.escape&&key.endsWith('-check')) o+='<p class="note">どの受けでもチェスを続ければ一手詰めになる場面で、実際に囲碁へ切り返したのは '+num(r.escape.avoided)+'局。そのうち '+num(r.escape.saved_wins)+'局で切り返した側が勝ちました。</p>';
+  const c=page.assess;
+  if(c)o+='<p class="note">相手と自分のAIを知ってから開始を選んだとき、半数で選び残りで測った上乗せは '+pt(c.lift)+'ポイント。全体の平均で隠れる偏りも考慮します。</p>';
+  const v=d.decisions[stage];
+  if(v)o+='<div class="info">最後の種目で、劣勢と評価した手番に有力な候補が複数残る割合は '+pct(v.last.options)+'。対局の末尾で二つの簡易評価が同じ側を有利とし続けた手数は平均 '+v.tail.mean.toFixed(1)+'手。<p class="note">人が感じる時間や楽しさの測定には、本人の感想が必要です。</p></div>';
+  el('result').innerHTML=o;
+}
+function show(id){
+  const prev=el('which').value;
+  stage=id;
+  for(const b of el('nav').children)b.setAttribute('aria-pressed',String(id===b.dataset.id));
+  el('which').replaceChildren(...Object.keys(d.pages[id].choices).map(k=>new Option(variant(k),k)));
+  if(Object.hasOwn(d.pages[id].choices,prev))el('which').value=prev;
+  draw()
+}
+for(const s of d.stages){
+  if(!d.pages[s.name])continue;
+  let b=document.createElement('button');b.textContent=s.title;b.dataset.id=s.name;b.onclick=()=>show(s.name);el('nav').append(b);
+}
+if(el('nav').children.length){
+  el('main').hidden=false;
+  el('which').onchange=draw;
+  show(el('nav').lastElementChild.dataset.id)
+}
+const a=d.special.special,m=d.special.policy;
+if(a){
+  const values=Object.entries(a).map(([k,v])=>[k.split('-').map(i=>names[i]).join(' 対 '),pct(v.left.mid),pct(v.left.lo)+'〜'+pct(v.left.hi),pct(v.first_own.mid)]);
+  el('secondary').innerHTML+='<section><h2>得意種目の組み合わせ</h2>'+table(['左 対 右','左の得点','区間','得意で開始した先手'],values)+'<p class="note">左の得点は開始と先後を均等にした結果。右端は先手が得意種目を選んだときの先手得点です。</p></section>';
+}
+if(m){
+  const policies=['自由','即宣言','31手から','使わない'];
+  el('secondary').innerHTML+='<section><h2>変更する方針を変えたら</h2>'+table(['行の得点',...policies],m.payoff.map((row,i)=>[policies[i],...row.map(v=>pct(v.mid))]))+'<p class="note">同じAIで相手の方針を変え、先後を入れ替えた平均。即宣言は選んだ手で変えられた場合です。「31手から」は各種目の31手目から自由に選びます。</p></section>';
+}
+</script></body></html>

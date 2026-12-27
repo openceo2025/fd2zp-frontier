@@ -16,6 +16,7 @@ import time
 import uuid
 
 from .gpu_idle import Query, Standby
+from .sharing import HANDOFF, OFFER, OFFER_SECONDS, Neighbors
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STOP = ROOT / "models" / "stop"
@@ -139,6 +140,8 @@ def child(name, args):
     os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
     os.environ["FRONTIER_DUTY"] = name + "-budget"
     os.environ["FRONTIER_ERROR"] = name + "-fault"
+    if os.getenv("FRONTIER_NEIGHBORS") == "1":
+        os.environ["FRONTIER_OFFER_AT"] = str(time.monotonic() + OFFER)
     sys.argv = args
     if args[0] in ("test", "test-restart"):
         print("GPU supervisor child", os.getpid(), flush=True)
@@ -151,7 +154,12 @@ def child(name, args):
     runpy.run_module(args[0], run_name="__main__")
 
 
+class PriorityRequest(Exception):
+    """監視結果により、GPU を検査するまでもなく譲る。"""
+
+
 def supervise(args):
+    neighbors = Neighbors() if os.getenv("FRONTIER_NEIGHBORS") == "1" else None
     lock = k.CreateMutexW(None, False, "Local\\FD2ZP-GPU-study-v1")
     if C.get_last_error() == 183:
         raise SystemExit("別のフロンティア調査がGPUを使用しています")
@@ -169,11 +177,12 @@ def supervise(args):
         end = min(end, time.monotonic() + datetime.datetime.fromisoformat(until).timestamp() - time.time())
     diag = ROOT / "data" / "gpu-study.jsonl"
     share_until = 0
-    if args[0] == "frontier.arena" and args[1:2] in (["trial3"], ["trial256"], ["domain-confirm"], ["domain-main"]):
+    if not neighbors and args[0] == "frontier.arena" and args[1:2] in (["trial3"], ["trial256"], ["domain-confirm"], ["domain-main"]):
         share_until = shared_render_until(until, diag.with_name("render-priority-until.txt"), time.time())
     diag.parent.mkdir(exist_ok=True)
     query=None
     standby=Standby()
+    requested = ""
     try:
         while True:
             if proc is not None and (fault[0] or proc.poll() is not None):
@@ -183,8 +192,10 @@ def supervise(args):
                 # 関係のないプロセスは触らず、自分の子孫だけを解放してから再開する。
                 check(k.TerminateJobObject(H(job), 74))
                 proc.wait(timeout=30)
-                attempts += 1
-                print("worker exit", proc.returncode, "attempt", attempts, flush=True)
+                handoff = neighbors and proc.returncode == HANDOFF and not fault[0]
+                if not handoff:
+                    attempts += 1
+                    print("worker exit", proc.returncode, "attempt", attempts, flush=True)
                 if attempts >= 3:
                     return proc.returncode or 74
                 previous,old,failed=job,duty,fault
@@ -193,12 +204,17 @@ def supervise(args):
                 failed.close()
                 k.CloseHandle(H(previous))
                 proc = None
-                cool = time.monotonic()+30
+                cool = time.monotonic() + (OFFER_SECONDS if handoff else 30)
             now = time.monotonic()
             if now > end or STOP.exists():
                 print("終了時刻または停止の合図", flush=True)
                 return 75
+            priority = (requested or neighbors.safe()) if neighbors else ""
+            requested = ""
             try:
+                if priority:
+                    # 描画測定の最中は nvidia-smi 自体も起動しない。
+                    raise PriorityRequest
                 g, pids = sample()
                 g.update(host_room())
                 foreign = pids - members(job)
@@ -215,6 +231,15 @@ def supervise(args):
                 if peers:
                     g["committed"]={pid:m//1048576 for pid,(m,_) in facts.items()}
                 why = status(g, foreign, proc is not None)
+                if neighbors and not why and proc is None and g["util"] >= 70:
+                    why = "graphics-load"
+            except PriorityRequest:
+                g, foreign, why = {}, set(), priority
+                cool = max(cool, now + 25)
+                standby = Standby()
+                if query is not None:
+                    query.close()
+                    query = None
             except (ValueError, OSError, sp.SubprocessError) as e:
                 standby=Standby()
                 if query is not None:
@@ -231,7 +256,7 @@ def supervise(args):
                     why="render-release"
             else:
                 paused=None
-            duty[0] = 100 if why=="render-pause" else min(60,max(0,(g.get("temp",84)-76)*9))
+            duty[0] = 100 if why else min(60,max(0,(g.get("temp",84)-76)*9))
             if proc is not None and args==["test-restart"]:
                 why="test-yield"
                 args=["test"]
@@ -244,10 +269,14 @@ def supervise(args):
                 failed.close()
                 k.CloseHandle(H(previous))
                 proc = None
-                cool = now + (0 if why=="test-yield" else 25)
+                cool = max(cool, now + (0 if why=="test-yield" else 25))
             if not why and now < cool:
                 why = "cooldown"
             if not why and proc is None:
+                if neighbors:
+                    requested = neighbors.safe()
+                    if requested:
+                        continue
                 proc = sp.Popen([sys.executable, "-B", "-u", "-m", "frontier.coexist", "--child", name, *args],
                                 creationflags=sp.CREATE_NO_WINDOW, cwd=ROOT, stdin=sp.DEVNULL,
                                 stdout=sys.stdout, stderr=sys.stderr)
@@ -262,7 +291,17 @@ def supervise(args):
             if proc is not None:
                 try:
                     fast = g.get("shared_render") and g.get("render")
-                    proc.wait(timeout=1 if fast or g.get("standby") or g.get("commit_free",65536)<20480 else 4)
+                    if neighbors:
+                        for _ in range(3):
+                            try:
+                                proc.wait(timeout=.45)
+                                break
+                            except sp.TimeoutExpired:
+                                requested = neighbors.safe()
+                                if requested:
+                                    break
+                    else:
+                        proc.wait(timeout=1 if fast or g.get("standby") or g.get("commit_free",65536)<20480 else 4)
                 except sp.TimeoutExpired:
                     pass
             else:

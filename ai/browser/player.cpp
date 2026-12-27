@@ -13,6 +13,9 @@ static bool ready=false;
 EXPORT(weights) void* weights() { return &model; }
 EXPORT(size) int size() { return sizeof(model)/sizeof(float); }
 EXPORT(prepare) void prepare() { mobile::prepare(); ready=true; }
+#ifdef FRONTIER_CHECK_REPLY
+EXPORT(checkReply) int checkReply() { return 1; }
+#endif
 #ifdef FRONTIER_TWIN
 EXPORT(quietKing) int quietKing() { return 1; }
 static constexpr int lastOption=3;
@@ -26,7 +29,10 @@ EXPORT(singleFlip) int singleFlip() { return 1; }
 #endif
 #endif
 EXPORT(openGame) int openGame(int start,int least,int safe,int natural,int first,int second,int flips,int spots,float komi,int response) {
-#ifdef FRONTIER_REPLIES
+#ifdef FRONTIER_CHECK_REPLY
+  // 王手応答の研究専用。旧版には誤って読み込ませない。
+  if (response!=3 || natural || safe || first || !flips || !second) return 0;
+#elif defined(FRONTIER_REPLIES)
   // frontier.even_build と同じ符号。初手での切り返し、または枚数差による例外。
   if (response<0 || response>2) {
 #ifdef FRONTIER_TWIN

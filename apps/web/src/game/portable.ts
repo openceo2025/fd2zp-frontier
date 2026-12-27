@@ -12,8 +12,10 @@ import twinSmall from './portable/twin-b40.wasm?url';
 
 import longLarge from './portable/long-a50.wasm?url';
 import longSmall from './portable/long-b40.wasm?url';
+import checkLarge from './portable/check-a50.wasm?url';
+import checkSmall from './portable/check-b40.wasm?url';
 
-export type PortableRules = boolean | 'twin' | 'long';
+export type PortableRules = boolean | 'twin' | 'long' | 'check';
 export const WEB_OPPONENT = 'B40';
 export const WEB_LARGE = 'A50';
 export type LocalModel = typeof WEB_OPPONENT | typeof WEB_LARGE;
@@ -93,7 +95,9 @@ async function create(id: LocalModel, slot: AbortController, expanded: PortableR
   const { signal } = slot;
   const timer = setTimeout(() => slot.abort(),45000);
   const [binary,model] = await Promise.all(id === WEB_LARGE ? [
-    expanded === 'long'
+    expanded === 'check'
+      ? asset(checkLarge,'2f746a91be778ed10c9442edadce80c3d1b4dd4f4f84bf922ad9a903b78b4a51',signal)
+      : expanded === 'long'
       ? asset(longLarge,'1a48c3ae2c7fc271ee8642511af2b7d8382a1ce051e50594e38a1fad766c8c79',signal)
       : expanded === 'twin'
       ? asset(twinLarge,'d0c09611c68caaa3da19a11e0938918ea9658965f29e7a8c46a82e420ffd50aa',signal)
@@ -102,7 +106,9 @@ async function create(id: LocalModel, slot: AbortController, expanded: PortableR
       : asset(largeEngine,'b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d',signal),
     asset(largeModel,'8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae',signal),
   ] : [
-    expanded === 'long'
+    expanded === 'check'
+      ? asset(checkSmall,'ff295b3826717aea8d301d796072273f434e4f2637230d79eef79c9a1b312457',signal)
+      : expanded === 'long'
       ? asset(longSmall,'4c756a3807bf306aa096d13f0264fec2cf8863d31a90cc067d33b8f224b49e3b',signal)
       : expanded === 'twin'
       ? asset(twinSmall,'723babb0938085cd1ad9605943ee2362135fd464c871aa2cd005be02d71658b2',signal)
@@ -140,6 +146,7 @@ export async function ready(id: LocalModel, signal: AbortSignal, expanded: Porta
 
 // 研究用AIは400手で探索を終える。400手目を指す前から同じ重みで長い棋譜を扱う。
 export function portableRules(rule: Readonly<TrialSettings>, plies: number): PortableRules {
+  if (rule.checkReply) return 'check'; // 初手から長い棋譜にも対応した専用版
   if (plies >= 399) return 'long';
   return rule.quietKing ? 'twin' : !!rule.evenFrom;
 }

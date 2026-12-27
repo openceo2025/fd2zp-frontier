@@ -3,3 +3,5 @@
 *.jpg binary
 *.wasm binary
 *.bin binary
+# 実験記録はWindows上のファイル全体をハッシュで参照する。取得時にも同じ改行に戻す。
+ai/reports/service-300k/*.json text eol=crlf

@@ -12,10 +12,11 @@ function choose(s:GameState,at:string):Move {
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中10局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中11局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
     expect(isMatchEdition(variants.later)).toBe(false);
+    expect(isMatchEdition(variants.check)).toBe(false);
     expect(isMatchEdition(variants.beta)).toBe(true);
     for(const plan of plans){
       for(const start of MODES) expect(trialStart(0,plan,start).mode).toBe(start);
@@ -25,7 +26,7 @@ describe('試案で一局',()=>{
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22][i]!);
           expect(s.edition).toBe(variants[plan]);
           if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
@@ -36,8 +37,31 @@ describe('試案で一局',()=>{
     }
     expect(()=>trialStart(-1,'beta','go')).toThrow();
   });
+  it('王の逃げ道。チェスを続けると一手詰め。王手応答なら同じ手で囲碁に切り返せる',()=>{
+    for(const plan of ['answer','check'] as const) {
+      const s=trialStart(11,plan,'reversi');
+      expect(s.turn).toBe('B');
+      expect(s.mode).toBe('chess');
+      expect(legalMoves(s).map(m=>notation(token(m)))).toEqual(['e7–d6']);
+      const m=legalMoves(s)[0]!;
+      const stay=playTurn(s,m);
+      expect(legalMoves(stay).filter(f=>playTurn(stay,f).result?.winner==='W')
+        .map(f=>notation(token(f)))).toEqual(['c5–c6']);
+      if (plan==='answer') {
+        expect(options(s).turns).toHaveLength(0);
+        expect(()=>playTurn(s,m,'go')).toThrow();
+      } else {
+        expect(options(s).turns).toEqual([m]);
+        const go=playTurn(s,m,'go');
+        expect(go.mode).toBe('go');
+        expect(go.turn).toBe('W');
+        expect(go.stage).toBe('move');
+        expect(legalMoves(go).some(x=>x.type==='place')).toBe(true);
+      }
+    }
+  });
   it('白の置き土産。黒の48通りの変更の中で3手詰めは1通り。ナイトの開き王手は4通り',()=>{
-    for(const plan of ['answer','later'] as const){
+    for(const plan of ['answer','later','check'] as const){
       const s=trialStart(10,plan,'reversi');
       expect(s.turn).toBe('B');
       expect(s.log.at(-1)!.squares[0]).toBe(13);
@@ -63,7 +87,7 @@ describe('試案で一局',()=>{
   });
   it('残り二マス。応答23では10枚返しに応じて、白がどちらに置いても3手詰み',()=>{
     expect(()=>trialStart(9,'twin','go')).toThrow();
-    for(const plan of ['beta','answer','later'] as const){
+    for(const plan of ['beta','answer','later','check'] as const){
       const s=trialStart(9,plan,'go');
       expect(s.turn).toBe('W');
       expect(s.log[9]!.squares).toEqual([63]);

@@ -28,5 +28,6 @@ def game_rules(version):
                 hold1=version.get("firstFrom",0),hold2=version["secondFrom"],safe=version["reversiPoints"]+1,
                 komi=version["komi"],spark=version.get("earlyFlip",0),heirs=int(version.get("natural",False)),
                 response=version.get("earlyResponse",0),
+                **({"check_reply":True} if version.get("checkReply") else {}),
                 **({"counter":version["counter"]} if "counter" in version else {}),
                 **({"even_from":version["evenFrom"]} if "evenFrom" in version else {}))

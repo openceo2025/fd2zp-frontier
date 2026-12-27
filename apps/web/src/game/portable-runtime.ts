@@ -9,6 +9,7 @@ interface ModuleAPI {
   replyRules?: () => number;
   singleFlip?: () => number;
   quietKing?: () => number;
+  checkReply?: () => number;
   openGame: (...args: number[]) => number;
   put: (move: number, to: number) => number;
   view: () => number;
@@ -46,6 +47,9 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
   return {
     load(rule: TrialSettings, start: number, moves: [number, number | null][], ended = false) {
       const supportsReply = api.replyRules?.() === 1;
+      if (!!rule.checkReply !== (api.checkReply?.()===1) ||
+        (rule.checkReply && (rule.evenFrom || rule.counter || rule.singleFrom || rule.quietKing ||
+          rule.earlyResponse!==1 || !rule.earlyFlip))) throw Error('Incompatible check reply');
       if (rule.evenFrom && !supportsReply) throw Error('This study requires the piece-count engine');
       if (rule.counter && !supportsReply) {
         // 試案Rのリバーシ初手に双方の権利が尽きた棋譜のみ。囲碁中には王を継がず、
@@ -64,7 +68,7 @@ export async function mobilePlayer(binary: ArrayBuffer, model: ArrayBuffer) {
         !Number.isInteger(rule.singleFrom) || rule.singleFrom<1 || rule.singleFrom>31 || !(rule.singleFrom % 2))) {
         throw Error('Incompatible single-flip study');
       }
-      const response = twin ? -603 : rule.singleFrom ? -400-rule.singleFrom : rule.evenFrom ? -rule.evenFrom : rule.counter && supportsReply
+      const response = rule.checkReply ? 3 : twin ? -603 : rule.singleFrom ? -400-rule.singleFrom : rule.evenFrom ? -rule.evenFrom : rule.counter && supportsReply
         ? rule.counter+3 : rule.earlyResponse ?? 0;
       const ok = api.openGame(start, rule.chessMinimum, +rule.bothSafe, +rule.natural,
         rule.firstFrom, rule.secondFrom, rule.earlyFlip, rule.reversiPoints, rule.komi, response);

@@ -88,6 +88,8 @@ export interface LogEntry {
   captured: Square[];
   /** リバーシで反転したマス */
   flipped: Square[];
+  /** 研究版のみ。移行時を除き、王手を解いた直後の宣言判定に使う。 */
+  answeredCheck?: true;
   /** この手の直後に宣言されたルールチェンジ */
   change?: { to: Mode; removed: Square[]; crown?: { retired: Square[]; crowned: Square[]; kings: Record<Color, Square>; alternate?: true } };
 }

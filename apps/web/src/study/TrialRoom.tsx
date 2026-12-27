@@ -23,6 +23,7 @@ function labels() {
     t('6手目　白の分岐点'), t('17手目　4枚返された直後'), t('16手目　駒を取られた直後'),
     t('34手目　二人の王が変わる'), t('4手目　黒のキングを受ける'),
     t('19手目　両隅の王'), t('64手目　残り二マス'), t('17手目　白の置き土産'),
+    t('23手目　王の逃げ道'),
   ];
 }
 
@@ -31,7 +32,7 @@ function advice(index: number, plan: Variant) {
     case 1: return t('チェスへの変更を予約して、ポーンをg4に。黒王をどちらに置きますか？');
     case 2: return t('黒のルークにどう応じる？　白の置き場所は3か所。種類を替えると18通りです。');
     case 3: return t('Rc4、Pc3、Kc2、Qb2、Pd3。黒の攻めが続く前に白で流れを変えよう。');
-    case 4: return plan==='answer'||plan==='later'
+    case 4: return plan==='answer'||plan==='later'||plan==='check'
       ? t('白が4枚返しました。次の黒の手でチェスに変えるか、まだ待つか。')
       : t('応答15なら、4枚返された今が切り返すチャンス。この版ではどうでしょう？');
     case 5: return t('黒に駒を取られました。囲碁への変更を予約すると、変えられる手に印が付きます。');
@@ -42,6 +43,9 @@ function advice(index: number, plan: Variant) {
       ? t('β1では切り返しが間に合いません。応答23に替えて、同じ盤から指し比べてみよう。')
       : t('黒が一度に10枚返しました。残りは二マス。白が勝つにはどうしますか？');
     case 10: return t('白が置いたばかりの駒に注目。256回探索の実戦で黒が逃した3手詰めを探そう。');
+    case 11: return plan==='check'
+      ? t('白のクイーンが王手。黒の逃げ道は一つです。白の次の狙いを読んで、どうしのぎますか？')
+      : t('応答15で黒王を逃がして、白の次の一手を探そう。王手応答ならどう変わるでしょう？');
     default: return '';
   }
 }
@@ -63,11 +67,12 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
   const [sims,chooseDepth] = useState<Challenge['sims']>(64);
   const [help,rules] = useState(false);
   const [results,record] = useState<Record<string,string>>({});
-  const names = {twin:t('王の二択'),answer:t('応答15'),later:t('応答23'),beta:'β1'};
+  const names = {twin:t('王の二択'),answer:t('応答15'),later:t('応答23'),check:t('王手応答'),beta:'β1'};
   const descriptions = {
     twin:t('2番目の3手目から、自分の駒が同数以下か、1枚だけ返した手で早く変更。チェスに切り返すときは王を選べる場合があります。'),
     answer:t('2番目は15手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
     later:t('2番目は23手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
+    check:t('応答15に一つ追加。2番目がチェスなら、相手の指し手による王手を防いだ直後にも囲碁へ変えられます。'),
     beta:t('β1は2番目の23手目から変更できます。チェスに入るには白黒それぞれ13個以上が必要です。'),
   };
   const from = useMemo(()=>trialStart(index,plan,start),[index,plan,start]);
@@ -75,7 +80,7 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
   const near = opposing ? opposite(from.turn) : from.turn;
   const cpu = model!=='pair';
   const challenge = {id:model,sims};
-  const {seq,setSeq,status,begin} = useDuel(challenge,plan==='twin' ? 'twin' : false);
+  const {seq,setSeq,status,begin} = useDuel(challenge,plan==='check' ? 'check' : plan==='twin' ? 'twin' : false);
   const waiting = status==='waiting';
   const key = [index,from.modes[0],model,cpu?sims:0,near].join('/');
   const remember = useCallback((s: GameState)=>{
@@ -159,6 +164,11 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
         <p>{t('チェスへの変更を予約し、d2に黒のビショップを置きます。e2のルークと、たった今白がf2に置いたナイトが黒に返ります。')}</p>
         <p>{t('白王はe3からe2に逃げる一手。f2のナイトをg4、h3、d1、d3のどこに跳ねても、g2のルークの利きが通って詰みます。')}</p>
         <p>{t('実戦では黒はc8にルークを置いて温存し、26手目に白に詰まされました。')}</p>
+      </details>}
+      {index===11&&<details className="corner-solution">
+        <summary>{t('王の逃げ道の答えを見る')}</summary>
+        <p>{t('黒王をe7からd6へ逃がす一手です。そのままチェスを続けると、白がルークをc5からc6へ上げて詰みます。')}</p>
+        <p>{t('王手応答なら、囲碁への変更を予約してから王をd6へ。次は白が石を置く番です。詰みは消えますが、黒が勝てるとは限りません。')}</p>
       </details>}
       {cpu && status==='error'&&<p role="alert" className="hint">{t('AIを準備できませんでした')}</p>}
       <p className="hint">{t('5分＋毎手5秒。練習用です。成績に残らず、棋譜は送信しません。')}</p>

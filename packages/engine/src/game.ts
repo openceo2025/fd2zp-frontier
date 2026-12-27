@@ -207,10 +207,17 @@ function earlyReply(s: GameState, settings = trialSettings(s.edition)): boolean 
   return immediateReply(s, settings) || evenReply(s, settings) || singleReply(s, settings);
 }
 
+/** 2番目のチェスが始まった時点の王手は含めない。見送りで失効する。 */
+export function checkReply(s: GameState, settings = trialSettings(s.edition)): boolean {
+  if (!settings?.checkReply || s.mode !== 'chess' || s.modes.length !== 2 || !hasChange(s)) return false;
+  if (s.stage === 'move') return phasePly(s) > 0 && isInCheck(s.board, s.turn);
+  return s.stage === 'change' && s.log.at(-1)?.answeredCheck === true;
+}
+
 /** 手数の制限だけを見る。早期解禁はその手または同じルールの返し手に限る。 */
 export function opensIn(s: GameState, settings = trialSettings(s.edition)): number {
   if (!s.edition || !settings || s.result || s.modes.length > 2) return 0;
-  if (earlyReply(s, settings)) return 0;
+  if (earlyReply(s, settings) || checkReply(s, settings)) return 0;
   if (settings.earlyFlip > 0) {
     const took = (e?: LogEntry) => e && !e.change && e.mode === s.mode &&
       (s.mode === 'reversi' ? e.flipped.length >= settings.earlyFlip : e.captured.length > 0);
@@ -364,7 +371,10 @@ export function applyMove(s: GameState, move: Move): GameState {
     captured: [],
     flipped: [],
   };
-  if (s.mode === 'chess') playChess(ns, move, entry);
+  if (s.mode === 'chess') {
+    playChess(ns, move, entry);
+    if (!ns.result && checkReply(s)) entry.answeredCheck = true;
+  }
   else if (s.mode === 'go') playGo(ns, move, entry);
   else playReversi(ns, move, entry);
   ns.log = [...s.log, entry];

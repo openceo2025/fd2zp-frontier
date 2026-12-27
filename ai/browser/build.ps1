@@ -1,6 +1,6 @@
 # Zig 0.14.1 を使って自己対局AIの配布候補を作る。既存の配布物には上書きしない。
 [CmdletBinding()]
-param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50, [switch] $Replies, [switch] $OneFlip, [switch] $Twin, [switch] $LongGame)
+param([Parameter(Mandatory)] [string] $Zig, [string] $OutputFolder = 'data/web-candidate', [switch] $A50, [switch] $Replies, [switch] $OneFlip, [switch] $Twin, [switch] $LongGame, [switch] $CheckReply)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 try {
@@ -13,7 +13,12 @@ try {
     $shape, $model, $name, $player = @('-DFRONTIER_LARGE'), 'lab/school-a/s050', 'a50', 'a50'
   }
   $headers = 'engine'
-  if ($Twin) {
+  if ($CheckReply) {
+    if ($Twin -or $Replies -or $OneFlip -or -not $LongGame) { throw 'Use -CheckReply -LongGame' }
+    $headers = & .venv/Scripts/python.exe -B -c "from frontier.reply_build import headers; print(headers())"
+    if ($LASTEXITCODE -or -not (Test-Path -LiteralPath "$headers/rules.hpp")) { throw 'Missing check-reply rules' }
+    $shape += @('-DFRONTIER_REPLIES','-DFRONTIER_CHECK_REPLY')
+  } elseif ($Twin) {
     if ($Replies -or $OneFlip) { throw 'Select only one research engine' }
     $headers = & .venv/Scripts/python.exe -B -c "from frontier.twin_build import headers; print(headers())"
     if ($LASTEXITCODE -or -not (Test-Path -LiteralPath "$headers/rules.hpp")) { throw 'Missing two-king rules' }
@@ -32,7 +37,7 @@ try {
     $player = "reply-$name"
   }
   if ($LongGame) {
-    if (-not $Twin) { throw 'Use -Twin -LongGame' }
+    if (-not ($Twin -or $CheckReply)) { throw 'Use -Twin or -CheckReply with -LongGame' }
     # 長い実戦だけ別のWeb用ビルドで指す。学習や確認戦のソース・重みはそのままにする。
     $longHeaders = (New-Item -ItemType Directory -Path (Join-Path $build 'long-headers') -Force).FullName
     foreach ($f in (Get-ChildItem -LiteralPath $headers -File -Filter '*.hpp')) {
@@ -47,7 +52,7 @@ try {
       }
     }
     $headers = $longHeaders
-    $player = "long-$name"
+    $player = if ($CheckReply) { "check-$name" } else { "long-$name" }
   }
   $oldGlobal = $env:ZIG_GLOBAL_CACHE_DIR
   $oldLocal = $env:ZIG_LOCAL_CACHE_DIR

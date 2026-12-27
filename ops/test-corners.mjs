@@ -47,7 +47,7 @@ try{
   await page.goto(url+'&challenge=27&problem=10');
   assert.equal(await room.locator('.study-nav select').inputValue(),'9');
   const plans=room.locator('.room-controls button');
-  assert.equal(await plans.count(),4);
+  assert.equal(await plans.count(),5);
   assert.equal(await plans.filter({hasText:'応答23'}).getAttribute('aria-pressed'),'true');
   assert.ok(!(await details.locator('p').first().isVisible()));
   await plans.filter({hasText:'β1'}).click();
@@ -89,6 +89,34 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
   assert.deepEqual(failures,[]);
   console.log('OK',url,'17 Bd2 18 Kxe2 19 Ng4#, no transmitted moves');
+  for(const [model,plan] of [['A50','応答15'],['A50','王手応答'],['B40','王手応答']]){
+    await page.goto(url+'&challenge=27&problem=12');
+    assert.equal(await room.locator('.study-nav select').inputValue(),'11');
+    assert.equal(await plans.filter({hasText:'王手応答'}).getAttribute('aria-pressed'),'true');
+    assert.ok(!(await details.locator('p').first().isVisible()));
+    await plans.filter({hasText:plan}).click();
+    const change=plan==='王手応答';
+    assert.match(await room.locator('.even-turn').innerText(),change?/1通り/:/0通り/);
+    await room.getByLabel('対局相手').selectOption(model);
+    await snap('escape-'+(change?'check':'prior'));
+    await room.locator('.even-start').click();
+    await page.locator('.ply-now').filter({hasText:'23手目'}).waitFor();
+    if(change) await page.locator('.rc button').click();
+    await square('e7');
+    await square('d6');
+    if(await confirm.isVisible())await confirm.getByRole('button',{name:'確定する'}).click();
+    if(change){
+      await page.locator('.ply-now').filter({hasText:'25手目'}).waitFor();
+      assert.match(await page.locator('body').innerText(),/囲碁/);
+    }else{
+      await page.getByText('白黒を入れ替えて再戦').waitFor();
+      assert.match(await page.locator('body').innerText(),/チェス・チェックメイト/);
+    }
+    await snap('escape-'+(change?'go':'mate'));
+    assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
+    assert.deepEqual(failures,[]);
+    console.log('OK',url,model,plan,change?'Ke7-d6 to Go, move 25':'Ke7-d6 Rc5-c6#','no transmitted moves');
+  }
 }catch(e){
   console.log((await page.locator('body').innerText()).slice(-380));
   await snap('corners-interrupted');

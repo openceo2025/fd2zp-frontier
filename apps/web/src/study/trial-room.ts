@@ -1,10 +1,10 @@
-import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, GUARD_STUDY_ID, newGame, type Mode } from '@three-rules/engine';
+import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, CHECK_REPLY_ID, GUARD_STUDY_ID, newGame, type Mode } from '@three-rules/engine';
 import { kingCases } from './choose-king';
 import { perform } from './read';
 
-export const variants = { twin: GUARD_STUDY_ID, answer: ANSWER15_ID, later: ANSWER23_ID, beta: BETA1_ID } as const;
+export const variants = { twin: GUARD_STUDY_ID, answer: ANSWER15_ID, later: ANSWER23_ID, check: CHECK_REPLY_ID, beta: BETA1_ID } as const;
 export type Variant = keyof typeof variants;
-export const plans = ['twin','answer','later','beta'] as const;
+export const plans = ['twin','answer','later','check','beta'] as const;
 
 function king(index: number) {
   const row = kingCases[index]!;
@@ -28,7 +28,7 @@ export const positions: Exercise[] = [
   { start:'reversi', moves:rc4.slice(0,1), recommended:'answer' },
   { start:'reversi', moves:rc4, recommended:'answer' },
   { start:'go', moves:[32838,32894,32944,33129,33137,33130,33138,33139,33064,32992,33121,49153,32967,49156,33048,32824,33145,33040], recommended:'answer' },
-  { start:'reversi', moves:[32922,33106,32915,32866,33130,32818,33057,32916,32781,32936,33082,33073,32849,49154,2209,1812], recommended:'answer', only:'answer' },
+  { start:'reversi', moves:[32922,33106,32915,32866,33130,32818,33057,32916,32781,32936,33082,33073,32849,49154,2209,1812], recommended:'answer', only:['answer','check'] },
   { start:'go', moves:king(3), recommended:'twin', only:'twin' },
   { start:'reversi', moves:rc4.slice(0,3), recommended:'answer' },
   // 両隅の王。ai/browser/corner-tree.mjs で全応手を検査した出題用の局面。
@@ -36,7 +36,9 @@ export const positions: Exercise[] = [
   // trial64/0-0-000 行819。王の二択では過去の宣言機会が異なり、この手順をそのまま再生できない。
   { start:'go', moves:[32839,32888,32911,33143,32919,32953,33096,32935,33119,33023,32998,33133,32768,33122,33134,33141,33040,32830,33071,32987,32999,33085,33097,33138,33102,33084,33112,33099,33120,33136,33128,33107,33101,33091,33129,33130,33121,33139,33113,33137,33089,33132,33105,33114,33110,33147,33124,33146,33108,49156,33116,33106,33125,33117,33118,33090,33094,33142,33123,33140,33109,33131,33098,33100], recommended:'later', except:'twin' },
   // trial256/0-2-000 行730。16手目に白が置いた駒を生かす。
-  { start:'reversi', moves:[32858,33122,33130,33106,33044,32908,33045,32818,33113,32910,32989,32869,32903,33048,33137,33037], recommended:'answer', only:['answer','later'] },
+  { start:'reversi', moves:[32858,33122,33130,33106,33044,32908,33045,32818,33113,32910,32989,32869,32903,33048,33137,33037], recommended:'answer', only:['answer','later','check'] },
+  // trial256/2-3-000 行679。白のクイーンがg8からe8へ王手。23手目の前。
+  { start:'reversi', moves:[33043,33106,32913,32930,32877,32917,32989,33108,32918,33142,33087,33125,33004,33141,32829,33134,33114,32894,33135,32968,49154,3389,3902], recommended:'check', only:['answer','check'] },
 ];
 
 export function available(p: Exercise, variant: Variant) {

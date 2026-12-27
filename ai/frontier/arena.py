@@ -61,6 +61,9 @@ def save(path, **data):
     with tmp.open("wb") as f:
         np.savez_compressed(f, **data)
     tmp.replace(path)
+    if os.getenv("FRONTIER_OFFER_AT"):
+        from .sharing import offer_at_checkpoint
+        offer_at_checkpoint()
 
 
 def verify(rule, row, line):
@@ -193,6 +196,8 @@ def resume(nets,cfg,path,budget):
         with np.load(cache,allow_pickle=False) as a:
             if str(a["cfg"])!=stamp:
                 raise RuntimeError(f"分割時の条件が異なります {cache}")
+            if os.getenv("FRONTIER_NEIGHBORS") == "1" and str(a["dll"]) != Path(lib._name).name:
+                raise RuntimeError("分割時のエンジンが異なります")
             x,points,moves=a["x"],a["offsets"],a["moves"]
             if not np.array_equal(np.sort(x[:,C["uid"]]),np.arange(offset+1,offset+len(x)+1)):
                 raise ValueError("小分け対局の番号が一致しません")

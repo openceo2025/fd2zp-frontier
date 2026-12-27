@@ -8,10 +8,15 @@ import traceback
 import numpy as np
 
 TWIN = os.getenv("FRONTIER_TWIN") == "1"
+REPLY = os.getenv("FRONTIER_REPLY") == "1"
 ONE = TWIN or os.getenv("FRONTIER_ONE") == "1"
-EVEN = ONE or os.getenv("FRONTIER_EVEN") == "1"
+EVEN = ONE or REPLY or os.getenv("FRONTIER_EVEN") == "1"
 WINDOW = EVEN or os.getenv("FRONTIER_WINDOW") == "1"
-if TWIN:
+if REPLY and ONE:
+    raise ValueError("王手応答と王の二択・1枚返しは別ビルドです")
+if REPLY:
+    from .reply_build import build, encode, decode
+elif TWIN:
     from .twin_build import build, encode, decode
 elif ONE:
     from .one_build import build, encode, decode
@@ -37,7 +42,10 @@ _KEYS = list(RULES)
 
 
 def rules(**kw):
-    if "quiet_king" in kw or kw.get("kpass",0)==2:
+    if "check_reply" in kw:
+        if not REPLY: raise ValueError("王手に応じるには FRONTIER_REPLY=1 が必要です")
+        kw=encode(kw)
+    elif "quiet_king" in kw or kw.get("kpass",0)==2:
         if not TWIN:raise ValueError("王の二択には FRONTIER_TWIN=1 が必要です")
         kw=encode(kw)
     elif "even_from" in kw:

@@ -1,0 +1,55 @@
+{
+  "source": "b496743a73089242c40a8030fd3fa8626e47b7a8174d73319566c5bcc548f082",
+  "checker": "45e59bd296659f3ab2978657e95cad696ed4aed6295601f19deccd50bee239d8",
+  "sources": {
+    "apps/web/src/game/portable-runtime.ts": "45fd5374676ec3032e8f16eb0f381dd2e0342b0bbc188d59482a14cecb30f106",
+    "apps/web/src/study/read.ts": "330e3e9ddd7b3c588638a9fa29d1c7b2e1959d35d5558e700a26111fd2ae01e4",
+    "apps/web/src/study/study-move.ts": "f3ab6a6e5b495414d5ef4120f173463f3a03a67ca7ce0cb5b99d1acd514ed1e8",
+    "packages/engine/src/board.ts": "09a2f98781836af10f3f6ecdcbc437f7ef015172e963e92fcd11e00c1eb71532",
+    "packages/engine/src/chess.ts": "9527903886a3e28b98dd7c5815f0f1d3c5ebeca9c4aaa8bd5f49dd25d0605f01",
+    "packages/engine/src/crown.ts": "4f81dda656a07f098dcc8438f5de1352de4b6e5f5947f84679a6d3166cdaf3fc",
+    "packages/engine/src/diagram.ts": "a9653a2436919e2259502684d7948bf192b1e65dcefc779ec6bb78815a0d2e45",
+    "packages/engine/src/edition.ts": "5196245232d80a90e1823a15473917ac88b25c5c11b0ab51324c18cae6d1357f",
+    "packages/engine/src/game.ts": "1b70ba6b54a5af5b77fcf1db741f0f3cdaaaa45a4d18b58d036291991b8179a4",
+    "packages/engine/src/go.ts": "d52f3149413c6ade78f799d186f926bc228d24300d4950d45316c243d8fda212",
+    "packages/engine/src/index.ts": "24b9a96d6ed330ffc6e57142be4459a643f9facf45b9869a95fb524b74ab3451",
+    "packages/engine/src/reading.ts": "0a96fd1f8c2f03bb06e72f8595c7fe72d1a7439eb14ddb0e249978e0ef897df2",
+    "packages/engine/src/reversi-reading.ts": "4733b24caeb341291080238ffa0f466ddf8ec4860d5b8dcc34482dbd385638bf",
+    "packages/engine/src/reversi.ts": "a5f20494c4b15d6640d4243ec749121d260e15e8cc126f29f1edeaff3835037a",
+    "packages/engine/src/types.ts": "6e1282985722313d520dbfd45bb1bb39c756aab69f949f6d80786835b51a4390"
+  },
+  "assets": {
+    "a50.bin": "8b7ccf819e530eb040ff1773fd7dd0d2f0186d7bb8f582c864520815775bf6ae",
+    "a50.wasm": "b7ea1e05787721087219a1f7bdc3e6a5bcfeb27e11af22d03e8fb663a1d3c86d",
+    "long-a50.wasm": "1a48c3ae2c7fc271ee8642511af2b7d8382a1ce051e50594e38a1fad766c8c79",
+    "b40.bin": "0b1f4fd9ea4c106a8d10a4da3b199d6c9a711be207cc7ab2878eed45cf86e972",
+    "player.wasm": "18894711f769e8a6337d01e96b91ab85c300f69b21f5952250d1ffe92fc92fc4",
+    "long-b40.wasm": "4c756a3807bf306aa096d13f0264fec2cf8863d31a90cc067d33b8f224b49e3b"
+  },
+  "stage": "policy",
+  "stats": {
+    "games": 8640,
+    "plies": 534373,
+    "changes": 8536,
+    "unfinished": 0,
+    "completed": [
+      4499,
+      2380,
+      1761
+    ],
+    "reasons": {
+      "checkmate": 4040,
+      "goScore": 2380,
+      "reversiCount": 1761,
+      "threefold": 379,
+      "insufficientMaterial": 46,
+      "stalemate": 12,
+      "fiftyMove": 22
+    },
+    "by_start": [
+      2880,
+      2880,
+      2880
+    ]
+  }
+}

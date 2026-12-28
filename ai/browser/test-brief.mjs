@@ -40,6 +40,14 @@ try {
     assert.match(await grids.nth(1).innerText(),/1,600\s+1,102\s+492\s+6/);
     assert.match(await grids.nth(2).innerText(),/67\.38%\s+74\.66%（667局）\s+62\.14%（927局）/);
   }
+  if (await page.evaluate(()=>!!d.decisions.final3?.prevention)){
+    await page.locator('button[data-id="final3"]').click();
+    await page.locator('#result details').evaluateAll(nodes=>nodes.forEach(n=>{n.open=true}));
+    const content=await page.locator('#result').innerText();
+    for (const label of ['56.06%','3,297局','リバーシを続けて防げる','3,091','985局','34.43%','18,585局面','2,218']) {
+      assert.ok(content.includes(label),label);
+    }
+  }
   if (await page.locator('#work').isVisible()) {
     await page.locator('#work summary').click();
     assert.ok(await page.locator('#allocation tr').count()>1);

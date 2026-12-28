@@ -117,6 +117,34 @@ function paths(rows){
     table(['開始','先に変更した人','うち先手','うち後手'],who)+
     '<p class="note">3つ目の表は最初に変更した人の得点率です。後手の列は後手の得点。自分で決めたタイミングなので、早く使う効果とは限りません。</p></details>';
 }
+function endings(c){
+  const q=c.judge;
+  return '<details><summary>専用AIの予測どおりに終わったか</summary>'+
+    '<p>変更を2回行い、終局まで指した '+num(q.positions)+'局のうち、移行時に専用AIが大差を予測したのは '+num(q.high)+'局（'+pct(q.rate)+'）。優勢側の勝ち '+num(q.won)+'局、引き分け '+num(q.drew)+'局、負け '+num(q.lost)+'局でした。</p>'+
+    '<p>大差の評価から終局までは中央値 '+(q.end_plies?.[2]??'—')+'手。20手以上続いたのは '+num(q.remaining20)+'局です。</p>'+
+    table(['開始','判定を使う場合','実際の得点率','差'],c.by_start.map((v,i)=>[names[i],pct(v.predicted),pct(v.played),signed(v.bias)]))+
+    '<p class="note">大差は−1〜1で絶対値0.8超。表は打切りを除き、専用AIに渡る前に終わった局は実際の得点を使っています。差の単位はポイントです。優勢と判定したAIと同系統のAIがその後を指しています。</p></details>';
+}
+function timing(t){
+  const a=t.all,found=a.emerged_2_3_5;
+  const fraction=(n,b)=>b?pct(n/b)+'（'+num(n)+' / '+num(b)+'）':'—';
+  return '<details><summary>早く切るか、持ち続けるか</summary>'+
+    '<p>宣言も温存もできた '+num(a.n)+'局面を調べました。5手先まで読むと両者の評価差が0.10以内だったのは '+pct(a.both_near/a.n)+'です。</p>'+
+    table(['段階','その種目での手数','劣勢からの切り返し','優勢側の温存で相手の手が減る'],t.by_phase_period.flatMap((v,i)=>
+      v.map((z,j)=>[i?'2番目':'最初',['1〜15','16〜30','31以降'][j],fraction(z.saved,z.behind),fraction(z.squeeze,z.ahead)])))+
+    '<p class="note">1局ごとに各段階から最大1局面を抽出。劣勢は評価0.35以下で、切り返しは宣言が温存を0.10以上上回り0.35以上に戻れる場合です。優勢は0.65以上で、変更権がなくなる場合と比べて温存で相手の有力手が2つ以上から1つ以下に減った割合です。時期ごとに局面の難しさが異なります。</p>'+
+    '<p>浅い読みで宣言の上積みが0.05未満だった '+num(a.initial_low)+'局面のうち、5手読みでも0.10以上の差が残る手が、初めて見えた深さを調べました。</p>'+
+    table(['初めて見えた深さ','局面数','該当割合'],found.map((v,i)=>[[2,3,5][i]+'手',num(v),pct(a.initial_low?v/a.initial_low:null)]))+
+    '<p class="note">途中で上積みが見え、5手で0.05未満に戻った局面は '+num(a.vanished)+'件。ここでの評価は候補を絞った短い読みの目安です。勝率や人間の驚きを測った値ではありません。</p></details>';
+}
+function mates(m,p){
+  let h='<details><summary>チェスへの変更で3手詰めが生じる頻度</summary>'+
+    '<p>リバーシ開始で終局した '+num(m.games)+'局中、少なくとも一度は詰ませられたのは '+num(m.forced.games)+'局（'+pct(m.forced.games/m.games)+'）。変更を含む初手、その後の全応手、最後に詰ませる手を検査しました。</p>';
+  if(p)h+='<p>各局の最初の機会で詰み筋に入ったのは '+num(p.chosen)+'局。機会を見送ってその攻め手が最終的に負けたのは '+num(p.missed_lost)+'局です。</p>'+
+    table(['直前に守る側ができたこと','局数'],[['リバーシを続けて防げる',num(p.can_stay)],['先に変更する手だけが残る',num(p.can_only_switch)],['上のどちらもない',num(p.no_defense)],['直前の手がない',num(p.no_previous)]])+
+    '<p class="note">調べたのはその場の3手詰めです。先に変更して相手の仕掛けを防いでも、その先に負けることはあります。</p>';
+  return h+'</details>';
+}
 let stage='';
 function draw() {
   const page=d.pages[stage],key=el('which').value,r=page.choices[key],p=r.precision;
@@ -144,7 +172,14 @@ function draw() {
   if(page.controls) o+=page.controls.match?'<div style="margin-top:1.5em">'+startTest(page.controls)+'</div>':comparison(page.controls);
   else if(c)o+='<p class="note">相手と自分のAIを知ってから開始を選んだとき、半数で選び残りで測った上乗せは '+signed(c.lift)+'ポイント。全体の平均で隠れる偏りも考慮します。</p>';
   const v=d.decisions[stage];
-  if(v)o+='<div class="info">最後の種目で、劣勢と評価した手番に有力な候補が複数残る割合は '+pct(v.last.options)+'。対局の末尾で二つの簡易評価が同じ側を有利とし続けた手数は平均 '+v.tail.mean.toFixed(1)+'手。<p class="note">人が感じる時間や楽しさの測定には、本人の感想が必要です。</p></div>';
+  if(v){
+    o+='<h2 style="margin-top:1em">変更の見せ場と終盤</h2><div class="info">最後の種目で劣勢と評価した手番のうち、有力な候補が複数残るのは '+pct(v.last.options)+'。'+
+      (v.game_options!=null?'そのような候補が一度でもあったのは、劣勢の手番を含む対局の '+pct(v.game_options)+'です。':'')+
+      '終局まで二つの簡易評価が同じ側を大きく有利とし続けたのは平均 '+v.tail.mean.toFixed(1)+'手です。<p class="note">終局前の3手以上を対象に、該当なしは0手。有力手は着点でまとめた上位6候補までを2手読みし、評価が0.20以上で最善との差が0.10以内の手です。時間や楽しさの測定には人の感想が必要です。</p></div>';
+    if(v.mate)o+=mates(v.mate,v.prevention);
+    if(v.timing)o+=timing(v.timing);
+  }
+  if(c?.by_start)o+=endings(c);
   el('result').innerHTML=o;
 }
 function show(id){
@@ -172,6 +207,8 @@ if(a){
 }
 if(m){
   const policies=['自由','即宣言','31手から','使わない'];
-  el('secondary').innerHTML+='<section><h2>変更する方針を変えたら</h2>'+table(['行の得点',...policies],m.payoff.map((row,i)=>[policies[i],...row.map(v=>pct(v.mid))]))+'<p class="note">同じAIで相手の方針を変え、先後を入れ替えた平均。即宣言は選んだ手で変えられた場合です。「31手から」は各種目の31手目から自由に選びます。</p></section>';
+  const grid=mat=>table(['行の得点',...policies],mat.map((row,i)=>[policies[i],...row.map(v=>pct(v.mid))]));
+  el('secondary').innerHTML+='<section><h2>変更する方針を変えたら</h2>'+grid(m.payoff)+'<p class="note">同じAIで相手の方針を変え、先後を入れ替えた平均。即宣言は選んだ手で変えられた場合です。「31手から」は各種目の31手目から自由に選びます。</p>'+
+    (m.by_start??[]).map((mat,i)=>'<details><summary>'+names[i]+'で始めたとき</summary>'+grid(mat)+'</details>').join('')+'</section>';
 }
 </script></body></html>

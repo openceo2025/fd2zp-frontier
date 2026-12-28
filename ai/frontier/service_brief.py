@@ -119,12 +119,19 @@ def snapshot():
                 if assessment:
                     result=assessment["result"]
                     pages[st.name]["assess"]=dict(lift=result["identity_opening"]["difference"],
-                         judge=result["judge"]["confidence"],length=result["length"]["total"])
+                         judge=result["judge"]["confidence"],by_start=result["judge"]["all_starts"],
+                         length=result["length"]["total"])
                 detail=follow("decisions")
                 if detail:
                     s=detail["observer"]
                     decisions[st.name]=dict(tail=s["summary"]["tails"],last=s["summary"]["last"],
-                        timing=s["discovery"]["sample"]["all"],mate=detail["mate"]["results"]["start"])
+                        game_options=s["summary"]["options_in_game"],timing=s["discovery"]["sample"],
+                        mate=detail["mate"]["results"]["start"])
+                    prevention=checked(plan.REPORT/("defense-"+st.name+".json"))
+                    if prevention:
+                        if prevention["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")):
+                            raise ValueError(st.name+" 一手前の検査を確認")
+                        decisions[st.name]["prevention"]=prevention["first_threat"]
                 escape=follow("escapes")
                 if escape:
                     for key,value in escape["escapes"].items():

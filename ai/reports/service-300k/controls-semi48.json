@@ -1,0 +1,58 @@
+{
+  "inputs": {
+    "semi48.json": "a306b38234c87f669e4864e0f394cfe6372fa7c688590ca9b397c4e4f5f99ed1"
+  },
+  "result": {
+    "0": {
+      "seeds": 2000,
+      "pairs": 6000,
+      "same_through_first": 1.0,
+      "same_through_second": 1.0,
+      "same_complete": 0.9426666666666679,
+      "different_result_when_finished": 0.003504672897196261,
+      "both_finished": 0.9986666666666666,
+      "score_delta": {
+        "units": 2000,
+        "mid": -0.0005,
+        "low": -0.0018333333333333333,
+        "high": 0.0008333333333333334,
+        "lo": -0.0033662685914751817,
+        "hi": 0.0023761410828772606
+      }
+    },
+    "1": {
+      "seeds": 2000,
+      "pairs": 6000,
+      "same_through_first": 1.0,
+      "same_through_second": 0.9853333333333342,
+      "same_complete": 0.7483333333333347,
+      "different_result_when_finished": 0.04000666777796296,
+      "both_finished": 0.9998333333333334,
+      "score_delta": {
+        "units": 2000,
+        "mid": -0.004916666666666668,
+        "low": -0.005000000000000001,
+        "high": -0.0048333333333333344,
+        "lo": -0.008728992494301495,
+        "hi": -0.0011044426281239528
+      }
+    },
+    "2": {
+      "seeds": 2000,
+      "pairs": 6000,
+      "same_through_first": 0.908,
+      "same_through_second": 0.5055,
+      "same_complete": 0.3626666666666668,
+      "different_result_when_finished": 0.11350000000000005,
+      "both_finished": 1.0,
+      "score_delta": {
+        "units": 2000,
+        "mid": 0.0074166666666666695,
+        "low": 0.0074166666666666695,
+        "high": 0.0074166666666666695,
+        "lo": -0.003474689781107436,
+        "hi": 0.018308023114440776
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "picks": [
+    "entry6-ordinary"
+  ],
+  "rank": [
+    "entry6-ordinary",
+    "flip5-ordinary",
+    "base-ordinary",
+    "base-check",
+    "entry6-check",
+    "flip5-check"
+  ],
+  "metrics": {
+    "base-ordinary": {
+      "worst": 0.04437500000000005,
+      "pass_count": 1,
+      "mean_excess": 0.024050925925925937,
+      "blocked": 0.23780045817221318,
+      "short": 0.2274361287721833
+    },
+    "base-check": {
+      "worst": 0.044583333333333364,
+      "pass_count": 0,
+      "mean_excess": 0.029763888888888913,
+      "blocked": 0.16406096760444722,
+      "short": 0.21719230533797
+    },
+    "flip5-ordinary": {
+      "worst": 0.030416666666666675,
+      "pass_count": 0,
+      "mean_excess": 0.0204722222222222,
+      "blocked": 0.23780045817221318,
+      "short": 0.2237029740178582
+    },
+    "flip5-check": {
+      "worst": 0.06166666666666669,
+      "pass_count": 0,
+      "mean_excess": 0.031402777777777786,
+      "blocked": 0.16406096760444722,
+      "short": 0.21332325144050443
+    },
+    "entry6-ordinary": {
+      "worst": 0.022916666666666696,
+      "pass_count": 0,
+      "mean_excess": 0.01808333333333334,
+      "blocked": 0.23780045817221318,
+      "short": 0.2166002947122457
+    },
+    "entry6-check": {
+      "worst": 0.04916666666666668,
+      "pass_count": 0,
+      "mean_excess": 0.03143055555555555,
+      "blocked": 0.16406096760444722,
+      "short": 0.20664970462279023
+    }
+  },
+  "inputs": {
+    "scan3": "313d0e4d2c76110ce6d8306328475963102bcc716d194162678a989faf51c700",
+    "scan16": "5e2140c2f7b8bf1fe71558722e8a7eb6ec62fc000b6a67e80e64618b1370bcb0",
+    "semi48": "a306b38234c87f669e4864e0f394cfe6372fa7c688590ca9b397c4e4f5f99ed1"
+  },
+  "rules": {
+    "entry6-ordinary": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 15,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 7,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 8,
+      "spark": 4,
+      "heirs": 0,
+      "response": 1
+    }
+  }
+}

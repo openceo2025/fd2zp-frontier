@@ -1,0 +1,1870 @@
+{
+  "inputs": {
+    "scan3": "313d0e4d2c76110ce6d8306328475963102bcc716d194162678a989faf51c700",
+    "scan16": "5e2140c2f7b8bf1fe71558722e8a7eb6ec62fc000b6a67e80e64618b1370bcb0",
+    "semi48": "a306b38234c87f669e4864e0f394cfe6372fa7c688590ca9b397c4e4f5f99ed1"
+  },
+  "stages": {
+    "scan3": {
+      "pairs": 17280,
+      "by_start": [
+        {
+          "identical": {
+            "n": 5451,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 309,
+            "cuts": 0,
+            "changed": 9,
+            "total_delta_known": -1.0
+          },
+          "before_second": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          },
+          "before_first": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          }
+        },
+        {
+          "identical": {
+            "n": 3205,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 2416,
+            "cuts": 6,
+            "changed": 306,
+            "total_delta_known": 17.0
+          },
+          "before_second": {
+            "n": 139,
+            "cuts": 0,
+            "changed": 75,
+            "total_delta_known": 0.0
+          },
+          "before_first": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          }
+        },
+        {
+          "identical": {
+            "n": 2238,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 1528,
+            "cuts": 0,
+            "changed": 68,
+            "total_delta_known": 10.0
+          },
+          "before_second": {
+            "n": 1994,
+            "cuts": 0,
+            "changed": 382,
+            "total_delta_known": 44.0
+          },
+          "before_first": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          }
+        }
+      ]
+    },
+    "scan16": {
+      "pairs": 57600,
+      "by_start": [
+        {
+          "identical": {
+            "n": 18497,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 703,
+            "cuts": 0,
+            "changed": 19,
+            "total_delta_known": -2.5
+          },
+          "before_second": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          },
+          "before_first": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          }
+        },
+        {
+          "identical": {
+            "n": 11457,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 7288,
+            "cuts": 17,
+            "changed": 919,
+            "total_delta_known": -27.5
+          },
+          "before_second": {
+            "n": 455,
+            "cuts": 1,
+            "changed": 227,
+            "total_delta_known": 10.0
+          },
+          "before_first": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          }
+        },
+        {
+          "identical": {
+            "n": 6877,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 3719,
+            "cuts": 0,
+            "changed": 271,
+            "total_delta_known": 17.0
+          },
+          "before_second": {
+            "n": 8135,
+            "cuts": 0,
+            "changed": 1833,
+            "total_delta_known": 220.0
+          },
+          "before_first": {
+            "n": 469,
+            "cuts": 0,
+            "changed": 199,
+            "total_delta_known": 18.0
+          }
+        }
+      ]
+    },
+    "semi48": {
+      "pairs": 18000,
+      "by_start": [
+        {
+          "identical": {
+            "n": 5656,
+            "cuts": 8,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 344,
+            "cuts": 0,
+            "changed": 21,
+            "total_delta_known": -3.0
+          },
+          "before_second": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          },
+          "before_first": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          }
+        },
+        {
+          "identical": {
+            "n": 4490,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 1422,
+            "cuts": 1,
+            "changed": 204,
+            "total_delta_known": -22.5
+          },
+          "before_second": {
+            "n": 88,
+            "cuts": 0,
+            "changed": 36,
+            "total_delta_known": -7.0
+          },
+          "before_first": {
+            "n": 0,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0
+          }
+        },
+        {
+          "identical": {
+            "n": 2176,
+            "cuts": 0,
+            "changed": 0,
+            "total_delta_known": 0.0
+          },
+          "after_transfer": {
+            "n": 857,
+            "cuts": 0,
+            "changed": 55,
+            "total_delta_known": -1.0
+          },
+          "before_second": {
+            "n": 2415,
+            "cuts": 0,
+            "changed": 452,
+            "total_delta_known": 40.0
+          },
+          "before_first": {
+            "n": 552,
+            "cuts": 0,
+            "changed": 174,
+            "total_delta_known": 5.5
+          }
+        }
+      ]
+    }
+  },
+  "probe": {
+    "cases": 200,
+    "unique_fens": 200,
+    "nodes": 5000,
+    "changes": {
+      "same_memory": 19,
+      "fresh_again": 0,
+      "after_other": 9
+    },
+    "moves": [
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:1521",
+        "fresh": "e5f6",
+        "same_memory": "e5f6",
+        "fresh_again": "e5f6",
+        "after_other": "e5f6"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:1591",
+        "fresh": "e4d3",
+        "same_memory": "e4d3",
+        "fresh_again": "e4d3",
+        "after_other": "e4d3"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:1629",
+        "fresh": "c5d6",
+        "same_memory": "c5d6",
+        "fresh_again": "c5d6",
+        "after_other": "c5d6"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:1753",
+        "fresh": "g2f2",
+        "same_memory": "g2f2",
+        "fresh_again": "g2f2",
+        "after_other": "g2f2"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:295",
+        "fresh": "d6c4",
+        "same_memory": "d6c4",
+        "fresh_again": "d6c4",
+        "after_other": "d6c4"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:1433",
+        "fresh": "b1b2",
+        "same_memory": "b1b2",
+        "fresh_again": "b1b2",
+        "after_other": "b1b2"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:479",
+        "fresh": "c7e6",
+        "same_memory": "e7d6",
+        "fresh_again": "c7e6",
+        "after_other": "d7c6"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:583",
+        "fresh": "e8f6",
+        "same_memory": "e8f6",
+        "fresh_again": "e8f6",
+        "after_other": "e8f6"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:1357",
+        "fresh": "e8e7",
+        "same_memory": "e8e7",
+        "fresh_again": "e8e7",
+        "after_other": "e8e7"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:909",
+        "fresh": "d4g7",
+        "same_memory": "d4g7",
+        "fresh_again": "d4g7",
+        "after_other": "d4g7"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:1177",
+        "fresh": "b7a6",
+        "same_memory": "b7a6",
+        "fresh_again": "b7a6",
+        "after_other": "b7a6"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:1775",
+        "fresh": "f8d8",
+        "same_memory": "f8d8",
+        "fresh_again": "f8d8",
+        "after_other": "f8d8"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:97",
+        "fresh": "b1b7",
+        "same_memory": "h4g3",
+        "fresh_again": "b1b7",
+        "after_other": "b1b7"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:1645",
+        "fresh": "b2c3",
+        "same_memory": "b2c3",
+        "fresh_again": "b2c3",
+        "after_other": "b2c3"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:317",
+        "fresh": "d1e2",
+        "same_memory": "b1a3",
+        "fresh_again": "d1e2",
+        "after_other": "d1e2"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-01.npz:439",
+        "fresh": "h4g6",
+        "same_memory": "h4g6",
+        "fresh_again": "h4g6",
+        "after_other": "h4g6"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:263",
+        "fresh": "e5d4",
+        "same_memory": "e5d4",
+        "fresh_again": "e5d4",
+        "after_other": "e5d4"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:1393",
+        "fresh": "b4c3",
+        "same_memory": "a4c3",
+        "fresh_again": "b4c3",
+        "after_other": "a4c3"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:83",
+        "fresh": "e8d7",
+        "same_memory": "h5g3",
+        "fresh_again": "e8d7",
+        "after_other": "h5g3"
+      },
+      {
+        "group": "0-0",
+        "case": "0-0-000-00.npz:1089",
+        "fresh": "f6e7",
+        "same_memory": "f6e7",
+        "fresh_again": "f6e7",
+        "after_other": "f6e7"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:1145",
+        "fresh": "a6b5",
+        "same_memory": "a6b5",
+        "fresh_again": "a6b5",
+        "after_other": "a6b5"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-00.npz:169",
+        "fresh": "e8e7",
+        "same_memory": "a3b2",
+        "fresh_again": "e8e7",
+        "after_other": "e8e7"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:1719",
+        "fresh": "d5e6",
+        "same_memory": "d5e6",
+        "fresh_again": "d5e6",
+        "after_other": "d5e6"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-00.npz:513",
+        "fresh": "b3c4",
+        "same_memory": "b3c4",
+        "fresh_again": "b3c4",
+        "after_other": "b3c4"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-00.npz:1195",
+        "fresh": "e7f6",
+        "same_memory": "e7f6",
+        "fresh_again": "e7f6",
+        "after_other": "e7f6"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:999",
+        "fresh": "d5e5",
+        "same_memory": "d5e5",
+        "fresh_again": "d5e5",
+        "after_other": "d5e5"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:335",
+        "fresh": "b2c3",
+        "same_memory": "b2c3",
+        "fresh_again": "b2c3",
+        "after_other": "b2c3"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:765",
+        "fresh": "d6b5",
+        "same_memory": "d6b5",
+        "fresh_again": "d6b5",
+        "after_other": "d6b5"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:659",
+        "fresh": "d2e2",
+        "same_memory": "d2e2",
+        "fresh_again": "d2e2",
+        "after_other": "d2e2"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:1595",
+        "fresh": "e6e5",
+        "same_memory": "e6e5",
+        "fresh_again": "e6e5",
+        "after_other": "e6e5"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:1395",
+        "fresh": "c8d7",
+        "same_memory": "c8d7",
+        "fresh_again": "c8d7",
+        "after_other": "c8d7"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-00.npz:855",
+        "fresh": "d5e4",
+        "same_memory": "d5e4",
+        "fresh_again": "d5e4",
+        "after_other": "d5e4"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-00.npz:1611",
+        "fresh": "c6b5",
+        "same_memory": "c6b5",
+        "fresh_again": "c6b5",
+        "after_other": "c6b5"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-00.npz:911",
+        "fresh": "b6a6",
+        "same_memory": "b6a6",
+        "fresh_again": "b6a6",
+        "after_other": "b6a6"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:979",
+        "fresh": "b6b5",
+        "same_memory": "b6b5",
+        "fresh_again": "b6b5",
+        "after_other": "b6b5"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-00.npz:605",
+        "fresh": "h7g8",
+        "same_memory": "h7g8",
+        "fresh_again": "h7g8",
+        "after_other": "h7g8"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:1667",
+        "fresh": "d2c3",
+        "same_memory": "d2c3",
+        "fresh_again": "d2c3",
+        "after_other": "d2c3"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:1649",
+        "fresh": "d5e6",
+        "same_memory": "d5e6",
+        "fresh_again": "d5e6",
+        "after_other": "d5e6"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:461",
+        "fresh": "f7e6",
+        "same_memory": "f7e6",
+        "fresh_again": "f7e6",
+        "after_other": "f7e6"
+      },
+      {
+        "group": "0-1",
+        "case": "0-1-000-01.npz:1325",
+        "fresh": "c6d5",
+        "same_memory": "c6d5",
+        "fresh_again": "c6d5",
+        "after_other": "c6d5"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:169",
+        "fresh": "a4a8",
+        "same_memory": "h4g6",
+        "fresh_again": "a4a8",
+        "after_other": "a4a8"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:9",
+        "fresh": "c7d5",
+        "same_memory": "c7d5",
+        "fresh_again": "c7d5",
+        "after_other": "c7d5"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:297",
+        "fresh": "a5b5",
+        "same_memory": "a5b5",
+        "fresh_again": "a5b5",
+        "after_other": "a5b5"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:603",
+        "fresh": "d7c8q",
+        "same_memory": "d7c8q",
+        "fresh_again": "d7c8q",
+        "after_other": "d7c8q"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:349",
+        "fresh": "b1c1",
+        "same_memory": "b1c1",
+        "fresh_again": "b1c1",
+        "after_other": "b1c1"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:371",
+        "fresh": "h4h3",
+        "same_memory": "h4h3",
+        "fresh_again": "h4h3",
+        "after_other": "h4h3"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:569",
+        "fresh": "h4g4",
+        "same_memory": "h4g5",
+        "fresh_again": "h4g4",
+        "after_other": "h4g4"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:1213",
+        "fresh": "b3c4",
+        "same_memory": "b3c4",
+        "fresh_again": "b3c4",
+        "after_other": "b3c4"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:767",
+        "fresh": "g5h6",
+        "same_memory": "g5h6",
+        "fresh_again": "g5h6",
+        "after_other": "g5h6"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:439",
+        "fresh": "c7b5",
+        "same_memory": "c7b5",
+        "fresh_again": "c7b5",
+        "after_other": "c7b5"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:1163",
+        "fresh": "b7a8q",
+        "same_memory": "b7a8q",
+        "fresh_again": "b7a8q",
+        "after_other": "b7a8q"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:1541",
+        "fresh": "g2f3",
+        "same_memory": "g2f3",
+        "fresh_again": "g2f3",
+        "after_other": "g2f3"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:297",
+        "fresh": "b2d3",
+        "same_memory": "b2d3",
+        "fresh_again": "b2d3",
+        "after_other": "b2d3"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:1721",
+        "fresh": "d3e2",
+        "same_memory": "d3e2",
+        "fresh_again": "d3e2",
+        "after_other": "d3e2"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:1537",
+        "fresh": "e8f7",
+        "same_memory": "e8f7",
+        "fresh_again": "e8f7",
+        "after_other": "e8f7"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:477",
+        "fresh": "e3e2",
+        "same_memory": "e3e2",
+        "fresh_again": "e3e2",
+        "after_other": "e3e2"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:585",
+        "fresh": "d1e1",
+        "same_memory": "d1e1",
+        "fresh_again": "d1e1",
+        "after_other": "d1e1"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-01.npz:1591",
+        "fresh": "a3a2",
+        "same_memory": "a3a2",
+        "fresh_again": "a3a2",
+        "after_other": "a3a2"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:47",
+        "fresh": "e3f3",
+        "same_memory": "e3f3",
+        "fresh_again": "e3f3",
+        "after_other": "e3f3"
+      },
+      {
+        "group": "0-2",
+        "case": "0-2-000-00.npz:1213",
+        "fresh": "f6e5",
+        "same_memory": "f2f1q",
+        "fresh_again": "f6e5",
+        "after_other": "f6e5"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:1719",
+        "fresh": "d8c7",
+        "same_memory": "d8c7",
+        "fresh_again": "d8c7",
+        "after_other": "d8c7"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:1035",
+        "fresh": "h7h6",
+        "same_memory": "h7h6",
+        "fresh_again": "h7h6",
+        "after_other": "h7h6"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:1735",
+        "fresh": "d1e2",
+        "same_memory": "d1e2",
+        "fresh_again": "d1e2",
+        "after_other": "d1e2"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:1087",
+        "fresh": "a8b7",
+        "same_memory": "a8b7",
+        "fresh_again": "a8b7",
+        "after_other": "b2c3"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:1217",
+        "fresh": "d5e6",
+        "same_memory": "d5e6",
+        "fresh_again": "d5e6",
+        "after_other": "d5e6"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:1793",
+        "fresh": "e3e4",
+        "same_memory": "e3e4",
+        "fresh_again": "e3e4",
+        "after_other": "e3e4"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:1271",
+        "fresh": "e1e2",
+        "same_memory": "e1e2",
+        "fresh_again": "e1e2",
+        "after_other": "e1e2"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:29",
+        "fresh": "a3b2",
+        "same_memory": "a3b2",
+        "fresh_again": "a3b2",
+        "after_other": "a3b2"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:65",
+        "fresh": "e5e6",
+        "same_memory": "e5e6",
+        "fresh_again": "e5e6",
+        "after_other": "e5e6"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:943",
+        "fresh": "c6d7",
+        "same_memory": "c6d7",
+        "fresh_again": "c6d7",
+        "after_other": "c6d7"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:511",
+        "fresh": "h4g5",
+        "same_memory": "h4g5",
+        "fresh_again": "h4g5",
+        "after_other": "h4g5"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:1055",
+        "fresh": "g6h6",
+        "same_memory": "g6h6",
+        "fresh_again": "g6h6",
+        "after_other": "g6h6"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:1357",
+        "fresh": "h4f5",
+        "same_memory": "h4f5",
+        "fresh_again": "h4f5",
+        "after_other": "h4f5"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:1667",
+        "fresh": "e1f2",
+        "same_memory": "e1f2",
+        "fresh_again": "e1f2",
+        "after_other": "e1f2"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:497",
+        "fresh": "e5d6",
+        "same_memory": "e5d6",
+        "fresh_again": "e5d6",
+        "after_other": "e5d6"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:1375",
+        "fresh": "d4c4",
+        "same_memory": "d4c4",
+        "fresh_again": "d4c4",
+        "after_other": "d4c4"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:1575",
+        "fresh": "c3d4",
+        "same_memory": "c3d4",
+        "fresh_again": "c3d4",
+        "after_other": "c3d4"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:1379",
+        "fresh": "b4c5",
+        "same_memory": "b4c5",
+        "fresh_again": "b4c5",
+        "after_other": "b4c5"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-01.npz:119",
+        "fresh": "d7c8r",
+        "same_memory": "d7c8q",
+        "fresh_again": "d7c8r",
+        "after_other": "d7c8q"
+      },
+      {
+        "group": "0-3",
+        "case": "0-3-000-00.npz:801",
+        "fresh": "c4d3",
+        "same_memory": "c4d3",
+        "fresh_again": "c4d3",
+        "after_other": "c4d3"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:1127",
+        "fresh": "e1e2",
+        "same_memory": "e1e2",
+        "fresh_again": "e1e2",
+        "after_other": "e1e2"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-00.npz:857",
+        "fresh": "c1b2",
+        "same_memory": "c1b2",
+        "fresh_again": "c1b2",
+        "after_other": "c1b2"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-00.npz:1431",
+        "fresh": "e4f5",
+        "same_memory": "e4f5",
+        "fresh_again": "e4f5",
+        "after_other": "e4f5"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-00.npz:729",
+        "fresh": "e5f5",
+        "same_memory": "e4d3",
+        "fresh_again": "e5f5",
+        "after_other": "e5f5"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:963",
+        "fresh": "b8c8",
+        "same_memory": "b8c8",
+        "fresh_again": "b8c8",
+        "after_other": "b8c8"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:1073",
+        "fresh": "d7e8",
+        "same_memory": "d7e8",
+        "fresh_again": "d7e8",
+        "after_other": "d7e8"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-00.npz:1123",
+        "fresh": "e3d5",
+        "same_memory": "e3d5",
+        "fresh_again": "e3d5",
+        "after_other": "g4h5"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:1055",
+        "fresh": "e7f7",
+        "same_memory": "e7f7",
+        "fresh_again": "e7f7",
+        "after_other": "e7f7"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-00.npz:279",
+        "fresh": "d7d8",
+        "same_memory": "d7d8",
+        "fresh_again": "d7d8",
+        "after_other": "d7d8"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:1001",
+        "fresh": "d7c6",
+        "same_memory": "d7c6",
+        "fresh_again": "d7c6",
+        "after_other": "d7c6"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:497",
+        "fresh": "d5e4",
+        "same_memory": "d5e4",
+        "fresh_again": "d5e4",
+        "after_other": "d5e4"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:1071",
+        "fresh": "f2e1",
+        "same_memory": "f2e1",
+        "fresh_again": "f2e1",
+        "after_other": "f2e1"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:907",
+        "fresh": "d7c7",
+        "same_memory": "d7c7",
+        "fresh_again": "d7c7",
+        "after_other": "d7c7"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:1393",
+        "fresh": "h5f6",
+        "same_memory": "h5f6",
+        "fresh_again": "h5f6",
+        "after_other": "h5f6"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:875",
+        "fresh": "h5g3",
+        "same_memory": "h5g3",
+        "fresh_again": "h5g3",
+        "after_other": "h5g3"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:565",
+        "fresh": "e1d2",
+        "same_memory": "e1d2",
+        "fresh_again": "e1d2",
+        "after_other": "e1d2"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-00.npz:1737",
+        "fresh": "d7c8",
+        "same_memory": "d7c8",
+        "fresh_again": "d7c8",
+        "after_other": "d7c8"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-00.npz:1163",
+        "fresh": "e7f7",
+        "same_memory": "e7f7",
+        "fresh_again": "e7f7",
+        "after_other": "e7f7"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-01.npz:873",
+        "fresh": "f1e2",
+        "same_memory": "f1e2",
+        "fresh_again": "f1e2",
+        "after_other": "f1e2"
+      },
+      {
+        "group": "1-1",
+        "case": "1-1-000-00.npz:97",
+        "fresh": "c1b2",
+        "same_memory": "c1b2",
+        "fresh_again": "c1b2",
+        "after_other": "c1b2"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:153",
+        "fresh": "c2c1",
+        "same_memory": "c2c1",
+        "fresh_again": "c2c1",
+        "after_other": "c2c1"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:367",
+        "fresh": "c3d4",
+        "same_memory": "c3d4",
+        "fresh_again": "c3d4",
+        "after_other": "c3d4"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:1663",
+        "fresh": "e2d1",
+        "same_memory": "e2d1",
+        "fresh_again": "e2d1",
+        "after_other": "e2d1"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:765",
+        "fresh": "d4c3",
+        "same_memory": "d4c3",
+        "fresh_again": "d4c3",
+        "after_other": "d4c3"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:1739",
+        "fresh": "d7d8",
+        "same_memory": "d7d8",
+        "fresh_again": "d7d8",
+        "after_other": "d7d8"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:1595",
+        "fresh": "e3d3",
+        "same_memory": "e3d3",
+        "fresh_again": "e3d3",
+        "after_other": "e3d3"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:1411",
+        "fresh": "f6f5",
+        "same_memory": "f6f5",
+        "fresh_again": "f6f5",
+        "after_other": "f6f5"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:547",
+        "fresh": "b5c5",
+        "same_memory": "b5c5",
+        "fresh_again": "b5c5",
+        "after_other": "b5c5"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:117",
+        "fresh": "f6g5",
+        "same_memory": "f6g5",
+        "fresh_again": "f6g5",
+        "after_other": "f6g5"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:1343",
+        "fresh": "e2f2",
+        "same_memory": "e2f2",
+        "fresh_again": "e2f2",
+        "after_other": "e2f2"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:1249",
+        "fresh": "d2d1",
+        "same_memory": "d2d1",
+        "fresh_again": "d2d1",
+        "after_other": "d2d1"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:1089",
+        "fresh": "f6g5",
+        "same_memory": "f6g5",
+        "fresh_again": "f6g5",
+        "after_other": "f6g5"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:619",
+        "fresh": "a2b3",
+        "same_memory": "c1d2",
+        "fresh_again": "a2b3",
+        "after_other": "a2b3"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:1557",
+        "fresh": "d5e4",
+        "same_memory": "d5e4",
+        "fresh_again": "d5e4",
+        "after_other": "d5e4"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:979",
+        "fresh": "b3c4",
+        "same_memory": "b3c4",
+        "fresh_again": "b3c4",
+        "after_other": "b3c4"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:263",
+        "fresh": "d7c7",
+        "same_memory": "b8c7",
+        "fresh_again": "d7c7",
+        "after_other": "b8c7"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:1775",
+        "fresh": "f3g2",
+        "same_memory": "f3g2",
+        "fresh_again": "f3g2",
+        "after_other": "f3g2"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:1123",
+        "fresh": "g7h8q",
+        "same_memory": "g7h8q",
+        "fresh_again": "g7h8q",
+        "after_other": "g7h8q"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-00.npz:1737",
+        "fresh": "d2c1",
+        "same_memory": "d2c1",
+        "fresh_again": "d2c1",
+        "after_other": "d2c1"
+      },
+      {
+        "group": "1-2",
+        "case": "1-2-000-01.npz:1447",
+        "fresh": "e1d2",
+        "same_memory": "e1d2",
+        "fresh_again": "e1d2",
+        "after_other": "e1d2"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:1197",
+        "fresh": "c5b7",
+        "same_memory": "c5e6",
+        "fresh_again": "c5b7",
+        "after_other": "c5b7"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:79",
+        "fresh": "b6d5",
+        "same_memory": "b6d5",
+        "fresh_again": "b6d5",
+        "after_other": "b6d5"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:1413",
+        "fresh": "e3e4",
+        "same_memory": "e3e4",
+        "fresh_again": "e3e4",
+        "after_other": "e3e4"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:767",
+        "fresh": "a3b4",
+        "same_memory": "a3b4",
+        "fresh_again": "a3b4",
+        "after_other": "a3b4"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:745",
+        "fresh": "e1e2",
+        "same_memory": "e1e2",
+        "fresh_again": "e1e2",
+        "after_other": "e1e2"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:585",
+        "fresh": "d5d7",
+        "same_memory": "d5d7",
+        "fresh_again": "d5d7",
+        "after_other": "d5d7"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:385",
+        "fresh": "e2e1q",
+        "same_memory": "e2e1q",
+        "fresh_again": "e2e1q",
+        "after_other": "e2e1q"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:1611",
+        "fresh": "d2d1",
+        "same_memory": "d2d1",
+        "fresh_again": "d2d1",
+        "after_other": "d2d1"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:47",
+        "fresh": "d4d3",
+        "same_memory": "d4d3",
+        "fresh_again": "d4d3",
+        "after_other": "d4d3"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:911",
+        "fresh": "e1f1",
+        "same_memory": "e1f1",
+        "fresh_again": "e1f1",
+        "after_other": "e1f1"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:101",
+        "fresh": "d5c4",
+        "same_memory": "d5c4",
+        "fresh_again": "d5c4",
+        "after_other": "d5c4"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:1467",
+        "fresh": "d8e7",
+        "same_memory": "d8e7",
+        "fresh_again": "d8e7",
+        "after_other": "d8e7"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:1341",
+        "fresh": "d3c4",
+        "same_memory": "d3c4",
+        "fresh_again": "d3c4",
+        "after_other": "d3c4"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:1559",
+        "fresh": "e6f4",
+        "same_memory": "e6f4",
+        "fresh_again": "e6f4",
+        "after_other": "e6f4"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:601",
+        "fresh": "g8f7",
+        "same_memory": "g8f7",
+        "fresh_again": "g8f7",
+        "after_other": "g8f7"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:875",
+        "fresh": "g7h8",
+        "same_memory": "g7h8",
+        "fresh_again": "g7h8",
+        "after_other": "g7h8"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:747",
+        "fresh": "g1h2",
+        "same_memory": "g1h2",
+        "fresh_again": "g1h2",
+        "after_other": "g1h2"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:855",
+        "fresh": "e3e2",
+        "same_memory": "e3e2",
+        "fresh_again": "e3e2",
+        "after_other": "e3e2"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-01.npz:151",
+        "fresh": "d3c4",
+        "same_memory": "b3c4",
+        "fresh_again": "d3c4",
+        "after_other": "d3c4"
+      },
+      {
+        "group": "1-3",
+        "case": "1-3-000-00.npz:837",
+        "fresh": "d4c5",
+        "same_memory": "d4c5",
+        "fresh_again": "d4c5",
+        "after_other": "d4c5"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:1773",
+        "fresh": "d1c2",
+        "same_memory": "d1c2",
+        "fresh_again": "d1c2",
+        "after_other": "d1c2"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:155",
+        "fresh": "f4e5",
+        "same_memory": "f4e5",
+        "fresh_again": "f4e5",
+        "after_other": "f4e5"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:533",
+        "fresh": "g5e4",
+        "same_memory": "g5e4",
+        "fresh_again": "g5e4",
+        "after_other": "g5e4"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:389",
+        "fresh": "e4d4",
+        "same_memory": "b7b8q",
+        "fresh_again": "e4d4",
+        "after_other": "e4d4"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:1197",
+        "fresh": "e2d4",
+        "same_memory": "e2d4",
+        "fresh_again": "e2d4",
+        "after_other": "e2d4"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-00.npz:763",
+        "fresh": "b2b1r",
+        "same_memory": "b2b1r",
+        "fresh_again": "b2b1r",
+        "after_other": "b2b1r"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-00.npz:443",
+        "fresh": "e1d2",
+        "same_memory": "e1d2",
+        "fresh_again": "e1d2",
+        "after_other": "e1d2"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:641",
+        "fresh": "d1e2",
+        "same_memory": "d1e2",
+        "fresh_again": "d1e2",
+        "after_other": "d1e2"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:799",
+        "fresh": "g8f8",
+        "same_memory": "g8f8",
+        "fresh_again": "g8f8",
+        "after_other": "g8f8"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:821",
+        "fresh": "h3f2",
+        "same_memory": "h3f2",
+        "fresh_again": "h3f2",
+        "after_other": "h3f2"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-00.npz:1555",
+        "fresh": "f2g2",
+        "same_memory": "f2g2",
+        "fresh_again": "f2g2",
+        "after_other": "f2g2"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:565",
+        "fresh": "a7b8n",
+        "same_memory": "e1f2",
+        "fresh_again": "a7b8n",
+        "after_other": "a7b8n"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-00.npz:1611",
+        "fresh": "e6d4",
+        "same_memory": "e6d4",
+        "fresh_again": "e6d4",
+        "after_other": "e6d4"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:1771",
+        "fresh": "g7f8q",
+        "same_memory": "g7f8q",
+        "fresh_again": "g7f8q",
+        "after_other": "g7f8q"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:367",
+        "fresh": "d1c2",
+        "same_memory": "d2c3",
+        "fresh_again": "d1c2",
+        "after_other": "d2c3"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-00.npz:117",
+        "fresh": "e5f6",
+        "same_memory": "e5f6",
+        "fresh_again": "e5f6",
+        "after_other": "e5f6"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:1429",
+        "fresh": "e3f3",
+        "same_memory": "e3f3",
+        "fresh_again": "e3f3",
+        "after_other": "e3f3"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:1719",
+        "fresh": "c5d4",
+        "same_memory": "c5d4",
+        "fresh_again": "c5d4",
+        "after_other": "c5d4"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:763",
+        "fresh": "c8d6",
+        "same_memory": "c8d6",
+        "fresh_again": "c8d6",
+        "after_other": "c8d6"
+      },
+      {
+        "group": "2-2",
+        "case": "2-2-000-01.npz:1035",
+        "fresh": "f4e3",
+        "same_memory": "f4e3",
+        "fresh_again": "f4e3",
+        "after_other": "f4e3"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1469",
+        "fresh": "f2e3",
+        "same_memory": "f2e3",
+        "fresh_again": "f2e3",
+        "after_other": "f2e3"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:997",
+        "fresh": "d3d4",
+        "same_memory": "d3d4",
+        "fresh_again": "d3d4",
+        "after_other": "d3d4"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1287",
+        "fresh": "c1b2",
+        "same_memory": "c1b2",
+        "fresh_again": "c1b2",
+        "after_other": "c1b2"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-01.npz:1701",
+        "fresh": "e5d5",
+        "same_memory": "e5d5",
+        "fresh_again": "e5d5",
+        "after_other": "e5d5"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1159",
+        "fresh": "d5e5",
+        "same_memory": "d5e5",
+        "fresh_again": "d5e5",
+        "after_other": "d5e5"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1179",
+        "fresh": "f6f7",
+        "same_memory": "f6f7",
+        "fresh_again": "f6f7",
+        "after_other": "f6f7"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1195",
+        "fresh": "e4d5",
+        "same_memory": "e4d5",
+        "fresh_again": "e4d5",
+        "after_other": "e4d5"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:569",
+        "fresh": "b5c6",
+        "same_memory": "b5c6",
+        "fresh_again": "b5c6",
+        "after_other": "b5c6"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1109",
+        "fresh": "f6f5",
+        "same_memory": "f6f5",
+        "fresh_again": "f6f5",
+        "after_other": "f6f5"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-01.npz:855",
+        "fresh": "e3e2",
+        "same_memory": "e3e2",
+        "fresh_again": "e3e2",
+        "after_other": "e3e2"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1087",
+        "fresh": "d4d3",
+        "same_memory": "d4d3",
+        "fresh_again": "d4d3",
+        "after_other": "d4d3"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-01.npz:241",
+        "fresh": "e4d4",
+        "same_memory": "e4d4",
+        "fresh_again": "e4d4",
+        "after_other": "e4d4"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1069",
+        "fresh": "e1f2",
+        "same_memory": "e1f2",
+        "fresh_again": "e1f2",
+        "after_other": "e1f2"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1665",
+        "fresh": "d2d1",
+        "same_memory": "d2d1",
+        "fresh_again": "d2d1",
+        "after_other": "d2d1"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:241",
+        "fresh": "e3f3",
+        "same_memory": "e3f3",
+        "fresh_again": "e3f3",
+        "after_other": "e3f3"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-01.npz:781",
+        "fresh": "d5e6",
+        "same_memory": "d5e6",
+        "fresh_again": "d5e6",
+        "after_other": "d5e6"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-01.npz:281",
+        "fresh": "d5e7",
+        "same_memory": "e6e7",
+        "fresh_again": "d5e7",
+        "after_other": "d5e7"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-01.npz:243",
+        "fresh": "f6e6",
+        "same_memory": "f6e6",
+        "fresh_again": "f6e6",
+        "after_other": "f6e6"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-01.npz:677",
+        "fresh": "f1g2",
+        "same_memory": "f1g2",
+        "fresh_again": "f1g2",
+        "after_other": "f1g2"
+      },
+      {
+        "group": "2-3",
+        "case": "2-3-000-00.npz:1073",
+        "fresh": "f6f7",
+        "same_memory": "f6f7",
+        "fresh_again": "f6f7",
+        "after_other": "f6f7"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:349",
+        "fresh": "e1d2",
+        "same_memory": "e1d2",
+        "fresh_again": "e1d2",
+        "after_other": "e1d2"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:1775",
+        "fresh": "d1c2",
+        "same_memory": "d1c2",
+        "fresh_again": "d1c2",
+        "after_other": "d1c2"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:999",
+        "fresh": "c1b1",
+        "same_memory": "c1b1",
+        "fresh_again": "c1b1",
+        "after_other": "c1b1"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:1541",
+        "fresh": "c2d3",
+        "same_memory": "c2d3",
+        "fresh_again": "c2d3",
+        "after_other": "c2d3"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-01.npz:1339",
+        "fresh": "d4c5",
+        "same_memory": "d4c5",
+        "fresh_again": "d4c5",
+        "after_other": "d4c5"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-01.npz:1483",
+        "fresh": "d5d6",
+        "same_memory": "d5d6",
+        "fresh_again": "d5d6",
+        "after_other": "d5d6"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-01.npz:403",
+        "fresh": "f5e5",
+        "same_memory": "f5e5",
+        "fresh_again": "f5e5",
+        "after_other": "f5e4"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:1737",
+        "fresh": "c4d6",
+        "same_memory": "c4d6",
+        "fresh_again": "c4d6",
+        "after_other": "c4d6"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:11",
+        "fresh": "d1e1",
+        "same_memory": "d1e1",
+        "fresh_again": "d1e1",
+        "after_other": "d1e1"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-01.npz:9",
+        "fresh": "b4c5",
+        "same_memory": "b4c5",
+        "fresh_again": "b4c5",
+        "after_other": "b4c5"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:133",
+        "fresh": "c1d1",
+        "same_memory": "c1d1",
+        "fresh_again": "c1d1",
+        "after_other": "c1d1"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-01.npz:191",
+        "fresh": "c8d7",
+        "same_memory": "c8d7",
+        "fresh_again": "c8d7",
+        "after_other": "c8d7"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:765",
+        "fresh": "b8c7",
+        "same_memory": "b8c7",
+        "fresh_again": "b8c7",
+        "after_other": "b8c7"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:857",
+        "fresh": "f7f8n",
+        "same_memory": "f7f8n",
+        "fresh_again": "f7f8n",
+        "after_other": "f7f8n"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:173",
+        "fresh": "f3e4",
+        "same_memory": "f3e4",
+        "fresh_again": "f3e4",
+        "after_other": "f3e4"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:1433",
+        "fresh": "e2d3",
+        "same_memory": "e2d3",
+        "fresh_again": "e2d3",
+        "after_other": "e2d3"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-01.npz:281",
+        "fresh": "e1e2",
+        "same_memory": "e1e2",
+        "fresh_again": "e1e2",
+        "after_other": "e1e2"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:619",
+        "fresh": "g2f3",
+        "same_memory": "g2f3",
+        "fresh_again": "g2f3",
+        "after_other": "g2f3"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-00.npz:587",
+        "fresh": "f3e2",
+        "same_memory": "f3e2",
+        "fresh_again": "f3e2",
+        "after_other": "f3e2"
+      },
+      {
+        "group": "3-3",
+        "case": "3-3-000-01.npz:601",
+        "fresh": "e3d3",
+        "same_memory": "e3d3",
+        "fresh_again": "e3d3",
+        "after_other": "e3d3"
+      }
+    ]
+  }
+}

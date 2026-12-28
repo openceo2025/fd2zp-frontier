@@ -132,6 +132,11 @@ def snapshot():
                         if prevention["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")):
                             raise ValueError(st.name+" 一手前の検査を確認")
                         decisions[st.name]["prevention"]=prevention["first_threat"]
+                        gain=checked(plan.REPORT/("mate-gain-"+st.name+".json"))
+                        if gain:
+                            if gain["source"]!=plan.sha(plan.REPORT/("defense-"+st.name+".json")):
+                                raise ValueError(st.name+" 仮定を置いた得点の照合")
+                            decisions[st.name]["gain"]=gain
                 escape=follow("escapes")
                 if escape:
                     for key,value in escape["escapes"].items():

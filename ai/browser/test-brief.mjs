@@ -47,6 +47,8 @@ try {
     for (const label of ['56.06%','3,297局','リバーシを続けて防げる','3,091','985局','34.43%','18,585局面','2,218']) {
       assert.ok(content.includes(label),label);
     }
+    if (await page.evaluate(()=>!!d.decisions.final3.gain))
+      assert.match(content,/置く駒から選び直せる\s+52\.24%\s+61\.88%\s+46\.63%/);
   }
   if (await page.locator('#work').isVisible()) {
     await page.locator('#work summary').click();

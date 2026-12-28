@@ -137,6 +137,17 @@ function timing(t){
     table(['初めて見えた深さ','局面数','該当割合'],found.map((v,i)=>[[2,3,5][i]+'手',num(v),pct(a.initial_low?v/a.initial_low:null)]))+
     '<p class="note">途中で上積みが見え、5手で0.05未満に戻った局面は '+num(a.vanished)+'件。ここでの評価は候補を絞った短い読みの目安です。勝率や人間の驚きを測った値ではありません。</p></details>';
 }
+function projected(g){
+  const t=g.tests, fmt=z=>Math.abs(z.high-z.low)<1e-9?pct(z.mid):pct(z.low)+' 〜 '+pct(z.high);
+  const rows=[['finish','変更後の詰めだけ'],['declare','実際の着手に宣言を追加可'],['find','置く駒から選び直せる'],['from_17','同じ条件で17手目から']].map(
+    ([key,name])=>[name,fmt(t[key].both.first),fmt(t[key].first.first),fmt(t[key].second.first)]);
+  const a=t.find.both.by_actor;
+  return '<details><summary>もし3手詰めを逃さなかったら</summary>'+
+    '<p>リバーシ開始 '+num(g.games)+'局。実際の先手得点率は '+fmt({mid:g.original.worst,low:g.original.worst,high:g.original.best})+'。表は指定した側がチェスに変えて詰ませる機会を必ず生かすと仮定した<strong>先手の得点率</strong>です。</p>'+
+    table(['詰みを読む範囲','両者','先手だけ','後手だけ'],rows)+
+    '<p>置く駒から選べる場合、最初の機会が先手に来た '+num(a[0].n)+'局のうち、実戦で先手が負けたのは '+num(a[0].l)+'局。後手に来た '+num(a[1].n)+'局のうち後手が負けたのは '+num(a[1].l)+'局です。</p>'+
+    '<p class="note">各条件で最初の該当局面まで棋譜を固定し、そこから詰ませる手順がある局だけを勝ちに置き換えました。実戦の追加対局はなく、相手が事前に守り方を変える可能性は含みません。打切りがある場合は両端を表示します。</p></details>';
+}
 function mates(m,p){
   let h='<details><summary>チェスへの変更で3手詰めが生じる頻度</summary>'+
     '<p>リバーシ開始で終局した '+num(m.games)+'局中、少なくとも一度は詰ませられたのは '+num(m.forced.games)+'局（'+pct(m.forced.games/m.games)+'）。変更を含む初手、その後の全応手、最後に詰ませる手を検査しました。</p>';
@@ -177,6 +188,7 @@ function draw() {
       (v.game_options!=null?'そのような候補が一度でもあったのは、劣勢の手番を含む対局の '+pct(v.game_options)+'です。':'')+
       '終局まで二つの簡易評価が同じ側を大きく有利とし続けたのは平均 '+v.tail.mean.toFixed(1)+'手です。<p class="note">終局前の3手以上を対象に、該当なしは0手。有力手は着点でまとめた上位6候補までを2手読みし、評価が0.20以上で最善との差が0.10以内の手です。時間や楽しさの測定には人の感想が必要です。</p></div>';
     if(v.mate)o+=mates(v.mate,v.prevention);
+    if(v.gain)o+=projected(v.gain);
     if(v.timing)o+=timing(v.timing);
   }
   if(c?.by_start)o+=endings(c);

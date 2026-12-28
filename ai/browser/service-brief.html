@@ -31,6 +31,11 @@ label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 12px}td,th{padding:7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:600;color:var(--sub)}th:first-child,td:first-child{text-align:left}
 .scroll{overflow:auto}.label{font-size:12px;color:var(--sub);letter-spacing:.09em}.note{font-size:13px;color:var(--sub);padding:6px 0}
 footer{color:var(--sub);font-size:12px;margin:24px 0}a{color:var(--a)}[hidden]{display:none!important}
+.mix form{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.mix input{width:100%;accent-color:var(--a);min-height:32px}
+.mix label{font-size:15px;flex:1 1 190px;gap:4px}
+.mix output{color:var(--ink);font-weight:700}
+.mix .short{color:#8a3f0f;font-weight:600}
 @media(max-width:650px){main{padding:18px 12px}section{padding:14px}#parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 15px}.charts{grid-template-columns:1fr;gap:16px}.bar{font-size:14px}th,td{font-size:13px;padding:5px}#progress{gap:7px}button{font-size:14px;padding:7px 8px}}
 @media print{body{background:white}main{padding:0}section{break-inside:avoid}nav button[aria-pressed=false]{display:none}}
 </style></head>
@@ -44,6 +49,7 @@ footer{color:var(--sub);font-size:12px;margin:24px 0}a{color:var(--a)}[hidden]{d
 <p class="note">濃い緑は棋譜まで検算済み、薄い緑は保存済みで検算前。作成時点の記録です。画面を開いても追跡通信は行いません。</p></section>
 <section id="what"><h2>どう判断するか</h2>
 <p>各開始の先手得点率は47〜53%、最高と最低の差は3ポイント以内。決着する種目はそれぞれ20%以上を目標とします。</p>
+<div id="compare"></div>
 <p class="note">予選と準決勝で一案に絞り、別の対局で3・64・256探索を個別に判定します。検算前の途中成績は表示しません。正式な採用は別途判断します。</p>
 </section>
 <section id="main" hidden><div class="label">対局条件を選んで比較</div><h2>先手得点と決着の内訳</h2>
@@ -68,6 +74,17 @@ el('id').textContent='試験計画の照合番号　'+d.protocol;
 el('progress').innerHTML='<div><strong class="num">'+num(d.sum)+'</strong> / 300,000局を保存</div><div>検算済み <strong>'+num(d.verified)+'</strong> 局</div>';
 el('total').innerHTML=track(d.sum,d.verified,300000);
 el('state').textContent='記録時の状態　'+d.status+(d.selected.one?'　独立確認の対象　'+variant(d.selected.one[0]):'');
+const finals=[3,64,256].filter(n=>d.pages['final'+n]?.choices[d.selected.one?.[0]]);
+if(finals.length){
+  const values=finals.map(n=>{
+    const p=d.pages['final'+n].choices[d.selected.one[0]].precision;
+    const y=p.first.map(x=>(x.best+x.worst)/2);
+    return [n+'回',...y.map(pct),pt(Math.max(...y)-Math.min(...y)),p.check.normal.passed?'達成':p.check.extreme.passed?'未確認':'目標外'];
+  });
+  el('compare').innerHTML='<h3>候補を決めてからの独立確認</h3>'+
+    table(['探索',...names,'最大差','総合'],values)+
+    '<p class="note">各列はその種目で始めた先手の得点率です。差の単位はポイント。総合は上の三つの条件の判定で、点推定と打切りの両端を満たしても区間がはみ出せば未確認とします。</p>';
+}
 el('parts').innerHTML=d.stages.map(s=>'<div>'+s.title+track(s.stored,s.verified,s.goal)+'<small>'+num(s.stored)+' / '+num(s.goal)+'局</small></div>').join('');
 if(d.share?.length){
   const total=d.share.reduce((a,[,s])=>a+s,0);
@@ -99,6 +116,24 @@ function comparison(t){
     '<p class="note">この試験の全数値条件をまとめています。王手応答が使えるのはリバーシ開始だけです。ほかの開始は、条件が変わらなくても生じるばらつきの目安です。</p>'+
     table(['開始','初回変更まで一致','結果が違う','得点差'],cols)+
     '<p class="note">初回変更がない場合は終局まで照合。結果の違いは両局とも完了した対で、先手の勝ち、引き分け、負けが違う割合。得点差は、ありからなしを引いた先手のポイント差です。</p></details>';
+}
+function mix(){
+  return '<details class="mix"><summary>もしリバーシから始める人が半分なら</summary>'+
+    '<form onsubmit="return false"><select id="favorite" aria-label="割合を変える開始種目">'+names.map((name,i)=>'<option value="'+i+'"'+(i===2?' selected':'')+'>'+name+'</option>').join('')+'</select>'+
+    '<label>この開始を選ぶ割合 <output id="mix-percent"></output><input id="mix-pick" aria-label="開始の割合" min="0" max="100" step="1" value="50" type="range"></label></form>'+
+    '<div id="mix-table" aria-live="polite"></div><p class="note">残りを他の2種に均等に配分します。各開始で対戦するAIの内訳や方針は変わらないと仮定。決着率は打切りを分母に含めた最低値です。人の好みや実際の決着率は未測定です。</p></details>';
+}
+function wireMix(rows){
+  const update=()=>{
+    const m=Number(el('favorite').value),w=Number(el('mix-pick').value)/100;
+    const weights=names.map((_,i)=>i===m?w:(1-w)/2);
+    const totals=names.map((_,j)=>rows.reduce((a,r,i)=>a+weights[i]*r.end_counts[j]/r.first.n,0));
+    const score=rows.reduce((a,r,i)=>a+weights[i]*(r.first.low+r.first.high)/2,0);
+    el('mix-percent').textContent=Math.round(w*100)+'%';
+    el('mix-table').innerHTML=table(['種目','始める割合','決着する割合'],names.map((n,i)=>[n,pct(weights[i]),totals[i]<.2-1e-10?'<span class="short">'+pct(totals[i])+'　20%未満</span>':pct(totals[i])]))+
+      '<p>全体の先手得点率は '+pct(score)+'。開始別の差は変わりません。</p>';
+  };
+  el('favorite').onchange=update;el('mix-pick').oninput=update;update();
 }
 function paths(rows){
   const result=v=>!v.n?'—':pct((v.low+v.high)/2)+'（'+num(v.n)+'局）';
@@ -136,6 +171,20 @@ function timing(t){
     '<p>浅い読みで宣言の上積みが0.05未満だった '+num(a.initial_low)+'局面のうち、5手読みでも0.10以上の差が残る手が、初めて見えた深さを調べました。</p>'+
     table(['初めて見えた深さ','局面数','該当割合'],found.map((v,i)=>[[2,3,5][i]+'手',num(v),pct(a.initial_low?v/a.initial_low:null)]))+
     '<p class="note">途中で上積みが見え、5手で0.05未満に戻った局面は '+num(a.vanished)+'件。ここでの評価は候補を絞った短い読みの目安です。勝率や人間の驚きを測った値ではありません。</p></details>';
+}
+function periods(t){
+  const a=t.paired,ratio=(n,d)=>d?pct(n/d)+'（'+num(n)+' / '+num(d)+'）':'—';
+  const pairs=[['両方で劣勢、宣言で切り返せる',a.behind],['両方で優勢、温存で相手の手が減る',a.squeeze],
+    ['宣言が温存を上回る',a.better_now],['温存が宣言を上回る',a.better_wait],['温存が権利消滅を上回る',a.right]];
+  const paired=b=>[num(b.n),ratio(b.early_only+b.both,b.n),ratio(b.late_only+b.both,b.n)];
+  return '<details><summary>同じ対局で、早くても遅くても切れたら</summary>'+
+    '<p>同じ人が同じ種目で15手目までと31手目以降の両方で宣言を選べた '+num(t.games_with_pairs)+'局から、各時期の最初の機会を '+num(a.pairs)+'組取り出しました。</p>'+
+    table(['条件','組数','早い機会','遅い機会'],pairs.map(([name,b])=>[name,...paired(b)]))+
+    '<p class="note">下の3行は評価差0.10以上。早く切った人は遅い機会まで残りません。この比較では、遅い機会まで残った人が温存でどれだけ得をしたかは分かりません。</p>'+
+    '<h3>劣勢からの切り返しを種目ごとに比べる</h3>'+
+    table(['段階と種目','全標本の早期','全標本の終盤','同じ人の早期','同じ人の終盤'],t.by_mode.flatMap((phases,m)=>
+      phases.map(({period:p,paired:a},i)=>[(i?'2番目の':'最初の')+names[m],...[p[0],p[2]].map(v=>ratio(v.saved,v.behind)),...paired(a.behind).slice(1)])))+
+    '<p class="note">左の2列は各対局の各段階で抽出した最大1局面から、劣勢だった機会を集計。右の2列は両方で劣勢だった組に限ります。少数の組は率より分母を確認してください。</p></details>';
 }
 function projected(g){
   const t=g.tests, fmt=z=>Math.abs(z.high-z.low)<1e-9?pct(z.mid):pct(z.low)+' 〜 '+pct(z.high);
@@ -175,7 +224,7 @@ function draw() {
       table(['変更回数','対局数','割合'],r.count.map((n,i)=>[i+'回',num(n),pct(complete?n/complete:null)]))+
       '<p>最初の変更は '+length(r.first_switch)+'。最後の変更から終局までは '+length(r.after_last)+'。変更した '+num(changed)+'局のうち '+num(r.short)+'局は最後の変更から6手以内に終わりました。</p><p class="note">中央値と中央50%の範囲です。1手は片方の着手かパスで、人の対局時間は測っていません。</p></details>';
   }
-  if(r.routes)o+=paths(r.routes);
+  if(r.routes)o+=paths(r.routes)+mix();
   const a=r.access;
   if(a)o+='<p>リバーシからチェスへ進んだ '+num(a.games)+'局のうち、囲碁に切り返せる手が一度もなかったのは '+num(a.no_offer)+'局（'+pct(a.no_offer/a.games)+'）。</p>';
   if(r.escape&&key.endsWith('-check')) o+='<p class="note">どの受けでもチェスを続ければ一手詰めになる場面で、実際に囲碁へ切り返したのは '+num(r.escape.avoided)+'局。そのうち '+num(r.escape.saved_wins)+'局で切り返した側が勝ちました。</p>';
@@ -190,9 +239,14 @@ function draw() {
     if(v.mate)o+=mates(v.mate,v.prevention);
     if(v.gain)o+=projected(v.gain);
     if(v.timing)o+=timing(v.timing);
+    if(v.periods)o+=periods(v.periods);
+    if(v.endings)o+='<details><summary>最後に変更した先で、劣勢からどれだけ選べたか</summary>'+
+      table(['変更先','劣勢の手番','有力手が複数','割合'],v.endings.map((z,i)=>[names[i],num(z.adverse),num(z.multiple),pct(z.options)]))+
+      '<p class="note">一度以上変更した対局に限ります。長い終盤ほど手番数が多くなります。種目によって簡易評価の精度も異なります。</p></details>';
   }
   if(c?.by_start)o+=endings(c);
   el('result').innerHTML=o;
+  if(r.routes)wireMix(r.routes);
 }
 function show(id){
   const prev=el('which').value;
@@ -211,16 +265,28 @@ if(el('nav').children.length){
   el('which').onchange=draw;
   show(el('nav').lastElementChild.dataset.id)
 }
-const a=d.special.special,m=d.special.policy;
+const a=d.special.special,m=d.special.policy,solo=d.special.single;
 if(d.transfer)el('secondary').innerHTML+='<section id="transfer">'+startTest(d.transfer,true)+'</section>';
+if(solo)el('secondary').innerHTML+='<section><h2>得意と不得意にどのくらい差をつけたか</h2>'+
+  table(['単体の種目','強い側の得点率','近似90%区間'],solo.by_start.map((v,i)=>[names[i],pct(v.mid),pct(v.lo)+'〜'+pct(v.hi)]))+
+  '<p class="note">ルール変更なしの対照。次の試験では得意種目の間だけ強い方の重みで指します。ここでの能力差は実際の人間の差と一致する保証がありません。</p></section>';
 if(a){
-  const values=Object.entries(a).map(([k,v])=>[k.split('-').map(i=>names[i]).join(' 対 '),pct(v.left.mid),pct(v.left.lo)+'〜'+pct(v.left.hi),pct(v.first_own.mid)]);
-  el('secondary').innerHTML+='<section><h2>得意種目の組み合わせ</h2>'+table(['左 対 右','左の得点','区間','得意で開始した先手'],values)+'<p class="note">左の得点は開始と先後を均等にした結果。右端は先手が得意種目を選んだときの先手得点です。</p></section>';
+  const values=Object.entries(a).map(([k,v])=>[k.split('-').map(i=>names[i]).join(' 対 '),pct(v.left.mid),pct(v.left.lo)+'〜'+pct(v.left.hi),pct(v.left_own?.mid),pct(v.first_own.mid)]);
+  el('secondary').innerHTML+='<section><h2>得意種目の組み合わせ</h2>'+table(['左 対 右','左の得点','近似90%区間','得意開始での左','得意開始での先手'],values)+'<p class="note">目標は開始と先後を均等にした左の得点率が45〜55%に収まること。右の2列は先手が得意な種目を選んだ場合を、左の選手と先手のそれぞれから見たものです。</p></section>';
 }
 if(m){
   const policies=['自由','即宣言','31手から','使わない'];
   const grid=mat=>table(['行の得点',...policies],mat.map((row,i)=>[policies[i],...row.map(v=>pct(v.mid))]));
   el('secondary').innerHTML+='<section><h2>変更する方針を変えたら</h2>'+grid(m.payoff)+'<p class="note">同じAIで相手の方針を変え、先後を入れ替えた平均。即宣言は選んだ手で変えられた場合です。「31手から」は各種目の31手目から自由に選びます。</p>'+
     (m.by_start??[]).map((mat,i)=>'<details><summary>'+names[i]+'で始めたとき</summary>'+grid(mat)+'</details>').join('')+'</section>';
+}
+if(d.special.first){
+  const f=d.special.first;
+  const values=[['すぐ切る',f.use],['温存する',f.hold]].map(([name,b])=>[name,num(b.n),pct(b.free.mid),pct(b.immediate.mid),pct(b.wait.mid),pct(b.never.mid)]);
+  el('secondary').innerHTML+='<section id="first-choice"><h2>最初の機会で同じ盤面を比べる</h2>'+
+    '<p>相手を自由なAIに固定し、同じ人の判断を4通りの対局で比べました。'+num(f.seeds)+'組で両者を調べ、初回判断まで一致したのは '+num(f.use.n+f.hold.n)+'件。機会なし '+num(f.no_chance.n)+'件、履歴の不一致 '+num(f.different.n)+'件です。</p>'+
+    table(['自由なら','件数','自由','即宣言','31手から','使わない'],values)+
+    '<p>見送った '+num(f.hold.n)+'件のうち後で使ったのは '+num(f.hold.later)+'件。見送って後で使える場合と、使えない場合の差は <strong>'+signed(f.hold.free_minus_never.mid)+'ポイント</strong>（近似90%区間 '+span(f.hold.free_minus_never)+'）でした。</p>'+
+    '<p class="note">各行は自由なAIが実際に選んだ判断で分けているため、上下の行を比べてどちらが得とは言えません。宣言する手番で方針を適用しています。相手に変更権の消滅を知らせたり、初手から制約を学び直したりした結果は未測定です。</p></section>';
 }
 </script></body></html>

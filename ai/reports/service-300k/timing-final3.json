@@ -1,0 +1,627 @@
+{
+  "source": "b35056a996e5e9c3dd479b08d1188cee53d9ee943523645ca855346ad7785633",
+  "games": 23997,
+  "games_with_pairs": 9944,
+  "paired": {
+    "pairs": 17970,
+    "behind": {
+      "early_only": 59,
+      "late_only": 40,
+      "both": 1,
+      "neither": 1676,
+      "n": 1776
+    },
+    "squeeze": {
+      "early_only": 40,
+      "late_only": 14,
+      "both": 5,
+      "neither": 774,
+      "n": 833
+    },
+    "better_now": {
+      "early_only": 4158,
+      "late_only": 1042,
+      "both": 2044,
+      "neither": 10726,
+      "n": 17970
+    },
+    "better_wait": {
+      "early_only": 532,
+      "late_only": 2736,
+      "both": 812,
+      "neither": 13890,
+      "n": 17970
+    },
+    "right": {
+      "early_only": 3217,
+      "late_only": 3458,
+      "both": 4784,
+      "neither": 6511,
+      "n": 17970
+    }
+  },
+  "by_mode": [
+    [
+      {
+        "period": [
+          {
+            "n": 4454,
+            "initial_low": 2334,
+            "emerged_2_3_5": [
+              12,
+              48,
+              59
+            ],
+            "vanished": 100,
+            "viable_inside": 4096,
+            "use_advantage": 0.013592744454386848,
+            "option_advantage": 0.14178433017341022,
+            "both_near": 4094,
+            "behind": 64,
+            "saved": 3,
+            "ahead": 161,
+            "squeeze": 5
+          },
+          {
+            "n": 1082,
+            "initial_low": 682,
+            "emerged_2_3_5": [
+              2,
+              23,
+              18
+            ],
+            "vanished": 74,
+            "viable_inside": 776,
+            "use_advantage": -0.0017801180564541914,
+            "option_advantage": 0.143754204408078,
+            "both_near": 921,
+            "behind": 63,
+            "saved": 1,
+            "ahead": 208,
+            "squeeze": 9
+          },
+          {
+            "n": 2464,
+            "initial_low": 1421,
+            "emerged_2_3_5": [
+              23,
+              30,
+              30
+            ],
+            "vanished": 123,
+            "viable_inside": 1822,
+            "use_advantage": -0.01899810865908474,
+            "option_advantage": 0.13414186166671963,
+            "both_near": 1971,
+            "behind": 611,
+            "saved": 20,
+            "ahead": 877,
+            "squeeze": 33
+          }
+        ],
+        "paired": {
+          "pairs": 8190,
+          "behind": {
+            "early_only": 0,
+            "late_only": 0,
+            "both": 0,
+            "neither": 0,
+            "n": 0
+          },
+          "squeeze": {
+            "early_only": 0,
+            "late_only": 0,
+            "both": 0,
+            "neither": 0,
+            "n": 0
+          },
+          "better_now": {
+            "early_only": 4,
+            "late_only": 663,
+            "both": 1,
+            "neither": 7522,
+            "n": 8190
+          },
+          "better_wait": {
+            "early_only": 0,
+            "late_only": 866,
+            "both": 0,
+            "neither": 7324,
+            "n": 8190
+          },
+          "right": {
+            "early_only": 1411,
+            "late_only": 1314,
+            "both": 2622,
+            "neither": 2843,
+            "n": 8190
+          }
+        }
+      },
+      {
+        "period": [
+          {
+            "n": 4859,
+            "initial_low": 1406,
+            "emerged_2_3_5": [
+              121,
+              19,
+              11
+            ],
+            "vanished": 95,
+            "viable_inside": 2474,
+            "use_advantage": -0.01359435017399887,
+            "option_advantage": 0.15998342176307054,
+            "both_near": 2766,
+            "behind": 3580,
+            "saved": 320,
+            "ahead": 925,
+            "squeeze": 5
+          },
+          {
+            "n": 1080,
+            "initial_low": 403,
+            "emerged_2_3_5": [
+              7,
+              0,
+              0
+            ],
+            "vanished": 2,
+            "viable_inside": 535,
+            "use_advantage": -0.11229453495255223,
+            "option_advantage": 0.11898508419593175,
+            "both_near": 646,
+            "behind": 728,
+            "saved": 16,
+            "ahead": 298,
+            "squeeze": 1
+          },
+          {
+            "n": 661,
+            "initial_low": 134,
+            "emerged_2_3_5": [
+              0,
+              0,
+              0
+            ],
+            "vanished": 0,
+            "viable_inside": 292,
+            "use_advantage": -0.04404976761106644,
+            "option_advantage": 0.14241870638101436,
+            "both_near": 424,
+            "behind": 539,
+            "saved": 14,
+            "ahead": 92,
+            "squeeze": 0
+          }
+        ],
+        "paired": {
+          "pairs": 1607,
+          "behind": {
+            "early_only": 33,
+            "late_only": 24,
+            "both": 0,
+            "neither": 966,
+            "n": 1023
+          },
+          "squeeze": {
+            "early_only": 0,
+            "late_only": 0,
+            "both": 0,
+            "neither": 175,
+            "n": 175
+          },
+          "better_now": {
+            "early_only": 118,
+            "late_only": 169,
+            "both": 17,
+            "neither": 1303,
+            "n": 1607
+          },
+          "better_wait": {
+            "early_only": 268,
+            "late_only": 143,
+            "both": 203,
+            "neither": 993,
+            "n": 1607
+          },
+          "right": {
+            "early_only": 301,
+            "late_only": 275,
+            "both": 572,
+            "neither": 459,
+            "n": 1607
+          }
+        }
+      }
+    ],
+    [
+      {
+        "period": [
+          {
+            "n": 920,
+            "initial_low": 579,
+            "emerged_2_3_5": [
+              454,
+              18,
+              4
+            ],
+            "vanished": 17,
+            "viable_inside": 294,
+            "use_advantage": 0.20269363043100938,
+            "option_advantage": 0.1723079290079034,
+            "both_near": 201,
+            "behind": 41,
+            "saved": 25,
+            "ahead": 92,
+            "squeeze": 1
+          },
+          {
+            "n": 2669,
+            "initial_low": 1253,
+            "emerged_2_3_5": [
+              554,
+              65,
+              37
+            ],
+            "vanished": 189,
+            "viable_inside": 1347,
+            "use_advantage": 0.09130765972802057,
+            "option_advantage": 0.30795778978983085,
+            "both_near": 1323,
+            "behind": 552,
+            "saved": 182,
+            "ahead": 634,
+            "squeeze": 78
+          },
+          {
+            "n": 4314,
+            "initial_low": 1602,
+            "emerged_2_3_5": [
+              309,
+              97,
+              26
+            ],
+            "vanished": 236,
+            "viable_inside": 2414,
+            "use_advantage": -0.023327321933274144,
+            "option_advantage": 0.37254558816572886,
+            "both_near": 2620,
+            "behind": 1941,
+            "saved": 263,
+            "ahead": 1136,
+            "squeeze": 113
+          }
+        ],
+        "paired": {
+          "pairs": 6609,
+          "behind": {
+            "early_only": 4,
+            "late_only": 0,
+            "both": 1,
+            "neither": 6,
+            "n": 11
+          },
+          "squeeze": {
+            "early_only": 2,
+            "late_only": 7,
+            "both": 0,
+            "neither": 239,
+            "n": 248
+          },
+          "better_now": {
+            "early_only": 3986,
+            "late_only": 190,
+            "both": 2025,
+            "neither": 408,
+            "n": 6609
+          },
+          "better_wait": {
+            "early_only": 42,
+            "late_only": 1618,
+            "both": 14,
+            "neither": 4935,
+            "n": 6609
+          },
+          "right": {
+            "early_only": 1202,
+            "late_only": 1795,
+            "both": 1478,
+            "neither": 2134,
+            "n": 6609
+          }
+        }
+      },
+      {
+        "period": [
+          {
+            "n": 2052,
+            "initial_low": 752,
+            "emerged_2_3_5": [
+              1,
+              7,
+              4
+            ],
+            "vanished": 10,
+            "viable_inside": 1914,
+            "use_advantage": -0.11571216106879549,
+            "option_advantage": 0.2699026899670067,
+            "both_near": 896,
+            "behind": 932,
+            "saved": 80,
+            "ahead": 230,
+            "squeeze": 43
+          },
+          {
+            "n": 2408,
+            "initial_low": 1350,
+            "emerged_2_3_5": [
+              4,
+              3,
+              3
+            ],
+            "vanished": 18,
+            "viable_inside": 2066,
+            "use_advantage": -0.17099776854150714,
+            "option_advantage": 0.1543636478458924,
+            "both_near": 1121,
+            "behind": 691,
+            "saved": 27,
+            "ahead": 614,
+            "squeeze": 61
+          },
+          {
+            "n": 410,
+            "initial_low": 351,
+            "emerged_2_3_5": [
+              0,
+              0,
+              0
+            ],
+            "vanished": 1,
+            "viable_inside": 275,
+            "use_advantage": -0.4038087115055177,
+            "option_advantage": 0.05245309675612101,
+            "both_near": 96,
+            "behind": 28,
+            "saved": 5,
+            "ahead": 333,
+            "squeeze": 8
+          }
+        ],
+        "paired": {
+          "pairs": 764,
+          "behind": {
+            "early_only": 1,
+            "late_only": 0,
+            "both": 0,
+            "neither": 10,
+            "n": 11
+          },
+          "squeeze": {
+            "early_only": 37,
+            "late_only": 7,
+            "both": 5,
+            "neither": 354,
+            "n": 403
+          },
+          "better_now": {
+            "early_only": 15,
+            "late_only": 4,
+            "both": 1,
+            "neither": 744,
+            "n": 764
+          },
+          "better_wait": {
+            "early_only": 109,
+            "late_only": 77,
+            "both": 554,
+            "neither": 24,
+            "n": 764
+          },
+          "right": {
+            "early_only": 284,
+            "late_only": 58,
+            "both": 110,
+            "neither": 312,
+            "n": 764
+          }
+        }
+      }
+    ],
+    [
+      {
+        "period": [
+          {
+            "n": 5103,
+            "initial_low": 1271,
+            "emerged_2_3_5": [
+              287,
+              17,
+              36
+            ],
+            "vanished": 201,
+            "viable_inside": 2404,
+            "use_advantage": 0.08148812234997399,
+            "option_advantage": 0.33139969912225675,
+            "both_near": 1324,
+            "behind": 1622,
+            "saved": 575,
+            "ahead": 1271,
+            "squeeze": 235
+          },
+          {
+            "n": 2783,
+            "initial_low": 1394,
+            "emerged_2_3_5": [
+              197,
+              4,
+              12
+            ],
+            "vanished": 169,
+            "viable_inside": 798,
+            "use_advantage": 0.15199713554049926,
+            "option_advantage": 0.17867403132342366,
+            "both_near": 1322,
+            "behind": 1005,
+            "saved": 266,
+            "ahead": 812,
+            "squeeze": 74
+          },
+          {
+            "n": 76,
+            "initial_low": 36,
+            "emerged_2_3_5": [
+              0,
+              0,
+              0
+            ],
+            "vanished": 0,
+            "viable_inside": 37,
+            "use_advantage": 0.04580541425629666,
+            "option_advantage": 0.227295909272997,
+            "both_near": 69,
+            "behind": 29,
+            "saved": 0,
+            "ahead": 31,
+            "squeeze": 7
+          }
+        ],
+        "paired": {
+          "pairs": 14,
+          "behind": {
+            "early_only": 1,
+            "late_only": 0,
+            "both": 0,
+            "neither": 4,
+            "n": 5
+          },
+          "squeeze": {
+            "early_only": 1,
+            "late_only": 0,
+            "both": 0,
+            "neither": 0,
+            "n": 1
+          },
+          "better_now": {
+            "early_only": 3,
+            "late_only": 0,
+            "both": 0,
+            "neither": 11,
+            "n": 14
+          },
+          "better_wait": {
+            "early_only": 4,
+            "late_only": 0,
+            "both": 0,
+            "neither": 10,
+            "n": 14
+          },
+          "right": {
+            "early_only": 5,
+            "late_only": 0,
+            "both": 1,
+            "neither": 8,
+            "n": 14
+          }
+        }
+      },
+      {
+        "period": [
+          {
+            "n": 4974,
+            "initial_low": 1958,
+            "emerged_2_3_5": [
+              205,
+              6,
+              66
+            ],
+            "vanished": 91,
+            "viable_inside": 2298,
+            "use_advantage": 0.1399752159865448,
+            "option_advantage": 0.18458202122970907,
+            "both_near": 2689,
+            "behind": 2772,
+            "saved": 902,
+            "ahead": 1231,
+            "squeeze": 87
+          },
+          {
+            "n": 1438,
+            "initial_low": 1340,
+            "emerged_2_3_5": [
+              39,
+              0,
+              12
+            ],
+            "vanished": 10,
+            "viable_inside": 109,
+            "use_advantage": -0.015878052887233474,
+            "option_advantage": 0.038876954181137936,
+            "both_near": 1216,
+            "behind": 1284,
+            "saved": 59,
+            "ahead": 80,
+            "squeeze": 6
+          },
+          {
+            "n": 324,
+            "initial_low": 319,
+            "emerged_2_3_5": [
+              3,
+              0,
+              0
+            ],
+            "vanished": 3,
+            "viable_inside": 8,
+            "use_advantage": -0.037424956574852085,
+            "option_advantage": 0.019096094149130362,
+            "both_near": 296,
+            "behind": 309,
+            "saved": 4,
+            "ahead": 9,
+            "squeeze": 0
+          }
+        ],
+        "paired": {
+          "pairs": 786,
+          "behind": {
+            "early_only": 20,
+            "late_only": 16,
+            "both": 0,
+            "neither": 690,
+            "n": 726
+          },
+          "squeeze": {
+            "early_only": 0,
+            "late_only": 0,
+            "both": 0,
+            "neither": 6,
+            "n": 6
+          },
+          "better_now": {
+            "early_only": 32,
+            "late_only": 16,
+            "both": 0,
+            "neither": 738,
+            "n": 786
+          },
+          "better_wait": {
+            "early_only": 109,
+            "late_only": 32,
+            "both": 41,
+            "neither": 604,
+            "n": 786
+          },
+          "right": {
+            "early_only": 14,
+            "late_only": 16,
+            "both": 1,
+            "neither": 755,
+            "n": 786
+          }
+        }
+      }
+    ]
+  ]
+}

@@ -126,7 +126,13 @@ def snapshot():
                     s=detail["observer"]
                     decisions[st.name]=dict(tail=s["summary"]["tails"],last=s["summary"]["last"],
                         game_options=s["summary"]["options_in_game"],timing=s["discovery"]["sample"],
+                        endings=s["summary"]["ending_by_mode"],
                         mate=detail["mate"]["results"]["start"])
+                    periods=checked(plan.REPORT/("timing-"+st.name+".json"))
+                    if periods:
+                        if periods["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")):
+                            raise ValueError(st.name+" 早期と終盤の対応の確認")
+                        decisions[st.name]["periods"]=periods
                     prevention=checked(plan.REPORT/("defense-"+st.name+".json"))
                     if prevention:
                         if prevention["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")):
@@ -145,7 +151,14 @@ def snapshot():
                 if routes:
                     for key,value in routes["routes"].items():
                         pages[st.name]["choices"][key]["routes"]=value
-            elif assessment:special[st.name]=assessment["result"]
+            elif assessment:
+                special[st.name]=assessment["result"]
+                if st.name=="policy":
+                    first=checked(plan.REPORT/"first-choice-policy.json")
+                    if first:
+                        if first["source"]!=plan.sha(plan.REPORT/"assess-policy.json"):
+                            raise ValueError("方針戦の初回判断の照合")
+                        special["first"]=first["result"]
         stages.append(dict(name=st.name,title=TITLE[st.name],goal=st.games,stored=done+part,verified=verified))
     for pool in ("six","one"):
         s=checked(plan.REPORT/("select-"+pool+".json"))

@@ -14,9 +14,9 @@ try {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       for(const b of await page.locator('nav button').all()) {
         await b.click();
-        const opts=await page.locator('select option').evaluateAll(list=>list.map(o=>o.value));
+        const opts=await page.locator('#which option').evaluateAll(list=>list.map(o=>o.value));
         for(const k of opts){
-          await page.locator('select').selectOption(k);
+          await page.locator('#which').selectOption(k);
           assert.equal(await page.locator('.bar').count(),6);
           assert.equal(await page.locator('.gap tbody tr').count(),3);
           await page.locator('#result details').evaluateAll(nodes=>nodes.forEach(n=>{n.open=true}));
@@ -32,7 +32,7 @@ try {
   const scan16=page.locator('button[data-id="scan16"]');
   if (await scan16.count() && await page.evaluate(()=>Boolean(d.pages.scan16.choices['base-check'].routes))){
     await scan16.click();
-    await page.locator('select').selectOption('base-check');
+    await page.locator('#which').selectOption('base-check');
     await page.locator('.paths summary').click();
     const grids=page.locator('.paths table');
     assert.equal(await grids.count(),3);
@@ -49,6 +49,28 @@ try {
     }
     if (await page.evaluate(()=>!!d.decisions.final3.gain))
       assert.match(content,/置く駒から選び直せる\s+52\.24%\s+61\.88%\s+46\.63%/);
+  }
+  if (await page.evaluate(()=>!!d.decisions.final64?.periods)) {
+    assert.match(await page.locator('#compare').innerText(),/64回\s+54\.30%\s+50\.05%\s+52\.14%\s+4\.25/);
+    await page.locator('button[data-id="final64"]').click();
+    await page.locator('#result details').evaluateAll(nodes=>nodes.forEach(n=>{n.open=true}));
+    const text=await page.locator('#result').innerText();
+    assert.match(text,/35 \/ 1,764.*34 \/ 1,764/);
+    assert.match(text,/102,017\s+5,453\s+5\.35%/);
+    const mix=page.locator('#mix-table');
+    assert.match(await mix.innerText(),/17\.14%.*20%未満/);
+    await page.locator('#mix-pick').fill('100');
+    assert.match(await mix.innerText(),/0\.02%.*20%未満/);
+    await page.locator('#favorite').selectOption('0');
+    assert.match(await mix.innerText(),/54\.30%/);
+  }
+  if(await page.evaluate(()=>!!d.special.special)){
+    assert.match(await page.locator('#secondary').innerText(),/チェス 対 囲碁\s+41\.86%.*34\.67%\s+47\.06%/);
+  }
+  if(await page.evaluate(()=>!!d.special.first)){
+    const choice=await page.locator('#first-choice').innerText();
+    assert.match(choice,/温存する\s+826\s+45\.16%\s+10\.77%\s+30\.21%\s+25\.79%/);
+    assert.match(choice,/\+19\.37ポイント/);
   }
   if (await page.locator('#work').isVisible()) {
     await page.locator('#work summary').click();

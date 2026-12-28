@@ -69,6 +69,11 @@ def report(name):
         for label,parent in [("decisions",""),("timing","decisions-"),("defense","decisions-"),("outlet","decisions-"),
                              ("mate-gain","defense-"),("recheck","defense-")]:
             source(label+"-"+name,parent+name)
+        opening=source("initiative-"+name,"decisions-"+name)
+        if (opening["implementation"]!=p.sha(p.ROOT/"proof/service_initiative.cpp")
+                or opening["checker"]!=p.sha(p.ROOT/"proof/check-initiative.mjs")
+                or opening["games"]+opening["excluded"]!=by_start[2]):
+            raise ValueError("11手目の検査 "+name)
     if name=="policy":source("first-choice-policy","assess-policy")
     return raw
 
@@ -104,7 +109,7 @@ def close(through=None):
     files=[*stages,"protocol","select-six","select-one","first-choice-policy","controls-transfer"]
     for labels,names in [(("web",),WEB),(("assess",),(*WEB,"single")),
                          (("controls","routes","escapes"),(*SCREEN,*FINALS)),
-                         (("decisions","timing","defense","outlet","mate-gain","recheck"),FINALS)]:
+                         (("decisions","timing","defense","outlet","initiative","mate-gain","recheck"),FINALS)]:
         files.extend(a+"-"+b for a in labels for b in names)
     hashes={name+".json":p.sha(p.REPORT/(name+".json")) for name in sorted(files)}
     values=dict(protocol=config,inputs=len(protocol["hashes"]),reports=hashes,stages=stages,total=all_stats,

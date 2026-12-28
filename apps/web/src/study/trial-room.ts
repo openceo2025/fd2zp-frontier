@@ -1,4 +1,4 @@
-import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, CHECK_REPLY_ID, GUARD_STUDY_ID, SIX_ENTRY_ID, newGame, playTurn, type Mode } from '@three-rules/engine';
+import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, CHECK_REPLY_ID, GUARD_STUDY_ID, SIX_ENTRY_ID, applyMove, legalMoves, newGame, playTurn, type GameState, type Mode } from '@three-rules/engine';
 import { kingCases } from './choose-king';
 import { perform } from './read';
 
@@ -44,6 +44,8 @@ export const positions: Exercise[] = [
   { start:'go', moves:[32867,32894,32932,32831,33077,33134,33014,33067,32957], recommended:'six', only:['answer','six'] },
   // service-final64/2-2-000-01 行1736、番号1653。黒Nc1でc2の王が黒に返る。
   { start:'reversi', moves:[33114,33106,32778,32939,32941,33117,32862,32977,32930,33113,32984,33104,33011,32864,33065,32899,49153,33026], recommended:'six', only:'six' },
+  // service-final256/0-0-000-00 行0、番号147。最初の10手で黒6枚、白8枚。
+  { start:'reversi', moves:[33114,33122,33130,33106,32787,32916,33109,32811,32842,32937], recommended:'six', only:'six' },
 ];
 
 export function available(p: Exercise, variant: Variant) {
@@ -79,4 +81,19 @@ export function whitePuzzle() {
     return [start,enter,reply,perform(reply,third)];
   }
   return {actual:line(32799,586,926),chess:line(32979,1162,2137),capture:line(32979,1162,2201)};
+}
+
+/** 白の12手目は着点だけでなく駒種も全て調べる。評価対象は変更の可否まで。 */
+export function firstChanceReplies(afterBlack:GameState) {
+  const replies=legalMoves(afterBlack).map(m=>applyMove(afterBlack,m));
+  const early=replies.filter(s=>s.stage==='change');
+  const answers=replies.filter(s=>s.stage==='move'&&legalMoves(s).some(m=>applyMove(s,m).stage==='change'));
+  return {total:replies.length,early:early.length,answers:answers.length};
+}
+
+export function firstChanceReplay() {
+  const frames=[trialStart(15,'six','reversi')];
+  // 12手目の駒を置いた状態と、宣言で王が入れ替わった状態の両方を見せる。
+  for(const code of [33010,32881,49154,3826,3313]) frames.push(perform(frames.at(-1)!,code));
+  return frames;
 }

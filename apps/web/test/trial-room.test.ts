@@ -4,7 +4,7 @@ import {
   reversiLegalPoints, squareName, trialSettings,
   type GameState, type Move,
 } from '@three-rules/engine';
-import {available,plans,positions,trialStart,twoPaths,whitePuzzle,variants} from '../src/study/trial-room';
+import {available,firstChanceReplay,firstChanceReplies,plans,positions,trialStart,twoPaths,whitePuzzle,variants} from '../src/study/trial-room';
 import {threats} from '../src/study/guard';
 import {notation,token} from '../src/study/study-move';
 import {options} from '../src/study/even';
@@ -15,7 +15,7 @@ function choose(s:GameState,at:string):Move {
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中14局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中15局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
     expect(isMatchEdition(variants.later)).toBe(false);
@@ -30,7 +30,7 @@ describe('試案で一局',()=>{
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22,18,9,17][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22,18,9,17,10][i]!);
           expect(s.edition).toBe(variants[plan]);
           if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
@@ -40,6 +40,41 @@ describe('試案で一局',()=>{
       });
     }
     expect(()=>trialStart(-1,'beta','go')).toThrow();
+  });
+  it('11手目。着点は6つ。白の全36通りに対して黒が先に変えられる着点は一つ',()=>{
+    const s=trialStart(15,'six','reversi');
+    const moves=legalMoves(s);
+    expect(moves).toHaveLength(24);
+    const best:string[]=[];
+    for(const m of moves){
+      const state=applyMove(s,m);
+      expect(state.stage).toBe('move');
+      const info=firstChanceReplies(state);
+      const pawns=legalMoves(state).filter(x=>x.type==='place'&&x.kind==='P').map(x=>applyMove(state,x));
+      if(info.early){
+        expect(pawns.some(p=>p.stage==='change')).toBe(true);
+        continue;
+      }
+      best.push(notation(token(m)));
+      expect(info).toEqual({total:36,early:0,answers:36});
+      expect(pawns).toHaveLength(9);
+      for(const p of pawns)expect(legalMoves(p).some(x=>
+        x.type==='place'&&x.kind==='P'&&applyMove(p,x).stage==='change')).toBe(true);
+    }
+    expect(best.sort()).toEqual(['Be2','Ne2','Pe2','Re2']);
+  });
+  it('AIの実戦。12手目に8対8。ビショップとルークが王を継ぎ、14手目で白が詰ませる',()=>{
+    const a=firstChanceReplay();
+    expect(a.map(s=>s.log.length)).toEqual([10,11,12,12,13,14]);
+    expect(a.map(s=>s.board.filter(p=>p?.color==='B').length)).toEqual([6,9,8,8,8,8]);
+    expect(a[2]!.stage).toBe('change');
+    expect(a[2]!.board[50]).toMatchObject({kind:'B',color:'B'});
+    expect(a[2]!.board[20]).toMatchObject({kind:'R',color:'W'});
+    expect(a[3]!.board[50]).toMatchObject({kind:'K',color:'B'});
+    expect(a[3]!.board[20]).toMatchObject({kind:'K',color:'W'});
+    expect(inCheck(a[3]!,'B')).toBe(true);
+    expect(legalMoves(a[3]!).map(m=>notation(token(m)))).toEqual(['c7–d8']);
+    expect(a[5]!.result).toMatchObject({winner:'W',reason:'checkmate'});
   });
   it('白の48択。唯一のBd3で白王がa3。黒王がc3に出たら開き王手が2通り',()=>{
     const {actual,chess,capture}=whitePuzzle();

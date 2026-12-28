@@ -14,6 +14,7 @@ import { options } from './even';
 import { available, plans, positions, trialStart, twoPaths, whitePuzzle, type Variant } from './trial-room';
 import { useDuel } from './useDuel';
 import { SixthPoint } from './SixthPoint';
+import { FirstChance } from './FirstChance';
 import './trial-room.css';
 
 const tc = TIME_CONTROLS[1]!.tc;
@@ -25,7 +26,7 @@ function labels() {
     t('34手目　二人の王が変わる'), t('4手目　黒のキングを受ける'),
     t('19手目　両隅の王'), t('64手目　残り二マス'), t('17手目　白の置き土産'),
     t('23手目　王の逃げ道'), t('19手目　一手で二枚'), t('10手目　六つ目の入り口'),
-    t('18手目　白の48択'),
+    t('18手目　白の48択'), t('11手目　黒の先回り'),
   ];
 }
 
@@ -196,11 +197,11 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
         {MODES.map(m=><button type="button" key={m} aria-pressed={start===m} onClick={()=>choose(m)}>{MODE_LABEL[m]}</button>)}
       </div> : null}
       <div className="even-turn" aria-live="polite">
-        <span>{t('{color}番',{color:COLOR_LABEL[from.turn]})}</span>
-        <b>{index===13 ? t('囲碁からリバーシへ') : index ? t('変更できる手　{n}通り',{n:mark.turns.length}) : t('{mode}の初期配置',{mode:MODE_LABEL[start]})}</b>
+        <span>{index===15?t('研究'):t('{color}番',{color:COLOR_LABEL[from.turn]})}</span>
+        <b>{index===15 ? t('先にチェスに変えるには') : index===13 ? t('囲碁からリバーシへ') : index ? t('変更できる手　{n}通り',{n:mark.turns.length}) : t('{mode}の初期配置',{mode:MODE_LABEL[start]})}</b>
         <button onClick={()=>rules(true)}>{t('遊び方')}</button>
       </div>
-      {index===13 ? <SixthPoint from={from} flip={near==='B'}/> : <>
+      {index===15 ? <FirstChance from={from} flip={near==='B'}/> : index===13 ? <SixthPoint from={from} flip={near==='B'}/> : <>
       <div className="study-board" inert aria-hidden>
         <Board board={from.board} mode={from.mode} flip={near==='B'}
           marks={{selected:null,targets:mark.at,showTargets:index>0,last:from.log.at(-1)?.squares??[],check:null}}
@@ -248,6 +249,11 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
       {index===14&&<details className="corner-solution">
         <summary>{t('白の48択のヒント')}</summary>
         <p>{t('白王を自分で置かずにチェスへ変えたら、どの駒が王になるでしょう。その王も黒王の逃げ道を塞げます。')}</p>
+      </details>}
+      {index===15&&<details className="corner-solution">
+        <summary>{t('先回りのヒント')}</summary>
+        <p>{t('12手目に盤上の駒は16枚。白が先に変えるには、白黒ちょうど8枚ずつにする必要があります。白が必ず1枚以上返すことを利用しよう。')}</p>
+        <p>{t('仮置きはポーンで試します。白の応手の集計には全ての駒種を含めています。対局は仮置き前の11手目から始まります。')}</p>
       </details>}
       {(index===12||index===14)&&<button className="path-answer" onClick={()=>showReplay(true)}>
         {t('答えと実戦の続きを盤で見る')} ›

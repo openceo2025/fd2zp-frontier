@@ -1,0 +1,381 @@
+{
+  "protocol": "22d0fa1ea721c390fe6e9536205493ac99edb80196f3563dd9681dc798fce174",
+  "inputs": 40,
+  "reports": {
+    "assess-final256.json": "b2f15e54c58f65d7149af2365c969ffe525b850ef7ef40550bc52df2e78444ac",
+    "assess-final3.json": "c49adb16875f710bf34ba6a137b13260b95a950a0aa6cfe0bc6d7e9e71815eb1",
+    "assess-final64.json": "0279e551936d0d0d2b21bb9c82224873e42a4d9fb6582663103a75cb1f66a55b",
+    "assess-policy.json": "32f3a0f4f2c5d399c6e0b9794d25f4bfc8460209a7700542699cea2baecc7378",
+    "assess-single.json": "70ab1deefdbbd937460a97e378636566e45e54324e3b1783b23895cb78bee69d",
+    "assess-special.json": "67f5e6acab41c0d8db7dd585334cadfdc5fe1afd00ae49b6cb2b1d9fe211fc79",
+    "controls-final256.json": "39eddc002a36bc8b826fe8e6ed9e0c17cba1dd77211904ff359850edad920dc8",
+    "controls-final3.json": "9b2e90d7277078a1660107aed18dd1fa1281f5a721ebdf9b0191779835543bc5",
+    "controls-final64.json": "caeb38603c5f654689f00ba678e9f570cfb7d3562fb18978e757a1afe01d8a9d",
+    "controls-scan16.json": "e004bc0c4e0776555d1dcc76dae51001fb5f4fbdf37d2d309ff35c7008da4550",
+    "controls-scan3.json": "3aff13e34930e83ed28340997f31c8fae31b107d040122a2181f80c103253dec",
+    "controls-semi48.json": "03e5ca0c8a99da1853fb99ebd37ed5154be15183ae3104d7419a8eb6c65e2a9e",
+    "controls-transfer.json": "a75fda88dd2cd2a02e72247c4082a16f71f042305322df268e02b2258f11c02e",
+    "decisions-final256.json": "801c7a5a7f351ff9a54d360cc26661751785ca0f618b690f0c7cad3a5478323a",
+    "decisions-final3.json": "b35056a996e5e9c3dd479b08d1188cee53d9ee943523645ca855346ad7785633",
+    "decisions-final64.json": "d2233dcb3252bb27ba0fb68eea5afa5f472df3ee1210fedc261a40366c2f9d63",
+    "defense-final256.json": "085f9578b6fd550d424706ca487fc435931f80b4c39d50c73f66eb54205306d4",
+    "defense-final3.json": "eb49806e4d0d6bc3d87b1ed47772260e87cb507038b16aef9e0410dcd5dd8cb2",
+    "defense-final64.json": "87c94bbbc9b56139430ce1936275f9b1cc308bb864a0e567accee4515bbe2c90",
+    "escapes-final256.json": "5b3e64499b908901a311a5dbaa618750ac44589f45dd6296d797fd0f139928f9",
+    "escapes-final3.json": "2be39b75147d50a213724213f0ff8ac30be3e10d2345bb26009c3898e9b1b4a7",
+    "escapes-final64.json": "a92a6cb26c2d4095d18e7a2d81ec919851c1982b15934320ee1e1ac69f718fcd",
+    "escapes-scan16.json": "7cb3523b56f081fcd8b81c3bc71aff8ee139ea50c5c531f59ce4810531b41839",
+    "escapes-scan3.json": "b7f5cfcaa4148535f37d1b6c0f368056ac17a25d16c61a358f4652917208fa09",
+    "escapes-semi48.json": "30198e95824c241acf07d1b4a73fb309f50c20df8cd315fc2b094e242ac60087",
+    "final256.json": "bf53b2fdbcc970ccb916c7e4522ba8e01f909e7aa6a611d2568dfc2d99f7ac7b",
+    "final3.json": "bae6d98a5e503d2c482c8e44e390fce37013f1273a59a7f2f4324414e7c8e719",
+    "final64.json": "14e009d99331893a40eb534c8198f03eeb19ebdd5a14ab397311e07245f2913d",
+    "first-choice-policy.json": "9c38c825fa6683020d4d93b564ec59127e37feccf974a15755d2d8be36a43498",
+    "initiative-final256.json": "92264454ec6e4b3f89782b2236a705483b4ea9240ee42fd342b83cfc5a95a535",
+    "initiative-final3.json": "2c5972fe2ca75a369d449754f49cffd5606f7b6de92e20f8f1f9fce282ebfcab",
+    "initiative-final64.json": "52e8047476a6bee6e511c79985ff301f4df328ce07f6d176ea17a9854bdf12d2",
+    "mate-gain-final256.json": "c190012acd9d612c9bc273a2d38ecb35caf99db26d75c49bf49b14065e8ddab7",
+    "mate-gain-final3.json": "befaf53f3b87e4eb777d7adab62ef58cd0b43ccd9fcf52db682ad4142883dd60",
+    "mate-gain-final64.json": "5d9743f98824385e082217d11a25c4b5695f0c333885550f9b38d575e310e433",
+    "outlet-final256.json": "76a2a8910d4d69531182debf3a3d51d284a643d4f77ea291a13c87c592286bc8",
+    "outlet-final3.json": "1c8327f41eddd27ea57aa7baea738bfefef66a7e9ce74905e2215dc14fd8b7c7",
+    "outlet-final64.json": "e19c1108fcd9adf9d7d07ed67c67b19153c96f547572938c272d825870d27229",
+    "policy.json": "b496743a73089242c40a8030fd3fa8626e47b7a8174d73319566c5bcc548f082",
+    "protocol.json": "22d0fa1ea721c390fe6e9536205493ac99edb80196f3563dd9681dc798fce174",
+    "recheck-final256.json": "8c15f3c17b6f428346f7a6f45b32f60ce13443936921f622cafe5f10c3924e00",
+    "recheck-final3.json": "b2ab11da310c42c7bee464951d3ccc0a5a3463abe37208c0612b8ff114101cb8",
+    "recheck-final64.json": "291fd1678327b9f82079af9ddd67f27d316746fc59ebbd3b2c6da4d78eddc026",
+    "routes-final256.json": "210e91ee2475ff3ab6dedcbcf4ed2ffa5a3b263e7f6d5918708c0f85e69a1b9e",
+    "routes-final3.json": "62f1f58c364889c5629204396ce02a02c666d18f10cd57582cc82f0296f61470",
+    "routes-final64.json": "abea9ab302e9ca84165f3f20080b341dee4b3ae726a183fba26ee601408e7155",
+    "routes-scan16.json": "38ff890cb51e435f6b4fd66fb2d83d819ae8f3d3cf25cae6d26b78754f2d6e4e",
+    "routes-scan3.json": "16b5cd86a433737c727012ffd87a6b4d38c29c81533fec9f96277e5ea8a05848",
+    "routes-semi48.json": "b884e0d8596f402d8c568fdbdd8af22542bda2c1a15c882a623473fc0ae1aadb",
+    "scan16.json": "5e2140c2f7b8bf1fe71558722e8a7eb6ec62fc000b6a67e80e64618b1370bcb0",
+    "scan3.json": "313d0e4d2c76110ce6d8306328475963102bcc716d194162678a989faf51c700",
+    "select-one.json": "4861e054a4c7eb97f3f4dc0fd2fe19119d67e2dd7637edc73e81e18ec28c08ad",
+    "select-six.json": "e1d2d6d4703e19da1091d54a71c76a38b1d581896ce4fbe02da835a8f23244af",
+    "semi48.json": "a306b38234c87f669e4864e0f394cfe6372fa7c688590ca9b397c4e4f5f99ed1",
+    "single.json": "6f0007e1fafb7bbb20992e8b73fd7fdbe227b62d747e0d2cd774b41a8276254f",
+    "special.json": "b293679ac66d0d1a2f384b468a9c9493af153fdba044e588b519e36506fc5e9d",
+    "timing-final256.json": "4db62d6a083ef3b58d7498f7ddbe9c3eae46ff9b500dbf17437f10560c181368",
+    "timing-final3.json": "68787a59545f4f35105522072bb54f4cd2daa6a5c983a64055ce8616d85b023c",
+    "timing-final64.json": "e2deacdbf7ccde3e3f2f6fd8f93f72dc9bcf3260a1ba97565a490d001ba12598",
+    "web-final256.json": "52629dd52217ef81306b64ef6bb5f8ddf05b126dbb4cc51ec94e674f34ad3e84",
+    "web-final3.json": "69a99f74739576c6078820607ad2209907f800026e91b967cde394fa4b3e9722",
+    "web-final64.json": "905dbdba0982725cacb0fd0b3c806c4be855b75e2853b1a38d0bd36e316bf27f",
+    "web-policy.json": "a7414fb171254bde46b5ed0ef7ab0ceb1af01fef2064cd439065f8b2fe149bbc",
+    "web-special.json": "7019842aae8c4a61f3ed261235681992c958d896e98a6039bd5eb996b209d163"
+  },
+  "stages": {
+    "scan3": {
+      "games": 34560,
+      "by_start": [
+        11520,
+        11520,
+        11520
+      ],
+      "completed": [
+        20369,
+        8027,
+        6158
+      ],
+      "by_seat": [
+        17280,
+        17280
+      ],
+      "blocks": 12,
+      "plies": 2531681,
+      "cuts": 6,
+      "changes": 41415,
+      "reasons": {
+        "checkmate": 17976,
+        "stalemate": 253,
+        "threefold": 1823,
+        "fiftyMove": 98,
+        "insufficientMaterial": 219,
+        "goScore": 8027,
+        "reversiCount": 6158,
+        "cut": 6
+      },
+      "teacher_calls": 444132
+    },
+    "scan16": {
+      "games": 115200,
+      "by_start": [
+        38400,
+        38400,
+        38400
+      ],
+      "completed": [
+        69883,
+        25227,
+        20072
+      ],
+      "by_seat": [
+        57600,
+        57600
+      ],
+      "blocks": 40,
+      "plies": 8280527,
+      "cuts": 18,
+      "changes": 130471,
+      "reasons": {
+        "checkmate": 62747,
+        "stalemate": 344,
+        "threefold": 5584,
+        "fiftyMove": 379,
+        "insufficientMaterial": 829,
+        "goScore": 25227,
+        "reversiCount": 20072,
+        "cut": 18
+      },
+      "teacher_calls": 1314168
+    },
+    "semi48": {
+      "games": 36000,
+      "by_start": [
+        12000,
+        12000,
+        12000
+      ],
+      "completed": [
+        19330,
+        8464,
+        8189
+      ],
+      "by_seat": [
+        18000,
+        18000
+      ],
+      "blocks": 20,
+      "plies": 2600090,
+      "cuts": 17,
+      "changes": 38891,
+      "reasons": {
+        "checkmate": 18096,
+        "stalemate": 110,
+        "threefold": 878,
+        "fiftyMove": 68,
+        "insufficientMaterial": 178,
+        "goScore": 8464,
+        "reversiCount": 8189,
+        "cut": 17
+      },
+      "teacher_calls": 356553
+    },
+    "final3": {
+      "games": 24000,
+      "by_start": [
+        8000,
+        8000,
+        8000
+      ],
+      "completed": [
+        11761,
+        7347,
+        4889
+      ],
+      "by_seat": [
+        12000,
+        12000
+      ],
+      "blocks": 10,
+      "plies": 1631356,
+      "cuts": 3,
+      "changes": 29821,
+      "reasons": {
+        "checkmate": 10562,
+        "stalemate": 143,
+        "threefold": 912,
+        "fiftyMove": 49,
+        "insufficientMaterial": 95,
+        "goScore": 7347,
+        "reversiCount": 4889,
+        "cut": 3
+      },
+      "teacher_calls": 291673
+    },
+    "final64": {
+      "games": 36000,
+      "by_start": [
+        12000,
+        12000,
+        12000
+      ],
+      "completed": [
+        18059,
+        9714,
+        8226
+      ],
+      "by_seat": [
+        18000,
+        18000
+      ],
+      "blocks": 20,
+      "plies": 2535808,
+      "cuts": 1,
+      "changes": 40425,
+      "reasons": {
+        "checkmate": 17112,
+        "stalemate": 81,
+        "threefold": 612,
+        "fiftyMove": 48,
+        "insufficientMaterial": 206,
+        "goScore": 9714,
+        "reversiCount": 8226,
+        "cut": 1
+      },
+      "teacher_calls": 369420
+    },
+    "single": {
+      "games": 5400,
+      "by_start": [
+        1800,
+        1800,
+        1800
+      ],
+      "completed": [
+        1800,
+        1800,
+        1800
+      ],
+      "by_seat": [
+        2700,
+        2700
+      ],
+      "blocks": 3,
+      "plies": 366397,
+      "cuts": 0,
+      "changes": 0,
+      "reasons": {
+        "checkmate": 1674,
+        "stalemate": 1,
+        "threefold": 114,
+        "insufficientMaterial": 11,
+        "goScore": 1800,
+        "reversiCount": 1800
+      },
+      "teacher_calls": 0
+    },
+    "special": {
+      "games": 16200,
+      "by_start": [
+        5400,
+        5400,
+        5400
+      ],
+      "completed": [
+        7488,
+        4647,
+        4064
+      ],
+      "by_seat": [
+        8100,
+        8100
+      ],
+      "blocks": 9,
+      "plies": 1133737,
+      "cuts": 1,
+      "changes": 20542,
+      "reasons": {
+        "checkmate": 6621,
+        "stalemate": 97,
+        "threefold": 654,
+        "fiftyMove": 43,
+        "insufficientMaterial": 73,
+        "goScore": 4647,
+        "reversiCount": 4064,
+        "cut": 1
+      },
+      "teacher_calls": 0
+    },
+    "policy": {
+      "games": 8640,
+      "by_start": [
+        2880,
+        2880,
+        2880
+      ],
+      "completed": [
+        4499,
+        2380,
+        1761
+      ],
+      "by_seat": [
+        4320,
+        4320
+      ],
+      "blocks": 6,
+      "plies": 534373,
+      "cuts": 0,
+      "changes": 8536,
+      "reasons": {
+        "checkmate": 4040,
+        "stalemate": 12,
+        "threefold": 379,
+        "fiftyMove": 22,
+        "insufficientMaterial": 46,
+        "goScore": 2380,
+        "reversiCount": 1761
+      },
+      "teacher_calls": 46561
+    },
+    "final256": {
+      "games": 24000,
+      "by_start": [
+        8000,
+        8000,
+        8000
+      ],
+      "completed": [
+        10947,
+        6969,
+        6081
+      ],
+      "by_seat": [
+        12000,
+        12000
+      ],
+      "blocks": 20,
+      "plies": 1674382,
+      "cuts": 3,
+      "changes": 28255,
+      "reasons": {
+        "checkmate": 10464,
+        "stalemate": 47,
+        "threefold": 314,
+        "fiftyMove": 21,
+        "insufficientMaterial": 101,
+        "goScore": 6969,
+        "reversiCount": 6081,
+        "cut": 3
+      },
+      "teacher_calls": 258269
+    }
+  },
+  "total": {
+    "games": 300000,
+    "blocks": 140,
+    "plies": 21288351,
+    "changes": 338356,
+    "cuts": 49,
+    "teacher_calls": 3080776
+  },
+  "independent": {
+    "games": 84000,
+    "blocks": 50,
+    "plies": 5841546,
+    "changes": 98501,
+    "cuts": 7,
+    "teacher_calls": 919362
+  },
+  "web": {
+    "games": 108840,
+    "blocks": 65,
+    "plies": 7509656,
+    "changes": 127579,
+    "cuts": 8,
+    "teacher_calls": 965923
+  }
+}

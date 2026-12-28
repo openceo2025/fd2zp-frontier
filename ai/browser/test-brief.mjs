@@ -43,6 +43,11 @@ try {
     assert.match(await page.locator('#checks').innerText(),/108,840局/);
     assert.match(await page.locator('#conclusion').innerText(),/84,000局/);
     assert.equal(await page.locator('#compare tbody tr').count(),3);
+    assert.match(await page.locator('#compare').innerText(),/256回\s+56\.08%\s+48\.18%\s+47\.14%\s+8\.94/);
+    await page.locator('button[data-id="final256"]').click();
+    await page.locator('#initiative summary').click();
+    assert.match(await page.locator('#initiative').innerText(),/阻止できたのに許した\s+2,258/);
+    assert.match(await page.locator('#transfer').innerText(),/\+4\.36ポイント/);
   }
   const scan16=page.locator('button[data-id="scan16"]');
   if (await scan16.count() && await page.evaluate(()=>Boolean(d.pages.scan16.choices['base-check'].routes))){

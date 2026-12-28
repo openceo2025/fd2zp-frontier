@@ -143,6 +143,11 @@ def snapshot():
                                 outlet["candidate"]!=detail["candidate"]):
                             raise ValueError(st.name+" 王の継承と追加の機会を照合")
                         decisions[st.name]["outlet"]=outlet
+                    opening=checked(plan.REPORT/("initiative-"+st.name+".json"))
+                    if opening:
+                        if opening["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")):
+                            raise ValueError(st.name+" 11手目の照合")
+                        decisions[st.name]["opening"]={k:v for k,v in opening.items() if k!="examples"}
                     prevention=checked(plan.REPORT/("defense-"+st.name+".json"))
                     if prevention:
                         if prevention["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")):
@@ -156,7 +161,7 @@ def snapshot():
                 escape=follow("escapes")
                 if escape:
                     for key,value in escape["escapes"].items():
-                        pages[st.name]["choices"][key]["escape"]=value
+                        pages[st.name]["choices"][key]["escape"]={k:value[k] for k in ("avoided","saved_wins")}
                 routes=follow("routes")
                 if routes:
                     for key,value in routes["routes"].items():

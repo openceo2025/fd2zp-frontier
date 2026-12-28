@@ -98,17 +98,23 @@ if(finals.length){
 if(d.audit){
   const {total,independent,web}=d.audit;
   const failures=finals.filter(n=>!d.pages['final'+n].choices[d.selected.one[0]].precision.check.normal.passed);
+  const gapMiss=finals.every(n=>d.pages['final'+n].choices[d.selected.one[0]].precision.diff.some(x=>x.worst>.03||x.best<-.03));
   el('what').after(el('count'));
   el('parts').parentElement.open=false;
   el('track-help').textContent='全9試験が終了しました。このレポートはオフラインで読めます。';
   el('conclusion').innerHTML='<div class="info '+(failures.length?'warning':'')+'"><strong>'+
     (failures.length?'双方6か所の案は要再検討':'3つの探索量で主要3条件を達成')+'</strong>'+
-    '<p>候補を固定した確認戦は '+num(independent.games)+'局。'+(failures.length?failures.join('・')+'回読みで、すべての目標を満たすことは確認できませんでした。':'')+
+    '<p>リバーシに変えるには双方に6か所以上の着点が必要な案を、選抜後に '+num(independent.games)+'局で確認しました。'+
+    (gapMiss?'どの探索回数でも、開始による先手得点率の差は3ポイントを超えました。':failures.length?failures.join('・')+'回読みで、すべての目標を満たすことは確認できませんでした。':'')+
     '30万局には候補選び、専門性、変更の方針を調べた対局も含みます。</p></div>';
   el('what').insertAdjacentHTML('beforeend','<details id="checks"><summary>なにを検算したか</summary>'+
     '<p>研究用の全 '+num(total.plies)+'手を再生しました。'+num(total.cuts)+'局は400手で打ち切り。配信用の実装でも固定案の '+num(web.games)+'局、'+num(web.plies)+'手を別途確認しました。</p>'+
     table(['試験','局数','手数','変更回数','打切り'],d.stages.map(s=>{const v=d.audit.stages[s.name];return [s.title,...[v.games,v.plies,v.changes,v.cuts].map(num)]}))+
     '<p class="note">配信用の確認では終局した局は勝者と終局理由を、打切りの局は続行できることを照合しました。2種類のAIでも手の合法性を調べました。これらを追加の対局数には含めません。</p></details>');
+  el('what').insertAdjacentHTML('beforeend','<h3>実戦の一手を考えてみる</h3>'+
+    '<p><a href="https://play.mind-atlas.org/?beta=1&amp;challenge=27&amp;problem=16" target="_blank" rel="noreferrer">11手目　黒の先回り</a>　256回読みの対局。白に先を越されず、自分が先にチェスに変えられる一手は？</p>'+
+    '<p><a href="https://play.mind-atlas.org/?beta=1&amp;challenge=27&amp;problem=15" target="_blank" rel="noreferrer">18手目　白の48択</a>　64回読みの対局。駒の種類まで含めて、3手で詰ませられる初手は一つです。</p>'+
+    '<p class="note">リンクを押すと開発サイトに接続します。練習の手は端末内だけで扱います。</p>');
 }
 el('parts').innerHTML=d.stages.map(s=>'<div>'+s.title+track(s.stored,s.verified,s.goal)+'<small>'+num(s.stored)+' / '+num(s.goal)+'局</small></div>').join('');
 if(d.share?.length){
@@ -255,6 +261,15 @@ function wireOutlet(v){
   };
   el('extra-turn').onchange=update;el('extra-check').onchange=update;update();
 }
+function initiative(a){
+  return '<details id="initiative"><summary>11手目で、どちらが先に変えられるか</summary>'+
+    '<p>リバーシ開始時は4枚。チェスへは各色8枚以上が必要です。最速は後手の12手目で、8対8にできた場合に限られます。実戦で11手目を迎えた '+num(a.games)+'局の黒の全着手と白の全応手を調べました。最初の10手が同じ局をまとめると '+num(a.prefixes)+'通りです。</p>'+
+    table(['条件','局数'],[['11手目をどう指しても白に機会が来る',a.forced_white],
+      ['実戦で12手目に白が変更できる手があった',a.first12],['そのうち実際に12手目に変更した',a.used12],
+      ['白の機会を11手目で阻止できたのに許した',a.avoidable12],['そのうち黒が先に切れる手順もあった',a.gave_away],
+      ['全体で黒が13手目に先に切れる手順がある',a.secure],['実際にその11手目を選んだ',a.played_secure]].map(([k,n])=>[k,num(n)]))+
+    '<p class="note">先に切れる手順は、白のどの応手にもゲームが続き、白が変更できず、黒が13手目に変更できる場合です。黒が実際に切ったかや勝敗は問いません。各行には重なりがあります。</p></details>';
+}
 let stage='';
 function draw() {
   const page=d.pages[stage],key=el('which').value,r=page.choices[key],p=r.precision;
@@ -294,6 +309,7 @@ function draw() {
     o+='<h2 style="margin-top:1em">変更の見せ場と終盤</h2><div class="info">最後の種目で劣勢と評価した手番のうち、有力な候補が複数残るのは '+pct(v.last.options)+'。'+
       (v.game_options!=null?'そのような候補が一度でもあったのは、劣勢の手番を含む対局の '+pct(v.game_options)+'です。':'')+
       '終局まで二つの簡易評価が同じ側を大きく有利とし続けたのは平均 '+v.tail.mean.toFixed(1)+'手です。<p class="note">終局前の3手以上を対象に、該当なしは0手。有力手は着点でまとめた上位6候補までを2手読みし、評価が0.20以上で最善との差が0.10以内の手です。時間や楽しさの測定には人の感想が必要です。</p></div>';
+    if(v.opening)o+=initiative(v.opening);
     if(v.outlet)o+=outlets(v.outlet);
     if(v.mate)o+=mates(v.mate,v.prevention);
     if(v.gain)o+=projected(v.gain);

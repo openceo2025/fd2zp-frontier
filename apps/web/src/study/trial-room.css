@@ -10,7 +10,13 @@
 .six-controls button[aria-pressed=true] { color:#b5f3df; background:#123b36; border-color:#7bcbbb; }
 .six-controls button:disabled { opacity:.45; }
 .trial-room .even-desk .six-board { max-width:clamp(222px,40cqh,400px); }
-.trial-room .six-tip.solved { color:#b5f3df; }
+.trial-room .six-tip.solved,.trial-room .chance-tip.solved { color:#b5f3df; }
+.trial-room .chance-count { display:flex; justify-content:space-between; align-items:center; font-size:14px; }
+.trial-room .chance-count b { color:var(--gold); }
+.trial-room .chance-count span { color:#b5f3df; }
+.trial-room .chance-actions button { min-height:42px; }
+.trial-room .chance-actions button:last-child { background:#103136; border-color:#62b6a6; color:#aaf3dc; }
+.trial-room .chance-tip { min-height:4.35em; }
 .trial-room .room-controls:not(.room-starts) button { font-size:clamp(11px,3.6cqw,15px); }
 .royal-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .room-controls button,.royal-tabs button {

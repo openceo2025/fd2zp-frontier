@@ -1,10 +1,11 @@
 import {describe,expect,it} from 'vitest';
 import {
-  isMatchEdition,legalMoves,playQuietKing,playTurn,opensIn,applyMove,MODES,
+  inCheck,isMatchEdition,legalMoves,playQuietKing,playTurn,opensIn,applyMove,MODES,
   reversiLegalPoints, squareName, trialSettings,
   type GameState, type Move,
 } from '@three-rules/engine';
-import {available,plans,positions,trialStart,twoPaths,variants} from '../src/study/trial-room';
+import {available,plans,positions,trialStart,twoPaths,whitePuzzle,variants} from '../src/study/trial-room';
+import {threats} from '../src/study/guard';
 import {notation,token} from '../src/study/study-move';
 import {options} from '../src/study/even';
 import {perform} from '../src/study/read';
@@ -14,7 +15,7 @@ function choose(s:GameState,at:string):Move {
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中13局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中14局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
     expect(isMatchEdition(variants.later)).toBe(false);
@@ -29,7 +30,7 @@ describe('試案で一局',()=>{
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22,18,9][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22,18,9,17][i]!);
           expect(s.edition).toBe(variants[plan]);
           if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
@@ -39,6 +40,35 @@ describe('試案で一局',()=>{
       });
     }
     expect(()=>trialStart(-1,'beta','go')).toThrow();
+  });
+  it('白の48択。唯一のBd3で白王がa3。黒王がc3に出たら開き王手が2通り',()=>{
+    const {actual,chess,capture}=whitePuzzle();
+    const s=chess[0]!;
+    expect(s.turn).toBe('W');
+    expect(s.board[10]).toMatchObject({color:'B',kind:'K'});
+    expect(s.board[16]).toMatchObject({color:'W',kind:'P'});
+    expect(legalMoves(s)).toHaveLength(48);
+    const proof=threats(s);
+    expect(proof.declarations).toBe(48);
+    expect(proof.wins).toHaveLength(1);
+    expect(proof.wins[0]!.entry).toEqual(chess[1]);
+    expect(chess[1]!.board[16]).toMatchObject({color:'W',kind:'K'});
+    expect(chess[1]!.log.at(-1)!.flipped).toEqual([18]);
+    expect(legalMoves(chess[1]!)).toEqual([{type:'move',from:10,to:18}]);
+    expect(chess[2]!.stage).toBe('move');
+    const ends=legalMoves(chess[2]!).filter(m=>applyMove(chess[2]!,m).result?.reason==='checkmate');
+    expect(ends.map(m=>notation(token(m))).sort()).toEqual(['b4–b5','b4–c5']);
+    for (const path of [chess,capture]) {
+      expect(path[3]!.result).toMatchObject({winner:'W',reason:'checkmate'});
+      expect(inCheck(path[3]!,'B')).toBe(true);
+    }
+    expect(actual[1]!.log.at(-1)!.flipped).toHaveLength(5);
+    expect(actual[1]!.board[30]).toMatchObject({color:'W',kind:'Q'});
+    expect(inCheck(actual[1]!)).toBe(true);
+    expect(actual[2]!.board[9]).toMatchObject({color:'B',kind:'K'});
+    expect(actual[3]!.board[14]).toMatchObject({color:'W',kind:'Q'});
+    expect(inCheck(actual[3]!)).toBe(true);
+    expect(actual[3]!.stage).toBe('move');
   });
   it('六つ目の入り口。e4の4駒種だけ。5か所なら6着点。棋譜も再生して照合する',()=>{
     const five=trialStart(13,'answer','go');

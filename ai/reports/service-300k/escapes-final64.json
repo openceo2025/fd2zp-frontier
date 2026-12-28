@@ -1,0 +1,28 @@
+{
+  "stage": "final64",
+  "source": "14e009d99331893a40eb534c8198f03eeb19ebdd5a14ab397311e07245f2913d",
+  "escape_source": "0faa0fb7555e6bc89ef73bff0158eeebc8274964e4d996a9133d16d4ab5be75a",
+  "escapes": {
+    "entry6-ordinary": {
+      "reached": 11998,
+      "offered": 4877,
+      "available_after_move": 4874,
+      "used": 0,
+      "won": 0,
+      "losses": 0,
+      "draws": 0,
+      "cut": 0,
+      "eligible_plies": 7818,
+      "not_switched_at_threat": 2087,
+      "all_mated": 2087,
+      "played_mated": 2193,
+      "mated_in_game": 1842,
+      "avoided": 0,
+      "saved_wins": 0,
+      "saved_draws": 0,
+      "saved_losses": 0,
+      "saved_cuts": 0,
+      "examples": []
+    }
+  }
+}

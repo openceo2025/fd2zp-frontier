@@ -11,7 +11,8 @@ import {mobilePlayer} from '../../apps/web/src/game/portable-runtime.ts';
 setPriority(0,constants.priority.PRIORITY_LOW);
 registerHooks({resolve(s,c,next) {
   if (/^\.\.?\/[^.]+$/.test(s)) s+='.ts';
-  return next(s,c);
+  const result=next(s,c);
+  return s.endsWith('.json')?{...result,importAttributes:{type:'json'}}:result;
 }});
 const stage=process.argv[2];
 assert.ok(['final3','final64','final256'].includes(stage));
@@ -82,10 +83,21 @@ for (const {line,...c} of rows) {
     web[key]={move,to,found:move===c.action&&to===0};
   }
   const trial=samples.push({stage,...c,turn:state.turn,prefix,actual,branches,web});
+  if (stage==='final64'&&c.file==='2-2-000-01.npz'&&c.row===1736) {
+    const {whitePuzzle}=await import('../../apps/web/src/study/trial-room.ts');
+    const puzzle=whitePuzzle();
+    assert.deepEqual(state,puzzle.chess[0]);
+    assert.deepEqual(steps(end).slice(0,20),steps(puzzle.actual.at(-1)));
+    assert.equal(end.log.length,109);
+    assert.equal(end.mode,'go');
+    assert.equal(end.result.winner,'B');
+    for(const attempt of Object.values(web))assert.deepEqual([attempt.move,attempt.to],actual);
+  }
   console.log(stage,trial,c.file,c.row,c.ply,state.turn,notation(c.action),
     'vs',notation(actual[0]),actual[1],branches.length,
     Object.values(web).map(v=>v.found?'found':notation(v.move)).join(' '));
 }
+if(stage==='final64')assert.ok(samples.some(t=>t.file==='2-2-000-01.npz'&&t.row===1736));
 writeFileSync(ai('data/service-300k/missed-'+stage+'.json'),JSON.stringify(samples,null,2)+'\n');
 console.log(stage,'checked',samples.length,'missed by both web players at 256',
             samples.filter(t=>Object.values(t.web).every(v=>!v.found)).length);

@@ -42,6 +42,8 @@ export const positions: Exercise[] = [
   { start:'reversi', moves:[32858,33106,32778,33003,32938,33122,32940,32898,33097,32912,33024,32997,49154,2412,386,640,528,2218,346], recommended:'check', only:['answer','check'] },
   // service-semi48/0-2-000-00 行1099、番号1559。9手は両版とも同じ。実戦の白は10手目にPe4。
   { start:'go', moves:[32867,32894,32932,32831,33077,33134,33014,33067,32957], recommended:'six', only:['answer','six'] },
+  // service-final64/2-2-000-01 行1736、番号1653。黒Nc1でc2の王が黒に返る。
+  { start:'reversi', moves:[33114,33106,32778,32939,32941,33117,32862,32977,32930,33113,32984,33104,33011,32864,33065,32899,49153,33026], recommended:'six', only:'six' },
 ];
 
 export function available(p: Exercise, variant: Variant) {
@@ -66,4 +68,15 @@ export function twoPaths() {
     actual.push(perform(actual.at(-1)!,m));
   }
   return {actual,chess:[start,stay,perform(stay,2438)]};
+}
+
+/** 実戦と同じ17手の後、両方ともチェスに変更する。 */
+export function whitePuzzle() {
+  const start=trialStart(14,'six','reversi');
+  function line(first:number,second:number,third:number) {
+    const enter=perform(perform(start,first),49154);
+    const reply=perform(enter,second);
+    return [start,enter,reply,perform(reply,third)];
+  }
+  return {actual:line(32799,586,926),chess:line(32979,1162,2137),capture:line(32979,1162,2201)};
 }

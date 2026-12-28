@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { MODES, opposite, squareName, type Mode, type GameState } from '@three-rules/engine';
+import { MODES, findKing, inCheck, opposite, squareName, type Mode, type GameState } from '@three-rules/engine';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { PageHead } from '../components/PageHead';
 import { Board } from '../game/Board';
@@ -11,7 +11,7 @@ import { COLOR_LABEL, MODE_LABEL } from '../labels';
 import type { Profiles } from '../profile';
 import { RulesScreen } from '../screens/RulesScreen';
 import { options } from './even';
-import { available, plans, positions, trialStart, twoPaths, type Variant } from './trial-room';
+import { available, plans, positions, trialStart, twoPaths, whitePuzzle, type Variant } from './trial-room';
 import { useDuel } from './useDuel';
 import { SixthPoint } from './SixthPoint';
 import './trial-room.css';
@@ -25,6 +25,7 @@ function labels() {
     t('34手目　二人の王が変わる'), t('4手目　黒のキングを受ける'),
     t('19手目　両隅の王'), t('64手目　残り二マス'), t('17手目　白の置き土産'),
     t('23手目　王の逃げ道'), t('19手目　一手で二枚'), t('10手目　六つ目の入り口'),
+    t('18手目　白の48択'),
   ];
 }
 
@@ -50,19 +51,34 @@ function advice(index: number, plan: Variant) {
     case 12: return plan==='check'
       ? t('黒王が王手を受けています。次の一手で白い駒を二枚消せますか？')
       : t('黒王が逃げた後、白が詰ませる手は一つです。王手応答と指し比べてみよう。');
+    case 14: return t('チェスへの変更を予約して白で3手詰め。初手は一つ。端末のAIはどちらも256回探索で見逃しました。');
     default: return '';
   }
 }
 
-function TwoPaths({flip,close}:{flip:boolean;close:()=>void}) {
-  const paths=useMemo(twoPaths,[]);
+function TwoPaths({flip,close,white}:{flip:boolean;close:()=>void;white:boolean}) {
+  const paths=useMemo(()=>white ? whitePuzzle() : {...twoPaths(),capture:null},[white]);
   const [actual,choose]=useState(false);
+  const [capture,take]=useState(false);
   const [at,seek]=useState(0);
-  const line=actual ? paths.actual : paths.chess;
+  const line=actual ? paths.actual : capture && paths.capture ? paths.capture : paths.chess;
   const last=line.length-1;
   const s=line[at]!;
   const entry=s.log.at(-1)!;
   const comment=()=>{
+    if (white) {
+      if (!at) return t('黒がc1にナイトを置き、c2のキングが黒に。白のキングは盤にありません。');
+      if (actual) {
+        if (at===1) return t('白はh4にキングを置き、黒のクイーンを含む5枚を返して王手。ところが黒王はb2へ逃げられます。');
+        if (at===2) return t('黒王がb2に逃げました。1枚返しの同じ手数と比べて、白王の位置を見てみよう。');
+        return t('白はg4のクイーンをg2へ。詰みません。実戦は109手目、囲碁で黒が勝ちました。');
+      }
+      if (at===1) return t('白はd3にビショップを置き、c3だけを返します。a3のポーンが白王を継ぎ、黒王の逃げ道のb2を押さえます。');
+      if (at===2) return t('黒王はc3のポーンを取る一手。a5のクイーンと黒王の間にいる白い駒を動かしてみよう。');
+      return capture
+        ? t('b4のポーンでc5のルークを取ります。a5のクイーンからc3へ斜めの利きが通り、詰みです。')
+        : t('b4のポーンをb5へ。a5のクイーンからc3へ斜めの利きが通り、詰みです。');
+    }
     if (!at) return t('白のクイーンがc4からf1へ。黒王の逃げ道は一つです。');
     if (at===1) return actual
       ? t('「王手応答」で囲碁を予約し、黒王でe5を取ります。d5の白も上下左右を黒に囲まれ、消えます。')
@@ -74,17 +90,19 @@ function TwoPaths({flip,close}:{flip:boolean;close:()=>void}) {
     if (entry.move.type==='pass') return t('白がパスしました。黒がパスすれば終局です。');
     return t('{color}が{at}に置きました。',{color:COLOR_LABEL[entry.color],at:squareName(entry.squares[0]!)});
   };
+  const defender=s.result?.reason==='checkmate'&&s.result.winner ? opposite(s.result.winner) : s.turn;
+  const check=inCheck(s,defender) ? findKing(s.board,defender) : null;
   return <div className="page trial-study trial-fork trial-even trial-room">
-    <PageHead title={t('二つのg5')} onBack={close}/>
+    <PageHead title={white?t('18手目　白の48択'):t('二つのg5')} onBack={close}/>
     <div className="even-desk two-paths">
       <div className="royal-tabs">
-        <button aria-pressed={!actual} onClick={()=>{seek(Math.min(at,2));choose(false);}}>{t('チェスを続けたら')}</button>
-        <button aria-pressed={actual} onClick={()=>choose(true)}>{t('囲碁に変えた実戦')}</button>
+        <button aria-pressed={!actual} onClick={()=>{seek(Math.min(at,paths.chess.length-1));choose(false);}}>{white?t('1枚返しの詰み'):t('チェスを続けたら')}</button>
+        <button aria-pressed={actual} onClick={()=>choose(true)}>{white?t('5枚返しの実戦'):t('囲碁に変えた実戦')}</button>
       </div>
       <div className="path-label"><b>{t('{n}手目の盤面',{n:entry.ply})}</b><span>{MODE_LABEL[s.mode]}</span></div>
       <div className="study-board" inert aria-hidden>
         <Board key={actual?'actual':'chess'} board={s.board} mode={s.mode} flip={flip} marks={{selected:null,targets:new Set(),showTargets:false,
-          last:entry.squares,check:at===0 ? 37 : s.result?.reason==='checkmate' ? 36 : null}} onTap={()=>{}}/>
+          last:entry.squares,check}} onTap={()=>{}}/>
       </div>
       <div className="path-steps">
         <button disabled={!at} onClick={()=>seek(0)}>{t('起点')}</button>
@@ -93,8 +111,11 @@ function TwoPaths({flip,close}:{flip:boolean;close:()=>void}) {
         <button disabled={at===last} onClick={()=>seek(last)}>{t('最後')}</button>
       </div>
       <p className="even-condition" aria-live="polite">{comment()}</p>
+      {white&&!actual&&at===last&&<button className="path-answer" onClick={()=>take(!capture)}>
+        {capture?t('b5へ進める詰みを見る'):t('c5を取る詰みを見る')} ›
+      </button>}
       <button className="btn" onClick={close}>{t('問題に戻る')}</button>
-      <p className="hint">{t('囲碁の続きはAIが指した一例です。この局面からの黒の必勝を示すものではありません。')}</p>
+      <p className="hint">{white ? t('実戦と端末用AIの2種類は、いずれもh4を選びました。h4が必ず負けるとは限りません。') : t('囲碁の続きはAIが指した一例です。この局面からの黒の必勝を示すものではありません。')}</p>
     </div>
   </div>;
 }
@@ -146,7 +167,7 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
     swap(false);
   }
   const guide = help && <RulesScreen edition={from.edition} onClose={()=>rules(false)}/>;
-  if (replay) return <TwoPaths flip={near==='B'} close={()=>showReplay(false)}/>;
+  if (replay) return <TwoPaths white={index===14} flip={near==='B'} close={()=>showReplay(false)}/>;
   if (seq) return <>
     <LocalGame key={seq} profiles={profiles} practice cpu={cpu} tc={tc} challenge={cpu ? challenge : undefined} edition={from.edition}
       resume={{game:from,cpu,near,tc,challenge:cpu ? challenge : undefined,clocks:{W:tc.base,B:tc.base}}}
@@ -165,7 +186,7 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
         <button disabled={index+1===positions.length} aria-label={t('次の局面')} onClick={()=>open(index+1)}>›</button>
       </div>
       <div className="room-controls" role="group" aria-label={t('指し比べるルール')}>
-        {plans.filter(id=>index!==13||available(position,id)).map(id=><button key={id} type="button" aria-pressed={plan===id} disabled={!available(position,id)}
+        {plans.filter(id=>index<13||available(position,id)).map(id=><button key={id} type="button" aria-pressed={plan===id} disabled={!available(position,id)}
           onClick={()=>select(id)}>
           {names[id]}
           {results[key+id]&&<small>{t('前の対局　{score}',{score:results[key+id]!})}</small>}
@@ -224,7 +245,11 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
         <p>{t('黒王をe7からd6へ逃がす一手です。そのままチェスを続けると、白がルークをc5からc6へ上げて詰みます。')}</p>
         <p>{t('王手応答なら、囲碁への変更を予約してから王をd6へ。次は白が石を置く番です。詰みは消えますが、黒が勝てるとは限りません。')}</p>
       </details>}
-      {index===12&&<button className="path-answer" onClick={()=>showReplay(true)}>
+      {index===14&&<details className="corner-solution">
+        <summary>{t('白の48択のヒント')}</summary>
+        <p>{t('白王を自分で置かずにチェスへ変えたら、どの駒が王になるでしょう。その王も黒王の逃げ道を塞げます。')}</p>
+      </details>}
+      {(index===12||index===14)&&<button className="path-answer" onClick={()=>showReplay(true)}>
         {t('答えと実戦の続きを盤で見る')} ›
       </button>}
       {index===13&&<details className="corner-solution">

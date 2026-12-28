@@ -14,7 +14,7 @@ registerHooks({resolve(s,c,next) {
   return s.endsWith('.json')?{...result,importAttributes:{type:'json'}}:result;
 }});
 const E=await import('@three-rules/engine');
-const {trialStart}=await import('../../apps/web/src/study/trial-room.ts');
+const {trialStart,whitePuzzle}=await import('../../apps/web/src/study/trial-room.ts');
 const {token,playCode}=await import('../../apps/web/src/study/study-move.ts');
 const {perform}=await import('../../apps/web/src/study/read.ts');
 const bytes=f=>Uint8Array.from(readFileSync(new URL('../../apps/web/src/game/portable/'+f,import.meta.url))).buffer;
@@ -25,12 +25,16 @@ const toMoves=s=>s.log.map(e=>[token(e.move),e.change?E.MODES.indexOf(e.change.t
 const position=trialStart(13,'six','go');
 const base=toMoves(position);
 const nets=[];
+const puzzle=whitePuzzle();
 for (const name of ['a50','b40']) {
   const model=bytes(name+'.bin');
   for (const long of [false,true]) {
     const wasm=long?'long-'+name+'.wasm':name==='a50'?'a50.wasm':'player.wasm';
     const n=await mobilePlayer(bytes(wasm),model);
     if (!long) nets.push(n);
+    n.load(rule,2,toMoves(puzzle.chess[0]));
+    assert.deepEqual(n.reply(256),{move:32799,to:0});
+    for (const line of [puzzle.chess,puzzle.capture])n.load(rule,2,toMoves(line.at(-1)),true);
     for (const start of [0,1,2]) n.load(rule,start,[]);
     // 白Pc4の後は双方5か所、白Pe4なら双方6か所。
     n.load(five,1,[...base,[33114,2]]);
@@ -42,7 +46,7 @@ for (const name of ['a50','b40']) {
     assert.equal(next.mode,'reversi');
     assert.equal(next.log.length,11);
     n.load(rule,1,toMoves(next));
-    console.log(wasm,'both entry checks and legal reply',move);
+    console.log(wasm,'Kh4 at 256, both mates, both entry checks and legal reply',move);
   }
 }
 

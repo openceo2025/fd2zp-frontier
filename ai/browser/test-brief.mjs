@@ -29,6 +29,17 @@ try {
     }
   };
   await page.goto(new URL('../data/service-300k/overview.html',import.meta.url).href);
+  const scan16=page.locator('button[data-id="scan16"]');
+  if (await scan16.count() && await page.evaluate(()=>Boolean(d.pages.scan16.choices['base-check'].routes))){
+    await scan16.click();
+    await page.locator('select').selectOption('base-check');
+    await page.locator('.paths summary').click();
+    const grids=page.locator('.paths table');
+    assert.equal(await grids.count(),3);
+    assert.match(await grids.nth(0).innerText(),/977\s+617\s+6\s+0/);
+    assert.match(await grids.nth(1).innerText(),/1,600\s+1,102\s+492\s+6/);
+    assert.match(await grids.nth(2).innerText(),/67\.38%\s+74\.66%（667局）\s+62\.14%（927局）/);
+  }
   if (await page.locator('#work').isVisible()) {
     await page.locator('#work summary').click();
     assert.ok(await page.locator('#allocation tr').count()>1);

@@ -129,6 +129,10 @@ def snapshot():
                 if escape:
                     for key,value in escape["escapes"].items():
                         pages[st.name]["choices"][key]["escape"]=value
+                routes=follow("routes")
+                if routes:
+                    for key,value in routes["routes"].items():
+                        pages[st.name]["choices"][key]["routes"]=value
             elif assessment:special[st.name]=assessment["result"]
         stages.append(dict(name=st.name,title=TITLE[st.name],goal=st.games,stored=done+part,verified=verified))
     for pool in ("six","one"):

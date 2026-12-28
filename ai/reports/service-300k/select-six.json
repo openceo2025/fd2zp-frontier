@@ -1,0 +1,365 @@
+{
+  "picks": [
+    "base-ordinary",
+    "base-check",
+    "flip5-ordinary",
+    "flip5-check",
+    "entry6-ordinary",
+    "entry6-check"
+  ],
+  "rank": [
+    "entry6-ordinary",
+    "flip5-ordinary",
+    "king10-ordinary",
+    "king10-check",
+    "wait23-ordinary",
+    "base-ordinary",
+    "entry6-check",
+    "base-check",
+    "wait23-check",
+    "king6-ordinary",
+    "flip3-ordinary",
+    "flip5-check",
+    "king6-check",
+    "flip3-check",
+    "komi35-ordinary",
+    "wait11-check",
+    "wait11-ordinary",
+    "entry4-ordinary",
+    "entry4-check",
+    "komi35-check",
+    "komi15-ordinary",
+    "wait19-check",
+    "komi15-check",
+    "wait19-ordinary"
+  ],
+  "metrics": {
+    "base-ordinary": {
+      "worst": 0.04437500000000005,
+      "pass_count": 0,
+      "mean_excess": 0.03607638888888891,
+      "blocked": 0.20887677530234178,
+      "short": 0.22607051569685355
+    },
+    "base-check": {
+      "worst": 0.044583333333333364,
+      "pass_count": 0,
+      "mean_excess": 0.04427083333333334,
+      "blocked": 0.1415391752686018,
+      "short": 0.21657307004781565
+    },
+    "wait11-ordinary": {
+      "worst": 0.07270833333333332,
+      "pass_count": 0,
+      "mean_excess": 0.0710763888888889,
+      "blocked": 0.18922015937427725,
+      "short": 0.2489544448312108
+    },
+    "wait11-check": {
+      "worst": 0.07125000000000004,
+      "pass_count": 0,
+      "mean_excess": 0.07000000000000003,
+      "blocked": 0.1348505622138698,
+      "short": 0.23815533447496026
+    },
+    "wait19-ordinary": {
+      "worst": 0.1179166666666667,
+      "pass_count": 0,
+      "mean_excess": 0.09036458333333333,
+      "blocked": 0.20935539527349667,
+      "short": 0.17660120369902077
+    },
+    "wait19-check": {
+      "worst": 0.10020833333333337,
+      "pass_count": 0,
+      "mean_excess": 0.08432291666666669,
+      "blocked": 0.13507046489418395,
+      "short": 0.16529269649588976
+    },
+    "wait23-ordinary": {
+      "worst": 0.04395833333333332,
+      "pass_count": 0,
+      "mean_excess": 0.03369791666666666,
+      "blocked": 0.2051724023715677,
+      "short": 0.158152008025788
+    },
+    "wait23-check": {
+      "worst": 0.052291666666666625,
+      "pass_count": 0,
+      "mean_excess": 0.04364583333333333,
+      "blocked": 0.14299625716273062,
+      "short": 0.15038123801650635
+    },
+    "king6-ordinary": {
+      "worst": 0.05645833333333333,
+      "pass_count": 0,
+      "mean_excess": 0.04875,
+      "blocked": 0.15290608826832147,
+      "short": 0.20749750440598821
+    },
+    "king6-check": {
+      "worst": 0.05958333333333338,
+      "pass_count": 0,
+      "mean_excess": 0.04989583333333336,
+      "blocked": 0.08923961028180448,
+      "short": 0.19354026195458418
+    },
+    "king10-ordinary": {
+      "worst": 0.03375000000000006,
+      "pass_count": 0,
+      "mean_excess": 0.029375000000000026,
+      "blocked": 0.22023285177354945,
+      "short": 0.24011431574287762
+    },
+    "king10-check": {
+      "worst": 0.03249999999999999,
+      "pass_count": 0,
+      "mean_excess": 0.03197916666666668,
+      "blocked": 0.15348249941273195,
+      "short": 0.22635941842945495
+    },
+    "flip3-ordinary": {
+      "worst": 0.0520833333333334,
+      "pass_count": 0,
+      "mean_excess": 0.04965277777777781,
+      "blocked": 0.20887677530234178,
+      "short": 0.22371602371602373
+    },
+    "flip3-check": {
+      "worst": 0.05750000000000002,
+      "pass_count": 0,
+      "mean_excess": 0.0547916666666667,
+      "blocked": 0.1415391752686018,
+      "short": 0.21476861476861475
+    },
+    "flip5-ordinary": {
+      "worst": 0.030416666666666675,
+      "pass_count": 0,
+      "mean_excess": 0.028333333333333363,
+      "blocked": 0.20887677530234178,
+      "short": 0.22335402529693982
+    },
+    "flip5-check": {
+      "worst": 0.06166666666666669,
+      "pass_count": 0,
+      "mean_excess": 0.04322916666666669,
+      "blocked": 0.1415391752686018,
+      "short": 0.21499685712154948
+    },
+    "komi15-ordinary": {
+      "worst": 0.09604166666666661,
+      "pass_count": 0,
+      "mean_excess": 0.07572916666666664,
+      "blocked": 0.1977143964930605,
+      "short": 0.23518261622751238
+    },
+    "komi15-check": {
+      "worst": 0.10437499999999997,
+      "pass_count": 0,
+      "mean_excess": 0.08484375000000001,
+      "blocked": 0.13622887949906892,
+      "short": 0.22564517015778768
+    },
+    "komi35-ordinary": {
+      "worst": 0.06270833333333331,
+      "pass_count": 0,
+      "mean_excess": 0.042083333333333334,
+      "blocked": 0.21097667070381543,
+      "short": 0.21560472034003111
+    },
+    "komi35-check": {
+      "worst": 0.08458333333333329,
+      "pass_count": 0,
+      "mean_excess": 0.054166666666666655,
+      "blocked": 0.14340844704489897,
+      "short": 0.2064774835224886
+    },
+    "entry4-ordinary": {
+      "worst": 0.0777777777777778,
+      "pass_count": 0,
+      "mean_excess": 0.07201388888888892,
+      "blocked": 0.20887677530234178,
+      "short": 0.24945565798602104
+    },
+    "entry4-check": {
+      "worst": 0.07847222222222225,
+      "pass_count": 0,
+      "mean_excess": 0.07267361111111113,
+      "blocked": 0.1415391752686018,
+      "short": 0.2370214277873744
+    },
+    "entry6-ordinary": {
+      "worst": 0.022916666666666696,
+      "pass_count": 0,
+      "mean_excess": 0.01937500000000003,
+      "blocked": 0.20887677530234178,
+      "short": 0.21411954434342495
+    },
+    "entry6-check": {
+      "worst": 0.04916666666666668,
+      "pass_count": 0,
+      "mean_excess": 0.039895833333333366,
+      "blocked": 0.1415391752686018,
+      "short": 0.20554742022584346
+    }
+  },
+  "inputs": {
+    "scan3": "313d0e4d2c76110ce6d8306328475963102bcc716d194162678a989faf51c700",
+    "scan16": "5e2140c2f7b8bf1fe71558722e8a7eb6ec62fc000b6a67e80e64618b1370bcb0"
+  },
+  "rules": {
+    "base-ordinary": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 15,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 8,
+      "spark": 4,
+      "heirs": 0,
+      "response": 1
+    },
+    "base-check": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 15,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 8,
+      "spark": 4,
+      "heirs": 0,
+      "response": 1,
+      "check_reply": true
+    },
+    "flip5-ordinary": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 15,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 8,
+      "spark": 5,
+      "heirs": 0,
+      "response": 1
+    },
+    "flip5-check": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 15,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 6,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 8,
+      "spark": 5,
+      "heirs": 0,
+      "response": 1,
+      "check_reply": true
+    },
+    "entry6-ordinary": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 15,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 7,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 8,
+      "spark": 4,
+      "heirs": 0,
+      "response": 1
+    },
+    "entry6-check": {
+      "komi": 2.5,
+      "komi_to": 0,
+      "hold1": 0,
+      "hold2": 15,
+      "limit1": 0,
+      "limit2": 0,
+      "right1": 2,
+      "right2": 3,
+      "changes": 2,
+      "again": 0,
+      "kingp": 8,
+      "nocheck": 0,
+      "cdraw": 0,
+      "revkomi": 0,
+      "safe": 7,
+      "order": 1,
+      "kpass": 1,
+      "free2": 0,
+      "kingback": 0,
+      "crown": 8,
+      "spark": 4,
+      "heirs": 0,
+      "response": 1,
+      "check_reply": true
+    }
+  }
+}

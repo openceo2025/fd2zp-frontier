@@ -100,6 +100,23 @@ function comparison(t){
     table(['開始','初回変更まで一致','結果が違う','得点差'],cols)+
     '<p class="note">初回変更がない場合は終局まで照合。結果の違いは両局とも完了した対で、先手の勝ち、引き分け、負けが違う割合。得点差は、ありからなしを引いた先手のポイント差です。</p></details>';
 }
+function paths(rows){
+  const result=v=>!v.n?'—':pct((v.low+v.high)/2)+'（'+num(v.n)+'局）';
+  const results=rows.map((r,i)=>[names[i],...r.end_counts.map(n=>num(n)),num(r.first.cut)]);
+  const when=rows.map((r,i)=>[names[i],num(r.first.n),num(r.by_16),num(r.switches[1].n+r.switches[2].n-r.by_16),num(r.switches[0].n)]);
+  const who=rows.map((r,i)=>{
+    const a=r.declared_by_first,b=r.declared_by_second,n=a.n+b.n;
+    const total=n?(a.w+b.w+(a.d+b.d+a.cut+b.cut)/2)/n:null;
+    return [names[i],pct(total),result(a),result(b)];
+  });
+  return '<details class="paths"><summary>どの種目から始まり、どこで終わったか</summary>'+
+    table(['開始','チェス決着','囲碁決着','リバーシ決着','打切り'],results)+
+    '<p class="note">各マスは局数です。一つ目の種目を離れると、その種目には戻れません。</p>'+
+    table(['開始','全局','16手以内に変更','17手以降に変更','変更なし'],when)+
+    '<p class="note">最初の変更までを、着手にばらつきを入れる16手目までと、その後に分けました。打切り局も観測した範囲で含みます。</p>'+
+    table(['開始','先に変更した人','うち先手','うち後手'],who)+
+    '<p class="note">3つ目の表は最初に変更した人の得点率です。後手の列は後手の得点。自分で決めたタイミングなので、早く使う効果とは限りません。</p></details>';
+}
 let stage='';
 function draw() {
   const page=d.pages[stage],key=el('which').value,r=page.choices[key],p=r.precision;
@@ -119,6 +136,7 @@ function draw() {
       table(['変更回数','対局数','割合'],r.count.map((n,i)=>[i+'回',num(n),pct(complete?n/complete:null)]))+
       '<p>最初の変更は '+length(r.first_switch)+'。最後の変更から終局までは '+length(r.after_last)+'。変更した '+num(changed)+'局のうち '+num(r.short)+'局は最後の変更から6手以内に終わりました。</p><p class="note">中央値と中央50%の範囲です。1手は片方の着手かパスで、人の対局時間は測っていません。</p></details>';
   }
+  if(r.routes)o+=paths(r.routes);
   const a=r.access;
   if(a)o+='<p>リバーシからチェスへ進んだ '+num(a.games)+'局のうち、囲碁に切り返せる手が一度もなかったのは '+num(a.no_offer)+'局（'+pct(a.no_offer/a.games)+'）。</p>';
   if(r.escape&&key.endsWith('-check')) o+='<p class="note">どの受けでもチェスを続ければ一手詰めになる場面で、実際に囲碁へ切り返したのは '+num(r.escape.avoided)+'局。そのうち '+num(r.escape.saved_wins)+'局で切り返した側が勝ちました。</p>';

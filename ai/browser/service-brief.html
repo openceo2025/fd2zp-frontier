@@ -37,19 +37,27 @@ footer{color:var(--sub);font-size:12px;margin:24px 0}a{color:var(--a)}[hidden]{d
 .mix output{color:var(--ink);font-weight:700}
 .mix .short{color:#8a3f0f;font-weight:600}
 @media(max-width:650px){main{padding:18px 12px}section{padding:14px}#parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 15px}.charts{grid-template-columns:1fr;gap:16px}.bar{font-size:14px}th,td{font-size:13px;padding:5px}#progress{gap:7px}button{font-size:14px;padding:7px 8px}}
+@media(max-width:430px){#compare th,#compare td{padding:6px 2px;font-size:12px}}
 @media print{body{background:white}main{padding:0}section{break-inside:avoid}nav button[aria-pressed=false]{display:none}}
 </style></head>
 <body><main>
 <header><b>FD2ZP　フロンティア</b><small id="stamp"></small></header>
 <h1>30万局で確かめる、最初の選択</h1>
-<section><div id="progress"></div><div id="total"></div><p class="sub" id="state"></p>
+<div id="conclusion"></div>
+<section id="count"><div id="progress"></div><div id="total"></div><p class="sub" id="state"></p>
 <details open><summary>対局の内訳</summary><div id="parts"></div></details>
 <details id="work" hidden><summary>GPUを使えた時間と譲った時間</summary><div id="allocation"></div>
 <p class="sub">監視記録からの概算。起動中は対局処理を許可した時間で、準備や検査、終盤のCPU処理を含みます。GPUが計算を続けた時間は分かりません。80秒を超える記録の間隔は空白として扱います。</p></details>
-<p class="note">濃い緑は棋譜まで検算済み、薄い緑は保存済みで検算前。作成時点の記録です。画面を開いても追跡通信は行いません。</p></section>
+<p class="note" id="track-help">濃い緑は棋譜まで検算済み、薄い緑は保存済みで検算前。作成時点の記録です。画面を開いても追跡通信は行いません。</p></section>
 <section id="what"><h2>どう判断するか</h2>
 <p>各開始の先手得点率は47〜53%、最高と最低の差は3ポイント以内。決着する種目はそれぞれ20%以上を目標とします。</p>
 <div id="compare"></div>
+<details><summary>基準にした「応答15」の遊び方</summary>
+<p>チェス → 囲碁 → リバーシ → チェスの順で、各自が1回まで、同じ種目には戻れません。移行後は相手が指します。変更を強制する期限はありません。</p>
+<p>2回目はその種目の15手目から。相手に駒を取られた直後、リバーシなら4枚以上返された直後は、その応手でも変更できます。囲碁のコミは白に2.5目。リバーシへは双方5か所以上、チェスへは双方8枚以上と王の安全などの条件が必要です。</p>
+<p>チェスへ入れない王の配置なら、盤上の駒から規則に従って王を選び直します。王手応答ありの案では、チェスに移った瞬間を除き、チェスで相手がかけた王手を解いた手でも囲碁へ変えられます。</p>
+<p class="note">比較案の表示はこの基準から変えた値です。独立確認はリバーシへの条件を双方6か所にした案です。通常対戦とネットβのルールは変わりません。</p>
+</details>
 <p class="note">予選と準決勝で一案に絞り、別の対局で3・64・256探索を個別に判定します。検算前の途中成績は表示しません。正式な採用は別途判断します。</p>
 </section>
 <section id="main" hidden><div class="label">対局条件を選んで比較</div><h2>先手得点と決着の内訳</h2>
@@ -62,7 +70,9 @@ footer{color:var(--sub);font-size:12px;margin:24px 0}a{color:var(--a)}[hidden]{d
 'use strict';
 const d=/*DATA*/;
 const el=id=>document.getElementById(id),num=v=>v.toLocaleString('ja-JP');
-const pct=x=>x==null?'—':(100*x).toFixed(2)+'%',pt=x=>x==null?'—':(100*x).toFixed(2);
+// 加重平均を引き算した時の浮動小数点誤差で、5.575を5.57と表示しない。
+const pt=x=>x==null?'—':(Math.sign(x)*Math.round(Math.abs(x)*1e4+1e-9)/100).toFixed(2);
+const pct=x=>x==null?'—':pt(x)+'%';
 const signed=x=>x==null?'—':(x>0?'+':'')+pt(x);
 const span=v=>signed(v.lo)+' ～ '+signed(v.hi);
 const names=['チェス','囲碁','リバーシ'],labels={base:'基準',wait11:'解禁11手',wait19:'解禁19手',wait23:'解禁23手',king6:'各色6枚',king10:'各色10枚',flip3:'反転3枚',flip5:'反転5枚',komi15:'コミ1.5目',komi35:'コミ3.5目',entry4:'両者4か所',entry6:'両者6か所'};
@@ -84,6 +94,21 @@ if(finals.length){
   el('compare').innerHTML='<h3>候補を決めてからの独立確認</h3>'+
     table(['探索',...names,'最大差','総合'],values)+
     '<p class="note">各列はその種目で始めた先手の得点率です。差の単位はポイント。総合は上の三つの条件の判定で、点推定と打切りの両端を満たしても区間がはみ出せば未確認とします。</p>';
+}
+if(d.audit){
+  const {total,independent,web}=d.audit;
+  const failures=finals.filter(n=>!d.pages['final'+n].choices[d.selected.one[0]].precision.check.normal.passed);
+  el('what').after(el('count'));
+  el('parts').parentElement.open=false;
+  el('track-help').textContent='全9試験が終了しました。このレポートはオフラインで読めます。';
+  el('conclusion').innerHTML='<div class="info '+(failures.length?'warning':'')+'"><strong>'+
+    (failures.length?'双方6か所の案は要再検討':'3つの探索量で主要3条件を達成')+'</strong>'+
+    '<p>候補を固定した確認戦は '+num(independent.games)+'局。'+(failures.length?failures.join('・')+'回読みで、すべての目標を満たすことは確認できませんでした。':'')+
+    '30万局には候補選び、専門性、変更の方針を調べた対局も含みます。</p></div>';
+  el('what').insertAdjacentHTML('beforeend','<details id="checks"><summary>なにを検算したか</summary>'+
+    '<p>研究用の全 '+num(total.plies)+'手を再生しました。'+num(total.cuts)+'局は400手で打ち切り。配信用の実装でも固定案の '+num(web.games)+'局、'+num(web.plies)+'手を別途確認しました。</p>'+
+    table(['試験','局数','手数','変更回数','打切り'],d.stages.map(s=>{const v=d.audit.stages[s.name];return [s.title,...[v.games,v.plies,v.changes,v.cuts].map(num)]}))+
+    '<p class="note">配信用の確認では終局した局は勝者と終局理由を、打切りの局は続行できることを照合しました。2種類のAIでも手の合法性を調べました。これらを追加の対局数には含めません。</p></details>');
 }
 el('parts').innerHTML=d.stages.map(s=>'<div>'+s.title+track(s.stored,s.verified,s.goal)+'<small>'+num(s.stored)+' / '+num(s.goal)+'局</small></div>').join('');
 if(d.share?.length){
@@ -205,6 +230,31 @@ function mates(m,p){
     '<p class="note">調べたのはその場の3手詰めです。先に変更して相手の仕掛けを防いでも、その先に負けることはあります。</p>';
   return h+'</details>';
 }
+function outlets(v){
+  const a=v.crown.from_go,q=v.check;
+  return '<details id="ways"><summary>王の継承で救えた局と、チェスからの切り返し</summary>'+
+    '<h3>囲碁 → リバーシ → チェス</h3>'+
+    '<p>囲碁からリバーシへ移った終局済みの '+num(a.n)+'局のうち、王が足りないか隣同士で、反転だけでは直せない盤が現れたのは '+num(a.old_block)+'局。王の継承で、その時点以降もチェスに進める手があったのは <strong>'+num(a.reopened)+'局</strong>。実際に進んだのは '+num(a.converted)+'局でした。</p>'+
+    '<h3>リバーシ → チェス → 囲碁</h3>'+
+    '<p>逆にチェスへ入った '+num(v.entered)+'局中、一度も囲碁へ切り返せなかったのは '+num(v.no_offer)+'局。うち '+num(v.first_two)+'局はチェスに移って2手以内に終わり、'+num(v.completed_forced)+'局では実際の変更が全応手を詰ませる初手で、そのまま詰みました。</p>'+
+    '<p>王手応答だけを足すと、新たに機会ができるのは '+num(q.new)+'局、既に機会のある人の初回が早まるのは '+num(q.sooner)+'局です。</p>'+
+    '<h3>特定の手に一度だけ、追加で切り返せたら</h3>'+
+    '<label>チェスに移ってから<select id="extra-turn">'+Object.keys(v.windows).map(t=>'<option value="'+t+'"'+(t==='3'?' selected':'')+'>'+t+'手目</option>').join('')+'</select></label>'+
+    '<label><input type="checkbox" id="extra-check">王手応答も加える</label>'+
+    '<div id="extra-data" aria-live="polite"></div>'+
+    '<p class="note">最初に変わるところまで実戦の手順をたどり、選ばなかった手も調べました。変更した相手が次の手で詰ませる場合、3手目は来ません。初手で切り返せるようにすれば、この詰み筋自体が失われます。どの案でも実際に選ぶか、得点率や面白さがどう変わるかはこの検査からは分かりません。</p></details>';
+}
+function wireOutlet(v){
+  const update=()=>{
+    const t=el('extra-turn').value,p=v.windows[t],check=el('extra-check').checked;
+    const z=check?p.with_check:p;
+    el('extra-data').innerHTML='<div class="info">切り返せない局は '+num(v.no_offer)+' → <strong>'+num(z.remaining)+'局</strong>（チェス移行の '+pct(z.remaining/v.entered)+'）</div>'+
+      table(['新しく機会ができる','最初の機会が早まる'],[[num(z.new)+'局',num(z.sooner)+'局']])+
+      (check?'<p>両方で機会が生まれる '+num(p.both)+'局は1回だけ数えています。</p>':
+        '<p>新しく機会ができるうち '+num(p.other_move_only)+'局は、実戦と別の手を選んだ場合だけです。</p>');
+  };
+  el('extra-turn').onchange=update;el('extra-check').onchange=update;update();
+}
 let stage='';
 function draw() {
   const page=d.pages[stage],key=el('which').value,r=page.choices[key],p=r.precision;
@@ -229,6 +279,14 @@ function draw() {
   if(a)o+='<p>リバーシからチェスへ進んだ '+num(a.games)+'局のうち、囲碁に切り返せる手が一度もなかったのは '+num(a.no_offer)+'局（'+pct(a.no_offer/a.games)+'）。</p>';
   if(r.escape&&key.endsWith('-check')) o+='<p class="note">どの受けでもチェスを続ければ一手詰めになる場面で、実際に囲碁へ切り返したのは '+num(r.escape.avoided)+'局。そのうち '+num(r.escape.saved_wins)+'局で切り返した側が勝ちました。</p>';
   const c=page.assess;
+  if(c?.ranges&&r.families){
+    const limits=c.ranges.flat();
+    o+='<details><summary>AIの組み合わせでどれだけ変わるか</summary>'+
+      '<p>4つのAIから1つを除き、そのAIの参加局を集計から外すと開始差は '+pt(Math.min(...limits))+'〜'+pt(Math.max(...limits))+'ポイントの範囲でした。</p>'+
+      table(['対戦したAI',...names],Object.entries(r.families).map(([id,values])=>[
+        id.split('-').map(x=>'ABCD'[Number(x)]).join(' 対 '),...values.map(x=>pct((x.worst+x.best)/2))]))+
+      '<p class="note">各組の先手得点率です。先後を同数にしています。A・Bが一つの系統、C・Dがもう一つの系統で、いずれも同じゲーム実装を使います。</p></details>';
+  }
   if(page.controls) o+=page.controls.match?'<div style="margin-top:1.5em">'+startTest(page.controls)+'</div>':comparison(page.controls);
   else if(c)o+='<p class="note">相手と自分のAIを知ってから開始を選んだとき、半数で選び残りで測った上乗せは '+signed(c.lift)+'ポイント。全体の平均で隠れる偏りも考慮します。</p>';
   const v=d.decisions[stage];
@@ -236,6 +294,7 @@ function draw() {
     o+='<h2 style="margin-top:1em">変更の見せ場と終盤</h2><div class="info">最後の種目で劣勢と評価した手番のうち、有力な候補が複数残るのは '+pct(v.last.options)+'。'+
       (v.game_options!=null?'そのような候補が一度でもあったのは、劣勢の手番を含む対局の '+pct(v.game_options)+'です。':'')+
       '終局まで二つの簡易評価が同じ側を大きく有利とし続けたのは平均 '+v.tail.mean.toFixed(1)+'手です。<p class="note">終局前の3手以上を対象に、該当なしは0手。有力手は着点でまとめた上位6候補までを2手読みし、評価が0.20以上で最善との差が0.10以内の手です。時間や楽しさの測定には人の感想が必要です。</p></div>';
+    if(v.outlet)o+=outlets(v.outlet);
     if(v.mate)o+=mates(v.mate,v.prevention);
     if(v.gain)o+=projected(v.gain);
     if(v.timing)o+=timing(v.timing);
@@ -247,6 +306,7 @@ function draw() {
   if(c?.by_start)o+=endings(c);
   el('result').innerHTML=o;
   if(r.routes)wireMix(r.routes);
+  if(v?.outlet)wireOutlet(v.outlet);
 }
 function show(id){
   const prev=el('which').value;

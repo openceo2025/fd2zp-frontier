@@ -29,6 +29,21 @@ try {
     }
   };
   await page.goto(new URL('../data/service-300k/overview.html',import.meta.url).href);
+  if(process.env.FRONTIER_SCREENSHOTS) {
+    for(const width of [375,950]) {
+      await page.setViewportSize({width,height:940});
+      await page.screenshot({path:process.env.FRONTIER_SCREENSHOTS+'/summary-'+width+'.png'});
+    }
+  }
+  if(await page.evaluate(()=>!!d.audit)){
+    assert.deepEqual(await page.evaluate(()=>[d.verified,d.audit.total.games,d.audit.independent.games,d.audit.web.games]),
+      [300000,300000,84000,108840]);
+    await page.locator('#checks summary').click();
+    assert.equal(await page.locator('#checks tbody tr').count(),9);
+    assert.match(await page.locator('#checks').innerText(),/108,840局/);
+    assert.match(await page.locator('#conclusion').innerText(),/84,000局/);
+    assert.equal(await page.locator('#compare tbody tr').count(),3);
+  }
   const scan16=page.locator('button[data-id="scan16"]');
   if (await scan16.count() && await page.evaluate(()=>Boolean(d.pages.scan16.choices['base-check'].routes))){
     await scan16.click();
@@ -41,6 +56,7 @@ try {
     assert.match(await grids.nth(2).innerText(),/67\.38%\s+74\.66%（667局）\s+62\.14%（927局）/);
   }
   if (await page.evaluate(()=>!!d.decisions.final3?.prevention)){
+    assert.match(await page.locator('#compare').innerText(),/3回\s+50\.49%\s+52\.27%\s+56\.06%\s+5\.58/);
     await page.locator('button[data-id="final3"]').click();
     await page.locator('#result details').evaluateAll(nodes=>nodes.forEach(n=>{n.open=true}));
     const content=await page.locator('#result').innerText();
@@ -63,6 +79,18 @@ try {
     assert.match(await mix.innerText(),/0\.02%.*20%未満/);
     await page.locator('#favorite').selectOption('0');
     assert.match(await mix.innerText(),/54\.30%/);
+    if(await page.locator('#extra-turn').count()){
+      assert.match(text,/2,961局.*2,923局.*2,421局/);
+      const output=page.locator('#extra-data');
+      assert.match(await output.innerText(),/3,601 → 2,193局/);
+      assert.match(await output.innerText(),/1,408局\s+2,037局/);
+      await page.locator('#extra-turn').selectOption('5');
+      assert.match(await output.innerText(),/3,601 → 3,023局/);
+      await page.locator('#extra-check').check();
+      assert.match(await output.innerText(),/3,601 → 2,248局/);
+      await page.locator('#extra-turn').selectOption('1');
+      assert.match(await output.innerText(),/3,601 → 0局/);
+    }
   }
   if(await page.evaluate(()=>!!d.special.special)){
     assert.match(await page.locator('#secondary').innerText(),/チェス 対 囲碁\s+41\.86%.*34\.67%\s+47\.06%/);

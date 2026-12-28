@@ -120,7 +120,11 @@ def snapshot():
                     result=assessment["result"]
                     pages[st.name]["assess"]=dict(lift=result["identity_opening"]["difference"],
                          judge=result["judge"]["confidence"],by_start=result["judge"]["all_starts"],
-                         length=result["length"]["total"])
+                         length=result["length"]["total"],
+                         ranges=[v["gap_range"] for v in result["leave_one"].values()])
+                    for name,choice in info["choices"].items():
+                        pages[st.name]["choices"][name]["families"]={
+                            k:v["first"] for k,v in choice["by_group"].items()}
                 detail=follow("decisions")
                 if detail:
                     s=detail["observer"]
@@ -133,6 +137,12 @@ def snapshot():
                         if periods["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")):
                             raise ValueError(st.name+" 早期と終盤の対応の確認")
                         decisions[st.name]["periods"]=periods
+                    outlet=checked(plan.REPORT/("outlet-"+st.name+".json"))
+                    if outlet:
+                        if (outlet["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")) or
+                                outlet["candidate"]!=detail["candidate"]):
+                            raise ValueError(st.name+" 王の継承と追加の機会を照合")
+                        decisions[st.name]["outlet"]=outlet
                     prevention=checked(plan.REPORT/("defense-"+st.name+".json"))
                     if prevention:
                         if prevention["source"]!=plan.sha(plan.REPORT/("decisions-"+st.name+".json")):
@@ -171,8 +181,14 @@ def snapshot():
     end=state["at"] if state.get("step")=="verified" else time
     share=allocation(plan.ROOT/"data"/"gpu-study.jsonl",int(datetime.fromisoformat(end).timestamp()))
     transfer=controls("transfer",("final64","final256")) if {"final64","final256"}<=pages.keys() else None
+    audit=checked(plan.REPORT/"verified.json")
+    if audit:
+        if (audit["protocol"]!=protocol or audit["total"]["games"]!=sum(s["verified"] for s in stages)
+                or state.get("step")!="verified" or state.get("stage")!="all" or not transfer
+                or any(plan.sha(plan.REPORT/file)!=v for file,v in audit["reports"].items())):
+            raise ValueError("最終確認の照合が必要")
     return dict(time=time,stages=stages,pages=pages,selected=selected,special=special,decisions=decisions,share=share,
-                transfer=transfer,
+                transfer=transfer,audit=audit,
                 sum=sum(r["stored"] for r in stages),verified=sum(r["verified"] for r in stages),
                 status=status(),protocol=protocol[:12])
 

@@ -16,8 +16,10 @@ export const ANSWER15_ID = 'frontier-study-15' as const;
 export const ANSWER23_ID = 'frontier-study-23' as const;
 /** 研究専用。チェスの手が生んだ王手を防いだら、待たずに囲碁へ切り返せる。 */
 export const CHECK_REPLY_ID = 'frontier-study-15-check' as const;
+/** 30万局の独立確認で使用する応答15の比較案。ネット対局には使わない。 */
+export const SIX_ENTRY_ID = 'frontier-study-15-six' as const;
 export const BETA_ID = BETA1_ID;
-export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof SINGLE3_ID | typeof GUARD_STUDY_ID | typeof ANSWER15_ID | typeof ANSWER23_ID | typeof CHECK_REPLY_ID | typeof REPLY_STUDY[number];
+export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof SINGLE3_ID | typeof GUARD_STUDY_ID | typeof ANSWER15_ID | typeof ANSWER23_ID | typeof CHECK_REPLY_ID | typeof SIX_ENTRY_ID | typeof REPLY_STUDY[number];
 
 export interface TrialSettings {
   id: Edition;
@@ -74,6 +76,7 @@ export const TRIALS: Readonly<Record<Edition, Readonly<TrialSettings>>> = Object
   [ANSWER15_ID]: Object.freeze({ ...BETA1, id: ANSWER15_ID, secondFrom: 15, chessMinimum: 8, earlyFlip: 4, earlyResponse: 1 }),
   [ANSWER23_ID]: Object.freeze({ ...BETA1, id: ANSWER23_ID, secondFrom: 23, chessMinimum: 8, earlyFlip: 4, earlyResponse: 1 }),
   [CHECK_REPLY_ID]: Object.freeze({ ...BETA1, id: CHECK_REPLY_ID, secondFrom: 15, chessMinimum: 8, earlyFlip: 4, earlyResponse: 1, checkReply: true }),
+  [SIX_ENTRY_ID]: Object.freeze({ ...BETA1, id: SIX_ENTRY_ID, secondFrom: 15, chessMinimum: 8, earlyFlip: 4, earlyResponse: 1, reversiPoints: 6 }),
   [SINGLE3_ID]: Object.freeze({ ...BETA1, id: SINGLE3_ID, singleFrom: 3 }),
   [EVEN3_ID]: Object.freeze({ ...BETA1, id: EVEN3_ID, evenFrom: 3 }),
   [REPLY_STUDY[0]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[0], counter: 1 }),

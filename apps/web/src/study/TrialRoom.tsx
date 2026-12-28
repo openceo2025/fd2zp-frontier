@@ -13,6 +13,7 @@ import { RulesScreen } from '../screens/RulesScreen';
 import { options } from './even';
 import { available, plans, positions, trialStart, twoPaths, type Variant } from './trial-room';
 import { useDuel } from './useDuel';
+import { SixthPoint } from './SixthPoint';
 import './trial-room.css';
 
 const tc = TIME_CONTROLS[1]!.tc;
@@ -23,7 +24,7 @@ function labels() {
     t('6手目　白の分岐点'), t('17手目　4枚返された直後'), t('16手目　駒を取られた直後'),
     t('34手目　二人の王が変わる'), t('4手目　黒のキングを受ける'),
     t('19手目　両隅の王'), t('64手目　残り二マス'), t('17手目　白の置き土産'),
-    t('23手目　王の逃げ道'), t('19手目　一手で二枚'),
+    t('23手目　王の逃げ道'), t('19手目　一手で二枚'), t('10手目　六つ目の入り口'),
   ];
 }
 
@@ -32,7 +33,7 @@ function advice(index: number, plan: Variant) {
     case 1: return t('チェスへの変更を予約して、ポーンをg4に。黒王をどちらに置きますか？');
     case 2: return t('黒のルークにどう応じる？　白の置き場所は3か所。種類を替えると18通りです。');
     case 3: return t('Rc4、Pc3、Kc2、Qb2、Pd3。黒の攻めが続く前に白で流れを変えよう。');
-    case 4: return plan==='answer'||plan==='later'||plan==='check'
+    case 4: return plan==='answer'||plan==='later'||plan==='check'||plan==='six'
       ? t('白が4枚返しました。次の黒の手でチェスに変えるか、まだ待つか。')
       : t('応答15なら、4枚返された今が切り返すチャンス。この版ではどうでしょう？');
     case 5: return t('黒に駒を取られました。囲碁への変更を予約すると、変えられる手に印が付きます。');
@@ -116,12 +117,13 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
   const [help,rules] = useState(false);
   const [replay,showReplay] = useState(false);
   const [results,record] = useState<Record<string,string>>({});
-  const names = {twin:t('王の二択'),answer:t('応答15'),later:t('応答23'),check:t('王手応答'),beta:'β1'};
+  const names = {twin:t('王の二択'),answer:t('応答15'),later:t('応答23'),check:t('王手応答'),six:t('6か所'),beta:'β1'};
   const descriptions = {
     twin:t('2番目の3手目から、自分の駒が同数以下か、1枚だけ返した手で早く変更。チェスに切り返すときは王を選べる場合があります。'),
     answer:t('2番目は15手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
     later:t('2番目は23手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
     check:t('応答15に一つ追加。2番目がチェスなら、相手の指し手による王手を防いだ直後にも囲碁へ変えられます。'),
+    six:t('応答15と違うのは、囲碁からリバーシへ変える条件だけ。黒と白がそれぞれ6か所以上に置ける必要があります。'),
     beta:t('β1は2番目の23手目から変更できます。チェスに入るには白黒それぞれ13個以上が必要です。'),
   };
   const from = useMemo(()=>trialStart(index,plan,start),[index,plan,start]);
@@ -163,7 +165,7 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
         <button disabled={index+1===positions.length} aria-label={t('次の局面')} onClick={()=>open(index+1)}>›</button>
       </div>
       <div className="room-controls" role="group" aria-label={t('指し比べるルール')}>
-        {plans.map(id=><button key={id} type="button" aria-pressed={plan===id} disabled={!available(position,id)}
+        {plans.filter(id=>index!==13||available(position,id)).map(id=><button key={id} type="button" aria-pressed={plan===id} disabled={!available(position,id)}
           onClick={()=>select(id)}>
           {names[id]}
           {results[key+id]&&<small>{t('前の対局　{score}',{score:results[key+id]!})}</small>}
@@ -174,15 +176,17 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
       </div> : null}
       <div className="even-turn" aria-live="polite">
         <span>{t('{color}番',{color:COLOR_LABEL[from.turn]})}</span>
-        <b>{index ? t('変更できる手　{n}通り',{n:mark.turns.length}) : t('{mode}の初期配置',{mode:MODE_LABEL[start]})}</b>
+        <b>{index===13 ? t('囲碁からリバーシへ') : index ? t('変更できる手　{n}通り',{n:mark.turns.length}) : t('{mode}の初期配置',{mode:MODE_LABEL[start]})}</b>
         <button onClick={()=>rules(true)}>{t('遊び方')}</button>
       </div>
+      {index===13 ? <SixthPoint from={from} flip={near==='B'}/> : <>
       <div className="study-board" inert aria-hidden>
         <Board board={from.board} mode={from.mode} flip={near==='B'}
           marks={{selected:null,targets:mark.at,showTargets:index>0,last:from.log.at(-1)?.squares??[],check:null}}
           onTap={()=>{}} />
       </div>
       <p className="even-condition" aria-live="polite">{index ? advice(index,plan) : descriptions[plan]}</p>
+      </>}
       <div className="even-settings">
         <button onClick={()=>swap(!opposing)}>{cpu?t('あなたは{color}',{color:COLOR_LABEL[near]}):t('手前は{color}',{color:COLOR_LABEL[near]})} ⇄</button>
         <select aria-label={t('対局相手')} value={model} onChange={e=>chooseModel(e.target.value as typeof model)}>
@@ -223,6 +227,12 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
       {index===12&&<button className="path-answer" onClick={()=>showReplay(true)}>
         {t('答えと実戦の続きを盤で見る')} ›
       </button>}
+      {index===13&&<details className="corner-solution">
+        <summary>{t('六つ目の入り口の答えを見る')}</summary>
+        <p>{t('白をe4へ。黒はe3から縦に、f3から斜めに白を挟めます。白もc6から斜めにd5の黒を挟めるようになり、双方ちょうど6か所。')}</p>
+        <p>{t('応答15ならc4、c5、c6、e4、e6、e7の6か所。双方6か所を満たせるのはe4だけです。仮置きしたまま上のルールを切り替えてみよう。')}</p>
+        <p>{t('準決勝の実戦では白がe4で変更し、50手目に白42対黒0で勝ちました。同じ一手で必ず勝てるとは限りません。')}</p>
+      </details>}
       {cpu && status==='error'&&<p role="alert" className="hint">{t('AIを準備できませんでした')}</p>}
       <p className="hint">{t('5分＋毎手5秒。練習用です。成績に残らず、棋譜は送信しません。')}</p>
       {index>0&&<p className="hint">{descriptions[plan]} {mark.pass&&t('この局面はパスでも変更できます。')}</p>}

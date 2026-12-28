@@ -325,7 +325,7 @@ export function GameScreen(props: Props) {
           <strong className="ply-now">
             {state.edition && <small className="trial-tag">{state.edition.startsWith('frontier-b')
               ? 'β'+state.edition.split('-b')[1] : trial?.quietKing ? t('二択') : trial?.checkReply ? t('王応')
-              : trial?.earlyFlip && trial.secondFrom===23 ? t('応23') : trial?.earlyFlip ? t('応15') : state.edition.split('-').at(-1)?.toUpperCase()}</small>}
+              : trial?.reversiPoints===6 ? t('6か所') : trial?.earlyFlip && trial.secondFrom===23 ? t('応23') : trial?.earlyFlip ? t('応15') : state.edition.split('-').at(-1)?.toUpperCase()}</small>}
             {state.log.length + (state.result ? 0 : 1)}
             <small>{t('手目')}</small>
           </strong>

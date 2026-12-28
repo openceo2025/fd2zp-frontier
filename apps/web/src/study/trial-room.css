@@ -2,7 +2,14 @@
 .trial-room .room-controls,.royal-tabs {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; width:100%;
 }
-.trial-room .room-controls:not(.room-starts) { grid-template-columns:1.15fr 1fr 1fr 1.15fr .65fr; gap:3px; }
+.trial-room .room-controls:not(.room-starts) { grid-template-columns:1.2fr 1fr 1fr 1.2fr 1fr .7fr; gap:3px; }
+.trial-room .room-controls:has(> button:last-child:nth-child(2)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.six-controls { display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:5px; }
+.six-controls button { min-height:39px; padding:4px; border:1px solid #9c825a88; border-radius:6px; color:var(--ivory); background:#0a1325; font-size:clamp(12px,3.7cqw,16px); }
+.six-controls button[aria-pressed=true] { color:#b5f3df; background:#123b36; border-color:#7bcbbb; }
+.six-controls button:disabled { opacity:.45; }
+.trial-room .even-desk .six-board { max-width:clamp(222px,40cqh,400px); }
+.trial-room .six-tip.solved { color:#b5f3df; }
 .trial-room .room-controls:not(.room-starts) button { font-size:clamp(11px,3.6cqw,15px); }
 .royal-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .room-controls button,.royal-tabs button {

@@ -10,7 +10,7 @@ export {
   promotionRank,
 } from './chess';
 export { goArea, zeroLibertyStones } from './go';
-export { reversiFlips } from './reversi';
+export { reversiFlips, reversiLegalPoints } from './reversi';
 export * from './game';
 export * from './diagram';
 export * from './crown';

@@ -1,22 +1,25 @@
 import {describe,expect,it} from 'vitest';
 import {
   isMatchEdition,legalMoves,playQuietKing,playTurn,opensIn,applyMove,MODES,
+  reversiLegalPoints, squareName, trialSettings,
   type GameState, type Move,
 } from '@three-rules/engine';
 import {available,plans,positions,trialStart,twoPaths,variants} from '../src/study/trial-room';
 import {notation,token} from '../src/study/study-move';
 import {options} from '../src/study/even';
+import {perform} from '../src/study/read';
 
 function choose(s:GameState,at:string):Move {
   return legalMoves(s).find(m=>notation(token(m))===at)!;
 }
 
 describe('試案で一局',()=>{
-  it('開始3種、途中12局面。試案にはネット対局の受付を開かない',()=>{
+  it('開始3種、途中13局面。試案にはネット対局の受付を開かない',()=>{
     expect(isMatchEdition(variants.twin)).toBe(false);
     expect(isMatchEdition(variants.answer)).toBe(false);
     expect(isMatchEdition(variants.later)).toBe(false);
     expect(isMatchEdition(variants.check)).toBe(false);
+    expect(isMatchEdition(variants.six)).toBe(false);
     expect(isMatchEdition(variants.beta)).toBe(true);
     for(const plan of plans){
       for(const start of MODES) expect(trialStart(0,plan,start).mode).toBe(start);
@@ -26,7 +29,7 @@ describe('試案で一局',()=>{
         else {
           const s=go();
           expect(s.stage).toBe('move');
-          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22,18][i]!);
+          expect(s.log).toHaveLength([0,68,1,5,16,15,33,3,18,63,16,22,18,9][i]!);
           expect(s.edition).toBe(variants[plan]);
           if(i===2 || i===3 || i===7){
             expect(s.turn).toBe('W');
@@ -36,6 +39,29 @@ describe('試案で一局',()=>{
       });
     }
     expect(()=>trialStart(-1,'beta','go')).toThrow();
+  });
+  it('六つ目の入り口。e4の4駒種だけ。5か所なら6着点。棋譜も再生して照合する',()=>{
+    const five=trialStart(13,'answer','go');
+    const six=trialStart(13,'six','go');
+    expect(five.board).toEqual(six.board);
+    expect(six.turn).toBe('W');
+    expect(trialSettings(variants.six)).toEqual({...trialSettings(variants.answer),id:variants.six,reversiPoints:6});
+    expect([...options(five).at].map(squareName).sort()).toEqual(['c4','c5','c6','e4','e6','e7']);
+    expect(options(six).turns.map(token).sort()).toEqual([32924,32988,33052,33116]);
+    const alt={type:'place',at:26,kind:'P'} as const;
+    expect(playTurn(five,alt,'reversi').mode).toBe('reversi');
+    expect(()=>playTurn(six,alt,'reversi')).toThrow();
+    for(const m of options(six).turns){
+      const t=playTurn(six,m,'reversi');
+      expect(t.turn).toBe('B');
+      expect(reversiLegalPoints(t.board,'B').map(squareName)).toEqual(['e3','f3','g5','h5','c7','d7']);
+      expect(reversiLegalPoints(t.board,'W').map(squareName)).toEqual(['d4','f4','c6','e6','f6','e8']);
+    }
+    const end=[33116,49156,32980,33084,33139,32951,49152,33130,33129,33121,32793,32936,33137,33112,33147,33016,33145,
+      49153,33018,49152,49153,33132,33074,49153,33120,33133,49153,33105,33135,49153,33126,33117,49153,33118,33119,
+      49153,33127,49152,49153,33111,49152,49153,33140,49152,49153,33125,49152,33110,49152,33109,49152,33100].reduce(perform,six);
+    expect(end.log).toHaveLength(50);
+    expect(end.result).toMatchObject({winner:'W',score:{B:0,W:42}});
   });
   it('一手で二枚。19手目に黒王がe5を取り、囲碁ならd5の白も消える。白の次の着点は同じg5',()=>{
     const {actual,chess}=twoPaths();

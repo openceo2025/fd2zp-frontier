@@ -9,6 +9,7 @@
 [フロンティアの現在地](docs/FRONTIER_STATUS.md) に、実際に指せる問題、対局の要点、検証済みの範囲をまとめた。
 
 - [23手目　王の逃げ道](https://play.mind-atlas.org/?beta=1&challenge=27&problem=12) は、黒の唯一の逃げ手からどう勝負をつなぐか。「応答15」と、新しい研究案「王手応答」を同じ局面で試せる。[30万局の試験計画](docs/SERVICE_STUDY.md)
+- [10手目　六つ目の入り口](https://play.mind-atlas.org/?beta=1&challenge=27&problem=14) は、準決勝で選んだ練習用の「6か所」と「応答15」を同じ盤で比較。白を仮置きして、黒と白がリバーシで置ける場所を切り替えて見られる。初手から試すには上の局面一覧で「初手から指す」を選んで「6か所」を押す。
 - [試験版で遊ぶ](https://play.mind-atlas.org/?beta=1) · [遊び方とネットβの検証](docs/FRONTIER_BETA.md)
 - [同じ序盤でAIに挑む](https://play.mind-atlas.org/?beta=1&challenge=22) はリバーシの7手目から。同じ盤、同じ相手で5手先を読んだAIの棋譜と自分の一局を比べられる。
 - [王を選ぶ](https://play.mind-atlas.org/?beta=1&challenge=26) では、自分の王が違えば同じ一手で詰む側が入れ替わる。4問の研究。

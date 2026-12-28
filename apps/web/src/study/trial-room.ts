@@ -1,10 +1,10 @@
-import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, CHECK_REPLY_ID, GUARD_STUDY_ID, newGame, playTurn, type Mode } from '@three-rules/engine';
+import { ANSWER15_ID, ANSWER23_ID, BETA1_ID, CHECK_REPLY_ID, GUARD_STUDY_ID, SIX_ENTRY_ID, newGame, playTurn, type Mode } from '@three-rules/engine';
 import { kingCases } from './choose-king';
 import { perform } from './read';
 
-export const variants = { twin: GUARD_STUDY_ID, answer: ANSWER15_ID, later: ANSWER23_ID, check: CHECK_REPLY_ID, beta: BETA1_ID } as const;
+export const variants = { twin: GUARD_STUDY_ID, answer: ANSWER15_ID, later: ANSWER23_ID, check: CHECK_REPLY_ID, six: SIX_ENTRY_ID, beta: BETA1_ID } as const;
 export type Variant = keyof typeof variants;
-export const plans = ['twin','answer','later','check','beta'] as const;
+export const plans = ['twin','answer','later','check','six','beta'] as const;
 
 function king(index: number) {
   const row = kingCases[index]!;
@@ -20,7 +20,6 @@ interface Exercise {
   moves: number[];
   recommended: Variant;
   only?: Variant | readonly Variant[];
-  except?: Variant;
 }
 export const positions: Exercise[] = [
   { start:'go', moves:[], recommended:'twin' },
@@ -33,19 +32,20 @@ export const positions: Exercise[] = [
   { start:'reversi', moves:rc4.slice(0,3), recommended:'answer' },
   // 両隅の王。ai/browser/corner-tree.mjs で全応手を検査した出題用の局面。
   { start:'go', moves:[32775,32768,32850,32853,33100,33093,33102,33096,33104,33097,33108,33099,49153,33120,49153,33101,49153,33121,49153,33110,49156,33094,33092], recommended:'twin', only:'twin' },
-  // trial64/0-0-000 行819。王の二択では過去の宣言機会が異なり、この手順をそのまま再生できない。
-  { start:'go', moves:[32839,32888,32911,33143,32919,32953,33096,32935,33119,33023,32998,33133,32768,33122,33134,33141,33040,32830,33071,32987,32999,33085,33097,33138,33102,33084,33112,33099,33120,33136,33128,33107,33101,33091,33129,33130,33121,33139,33113,33137,33089,33132,33105,33114,33110,33147,33124,33146,33108,49156,33116,33106,33125,33117,33118,33090,33094,33142,33123,33140,33109,33131,33098,33100], recommended:'later', except:'twin' },
+  // trial64/0-0-000 行819。王の二択と6か所では途中の変更条件が異なり、同じ棋譜を再生できない。
+  { start:'go', moves:[32839,32888,32911,33143,32919,32953,33096,32935,33119,33023,32998,33133,32768,33122,33134,33141,33040,32830,33071,32987,32999,33085,33097,33138,33102,33084,33112,33099,33120,33136,33128,33107,33101,33091,33129,33130,33121,33139,33113,33137,33089,33132,33105,33114,33110,33147,33124,33146,33108,49156,33116,33106,33125,33117,33118,33090,33094,33142,33123,33140,33109,33131,33098,33100], recommended:'later', only:['answer','later','check','beta'] },
   // trial256/0-2-000 行730。16手目に白が置いた駒を生かす。
   { start:'reversi', moves:[32858,33122,33130,33106,33044,32908,33045,32818,33113,32910,32989,32869,32903,33048,33137,33037], recommended:'answer', only:['answer','later','check'] },
   // trial256/2-3-000 行679。白のクイーンがg8からe8へ王手。23手目の前。
   { start:'reversi', moves:[33043,33106,32913,32930,32877,32917,32989,33108,32918,33142,33087,33125,33004,33141,32829,33134,33114,32894,33135,32968,49154,3389,3902], recommended:'check', only:['answer','check'] },
   // service-scan3/2-2-000-00 行2422。19手目に王手を防いで囲碁へ。実戦の続きは twoPaths に収録。
   { start:'reversi', moves:[32858,33106,32778,33003,32938,33122,32940,32898,33097,32912,33024,32997,49154,2412,386,640,528,2218,346], recommended:'check', only:['answer','check'] },
+  // service-semi48/0-2-000-00 行1099、番号1559。9手は両版とも同じ。実戦の白は10手目にPe4。
+  { start:'go', moves:[32867,32894,32932,32831,33077,33134,33014,33067,32957], recommended:'six', only:['answer','six'] },
 ];
 
 export function available(p: Exercise, variant: Variant) {
-  const allowed = typeof p.only==='string' ? p.only===variant : p.only?.includes(variant) ?? true;
-  return allowed && p.except!==variant;
+  return typeof p.only==='string' ? p.only===variant : p.only?.includes(variant) ?? true;
 }
 
 export function trialStart(index: number, variant: Variant, start: Mode) {

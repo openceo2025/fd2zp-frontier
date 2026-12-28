@@ -156,7 +156,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
           {beta && tab === 'cpu' && (
             <button className="trial-study-link" onClick={onTrial}>
               <strong>{t('試案で一局')}</strong>
-              <span>{t('王手応答・王の二択・応答15・23')}</span>
+              <span>{t('6か所・王手応答などを試す')}</span>
               <b aria-hidden>›</b>
             </button>
           )}

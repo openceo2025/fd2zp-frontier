@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { trialSettings, type Edition, type TrialSettings, CHANGE_BY, KINDS, KING_AFTER, KOMI, MODES, REVERSI_ENTRY } from '@three-rules/engine';
+import { BETA2_ID, trialSettings, type Edition, type TrialSettings, CHANGE_BY, KINDS, KING_AFTER, KOMI, MODES, REVERSI_ENTRY } from '@three-rules/engine';
 import { BOARD_ART } from '../art';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { Disc } from '../components/Disc';
@@ -64,11 +64,18 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
               : '駒を取った手と、取られた直後の自分の手でも、手数を待たずに変更できます。リバーシでは{n}枚以上の反転が条件です。次のルールに入れる形が必要です。',
             { n: beta.earlyFlip })]
         : []),
-      ...(beta?.checkReply ? [t('2番目がチェスなら、相手が指してきた王手を防いだ手でも囲碁へ変えられます。チェスに変わった瞬間の王手は対象外です。')] : []),
       t('指す前にボタンを押すと、着手と同時に変わります。'),
       t('名前の下の矢印は、まだ使える印です。'),
     ],
   },
+  ...(beta?.checkReply ? [{
+    title: t('チェックの切り返しルールチェンジ'),
+    art: <div className="art-discs"><Disc color="B" kind="K"/><Disc color="W" kind="Q"/></div>,
+    text: [
+      t('2番目がチェスのとき、相手の手でチェックを受けたら、{n}手目を待たずに囲碁へ変えられます。変更を予約し、合法な手でチェックを解きます。',{n:beta.secondFrom}),
+      t('チェスに変わった瞬間からかかっていたチェックは対象外です。チェックを放置したり、詰んでから逃げたりはできません。'),
+    ],
+  }] : []),
   {
     title: t('変えられる順番'),
     art: (
@@ -101,7 +108,7 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
     ],
   },
   {
-    title: t('チェスに変えるには'),
+    title: beta?.id===BETA2_ID ? t('チェス移行と王の継承') : t('チェスに変えるには'),
     art: (
       <div className="art-discs">
         <Disc color="W" kind="K" />
@@ -118,6 +125,9 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
         : beta.natural
         ? t('今のキングで始められないとき、白黒ともに{n}個以上の駒があれば、別の駒が王冠を継げます。', { n: beta.chessMinimum })
         : t('白黒ともに{n}個以上の駒が必要です。キングが消えたり隣り合ったりしたときは、盤上の別の駒が王冠を継ぎます。', { n: beta.chessMinimum }),
+      ...(beta.id === BETA2_ID ? [
+        t('自分のキングが攻撃されていても、別の駒が王を継げます。今のキングを優先し、自陣の奥の段から中央寄りの駒を順に調べます。相手にチェックをかけたまま始めてもかまいません。'),
+      ] : []),
       t('王冠を譲った駒はポーンになります。位置と色はそのままです。変更前に両方のキングの位置を確認できます。'),
       ...(beta.quietKing ? [
         t('囲碁→リバーシ→チェスのときだけ、自分の王を次の候補に替えられます。その組で王手になる場合は通常の王だけです。相手の王の位置も変わる場合があります。'),
@@ -131,7 +141,7 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
   {
     title: t('リバーシに変えるには'),
     art: (
-      <div className="art-kinds art-reversi" style={{ backgroundImage: `url("${BOARD_ART.reversi}")` }}>
+      <div className="art-kinds art-reversi" style={{ aspectRatio: `3 / ${entry}`, backgroundImage: `url("${BOARD_ART.reversi}")` }}>
         {Array.from({ length: entry }, (_, i) => (
           <Fragment key={i}>
             <i />
@@ -142,7 +152,7 @@ function cards(beta?: Readonly<TrialSettings>): { title: string; art: ReactNode;
       </div>
     ),
     text: [
-      t('変える瞬間に、2人とも置ける場所が{n}つ以上あれば変えられます。', { n: entry }),
+      t('変える瞬間に、白と黒がそれぞれ{n}か所以上に置けることが条件です。', { n: entry }),
       t('確かめるのは、この一度だけです。変わったあとに置ける場所がなくなったら、パスになります。'),
     ],
   },
@@ -197,6 +207,7 @@ export function RulesScreen({ onClose, edition }: { onClose: () => void; edition
   return (
     <div className="page rules">
       <PageHead title={beta ? t('試験版の遊び方') : t('遊び方')} onBack={onClose} />
+      {edition===BETA2_ID && <p className="rule-line">{t('確定ルール v1.4')} · β2</p>}
       <HeroBoard />
 
       <ol className="cards">
@@ -206,7 +217,8 @@ export function RulesScreen({ onClose, edition }: { onClose: () => void; edition
               <span className="diamond">
                 <b>{i + 1}</b>
               </span>
-              {c.title}
+              <span>{c.title.split(/(?=ルールチェンジ)/).map(part =>
+                <span className="rule-title-part" key={part}>{part}</span>)}</span>
             </h2>
             <div className="card-art">{c.art}</div>
             <div className="card-text">

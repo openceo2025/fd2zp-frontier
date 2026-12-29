@@ -47,6 +47,7 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     assert.equal(seenWorker,true);
     assert.equal(workerCsp,isolated);
     assert.equal(downloaded.length,2);
+    assert.ok(downloaded.some(path=>path.includes('/check-b40-') && path.endsWith('.wasm')));
     await page.getByRole('radio',{name:'ふつう'}).click();
     if (shots) await page.screenshot({path:join(shots,'b40-start.png')});
     await page.locator('.time').first().click();
@@ -605,7 +606,8 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     await useLarge.check();
     await page.getByText(/最後まで同じAI/).waitFor({timeout:60000});
     assert.equal(downloaded.length,8);
-    assert.ok(downloaded.slice(-2).every(path=>path.includes('/a50-')));
+    assert.ok(downloaded.slice(-2).some(path=>path.includes('/check-a50-') && path.endsWith('.wasm')));
+    assert.ok(downloaded.slice(-2).some(path=>path.includes('/a50-') && path.endsWith('.bin')));
     if (shots) await page.screenshot({path:join(shots,'a50-start.png')});
     await page.getByRole('radio',{name:'ふつう'}).click();
     await page.locator('.time').first().click();
@@ -623,7 +625,8 @@ export async function checkOpponent(browser, url, shots, mockHeaders = false) {
     await click('今、変える');
     await study.getByText(/囲碁.*直後/).waitFor();
     assert.equal(downloaded.length,10);
-    assert.ok(!downloaded.slice(-2).some(path=>path.includes('/a50-')));
+    assert.ok(downloaded.slice(-2).some(path=>path.includes('/check-b40-') && path.endsWith('.wasm')));
+    assert.ok(downloaded.slice(-2).some(path=>path.includes('/b40-') && path.endsWith('.bin')));
     await chooseModel(/A50/);
     await click('A50で両方の続きを5手読む');
     await study.getByText(/本譜は実際の対局/).waitFor();

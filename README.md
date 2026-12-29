@@ -2,13 +2,15 @@
 
 通称「フロンティア」。チェス・囲碁・リバーシを一枚の8×8盤で切り替えて戦うオリジナルの対戦ボードゲーム。駒は表裏が白黒の丸いディスクで、チェスの駒種の記号を持つ。盤面はそのままにルールだけが変わり、最後に終局したルールの勝敗が対局の結果になる。
 
-基準仕様：[ルールブック v1.3](docs/RULEBOOK.md)（2026-12-14）
+**[確定ルール v1.4](docs/RULEBOOK.md)**（2026-12-29）を [試験対局 β2](https://play.mind-atlas.org/?beta=1) で遊べる。通常対戦は [v1.3](docs/RULEBOOK_v1.3.md) のまま。保存局は開始時の版で再開する。
+
+王の継承は維持。チェックの切り返しルールチェンジを採用。2番目のルールでは原則15手目から任意で変更できる。チェスへは双方8個、リバーシへは双方6か所以上。開始別の得点率差はこの条件の準決勝で4.45ポイント。目標の3ポイントには届いていない。
 
 ## 開発中の試験対局
 
 [フロンティアの現在地](docs/FRONTIER_STATUS.md) に、実際に指せる問題、対局の要点、検証済みの範囲をまとめた。
 
-- [23手目　王の逃げ道](https://play.mind-atlas.org/?beta=1&challenge=27&problem=12) は、黒の唯一の逃げ手からどう勝負をつなぐか。「応答15」と、新しい研究案「王手応答」を同じ局面で試せる。[30万局の試験計画](docs/SERVICE_STUDY.md)
+- [23手目　王の逃げ道](https://play.mind-atlas.org/?beta=1&challenge=27&problem=12) は、黒の唯一の逃げ手からどう勝負をつなぐか。「応答15」と「切り返し」を同じ局面で試せる。後者ではチェックの切り返しルールチェンジが使える。どちらも研究当時のリバーシ移行条件は双方5か所。[30万局の試験計画](docs/SERVICE_STUDY.md)
 - [10手目　六つ目の入り口](https://play.mind-atlas.org/?beta=1&challenge=27&problem=14) は、準決勝で選んだ練習用の「6か所」と「応答15」を同じ盤で比較。白を仮置きして、黒と白がリバーシで置ける場所を切り替えて見られる。初手から試すには上の局面一覧で「初手から指す」を選んで「6か所」を押す。
 - [試験版で遊ぶ](https://play.mind-atlas.org/?beta=1) · [遊び方とネットβの検証](docs/FRONTIER_BETA.md)
 - [同じ序盤でAIに挑む](https://play.mind-atlas.org/?beta=1&challenge=22) はリバーシの7手目から。同じ盤、同じ相手で5手先を読んだAIの棋譜と自分の一局を比べられる。
@@ -108,7 +110,7 @@ Git Bash で `bash deploy/deploy.sh` を実行する。テスト、ビルド、�
 | 資料 | 内容 |
 |---|---|
 | [AGENTS.md](AGENTS.md) | このリポジトリで作業するエージェントへの指示 |
-| [docs/RULEBOOK.md](docs/RULEBOOK.md) | 確定ルール v1.3（基準仕様） |
+| [docs/RULEBOOK.md](docs/RULEBOOK.md) | 確定ルール v1.4と、旧版の参照先 |
 | [docs/UI_SPEC.md](docs/UI_SPEC.md) | UI・UX要件、参考画像の読み方、画像にある誤り |
 | [docs/LAUNCH_GAPS.md](docs/LAUNCH_GAPS.md) | 本番公開に足りないもの |
 | [docs/DESIGN_HISTORY.md](docs/DESIGN_HISTORY.md) | 設計の経緯、採用案・撤回案 |

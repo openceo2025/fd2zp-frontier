@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Color, GameState } from '@three-rules/engine';
+import { trialSettings, type Color, type GameState } from '@three-rules/engine';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { PageHead } from '../components/PageHead';
 import { Board } from '../game/Board';
 import type { LocalGame } from '../game/LocalGame';
 import { warm, type Challenge } from '../game/lab';
-import { WEB_OPPONENT, WEB_LARGE, type LocalModel } from '../game/portable';
+import { WEB_OPPONENT, WEB_LARGE, portableRules, type LocalModel } from '../game/portable';
 import { ModelPicker } from '../components/ModelPicker';
 import { t } from '../i18n';
 import { COLOR_LABEL, MODE_LABEL } from '../labels';
@@ -49,7 +49,8 @@ export function RetryScreen({ Game, profiles, frame, before, near, onBack, initi
     job.current = ctrl;
     setStatus('waiting');
     try {
-      await warm(challenge, ctrl.signal);
+      const rule = trialSettings(start.edition);
+      await warm(challenge, ctrl.signal, rule ? portableRules(rule,start.log.length) : false);
       if (ctrl.signal.aborted) return;
       setStatus('ready');
       setRound(1);

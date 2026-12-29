@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { BETA_ID, parseSquare } from '@three-rules/engine';
+import { BETA_ID, BETA1_ID, parseSquare } from '@three-rules/engine';
 import { parseClientMessage, type BetaReply } from '@three-rules/protocol';
 import { betaSummary, matchedStarts, reversePairs, together } from '../src/beta-summary';
 import { analyzeTrial } from '../src/beta-evidence';
@@ -27,6 +27,7 @@ test('試験版の通信は未知の版、不正な手数、評点、全項目�
   expect(parse({ ...swap, at:-1 })).toBeNull();
   expect(parse({ t: 'seek', time: 0, edition: 'bad' })).toBeNull();
   expect(parse({ t: 'seek', time: 0, edition: BETA_ID })?.t).toBe('seek');
+  expect(parse({ t: 'seek', time: 0, edition: BETA1_ID })).toBeNull();
   const bad = [{ settled: -1 }, { settled: 1.2 }, { behind: 'no' }, { enjoyed: 0 }, { options: 6 },
     { specialty: 'unknown' }, { changes: [{ ply: 0, surprise: null, clear: 4 }] },
     { prediction: 'me' }, { settled: 0, prediction: 'W' }, { changes: [{ ply: 3, surprise: 3, clear: 5, understood: 7 }] },

@@ -58,6 +58,8 @@ Set-Location ai
 
 ### Webの挑戦用AI
 
+確定ルール v1.4 は `frontier-b2`。`node browser/check-beta2.mjs` で保存済みの準決勝 `entry6-check` 6,000局を照合する。配布用の `check-a50.wasm` と `check-b40.wasm` を使用する。`node browser/games.mjs` の既定はβ2。β1の再現には `--beta1` を付ける。C++ のルール比較では `FRONTIER_REPLY=1` を設定して `.venv/Scripts/python.exe -B tests/compare.py 1200 --edition frontier-b2` を使う。いずれも元の30万局の集計値には含めない。
+
 研究用のチェックポイントのうち、B40とA50から推論用の係数だけを取り出し、端末で動く [対局エンジン](browser/player.cpp) と一緒に配信する。学習、評価用教師、GPU、別プロセス、運営用の鍵、棋譜データは含めない。Webサイトで任意に読み込むのは `apps/web/src/game/portable/` の各2ファイル（Wasmと係数）。
 
 - [Zig 0.14.1](https://pypi.org/project/ziglang/0.14.1/) で `ai` を作業ディレクトリとして `./browser/build.ps1 -Zig <zig.exe>` を実行すると比較用ビルドを作る。公開版は Windows x64 wheel のSHA-256が `e4f7e089a44d5ce34181853a90cdb8456e63c6640f5d44b844a117055326c375` のものを使用。C++の入力、局面遷移、探索は実験版と共通。重みは半精度、展開後の演算は単精度。3×3の畳み込みには Winograd F(2×2, 3×3) を使う。

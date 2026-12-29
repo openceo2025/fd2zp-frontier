@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { BETA_ID } from '@three-rules/engine';
+import { BETA, BETA_ID } from '@three-rules/engine';
 import { localAI, warm, type Challenge } from '../game/lab';
-import { isLocalModel, WEB_LARGE, WEB_OPPONENT, type LocalModel } from '../game/portable';
+import { isLocalModel, portableRules, WEB_LARGE, WEB_OPPONENT, type LocalModel } from '../game/portable';
 import { ModelPicker } from '../components/ModelPicker';
 import type { Account, TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
@@ -65,7 +65,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
     if (!id) return;
     const abort = new AbortController();
     setLoading('loading');
-    warm({ id, sims: 64 },abort.signal).then(() => {
+    warm({ id, sims: 64 },abort.signal,portableRules(BETA,0)).then(() => {
       if (!abort.signal.aborted) setLoading('ready');
     },() => { if (!abort.signal.aborted) setLoading('error'); });
     return () => abort.abort();
@@ -122,6 +122,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
               </label>
               <button className="text-btn" onClick={onRules}>{t('ルール')}</button>
             </div>
+            {beta && <p className="beta-version">{t('確定ルール v1.4')} · {t('王の継承')}</p>}
             {beta && (
               <p>{tab === 'seek' || tab === 'create'
                 ? t('レート対象外。棋譜と手ごとの経過時間をルール改善に利用します。感想の送信は任意です。')
@@ -156,7 +157,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
           {beta && tab === 'cpu' && (
             <button className="trial-study-link" onClick={onTrial}>
               <strong>{t('試案で一局')}</strong>
-              <span>{t('6か所・王手応答などを試す')}</span>
+              <span>{t('変更条件の違いを指し比べる')}</span>
               <b aria-hidden>›</b>
             </button>
           )}

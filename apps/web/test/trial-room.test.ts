@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {
+  BETA,BETA_ID,BETA1_ID,BETA2_ID,isInCheck,newGame,checkReply,parseSquare,
   inCheck,isMatchEdition,legalMoves,playQuietKing,playTurn,opensIn,applyMove,MODES,
   reversiLegalPoints, squareName, trialSettings,
   type GameState, type Move,
@@ -13,6 +14,52 @@ import {perform} from '../src/study/read';
 function choose(s:GameState,at:string):Move {
   return legalMoves(s).find(m=>notation(token(m))===at)!;
 }
+
+describe('確定ルール v1.4',()=>{
+  function position(i:number) {
+    const p=positions[i]!;
+    return p.moves.reduce(perform,newGame(p.start,BETA2_ID));
+  }
+  it('初期設定は6か所とチェックの切り返しルールチェンジの両方を採用。β1も保つ',()=>{
+    expect(BETA_ID).toBe(BETA2_ID);
+    expect(BETA).toEqual({...trialSettings(variants.six),id:BETA2_ID,checkReply:true});
+    expect(BETA).toEqual({...trialSettings(variants.check),id:BETA2_ID,reversiPoints:6});
+    expect(trialSettings(BETA1_ID)).toMatchObject({chessMinimum:13,secondFrom:23,reversiPoints:5});
+    expect(trialSettings(BETA1_ID)?.checkReply).toBeFalsy();
+    expect(newGame('chess').edition).toBeUndefined();
+  });
+  it('自分の王が攻撃されていても継承でチェスに入れる。元の王は同じマス・色のポーン',()=>{
+    const initial=position(15);
+    const before=applyMove(initial,choose(initial,'Bc7'));
+    const ready=applyMove(before,choose(before,'Qb7'));
+    expect(isInCheck(ready.board,'W')).toBe(true);
+    const chess=playTurn(before,choose(before,'Qb7'),'chess');
+    for(const [sq,kind] of [['d3','P'],['d6','P'],['c7','K'],['e3','K']] as const){
+      const n=parseSquare(sq);
+      expect(chess.board[n]).toEqual({...ready.board[n],kind});
+    }
+    expect(inCheck(chess,'W')).toBe(false);
+    expect(inCheck(chess,'B')).toBe(true);
+    expect(checkReply(chess)).toBe(false);
+    expect(()=>playTurn(chess,choose(chess,'c7–d8'),'go')).toThrow();
+  });
+  it('移行時のチェックと相手のチェスの着手によるチェックを区別する',()=>{
+    const s=position(11);
+    expect(checkReply(s)).toBe(true);
+    expect(playTurn(s,choose(s,'e7–d6'),'go').mode).toBe('go');
+    const w=position(14);
+    const entry=playTurn(w,choose(w,'Bd3'),'chess');
+    expect(inCheck(entry)).toBe(true);
+    expect(checkReply(entry)).toBe(false);
+    expect(()=>playTurn(entry,choose(entry,'c2–c3'),'go')).toThrow();
+  });
+  it('囲碁からの変更は双方6か所。5か所で可能だったc4は不可',()=>{
+    const s=position(13);
+    expect([...options(s).at].map(squareName)).toEqual(['e4']);
+    expect(()=>playTurn(s,{type:'place',at:26,kind:'P'},'reversi')).toThrow();
+    expect(playTurn(s,choose(s,'Pe4'),'reversi').mode).toBe('reversi');
+  });
+});
 
 describe('試案で一局',()=>{
   it('開始3種、途中15局面。試案にはネット対局の受付を開かない',()=>{
@@ -149,7 +196,7 @@ describe('試案で一局',()=>{
     expect(end.result).toMatchObject({reason:'goScore',winner:'B'});
     expect(end.result!.score!.B-end.result!.score!.W).toBe(3.5);
   });
-  it('王の逃げ道。チェスを続けると一手詰め。王手応答なら同じ手で囲碁に切り返せる',()=>{
+  it('王の逃げ道。チェスを続けると一手詰め。チェックの切り返しルールチェンジなら同じ手で囲碁に切り返せる',()=>{
     for(const plan of ['answer','check'] as const) {
       const s=trialStart(11,plan,'reversi');
       expect(s.turn).toBe('B');

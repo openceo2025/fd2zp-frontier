@@ -37,6 +37,7 @@ try {
   const health=await inspect('/health');
   assert.equal(ver.revision,rev);
   assert.equal(health.trial,BETA_ID);
+  assert.equal(health.protocol,11);
   assert.equal(health.ok,true);
   console.log('release',ver.build,ver.revision,health.trial,'protocol',health.protocol);
   await page.goto(origin+'/?beta=1');
@@ -48,6 +49,8 @@ try {
   await page.getByText('試験版の遊び方',{exact:true}).waitFor();
   const guide=await page.locator('.rules').innerText();
   assert.ok(guide.includes(BETA.secondFrom+'手目') && guide.includes(BETA.chessMinimum+'個以上'));
+  assert.ok(guide.includes('確定ルール v1.4') && guide.includes('それぞれ6か所'));
+  assert.ok(guide.includes('チェックの切り返しルールチェンジ') && guide.includes('別の駒が王を継げます'));
   await click('戻る');
   await page.locator('.trial-study-link').click();
   await page.locator('.study-branches-link').click();
@@ -77,18 +80,20 @@ try {
   const badge = page.locator('.game .trial-tag');
   await badge.waitFor();
   assert.equal(await badge.innerText(),'β'+BETA_ID.split('-b')[1]);
-  const squares = 'd3 c3 e6 f6 c4 e3 f4 g5 c2 d6 e2 b4 a5 c5 b6 f1 h6 g3 g7 c1 h2 g4'.split(' ');
+  const squares = 'd3 c3 e6 f6 c4 e3 f4 g5 c2 d6 e2 b4 a5'.split(' ');
   for (const [index,sq] of squares.entries()) {
     if(index<2) await page.locator('.tray button').first().click();
     if (index===squares.length-1) await page.locator('.rc button').click();
     await click(sq);
   }
   const preview=page.getByRole('dialog',{name:'チェスに変える'});
-  assert.match(await preview.innerText(),/→ K/);
+  assert.match(await preview.innerText(),/f4 P → K/);
+  assert.match(await preview.innerText(),/c3 K → P/);
   await shot('crown');
   await click('確定する');
   await preview.waitFor({state:'hidden'});
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('three-rules.local'))?.game.mode==='chess');
+  assert.match(await page.locator('.game .rc-head').innerText(),/15手で解禁/);
   await shot('chess');
   await page.goto(origin+'/');
   await badge.waitFor();
@@ -98,7 +103,7 @@ try {
   await page.locator('.nav-battle').click();
   assert.equal(await page.getByRole('checkbox',{name:/試験版で遊ぶ/}).isChecked(),false);
   assert.deepEqual(errors,[]);
-  console.log('OK guest, active rules, mate, succession at 22, resume, default mode');
+  console.log('OK guest, active rules, mate, succession at 13, resume, default mode');
   await context.close();
   await checkOpponent(browser,origin+'/?beta=1',shots);
 } finally {

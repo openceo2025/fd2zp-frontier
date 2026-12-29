@@ -1,5 +1,7 @@
 // 無指定の棋譜は v1.3 以前と同じ遷移。試験版の定数を変えて公開する際は、別の識別子を割り当てる。
 export const BETA1_ID = 'frontier-b1' as const;
+/** 確定ルール v1.4 の試遊用。過去の試験棋譜とは区別する。 */
+export const BETA2_ID = 'frontier-b2' as const;
 /** 囲碁からリバーシへ変わった直後の5手を調べる研究用の版。対局の受付には使わない。 */
 export const STUDY3_ID = 'frontier-study-3' as const;
 /** 第2種目の3手目以降、着手後に自色が相手以下のときだけ早く切り返せる研究用の版。 */
@@ -18,7 +20,7 @@ export const ANSWER23_ID = 'frontier-study-23' as const;
 export const CHECK_REPLY_ID = 'frontier-study-15-check' as const;
 /** 30万局の独立確認で使用する応答15の比較案。ネット対局には使わない。 */
 export const SIX_ENTRY_ID = 'frontier-study-15-six' as const;
-export const BETA_ID = BETA1_ID;
+export const BETA_ID = BETA2_ID;
 export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof SINGLE3_ID | typeof GUARD_STUDY_ID | typeof ANSWER15_ID | typeof ANSWER23_ID | typeof CHECK_REPLY_ID | typeof SIX_ENTRY_ID | typeof REPLY_STUDY[number];
 
 export interface TrialSettings {
@@ -60,7 +62,22 @@ export const BETA1: Readonly<TrialSettings> = Object.freeze({
   reversiPoints: 5,
   komi: 2.5,
 });
-export const BETA = BETA1;
+/** 2026-12-29 決定。王の継承とチェックの切り返しルールチェンジ。
+ * 研究用の「6か所」「応答15＋チェック」はそれぞれ片方だけが異なる。 */
+export const BETA2: Readonly<TrialSettings> = Object.freeze({
+  id: BETA2_ID,
+  chessMinimum: 8,
+  bothSafe: false,
+  natural: false,
+  firstFrom: 0,
+  secondFrom: 15,
+  earlyFlip: 4,
+  earlyResponse: 1,
+  checkReply: true,
+  reversiPoints: 6,
+  komi: 2.5,
+});
+export const BETA = BETA2;
 export const STUDY3: Readonly<TrialSettings> = Object.freeze({
   ...BETA1,
   id: STUDY3_ID,
@@ -71,6 +88,7 @@ export const STUDY3: Readonly<TrialSettings> = Object.freeze({
 /** 公開した試験版は棋譜・中断局と対局用AIのために残す。新規対局の受付は BETA_ID だけ。 */
 export const TRIALS: Readonly<Record<Edition, Readonly<TrialSettings>>> = Object.freeze({
   [BETA1_ID]: BETA1,
+  [BETA2_ID]: BETA2,
   [STUDY3_ID]: STUDY3,
   [GUARD_STUDY_ID]: Object.freeze({ ...BETA1, id: GUARD_STUDY_ID, evenFrom: 3, singleFrom: 3, quietKing: true }),
   [ANSWER15_ID]: Object.freeze({ ...BETA1, id: ANSWER15_ID, secondFrom: 15, chessMinimum: 8, earlyFlip: 4, earlyResponse: 1 }),

@@ -43,7 +43,12 @@ try {
   await shot(a,'beta-choose');
   await click(a,'ルール');
   await text(a,'試験版の遊び方');
-  assert.ok(!(await a.locator('.rules').innerText()).includes('35手目までに必ず'));
+  const book=await a.locator('.rules').innerText();
+  assert.ok(!book.includes('35手目までに必ず'));
+  assert.ok(book.includes('確定ルール v1.4') && book.includes('それぞれ6か所'));
+  assert.ok(book.includes('チェックの切り返しルールチェンジ') && book.includes('15手目を待たずに'));
+  assert.ok(book.includes('別の駒が王を継げます') && book.includes('8個以上'));
+  await shot(a,'beta2-rules');
   await click(a,'戻る');
   await a.locator('.trial-study-link').click();
   assert.equal(await a.locator('.study-index .study-exercises button').count(),28);
@@ -204,41 +209,58 @@ try {
   await click(a,'投了'); await click(a,'投了する');
   await b.locator('.game .result').waitFor();
   console.log('OK consent to an assigned opening, cancel, two-party rematch and short exit');
-  const c = await page(360,720);
-  await c.goto(app.url);
-  await tab(c, '1台で2人');
-  await time(c);
-  await click(c, '始める');
-  await c.locator('.pick button').filter({hasText:'リバーシ'}).click();
-  await c.locator('.game .trial-tag').waitFor();
-  let s=engine.newGame('reversi',engine.BETA_ID);
-  // 2手目で王が隣接。22手目に白黒13枚ずつとなり、王冠を渡してチェスに入れる。
+  const {TIME_CONTROLS}=await import('@three-rules/protocol');
+  const tc=TIME_CONTROLS[1].tc;
   const squares='d3 c3 e6 f6 c4 e3 f4 g5 c2 d6 e2 b4 a5 c5 b6 f1 h6 g3 g7 c1 h2 g4'.split(' ');
-  let reached=false;
-  for (let i=0;i<squares.length;i++) {
-    const m={type:'place',kind:i<2?'K':'P',at:engine.parseSquare(squares[i])};
-    const after=engine.applyMove(s,m);
-    if(m.kind==='K') await c.locator('.tray button').first().click();
-    if(after.stage==='change') await c.locator('.rc button').click();
-    await click(c,engine.squareName(m.at));
-    if(after.stage==='change') {
-      const dlg=c.getByRole('dialog',{name:'チェスに変える'});
-      await dlg.waitFor();
-      assert.match(await dlg.innerText(), /→ K/);
-      await shot(c,'beta-crown');
-      await click(c,'戻る');
-      await click(c,engine.squareName(m.at));
-      await click(c,'確定する');
-      await c.locator('.game .rc-off, .game .rc').first().waitFor();
-      await fits(c);
-      await shot(c,'beta-game');
-      reached=true;
-      console.log('OK local crown at move',i+1);
-      break;
+  async function crown(edition) {
+    const c = await page(360,720);
+    const current=edition===engine.BETA2_ID;
+    let s=engine.newGame('reversi',edition);
+    if(!current) await c.addInitScript(session=>localStorage.setItem('three-rules.local',JSON.stringify(session)),
+      {game:s,near:'B',cpu:false,tc,clocks:{W:tc.base,B:tc.base}});
+    await c.goto(app.url);
+    if(current){
+      await tab(c, '1台で2人');
+      await time(c);
+      await click(c, '始める');
+      await c.locator('.pick button').filter({hasText:'リバーシ'}).click();
     }
-    s=after;
+    const tag=c.locator('.game .trial-tag');
+    await tag.waitFor();
+    assert.equal(await tag.innerText(), current ? 'β2' : 'β1');
+    // 同じ形でβ2は13手目、β1の保存局は22手目に継承できる。
+    let reached=false;
+    for (let i=0;i<squares.length;i++) {
+      const m={type:'place',kind:i<2?'K':'P',at:engine.parseSquare(squares[i])};
+      const after=engine.applyMove(s,m);
+      if(m.kind==='K') await c.locator('.tray button').first().click();
+      if(after.stage==='change') await c.locator('.rc button').click();
+      await click(c,engine.squareName(m.at));
+      if(after.stage==='change') {
+        const dlg=c.getByRole('dialog',{name:'チェスに変える'});
+        await dlg.waitFor();
+        assert.match(await dlg.innerText(), /→ K/);
+        assert.equal(i+1,current?13:22);
+        await shot(c,current?'beta2-crown':'beta1-crown');
+        await click(c,'戻る');
+        await click(c,engine.squareName(m.at));
+        await click(c,'確定する');
+        await c.locator('.game .rc-off, .game .rc').first().waitFor();
+        await fits(c);
+        await shot(c,current?'beta2-game':'beta1-game');
+        reached=true;
+        console.log('OK local crown at move',i+1);
+        break;
+      }
+      s=after;
+    }
+    assert.ok(reached);
+    return c;
   }
-  assert.ok(reached);
+  const current=await crown(engine.BETA2_ID);
+  await current.locator('.game .rc').waitFor();
+  assert.match(await current.locator('.game .rc-head').innerText(),/15手で解禁/);
+  const c=await crown(engine.BETA1_ID);
   // 白が権利を使った。白番では黒にだけ権利がある。第2種目の3手目を指し直す。
   await click(c,'g3');await click(c,'g2');
   await text(c,'変更権は黒だけ');
@@ -274,11 +296,9 @@ try {
   // 一時ブラウザで、実局を40手目まで再生して対局に復帰する。終盤解析は終局後だけ。
   const {readFileSync}=await import('node:fs');
   const {playCode}=await import('../apps/web/src/study/study-move.ts');
-  const {TIME_CONTROLS}=await import('@three-rules/protocol');
   const discFile=JSON.parse(readFileSync(new URL('../apps/web/src/study/discs.json',import.meta.url),'utf8'));
   const start=discFile[9].position.reduce(playCode,engine.newGame('chess',engine.BETA1_ID));
   const ending=await page(360,740);
-  const tc=TIME_CONTROLS[1].tc;
   await ending.addInitScript(session=>localStorage.setItem('three-rules.local',JSON.stringify(session)),
     {game:start,near:'W',cpu:false,tc,clocks:{W:tc.base,B:tc.base}});
   await ending.goto(app.url);

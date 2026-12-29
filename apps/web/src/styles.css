@@ -1582,11 +1582,12 @@ button.cell:active {
 }
 .cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .card {
   display: grid;
-  grid-template: auto 1fr / 108px 1fr;
+  grid-template: auto 1fr / 108px minmax(0, 1fr);
   gap: 10px 16px;
   align-items: center;
   padding: 14px 18px 18px 16px;
@@ -1600,8 +1601,18 @@ button.cell:active {
   border-bottom: 1px solid #a27c4255;
   font-size: 20px;
   color: #f7e3b5;
+  text-wrap: balance;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+.rule-title-part {
+  display: inline-block;
+  max-width: 100%;
+  word-break: normal;
+  text-wrap: balance;
 }
 .diamond {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   width: 28px;
@@ -1688,7 +1699,6 @@ button.cell:active {
 }
 .art-reversi {
   gap: 0;
-  aspect-ratio: 3 / 5;
   background: 40% 33.3% / 266.7%;
 }
 .art-reversi i {
@@ -1697,6 +1707,34 @@ button.cell:active {
   aspect-ratio: 1;
   border-radius: 50%;
   background: #35c9ba;
+}
+/* 狭い画面では、図の下から本文を全幅に戻す。 */
+@media (max-width: 500px) {
+  .card {
+    display: flow-root;
+  }
+  .card h2 {
+    margin-bottom: 10px;
+  }
+  .card-art {
+    float: left;
+    width: 88px;
+    margin: 4px 15px 6px 0;
+  }
+  .art-order {
+    gap: 6px;
+  }
+  .art-order .mode-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .card-text {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .card-text p + p {
+    margin-top: 7px;
+  }
 }
 .details {
   padding: 14px 20px;
@@ -1952,7 +1990,7 @@ button.cell:active {
     height: var(--board);
   }
   .cards {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .page.rules > * {
     max-width: 860px;

@@ -1,11 +1,11 @@
-// 4区画の例を通しで打つ。全列挙した図から条件別に1つ取り、並べ方と使う駒を変える。
+// 研究当時の「双方5か所」の設定で4区画の例を通しで打つ。全列挙した図から条件別に1つ取り、並べ方と使う駒を変える。
 import {registerHooks} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {setPriority,constants} from 'node:os';
 setPriority(0,constants.priority.PRIORITY_BELOW_NORMAL);
 registerHooks({resolve(s,c,next){if(/^\.\.?\/[^.]+$/.test(s))s+='.ts';return next(s,c);}});
-const {newGame,playTurn,BETA_ID,ANSWER15_ID,GUARD_STUDY_ID}=await import('@three-rules/engine');
+const {newGame,playTurn,BETA1_ID,ANSWER15_ID,GUARD_STUDY_ID}=await import('@three-rules/engine');
 const {reversiLegalPoints}=await import('../../packages/engine/src/reversi.ts');
 const examples=JSON.parse(readFileSync(new URL('../reports/frontier-next/tiles-sample.json',import.meta.url),'utf8'));
 const order=(arr,seed)=>{
@@ -37,7 +37,7 @@ for(let n=16;n<=59;n++){
     const coords=points.map((p,c)=>order(p,507*n+143*rep+c));
     const kinds=points.map((p,c)=>['K',...order([
       ...['QRRBBNN','','BRN'][rep],...'P'.repeat(p.length-1-([7,0,3][rep]))],561*n+rep+c)]);
-    for(const id of [undefined,BETA_ID,ANSWER15_ID,GUARD_STUDY_ID]){
+    for(const id of [undefined,BETA1_ID,ANSWER15_ID,GUARD_STUDY_ID]){
       let s=newGame('go',id);
       for(let ply=0;ply<n;ply++){
         const side=ply%2,j=Math.floor(ply/2);

@@ -1,9 +1,9 @@
 // 先手だけ固定して、白に一手も指示せず、端末AIに最初から応じさせる。
-// β1の配信中はURLで、試験版の世代交代後にはβ1用の練習盤で同じ棋譜を確かめる。
+// β1専用の練習盤で同じ棋譜を確かめる。旧版のビルドには --beta1-live も指定できる。
 import { chromium } from 'playwright-core';
 import { strict as assert } from 'node:assert';
 import { join } from 'node:path';
-const practice=process.argv.includes('--practice');
+const practice=process.argv.includes('--practice') || !process.argv.includes('--beta1-live');
 const url=process.argv.slice(2).find(q=>q.startsWith('http')) ||
   'https://play.mind-atlas.org/?beta=1&'+(practice?'challenge=6':'ai=2');
 const folder=process.env.FRONTIER_SCREENSHOTS;

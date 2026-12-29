@@ -89,19 +89,24 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('three-rules.local')),null);
   assert.deepEqual(failures,[]);
   console.log('OK',url,'17 Bd2 18 Kxe2 19 Ng4#, no transmitted moves');
-  for(const [model,plan] of [['A50','応答15'],['A50','王手応答'],['B40','王手応答']]){
+  for(const [model,plan] of [['A50','応答15'],['A50','切り返し'],['B40','切り返し']]){
     await page.goto(url+'&challenge=27&problem=12');
     assert.equal(await room.locator('.study-nav select').inputValue(),'11');
-    assert.equal(await plans.filter({hasText:'王手応答'}).getAttribute('aria-pressed'),'true');
+    assert.equal(await plans.filter({hasText:'切り返し'}).getAttribute('aria-pressed'),'true');
     assert.ok(!(await details.locator('p').first().isVisible()));
     await plans.filter({hasText:plan}).click();
-    const change=plan==='王手応答';
+    const change=plan==='切り返し';
     assert.match(await room.locator('.even-turn').innerText(),change?/1通り/:/0通り/);
     await room.getByLabel('対局相手').selectOption(model);
     await snap('escape-'+(change?'check':'prior'));
     await room.locator('.even-start').click();
     await page.locator('.ply-now').filter({hasText:'23手目'}).waitFor();
-    if(change) await page.locator('.rc button').click();
+    if(change) {
+      const counter=page.locator('.rc-head');
+      assert.equal(await counter.innerText(),'チェックを解いて切り返せます');
+      assert.equal(await counter.getAttribute('title'),'チェックの切り返しルールチェンジ');
+      await page.locator('.rc button').click();
+    }
     await square('e7');
     await square('d6');
     if(await confirm.isVisible())await confirm.getByRole('button',{name:'確定する'}).click();

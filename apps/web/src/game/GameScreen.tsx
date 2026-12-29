@@ -12,6 +12,7 @@ import {
   findKing,
   hasChange,
   inCheck,
+  checkReply,
   mustChange,
   nextMode,
   opensIn,
@@ -323,8 +324,8 @@ export function GameScreen(props: Props) {
         <div>
           <ModeTrail state={state} />
           <strong className="ply-now">
-            {state.edition && <small className="trial-tag">{state.edition.startsWith('frontier-b')
-              ? 'β'+state.edition.split('-b')[1] : trial?.quietKing ? t('二択') : trial?.checkReply ? t('王応')
+            {state.edition && <small className="trial-tag" title={trial?.checkReply ? t('チェックの切り返しルールチェンジ') : undefined}>{state.edition.startsWith('frontier-b')
+              ? 'β'+state.edition.split('-b')[1] : trial?.quietKing ? t('二択') : trial?.checkReply ? t('切り返し')
               : trial?.reversiPoints===6 ? t('6か所') : trial?.earlyFlip && trial.secondFrom===23 ? t('応23') : trial?.earlyFlip ? t('応15') : state.edition.split('-').at(-1)?.toUpperCase()}</small>}
             {state.log.length + (state.result ? 0 : 1)}
             <small>{t('手目')}</small>
@@ -359,6 +360,7 @@ export function GameScreen(props: Props) {
             early={earlyCount(state)}
             evenIn={evenIn}
             single={!!trial?.quietKing && state.mode==='reversi'}
+            counterCheck={checkReply(state)}
             answer={!!trial && trial.earlyResponse===1 && state.modes.length===2 &&
               phasePly(state)+1<trial.secondFrom && opensIn(state)===0 && myTurn && !!option?.available}
             onToggle={() => (reservation ? setReservation(null) : reserve(option!))}

@@ -828,7 +828,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
 
   for (const s of store.takeTables() as SavedTable[]) {
     // v10では試験再戦の種類だけが増えた。v9で開始済みの棋譜・時計はそのまま使える。
-    if (s.v !== PROTOCOL_VERSION && s.v !== 9 && !(s.v === 7 && !s.edition)) continue;
+    // v10 の通常対局とβ1はそれぞれ元の規則で復元する。
+    if (s.v !== PROTOCOL_VERSION && s.v !== 10 && s.v !== 9 && !(s.v === 7 && !s.edition)) continue;
     if (s.edition !== undefined && (!isMatchEdition(s.edition) || s.rated)) continue;
     let room;
     try {

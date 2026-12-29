@@ -5,8 +5,8 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
-import type { Mode } from '@three-rules/engine';
-import { BETA_ID, parseSquare as S } from '@three-rules/engine';
+import type { Kind, Mode } from '@three-rules/engine';
+import { BETA_ID, BETA1_ID, parseSquare as S } from '@three-rules/engine';
 import type { ClientMessage, ServerMessage, Turn } from '@three-rules/protocol';
 import { PROTOCOL_VERSION } from '@three-rules/protocol';
 import { WebSocket } from 'ws';
@@ -134,6 +134,27 @@ test('試験版と通常版は別に待ち、試験対局では会員どうし�
   await play(b, d, 'e2e4 e7e5');
   b.send({ t: 'resign' });
   expect((await b.next('end')).studyAt).toBeUndefined();
+});
+
+test('β2の試験対局で、相手の着手によるチェックを解いて囲碁へ切り返せる', async () => {
+  const [black,white]=[await client('a', false), await client('b', false)];
+  const seek = { t: 'seek', time: 1, edition: BETA_ID } as const;
+  black.send(seek);
+  await black.next('waiting');
+  white.send(seek);
+  const first=await choose(black,white,'reversi');
+  expect(first).toMatchObject({color:'B',snap:{edition:'frontier-b2',rated:false}});
+  // 実戦「王の逃げ道」。20手目に白がチェスへ。22手目に白のクイーンがチェック。
+  const turns: Turn[] = 'Nd3 Pc3 Rb3 Rc5 Qf6 Rf3 Bf4 Pe3 Rg3 Pg7 Nh8 Pf5 Be6 Pf7 Kf8 Pg6 Pc4 Qg8 Ph6 Ba2'
+    .split(' ').map(code=>({move:{type:'place',kind:code[0] as Kind,at:S(code.slice(1))}}));
+  turns[19]!.change='chess';
+  turns.push(step('f8e7'),step('g8e8'),{...step('e7d6'),change:'go'},
+    {move:{type:'place',kind:'P',at:S('a1')}});
+  for(const [n,turn] of turns.entries()) {
+    const packet={t:'turn',n,...turn} as const;
+    (n%2?white:black).send(packet);
+    for(const c of [black,white]) expect(await c.next('turn')).toMatchObject(packet);
+  }
 });
 
 test('試験版への招待は版の一致を必要とし、再戦にも同じ版を引き継ぐ', async () => {
@@ -338,7 +359,8 @@ test('サーバーを更新しても、途中の対局は続く', async () => {
   await start();
 });
 
-test('再起動をまたいでも試験版の手順と計時が一致し、終局後の回答を集計できる', async () => {
+test.each([[9,BETA1_ID],[10,BETA1_ID],[PROTOCOL_VERSION,BETA_ID]] as const)(
+  '通信版 %i で保存した %s の手順と計時を復元し、元の版で再戦・集計できる', async (version,edition) => {
   const db = join(tmpdir(), `frontier-beta-restart-${process.pid}.db`);
   server.close();
   await start({ db });
@@ -351,17 +373,17 @@ test('再起動をまたいでも試験版の手順と計時が一致し、終�
     await choose(a, b, 'chess');
     await play(a, b, 'e2e4 e7e5');
     server.close();
-    // v9 の試験版で中断した棋譜。v10 の変更は再戦の選択肢だけ。
+    // e4 e5 は両版共通。旧版で保存した対局も元の版のまま再開する。
     const previous=new DatabaseSync(db);
     try {
-      const kept=previous.prepare("UPDATE tables SET data=json_set(data,'$.v',9)").run();
+      const kept=previous.prepare("UPDATE tables SET data=json_set(data,'$.v',?,'$.edition',?)").run(version,edition);
       expect(kept.changes).toBe(1);
     } finally { previous.close(); }
     await start({ db });
     const [a2, b2] = [await client('a'), await client('b')];
     for (const c of [a2, b2]) {
       expect(c.welcome.game!.snap).toMatchObject({
-        running: true, edition: BETA_ID, rated: false, turns: [step('e2e4'), step('e7e5')],
+        running: true, edition, rated: false, turns: [step('e2e4'), step('e7e5')],
       });
       expect(c.welcome.game!.snap).not.toHaveProperty('timing');
     }
@@ -372,13 +394,13 @@ test('再起動をまたいでも試験版の手順と計時が一致し、終�
       settled: 3, behind: false, enjoyed: 4, options: null, specialty: 'go', changes: [],
     } });
     expect((await b2.next('betaSaved')).ok).toBe(true);
-    const summary = betaSummary(db)[BETA_ID];
+    const summary = betaSummary(db)[edition];
     expect(summary).toMatchObject({ all: { n: 1 }, chosen: { n: 1 }, experience: { seats: 2, withReply: 1 } });
     const req = { t:'betaAgain', at, style:'reverse' } as const;
     a2.send(req);
     b2.send(req);
     const returned = await a2.next('match');
-    expect(returned).toMatchObject({color:'B',snap:{rated:false,start:'chess',running:true,choose:null}});
+    expect(returned).toMatchObject({color:'B',snap:{rated:false,start:'chess',running:true,choose:null,edition}});
     await b2.next('match');
     await play(b2,a2,'e2e4 e7e5');
     server.close();
@@ -387,7 +409,7 @@ test('再起動をまたいでも試験版の手順と計時が一致し、終�
     expect(b3.welcome.game?.color).toBe('W');
     b3.send({t:'resign'});
     await a3.next('end');
-    const merged=betaSummary(db)[BETA_ID];
+    const merged=betaSummary(db)[edition];
     expect(merged).toMatchObject({ all:{n:2}, chosen:{n:1}, reversed:{n:1}, automatic:{n:0},
       reversePairs:{returns:1, complete:1, gapPoints:null}, experience:{seats:4,withReply:1} });
     expect(merged!.reversePairs.byStart[0]).toMatchObject({mode:'chess',sets:1,secondWonBoth:1,first:{mean:0}});

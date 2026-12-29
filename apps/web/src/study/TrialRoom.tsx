@@ -48,10 +48,10 @@ function advice(index: number, plan: Variant) {
     case 10: return t('白が置いたばかりの駒に注目。256回探索の実戦で黒が逃した3手詰めを探そう。');
     case 11: return plan==='check'
       ? t('白のクイーンが王手。黒の逃げ道は一つです。白の次の狙いを読んで、どうしのぎますか？')
-      : t('応答15で黒王を逃がして、白の次の一手を探そう。王手応答ならどう変わるでしょう？');
+      : t('応答15で黒王を逃がして、白の次の一手を探そう。「切り返し」ならどう変わるでしょう？');
     case 12: return plan==='check'
       ? t('黒王が王手を受けています。次の一手で白い駒を二枚消せますか？')
-      : t('黒王が逃げた後、白が詰ませる手は一つです。王手応答と指し比べてみよう。');
+      : t('黒王が逃げた後、白が詰ませる手は一つです。「切り返し」と指し比べてみよう。');
     case 14: return t('チェスへの変更を予約して白で3手詰め。初手は一つ。端末のAIはどちらも256回探索で見逃しました。');
     default: return '';
   }
@@ -82,7 +82,7 @@ function TwoPaths({flip,close,white}:{flip:boolean;close:()=>void;white:boolean}
     }
     if (!at) return t('白のクイーンがc4からf1へ。黒王の逃げ道は一つです。');
     if (at===1) return actual
-      ? t('「王手応答」で囲碁を予約し、黒王でe5を取ります。d5の白も上下左右を黒に囲まれ、消えます。')
+      ? t('「切り返し」で囲碁を予約し、黒王でe5を取ります。d5の白も上下左右を黒に囲まれ、消えます。')
       : t('黒王がf5からe5のポーンを取ります。白のルークに注目。');
     if (!actual) return t('白のルークがg1からg5へ。黒王は詰みです。同じ手数で囲碁の実戦と比べてみよう。');
     if (at===2) return t('白が最初に置いた石もg5。もう王手にはなりません。');
@@ -139,12 +139,12 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
   const [help,rules] = useState(false);
   const [replay,showReplay] = useState(false);
   const [results,record] = useState<Record<string,string>>({});
-  const names = {twin:t('王の二択'),answer:t('応答15'),later:t('応答23'),check:t('王手応答'),six:t('6か所'),beta:'β1'};
+  const names = {twin:t('王の二択'),answer:t('応答15'),later:t('応答23'),check:t('切り返し'),six:t('6か所'),beta:'β1'};
   const descriptions = {
     twin:t('2番目の3手目から、自分の駒が同数以下か、1枚だけ返した手で早く変更。チェスに切り返すときは王を選べる場合があります。'),
     answer:t('2番目は15手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
     later:t('2番目は23手目から。駒を取られた直後か、4枚以上返された直後なら早く切れます。チェスには各色8個以上。'),
-    check:t('応答15に一つ追加。2番目がチェスなら、相手の指し手による王手を防いだ直後にも囲碁へ変えられます。'),
+    check:t('チェックの切り返しルールチェンジを応答15に追加。リバーシに入る条件は双方5か所です。'),
     six:t('応答15と違うのは、囲碁からリバーシへ変える条件だけ。黒と白がそれぞれ6か所以上に置ける必要があります。'),
     beta:t('β1は2番目の23手目から変更できます。チェスに入るには白黒それぞれ13個以上が必要です。'),
   };
@@ -188,7 +188,7 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
       </div>
       <div className="room-controls" role="group" aria-label={t('指し比べるルール')}>
         {plans.filter(id=>index<13||available(position,id)).map(id=><button key={id} type="button" aria-pressed={plan===id} disabled={!available(position,id)}
-          onClick={()=>select(id)}>
+          title={id==='check'?t('チェックの切り返しルールチェンジ'):undefined} onClick={()=>select(id)}>
           {names[id]}
           {results[key+id]&&<small>{t('前の対局　{score}',{score:results[key+id]!})}</small>}
         </button>)}
@@ -244,7 +244,7 @@ export function TrialRoom({profiles,onBack,problem}:Props) {
       {index===11&&<details className="corner-solution">
         <summary>{t('王の逃げ道の答えを見る')}</summary>
         <p>{t('黒王をe7からd6へ逃がす一手です。そのままチェスを続けると、白がルークをc5からc6へ上げて詰みます。')}</p>
-        <p>{t('王手応答なら、囲碁への変更を予約してから王をd6へ。次は白が石を置く番です。詰みは消えますが、黒が勝てるとは限りません。')}</p>
+        <p>{t('「切り返し」なら、囲碁への変更を予約してから王をd6へ。次は白が石を置く番です。詰みは消えますが、黒が勝てるとは限りません。')}</p>
       </details>}
       {index===14&&<details className="corner-solution">
         <summary>{t('白の48択のヒント')}</summary>

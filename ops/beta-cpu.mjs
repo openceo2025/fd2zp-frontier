@@ -28,7 +28,8 @@ export function betaCpu(versions) {
   function boot() {
     if (worker) return worker;
     const child = worker = spawn(py, ['-B','-u','-m','frontier.challenger',JSON.stringify(versions),weights], {
-      windowsHide: true, cwd: ai, env: { ...process.env, CUDA_VISIBLE_DEVICES: '', PYTHONIOENCODING: 'utf-8' },
+      windowsHide: true, cwd: ai, env: { ...process.env, CUDA_VISIBLE_DEVICES: '', PYTHONIOENCODING: 'utf-8',
+        FRONTIER_REPLY: '1', FRONTIER_TWIN: '0', FRONTIER_ONE: '0' },
       stdio: ['pipe','pipe','inherit'],
     });
     for (const event of ['error', 'exit']) child.on(event, () => stop(child));

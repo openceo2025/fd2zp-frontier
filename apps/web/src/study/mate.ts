@@ -1,11 +1,11 @@
 import {
-  applyMove, chessMoves, fromDiagram, initModeState, placementTargets, playTurn, squareName, succession,
+  applyMove, chessMoves, diagramForReplay, initModeState, placementTargets, playTurn, squareName, succession,
   type ChessMove, type GameState, type Square,
 } from '@three-rules/engine';
 
 // wave/c8h19n0 0-0-000-02, uid 7279。公開版に依存せず、当時の試作案の条件を固定した局面問題。
 // 原棋譜と全応手は ai/reports/frontier-next/mate-wave-c8h19n0.json を参照。
-export const position = fromDiagram([
+export const position = diagramForReplay([
   'NRPPPprk',
   'PPBBPpkr',
   'PPNPNPpp',

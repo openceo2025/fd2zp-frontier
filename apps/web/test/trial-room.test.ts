@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {
-  BETA,BETA_ID,BETA1_ID,BETA2_ID,isInCheck,newGame,checkReply,parseSquare,
+  OFFICIAL,OFFICIAL_ID,BETA1_ID,BETA2_ID,isInCheck,newGame,checkReply,parseSquare,
   inCheck,isMatchEdition,legalMoves,playQuietKing,playTurn,opensIn,applyMove,MODES,
   reversiLegalPoints, squareName, trialSettings,
   type GameState, type Move,
@@ -15,18 +15,18 @@ function choose(s:GameState,at:string):Move {
   return legalMoves(s).find(m=>notation(token(m))===at)!;
 }
 
-describe('確定ルール v1.4',()=>{
+describe('正式ルール v1.0',()=>{
   function position(i:number) {
     const p=positions[i]!;
-    return p.moves.reduce(perform,newGame(p.start,BETA2_ID));
+    return p.moves.reduce(perform,newGame(p.start));
   }
   it('初期設定は6か所とチェックの切り返しルールチェンジの両方を採用。β1も保つ',()=>{
-    expect(BETA_ID).toBe(BETA2_ID);
-    expect(BETA).toEqual({...trialSettings(variants.six),id:BETA2_ID,checkReply:true});
-    expect(BETA).toEqual({...trialSettings(variants.check),id:BETA2_ID,reversiPoints:6});
+    expect(OFFICIAL).toEqual({...trialSettings(BETA2_ID),id:OFFICIAL_ID});
+    expect(OFFICIAL).toEqual({...trialSettings(variants.six),id:OFFICIAL_ID,checkReply:true});
+    expect(OFFICIAL).toEqual({...trialSettings(variants.check),id:OFFICIAL_ID,reversiPoints:6});
     expect(trialSettings(BETA1_ID)).toMatchObject({chessMinimum:13,secondFrom:23,reversiPoints:5});
     expect(trialSettings(BETA1_ID)?.checkReply).toBeFalsy();
-    expect(newGame('chess').edition).toBeUndefined();
+    expect(newGame('chess').edition).toBe(OFFICIAL_ID);
   });
   it('自分の王が攻撃されていても継承でチェスに入れる。元の王は同じマス・色のポーン',()=>{
     const initial=position(15);
@@ -68,7 +68,7 @@ describe('試案で一局',()=>{
     expect(isMatchEdition(variants.later)).toBe(false);
     expect(isMatchEdition(variants.check)).toBe(false);
     expect(isMatchEdition(variants.six)).toBe(false);
-    expect(isMatchEdition(variants.beta)).toBe(true);
+    expect(isMatchEdition(variants.beta)).toBe(false);
     for(const plan of plans){
       for(const start of MODES) expect(trialStart(0,plan,start).mode).toBe(start);
       positions.forEach((p,i)=>{

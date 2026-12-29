@@ -23,10 +23,11 @@ function advance(s:GameState, m:(number|null)[]) {
   return playTurn(s,move,m[1]===null?undefined:MODES[m[1]!]);
 }
 
-test('初期配置と試験版の6局面を使える。通常版・研究専用・手数上限・終局済みを除く',()=>{
+test('正式版と旧版の6局面を使える。研究専用・手数上限・終局済みを除く',()=>{
   for (let i=0;i<6;i++)expect(playable(example(i))).toBe(true);
   const s=newGame('go',BETA1_ID);
-  expect(playable(newGame('go'))).toBe(false);
+  expect(playable(newGame('go'))).toBe(true);
+  expect(playable({...s,edition:undefined})).toBe(false);
   expect(playable(newGame('go',STUDY3_ID))).toBe(false);
   expect(playable({...s,log:Array(STOP)})).toBe(false);
   const played=playTurn(playTurn(s,pass),pass);

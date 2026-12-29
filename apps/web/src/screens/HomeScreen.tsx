@@ -4,6 +4,7 @@ import { BOARD_ART } from '../art';
 import { avatarSrc } from '../avatars';
 import { Emblem, tierLabel } from '../components/Emblem';
 import { HeroBoard } from '../components/HeroBoard';
+import { CupBanner } from '../components/CupBanner';
 import { Logo } from '../components/Logo';
 import { nameOf, t } from '../i18n';
 import { legalUrl } from '../legal';
@@ -89,6 +90,8 @@ export function HomeScreen({ profile, onBattle, onRecord, onSettings, onRules, o
           {t('設定')}
         </button>
       </nav>
+
+      <CupBanner />
 
       <div className="btn-row home-links">
         <button className="text-btn" onClick={onTutorial}>

@@ -1,5 +1,5 @@
 import {
-  applyMove, declareChange, legalMoves, mustChange, newGame, parseSquare, phasePly, placementTargets,
+  applyMove, declareChange, legalMoves, mustChange, gameForReplay, parseSquare, phasePly, placementTargets,
   playTurn, reversiFlips, type GameState, type Move,
 } from '@three-rules/engine';
 import verified from '../../../../ai/reports/frontier-next/deadline-win.json';
@@ -8,7 +8,7 @@ import { perform } from './read';
 const pass = { type:'pass' } as const;
 const put = (name: string): Move => name==='pass' ? pass : { type:'place', at:parseSquare(name), kind:'P' };
 export const deadlineStart = () => {
-  const s = verified.before.reduce(perform, newGame('chess'));
+  const s = verified.before.reduce(perform, gameForReplay('chess', undefined));
   if (s.turn!=='B' || !mustChange(s) || phasePly(s)!==34 || s.mode!=='go') throw Error('Deadline record');
   return s;
 };

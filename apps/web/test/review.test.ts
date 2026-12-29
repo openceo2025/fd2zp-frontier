@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
-import { BETA_ID, legalMoves, newGame, parseSquare as at, playTurn, resign, type GameState } from '@three-rules/engine';
+import { OFFICIAL_ID, legalMoves, newGame, parseSquare as at, playTurn, resign, type GameState } from '@three-rules/engine';
 import { alternatives, compareLines, firstDifference, nearest, review } from '../src/study/review';
 
 function match() {
-  const initial = newGame('chess', BETA_ID);
+  const initial = newGame('chess', OFFICIAL_ID);
   const first = playTurn(initial, { type: 'move', from:at('e2'), to:at('e4') });
   const second = playTurn(first, { type:'move', from:at('g7'), to:at('g6') }, 'go');
   const played = playTurn(second, { type:'pass' });
@@ -56,7 +56,7 @@ test('AIの比較は宣言、駒種、同じ手順を区別する', () => {
   expect(firstDifference([second,played,pawn],[second,played,twin])).toBeNull();
   const other=playTurn(played,{type:'place',at:at('d4'),kind:'P'});
   expect(firstDifference([second,played,pawn],[second,played,other])).toBe(2);
-  const empty=newGame('go',BETA_ID);
+  const empty=newGame('go',OFFICIAL_ID);
   const a=playTurn(empty,{type:'place',at:at('d4'),kind:'P'});
   const b=playTurn(empty,{type:'place',at:at('d4'),kind:'B'});
   expect(firstDifference([empty,a],[empty,b])).toBe(1);

@@ -89,14 +89,7 @@ async function newKey(): Promise<void> {
 }
 
 /** 招待リンクの最後に付いた合言葉 */
-export const betaLink = new URLSearchParams(location.search).get('beta') === '1';
 export const inviteCode = /^#([A-Z0-9]{5})$/i.exec(location.hash)?.[1]?.toUpperCase() ?? '';
-function invitation(): Wish | null {
-  // 試験版は招待された人にも記録の説明を見せ、参加を自分で選んでもらう。
-  const code = betaLink ? '' : inviteCode;
-  return ONLINE && code ? { t: 'join', code } : null;
-}
-
 const ending = (s: GameState, e: Snapshot['ended']): GameState =>
   !e || s.result
     ? s
@@ -131,11 +124,10 @@ function fromSnapshot(me: Color, s: Snapshot, after: Account | null = null): Mat
 
 export function useServer(me: Account, onAccount: (me: Account) => void) {
   const [ready, setReady] = useState(false);
-  const [wish, setWish] = useState(invitation);
+  const [wish, setWish] = useState<Wish | null>(null);
   const [match, setMatch] = useState<Match | null>(null);
   const [games, setGames] = useState<Games | null>(null);
   const [waiting, setWaiting] = useState<number[]>([]);
-  const [betaWaiting, setBetaWaiting] = useState<number[]>([]);
   const [betaSaved, setBetaSaved] = useState<Extract<ServerMessage, { t: 'betaSaved' }> | null>(null);
   const [aiSaved, setAiSaved] = useState<Extract<ServerMessage, { t: 'aiSaved' }> | null>(null);
   const [error, setError] = useState<ServerError | null>(null);
@@ -175,7 +167,6 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
       case 'welcome':
         setReady(true);
         setWaiting(m.waiting);
-        setBetaWaiting(m.betaWaiting ?? []);
         setGoogleId(m.google);
         latest.current.onAccount(m.me);
         if (m.game) {
@@ -245,7 +236,6 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
         // サーバーが接続を閉じる。つなぎ直すと、前に登録したアカウントで入る
         return;
       case 'waiting':
-        setBetaWaiting(m.betaWaiting ?? []);
         return setWaiting(m.waiting);
       case 'betaSaved':
         return setBetaSaved(m);
@@ -261,7 +251,7 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
 
   useEffect(() => {
     if (!ONLINE) return;
-    history.replaceState(null, '', location.pathname);
+    if (inviteCode) history.replaceState(null, '', location.pathname);
     let timer = 0;
     let delay = 300;
     let heard = true;
@@ -352,7 +342,6 @@ export function useServer(me: Account, onAccount: (me: Account) => void) {
     games,
     /** 持ち時間ごとの、相手を待っている人の数 */
     waiting,
-    betaWaiting,
     betaSaved,
     aiSaved,
     shareAI: (id: number, study: AiStudy) => {

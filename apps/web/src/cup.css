@@ -1,0 +1,87 @@
+/* 告知ページはサインインや接続を必要としない。 */
+.championship {
+  user-select: text;
+  -webkit-user-select: text;
+  background: linear-gradient(#071221e6 20%,#061729a1);
+  gap: 0;
+  --date: #e8c78c;
+}
+.championship > * { max-width: 660px; }
+.cup-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 1px 12px;
+  font: 700 12px/1.5 Georgia,serif;
+  letter-spacing: .12em;
+}
+.cup-top a { display: flex; align-items: center; gap: 7px; text-decoration: none; }
+.cup-top a span { font-size: 24px; line-height: .85; }
+.cup-top button { min-height: 38px; color: #efe1c4; border: 1px solid #b0986399; padding: 4px 13px; font: 500 14px var(--jp); }
+.cup-poster {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background:
+    linear-gradient(180deg,#142536 0%,#092433e8 75%,#112c33a6),
+    repeating-conic-gradient(#829e9670 0 25%,transparent 0 50%) 50% 0 / 76px 76px;
+  border: 1px solid #bc9e67;
+  padding: clamp(24px, 6vw, 36px) 12px 0;
+  isolation: isolate;
+}
+.cup-poster::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #c8a56866;
+  pointer-events: none;
+  z-index: 2;
+}
+.cup-poster::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 92%;
+  aspect-ratio: 1;
+  border: 1px solid #c2924138;
+  border-radius: 50%;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 12px #be975209,0 0 0 34px #be97520b,0 0 0 50px #be975206;
+}
+.cup-poster .cup-mark { width: clamp(80px, 17vw, 112px); margin: 0 auto 6px; }
+.cup-season { font: 400 clamp(10px, 2.85vw, 14px)/1.4 Georgia,serif; letter-spacing: .23em; color: var(--date); }
+.cup-poster h1 { text-wrap: balance; margin: 8px 0 11px; font-size: clamp(22px, 6.55vw, 44px); line-height: 1.27; letter-spacing: .035em; }
+.cup-poster h1 small { display: block; color: var(--date); font: 500 .53em/1.85 var(--jp); letter-spacing: .2em; }
+.cup-target { font-weight: 700; font-size: clamp(15px, 4.3vw, 22px); letter-spacing: .09em; color: var(--date); }
+.cup-target::before,.cup-target::after { content:''; vertical-align: middle; display: inline-block; width: 6%; margin: 0 3%; border-bottom: 1px solid #c9a56b; }
+.cup-poster .hero-board { width: min(93%, 407px); margin-top: 19px; margin-bottom: -7%; }
+.cup-intro { text-align: center; padding: clamp(18px, 5vw, 30px) 3% 25px; }
+.cup-intro h2 { font-size: clamp(17px, 4.85vw, 28px); letter-spacing: .035em; text-wrap: balance; margin-bottom: 12px; }
+.cup-intro p, .cup-plan p { font-size: clamp(14px, 3.75vw, 16px); color: #dddfe1; line-height: 1.85; text-align: start; }
+.cup-intro p+p { margin-top: 6px; }
+.cup-actions { display: flex; justify-content: center; align-items: stretch; gap: 7px; margin: 18px 0 9px; }
+.cup-actions a { display: grid; place-items: center; text-decoration: none; color: var(--ivory); flex: 1; min-height: 51px; line-height: 1.45; padding: 10px; }
+.cup-actions a.gold { color: var(--ink); flex: 1.28; }
+.cup-intro small { color: #cfc8b7; }
+.cup-plan { border-block: 1px solid #b694547a; padding: 23px 3% 18px; background: #081422cf; }
+.cup-plan h2 { font-size: clamp(18px,5vw,23px); text-align: center; letter-spacing: .06em; margin-bottom: 18px; }
+.cup-plan ol { list-style: none; display: grid; gap: 18px; }
+.cup-plan li { display: grid; gap: 13px; grid-template-columns: auto 1fr; align-items: baseline; }
+.cup-plan li>b { font: 400 21px/1.2 Georgia,serif; color: var(--date); }
+.cup-plan h3 { margin: 0 0 3px; color: var(--date); font-size: 17px; }
+.cup-kit { border-top: 1px solid #b6945452; margin-top: 20px; padding-top: 18px; }
+.cup-kit a { display: inline-block; padding: 8px 0 2px; text-underline-offset: .2em; color: var(--date); font-size: 14px; }
+.cup-plan .cup-note { border-top: 1px solid #b6945452; margin-top: 18px; padding-top: 14px; font-size: 13px; color: #bdc8d4; }
+.championship footer { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px 20px; align-items: center; padding: 18px 0; }
+.championship footer a { font-size: 14px; }
+:lang(en) .cup-poster h1 { font-size: clamp(25px, 7.1vw, 45px); line-height: 1.1; }
+:lang(en) .cup-target { letter-spacing: .025em; }
+@media (max-width: 360px) {
+  .cup-actions a { font-size: 13px; }
+  .cup-target::before, .cup-target::after { width: 3%; }
+  .cup-top { font-size: 10px; }
+  .cup-poster h1 { letter-spacing: 0; font-size: 6.25vw; }
+}

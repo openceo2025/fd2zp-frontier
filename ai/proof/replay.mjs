@@ -8,7 +8,7 @@ registerHooks({resolve(path,ctx,next){
   return next(path,ctx);
 }});
 setPriority(0,constants.priority.PRIORITY_LOW);
-const {newGame,applyMove,declareChange,declineChange,trialSettings}=await import('../../packages/engine/src/index.ts');
+const {gameForReplay,applyMove,declareChange,declineChange,trialSettings}=await import('../../packages/engine/src/index.ts');
 const modes=['chess','go','reversi'];
 const reasons=['','kingCapture','checkmate','stalemate','threefold','fiftyMove',
   'insufficientMaterial','goScore','reversiCount'];
@@ -28,7 +28,7 @@ for await (const line of createInterface({input:process.stdin,crlfDelay:Infinity
   const [name,edition,block,index,start,result,reason,final,phases,plies,diff,moves]=JSON.parse(line);
   const t=totals[name]??={games:0,decisions:0,plies:0,cut:0,score:0,byMode:[0,0,0],whiteHalf:[0,0,0]};
   if (edition) assert.equal(trialSettings(edition).id,edition);
-  let s=newGame(modes[start],edition||undefined);
+  let s=gameForReplay(modes[start],edition||undefined);
   let i=0;
   try{
     for (const m of moves) {

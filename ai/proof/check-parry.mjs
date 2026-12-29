@@ -11,7 +11,7 @@ registerHooks({resolve(id,ctx,next) {
 setPriority(0,constants.priority.PRIORITY_LOW);
 const {threats}=await import('../../apps/web/src/study/guard.ts');
 const {perform}=await import('../../apps/web/src/study/read.ts');
-const {newGame,legalMoves,declineChange,declareChange,applyMove,mustChange,MODES}=await import('../../packages/engine/src/index.ts');
+const {gameForReplay,legalMoves,declineChange,declareChange,applyMove,mustChange,MODES}=await import('../../packages/engine/src/index.ts');
 const PASS=0xc000,KEEP=PASS+1,CHESS=PASS+2;
 const token=m=>m.type==='pass'?PASS:0x8000+64*'KQRBNP'.indexOf(m.kind)+m.at;
 const total={n:0,original:0,keep:0,entries:0,one:0,stay:0,preempt:0,no_defense:0,no_turn:0};
@@ -57,7 +57,7 @@ function select(s,original) {
 
 for await (const text of createInterface({input:process.stdin,crlfDelay:Infinity})) {
   const {start,edition,line,moves,result,actor,source}=JSON.parse(text);
-  let s=newGame(MODES[start],edition||undefined),prior=null,original=null;
+  let s=gameForReplay(MODES[start],edition||undefined),prior=null,original=null;
   for(const item of line){
     if (s.stage==='move'){
       prior=s;

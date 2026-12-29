@@ -6,6 +6,7 @@ import { applyLang, t } from './i18n';
 import { reportErrors } from './report';
 import { unlockSound } from './sound';
 import './styles.css';
+import './release.css';
 
 applyLang();
 reportErrors();

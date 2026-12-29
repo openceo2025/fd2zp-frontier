@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { BETA_ID, MODES, KINDS, parseSquare } from '@three-rules/engine';
+import { OFFICIAL_ID, MODES, KINDS, parseSquare } from '@three-rules/engine';
 import { AI_STUDY_LIMIT, MAX_TICKS, parseClientMessage, packStudyTurn, unpackStudy, type AiStudy, type StudyTurn } from '@three-rules/protocol';
 import { Store } from '../src/store';
 import { replayAiStudy } from '../src/ai-study';
@@ -13,7 +13,7 @@ import { betaSummary } from '../src/beta-summary';
 const pass = packStudyTurn({move:{type:'pass'},ticks:10});
 const change = packStudyTurn({move:{type:'move',from:parseSquare('e2'),to:parseSquare('e4')},change:'go',ticks:5});
 const game:AiStudy = {
-  edition:BETA_ID, me:'W', model:'A50', sims:64, time:2, interrupted:false, start:'chess',
+  edition:OFFICIAL_ID, me:'W', model:'A50', sims:64, time:2, interrupted:false, start:'chess',
   line:change+pass+pass, ending:'board', tail:0,
   reply:{settled:1,behind:true,enjoyed:4,options:3,specialty:'chess',prediction:'W',
     changes:[{ply:1,surprise:4,clear:5,understood:2}]},
@@ -75,7 +75,7 @@ test('一局一回の任意提供。対戦・成績・両者の感想と分け�
     expect(store.saveAiStudy(id,121,{...game,line:pass+pass})).toBe(false);
     expect(store.profile(id)).toEqual(player);
     expect(betaSummary(db)).toEqual({});
-    const a = analyzeAi(db)[BETA_ID]!;
+    const a = analyzeAi(db)[OFFICIAL_ID]!;
     expect(a.allReported.shared).toBe(1);
     expect(a.allReported.withReply).toBe(1);
     expect(a.allReported.humanEnjoyment.mean).toBe(4);

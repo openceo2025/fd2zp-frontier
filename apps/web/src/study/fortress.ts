@@ -1,4 +1,4 @@
-import { declareChange, declineChange, newGame, REPLY_STUDY, type GameState } from '@three-rules/engine';
+import { declareChange, declineChange, gameForReplay, REPLY_STUDY, type GameState } from '@three-rules/engine';
 import record from '../../../../ai/reports/frontier-next/fortress-lines.json';
 import { perform } from './read';
 
@@ -7,7 +7,7 @@ export type Option = typeof record.rows[number];
 export const edition = REPLY_STUDY[0];
 
 export function opening() {
-  const frames = [newGame('go',edition)];
+  const frames = [gameForReplay('go',edition)];
   let s = frames[0]!;
   for (const m of record.opening) {
     s = perform(s,m);

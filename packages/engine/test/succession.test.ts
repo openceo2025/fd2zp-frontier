@@ -4,7 +4,7 @@ import {
   BETA1_ID as BETA_ID,
   STUDY3,
   STUDY3_ID,
-  isEdition, trialSettings, TRIALS,
+  gameForReplay, isEdition, trialSettings, TRIALS,
   applyMove,
   changeDeadline,
   changeOption,
@@ -69,8 +69,8 @@ describe('β 王の継承', () => {
       retired: [parseSquare('c3')], crowned: [parseSquare('g7')],
     });
   });
-  it('隣接した2王による永久封鎖を解除し、同じ指し手の公式版には影響しない', () => {
-    let a = put(put(newGame('reversi'), 'Kd3'), 'Kc3');
+  it('隣接した2王による永久封鎖を解除し、同じ指し手の旧棋譜には影響しない', () => {
+    let a = put(put(gameForReplay('reversi',undefined), 'Kd3'), 'Kc3');
     let b = put(put(newGame('reversi', BETA_ID), 'Kd3'), 'Kc3');
     expect(changeOption(a)?.available).toBe(false);
     let changed = false;

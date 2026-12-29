@@ -8,8 +8,11 @@
     "apps/*"
   ],
   "scripts": {
-    "beta": "node ops/play-beta.mjs",
-    "test:beta": "node ops/test-beta.mjs",
+    "play": "node ops/play-beta.mjs",
+    "campaign": "npm run build && node ops/campaign.mjs && npm run build",
+    "test:release": "npm run build && node ops/check-play.mjs --local && node ops/test-beta.mjs && node ops/test-share.mjs apps/web/dist",
+    "beta": "npm run play --",
+    "test:beta": "npm run test:release",
     "test:opponent": "npm run build -w @three-rules/web && node ops/test-opponent.mjs",
     "dev": "npm run dev -w @three-rules/web",
     "build": "npm run build -w @three-rules/web",

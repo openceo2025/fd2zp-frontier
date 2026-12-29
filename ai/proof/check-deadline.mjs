@@ -7,7 +7,7 @@ registerHooks({ resolve(id, context, next) {
   if (id.startsWith('./') && !id.endsWith('.ts')) id += '.ts';
   return next(id,context);
 } });
-const { applyMove, legalMoves, playTurn, mustChange, phasePly, allowedKinds, newGame, declareChange, declineChange,
+const { applyMove, legalMoves, playTurn, mustChange, phasePly, allowedKinds, gameForReplay, declareChange, declineChange,
   reversiFlips, squareName } = await import('../../packages/engine/src/index.ts');
 
 const report = new URL('../reports/frontier-next/deadline-win.json', import.meta.url);
@@ -18,7 +18,7 @@ const token = m => m.type==='pass' ? 0xc000 : m.type==='place'
   ? 0x8000|('KQRBNP'.indexOf(m.kind)<<6)|m.at
   : m.from | m.to<<6 | (m.promotion ? 'KQRBNP'.indexOf(m.promotion)<<12 : 0);
 const text = m => m.type==='pass' ? 'pass' : m.type==='place' ? squareName(m.at) : squareName(m.from)+squareName(m.to);
-let s=newGame(start);
+let s=gameForReplay(start);
 for (const q of before) {
   if (q===0xc001) s=declineChange(s);
   else if (q>=0xc002) s=declareChange(s,['chess','go','reversi'][q-0xc002]);

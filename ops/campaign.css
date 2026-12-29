@@ -1,0 +1,98 @@
+/* Print / social exports. Sizes in CSS pixels at 96 dpi. */
+@page { size: A4; margin: 0; }
+html, body { height: auto; width: auto; margin: 0; padding: 0; background: #fff; }
+#art {
+  --sky: #0a1e31;
+  --teal: #0b5956;
+  --ochre: #81571c;
+  --paper: #fffaf0;
+  --jp: 'Yu Mincho','BIZ UDMincho',serif;
+  font-family: Georgia,var(--jp);
+  line-height: 1.32;
+  font-weight: 600;
+  position: relative;
+  color: var(--sky);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  overflow: hidden;
+  isolation: isolate;
+}
+#art :is(h1,h2,p) { margin:0; }
+#art svg { display:block; }
+#art .hero-board { margin: 0; }
+#art .board { margin: 0 auto; }
+#art .board .cell { font-family: Georgia,serif; }
+#art header, #art footer { display: flex; align-items: center; }
+#art header p, #art .tag { font-family: Georgia,var(--jp); font-weight: bold; letter-spacing: .1em; }
+#art section { text-align: center; }
+#art .options { display: flex; justify-content: center; gap: 12px; }
+#art .options span { display: flex; align-items: center; justify-content: center; gap: .62em; }
+#art .options b { font-family: Georgia,serif; font-weight: bold; }
+.open-graph, .challenge-card {
+  background: linear-gradient(120deg,#071524 4%,#10293c 58%,#08413aac),
+    repeating-conic-gradient(#2d444c 0 25%,#192e41 0 50%) 100% 50% / 100px 100px;
+}
+#art:is(.open-graph,.challenge-card) { color: var(--paper); }
+#art:is(.open-graph,.challenge-card)::before {
+  content:"";
+  position: absolute;
+  inset: 21px;
+  border: 2px solid #c49e61;
+  outline: 1px solid #d2ac6750;
+  outline-offset: -9px;
+  z-index: -1;
+}
+#art.open-graph { width:1200px;height:630px; padding:57px 80px; }
+.open-graph header { gap: 20px; font: 500 26px Georgia,serif; letter-spacing: .16em; color:#eac881; }
+.open-graph header .cup-mark { width:100px; }
+#art.open-graph section { text-align:left; margin-top:24px; }
+.open-graph section>p:first-child { font-size:28px; line-height:1.35; color:#e8ca95; }
+.open-graph h1 { font-size:79px; line-height:1.14; letter-spacing:.055em; }
+#art.open-graph h2 { font: 500 33px/1.32 Georgia,serif; margin-top:15px; }
+.open-graph .when { color:#ebca8c; font-size:36px; margin:25px 0 6px; }
+.open-graph .target { color:#ebca8c; font:400 17px/1.25 Georgia; letter-spacing:.18em; }
+#art.open-graph .hero-board { position:absolute; width:675px; right:3px; top:134px; }
+.flyer { width: 210mm; height: 296mm; padding: 43px 55px 32px; background: white; }
+.flyer header { gap: 25px; justify-content: center; padding-bottom: 20px; border-bottom: 2px solid #987543; }
+#art.flyer .cup-mark { width:110px; color:var(--ochre); }
+#art.flyer .cup-mark circle[fill="#0a1d2e"] { fill:#192e37; }
+#art.flyer .cup-mark :is(path[d^="M58 32"]) { fill: #ebd196; }
+.flyer header p { color:var(--ochre); font-size:15px; }
+#art.flyer header h1 { font-size: 35px; margin:4px 0; }
+.flyer header h2 { font-size:23px; color:var(--teal); }
+#art.flyer .about { margin:15px auto; font-size:17px; line-height:1.55; }
+.flyer section { background:#f0f4f5; padding:16px 20px 20px; }
+.flyer .tag { color:var(--teal); font-size:15px; }
+#art.flyer section h2 { font-size:32px; margin:5px auto; }
+#art.flyer .lead { margin:5px auto 14px; font-size:18px; font-weight:500; line-height:1.55; max-width:565px; text-wrap:balance; }
+#art.flyer .board { width:391px; }
+.flyer .options { margin-top:15px; }
+.flyer .options span { color:var(--sky); font-size:19px; padding:8px 14px; min-width:245px; border:1px solid #a98e5e; }
+.flyer .options b { color:var(--ochre); }
+.flyer footer { gap:14px; margin-top:13px; }
+.flyer footer svg { width:133px; }
+.flyer footer h2 { font-size:23px; color:var(--teal); }
+#art.flyer footer p { font-size:16px; font-weight:500; line-height:1.6; margin:5px 0; }
+.flyer footer a { font: bold 16px/1.3 Georgia; color:var(--sky); }
+#art.flyer:lang(en) header h1 { font-size: 32px; }
+#art.flyer:lang(en) header .cup-mark { flex: 0 0 102px; }
+#art.flyer:lang(en) .lead { max-width: 600px; font-size:17px; }
+.flyer aside { padding-top:12px; margin-top:6px; border-top:1px solid #a98e5e; font: 500 13px/1.5 'Yu Gothic', sans-serif; }
+#art.challenge-card { width:1080px; height:1350px; padding:53px 75px; }
+.challenge-card header { gap:24px; justify-content:center; }
+.challenge-card .cup-mark { width:105px; }
+.challenge-card header h1 { font-size:45px; }
+.challenge-card header p { font-size:28px; color:#edce91; }
+.challenge-card section { margin:24px 0 19px; border-top:1px solid #edce91ab; padding-top:21px; }
+.challenge-card .tag { color:#edce91; font-size:22px; }
+#art.challenge-card section h2 { font-size:56px; line-height:1.3; margin:9px 0; }
+.challenge-card p.lead { font-size:30px; font-weight:500; line-height:1.55; text-wrap:balance; }
+#art.challenge-card .board { width:599px; }
+.challenge-card .options { margin-top:22px; }
+.challenge-card .options span { font-size:29px; width:392px; padding:10px 0; border:2px solid #aa9064; }
+.challenge-card .options b { color:#edce91; }
+.challenge-card footer { justify-content: center; gap:50px; margin-top:21px; }
+.challenge-card footer b { color:#edce91; font-size:32px; }
+#art.challenge-card footer p { font:400 25px/1.3 Georgia; margin-top:9px; }
+.challenge-card footer svg { width:153px; background:white; }
+:lang(en) .challenge-card p.lead { font-size:28px; }

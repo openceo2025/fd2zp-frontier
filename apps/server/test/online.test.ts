@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import type { Kind, Mode } from '@three-rules/engine';
-import { BETA_ID, BETA1_ID, parseSquare as S } from '@three-rules/engine';
+import { OFFICIAL_ID, BETA2_ID, parseSquare as S } from '@three-rules/engine';
 import type { ClientMessage, ServerMessage, Turn } from '@three-rules/protocol';
 import { PROTOCOL_VERSION } from '@three-rules/protocol';
 import { WebSocket } from 'ws';
@@ -93,26 +93,26 @@ async function play(a: Client, b: Client, moves: string, from = 0) {
   }
 }
 
-test('試験版と通常版は別に待ち、試験対局では会員どうしもレート不動。振り返りは対局者だけに一度', async () => {
+test('明示した版と省略した版も同じ正式対局に組まれ、振り返りは対局者だけに一度', async () => {
   const [a, b, c, d] = [await client('a'), await client('b'), await client('c'), await client('d')];
-  const edition = BETA_ID;
+  const edition = OFFICIAL_ID;
   const seek = { t: 'seek', time: 1 } as const;
   a.send({ ...seek, edition });
   await a.next('waiting');
+  c.send(seek);
+  const first = await choose(a, c, 'chess');
+  expect(first.snap).toMatchObject({ edition, rated: true });
   b.send(seek);
-  c.send({ ...seek, edition });
-  const beta = await choose(a, c, 'chess');
-  expect(beta.snap).toMatchObject({ edition, rated: false });
   d.send(seek);
   const live = await choose(b, d, 'chess');
-  expect(live.snap.edition).toBeUndefined();
+  expect(live.snap.edition).toBe(edition);
   expect(live.snap.rated).toBe(true);
   await play(a, c, 'e2e4 e7e5');
   c.send({ t: 'resign' });
   const done = await a.next('end');
   const at = done.studyAt!;
   expect(at).toBeGreaterThan(0);
-  expect(done.me?.games).toBe(0);
+  expect(done.me?.games).toBe(1);
   expect((await c.next('end')).studyAt).toBe(at);
   const reply = { settled: 1, behind: false, enjoyed: 3, options: null, specialty: null, changes: [] };
   const message = { t: 'betaReply', at, reply } as const;
@@ -133,17 +133,17 @@ test('試験版と通常版は別に待ち、試験対局では会員どうし�
   expect(record).not.toHaveProperty('reply');
   await play(b, d, 'e2e4 e7e5');
   b.send({ t: 'resign' });
-  expect((await b.next('end')).studyAt).toBeUndefined();
+  expect((await b.next('end')).studyAt).toBeGreaterThan(0);
 });
 
-test('β2の試験対局で、相手の着手によるチェックを解いて囲碁へ切り返せる', async () => {
+test('ルール1.0で、相手の着手によるチェックを解いて囲碁へ切り返せる', async () => {
   const [black,white]=[await client('a', false), await client('b', false)];
-  const seek = { t: 'seek', time: 1, edition: BETA_ID } as const;
+  const seek = { t: 'seek', time: 1, edition: OFFICIAL_ID } as const;
   black.send(seek);
   await black.next('waiting');
   white.send(seek);
   const first=await choose(black,white,'reversi');
-  expect(first).toMatchObject({color:'B',snap:{edition:'frontier-b2',rated:false}});
+  expect(first).toMatchObject({color:'B',snap:{edition:'frontier-v1',rated:false}});
   // 実戦「王の逃げ道」。20手目に白がチェスへ。22手目に白のクイーンがチェック。
   const turns: Turn[] = 'Nd3 Pc3 Rb3 Rc5 Qf6 Rf3 Bf4 Pe3 Rg3 Pg7 Nh8 Pf5 Be6 Pf7 Kf8 Pg6 Pc4 Qg8 Ph6 Ba2'
     .split(' ').map(code=>({move:{type:'place',kind:code[0] as Kind,at:S(code.slice(1))}}));
@@ -157,14 +157,12 @@ test('β2の試験対局で、相手の着手によるチェックを解いて�
   }
 });
 
-test('試験版への招待は版の一致を必要とし、再戦にも同じ版を引き継ぐ', async () => {
+test('正式版への招待は版の省略が可能で、再戦にも同じ版を引き継ぐ', async () => {
   const [a, b] = [await client('a', false), await client('b', false)];
-  const edition = BETA_ID;
+  const edition = OFFICIAL_ID;
   a.send({ t: 'create', time: 0, edition });
   const { code } = (await a.next('match')).snap;
   b.send({ t: 'join', code });
-  expect((await b.next('error')).code).toBe('room');
-  b.send({ t: 'join', code, edition });
   expect((await choose(a, b, 'go')).snap.edition).toBe(edition);
   for (const [n, p] of [a, b].entries()) {
     p.send({ t: 'turn', n, move: { type: 'pass' } });
@@ -178,9 +176,9 @@ test('試験版への招待は版の一致を必要とし、再戦にも同じ�
   expect((await b.next('match')).snap.edition).toBe(edition);
 });
 
-test('双方が同じ試験対局で同意したときだけ先後交替。申込みの競合・撤回・前局への古い要求', async () => {
+test('双方が同じ対局で同意したときだけ先後交替。申込みの競合・撤回・前局への古い要求', async () => {
   const [a,b] = [await client('a',false), await client('b',false)];
-  const edition=BETA_ID;
+  const edition=OFFICIAL_ID;
   a.send({ t:'create',time:1,edition });
   const { code }=(await a.next('match')).snap;
   b.send({ t:'join',code,edition });
@@ -359,28 +357,29 @@ test('サーバーを更新しても、途中の対局は続く', async () => {
   await start();
 });
 
-test.each([[9,BETA1_ID],[10,BETA1_ID],[PROTOCOL_VERSION,BETA_ID]] as const)(
-  '通信版 %i で保存した %s の手順と計時を復元し、元の版で再戦・集計できる', async (version,edition) => {
+test.each([[11,BETA2_ID],[PROTOCOL_VERSION,OFFICIAL_ID]] as const)(
+  '通信版 %i で保存した %s の手順と計時を復元し、公式版で再戦・集計できる', async (version,storedEdition) => {
+  const edition=OFFICIAL_ID;
   const db = join(tmpdir(), `frontier-beta-restart-${process.pid}.db`);
   server.close();
   await start({ db });
   try {
-    const [a, b] = [await client('a'), await client('b')];
-    const seek = { t: 'seek', time: 1, edition: BETA_ID } as const;
+    const [a, b] = [await client('a',false), await client('b',false)];
+    const seek = { t: 'seek', time: 1, edition: OFFICIAL_ID } as const;
     a.send(seek);
     await a.next('waiting');
     b.send(seek);
     await choose(a, b, 'chess');
     await play(a, b, 'e2e4 e7e5');
     server.close();
-    // e4 e5 は両版共通。旧版で保存した対局も元の版のまま再開する。
+    // β2の中断局も、レート対象外で同じ時計を保持する。
     const previous=new DatabaseSync(db);
     try {
-      const kept=previous.prepare("UPDATE tables SET data=json_set(data,'$.v',?,'$.edition',?)").run(version,edition);
+      const kept=previous.prepare("UPDATE tables SET data=json_set(data,'$.v',?,'$.edition',?)").run(version,storedEdition);
       expect(kept.changes).toBe(1);
     } finally { previous.close(); }
     await start({ db });
-    const [a2, b2] = [await client('a'), await client('b')];
+    const [a2, b2] = [await client('a', false), await client('b', false)];
     for (const c of [a2, b2]) {
       expect(c.welcome.game!.snap).toMatchObject({
         running: true, edition, rated: false, turns: [step('e2e4'), step('e7e5')],
@@ -405,7 +404,7 @@ test.each([[9,BETA1_ID],[10,BETA1_ID],[PROTOCOL_VERSION,BETA_ID]] as const)(
     await play(b2,a2,'e2e4 e7e5');
     server.close();
     await start({ db });
-    const [a3,b3]=[await client('a'),await client('b')];
+    const [a3,b3]=[await client('a',false),await client('b',false)];
     expect(b3.welcome.game?.color).toBe('W');
     b3.send({t:'resign'});
     await a3.next('end');
@@ -705,8 +704,8 @@ test('合意後だけ開始と先後を抽選。再起動で抽選し直さず�
   const assignedStart=():Mode=>(draws++===0?'go':'reversi');
   await start({db,assignedStart});
   try {
-    const [a,b]=[await client('a'),await client('b')];
-    const seek={t:'seek',time:1,edition:BETA_ID} as const;
+    const [a,b]=[await client('a',false),await client('b',false)];
+    const seek={t:'seek',time:1,edition:OFFICIAL_ID} as const;
     a.send(seek); await a.next('waiting'); b.send(seek);
     await choose(a,b,'chess');
     await play(a,b,'e2e4 e7e5');
@@ -722,28 +721,28 @@ test('合意後だけ開始と先後を抽選。再起動で抽選し直さず�
     expect(await a.next('peer')).not.toHaveProperty('requested');
     b.send(req(at+1));
     expect(draws).toBe(0);
-    expect(betaSummary(db)[BETA_ID]?.assignedScores.allocated).toBe(0);
+    expect(betaSummary(db)[OFFICIAL_ID]?.assignedScores.allocated).toBe(0);
     b.send(req(at));
     await a.next('peer');
     a.send(req(at));
     const first=await a.next('match');
     await b.next('match');
-    expect(first).toMatchObject({color:'B',snap:{start:'go',choose:null,rated:false,running:true,edition:BETA_ID}});
+    expect(first).toMatchObject({color:'B',snap:{start:'go',choose:null,rated:false,running:true,edition:OFFICIAL_ID}});
     expect(draws).toBe(1);
-    expect(betaSummary(db)[BETA_ID]?.assignedScores).toMatchObject({allocated:1,recorded:0,unknown:1});
+    expect(betaSummary(db)[OFFICIAL_ID]?.assignedScores).toMatchObject({allocated:1,recorded:0,unknown:1});
     for (const [n,c] of [a,b].entries()) {
       c.send({t:'turn',n,move:{type:'place',kind:'P',at:S(n===0?'c5':'e6')}});
       await Promise.all([a.next('turn'),b.next('turn')]);
     }
     server.close();
     await start({db,assignedStart});
-    const [c,d]=[await client('a'),await client('b')];
+    const [c,d]=[await client('a',false),await client('b',false)];
     expect(c.welcome.game).toMatchObject({color:'B',snap:{start:'go',running:true}});
     d.send({t:'resign'});
     const at2=(await c.next('end')).studyAt!;
     await d.next('end');
     expect(draws).toBe(1);
-    const sum=betaSummary(db)[BETA_ID]!;
+    const sum=betaSummary(db)[OFFICIAL_ID]!;
     expect(sum).toMatchObject({chosen:{n:1},assigned:{n:1},reversed:{n:0},
       assignedScores:{allocated:1,unknown:0,recorded:1}});
     expect(sum.assignedScores.all.byStart[1]).toMatchObject({mode:'go',first:1,observed:{lo:1,hi:1}});
@@ -754,7 +753,7 @@ test('合意後だけ開始と先後を抽選。再起動で抽選し直さず�
     await d.next('match');
     c.send({t:'resign'});
     expect((await d.next('end')).studyAt).toBeUndefined();
-    const result=betaSummary(db)[BETA_ID]!;
+    const result=betaSummary(db)[OFFICIAL_ID]!;
     expect(result.assignedScores).toMatchObject({allocated:2,recorded:1,unknown:1});
     expect(result.assignedScores.all.byStart[2]).toMatchObject({mode:'reversi',known:0,observed:{lo:0,hi:1}});
     expect(result.shorterThanTwoMoves).toContainEqual({start:'reversi',reason:'resign',n:1});

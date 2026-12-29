@@ -10,7 +10,7 @@ registerHooks({resolve(id,ctx,next) {
 }});
 setPriority(0,constants.priority.PRIORITY_LOW);
 const {perform}=await import('../../apps/web/src/study/read.ts');
-const {newGame,legalMoves,declareChange,applyMove,MODES}=await import('../../packages/engine/src/index.ts');
+const {gameForReplay,legalMoves,declareChange,applyMove,MODES}=await import('../../packages/engine/src/index.ts');
 const token=m=>m.from+(m.to<<6)+(m.promotion?'KQRBNP'.indexOf(m.promotion)<<12:0);
 const counts={positions:0,positives:0,legal:0,replies:0,continuations:0};
 const checked=[];
@@ -45,7 +45,7 @@ function solve(after){
 }
 for await(const raw of createInterface({input:process.stdin,crlfDelay:Infinity})){
   const {history,source,edition,start,prefix,expected:r,recorded}=JSON.parse(raw);
-  const s=prefix.reduce(perform,newGame(MODES[start],edition||undefined));
+  const s=prefix.reduce(perform,gameForReplay(MODES[start],edition||undefined));
   assert.equal(s.mode,'chess',source);
   assert.equal(s.turn,['W','B'][r.who]);
   assert.equal(s.log.length+1,r.ply);

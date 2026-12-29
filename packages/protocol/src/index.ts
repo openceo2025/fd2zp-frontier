@@ -2,7 +2,7 @@
 // 1手 = 「着手 + 任意のルールチェンジ」を1メッセージで送る。両端が同じルールエンジンで再生するので盤面は送らない。
 
 import type { Color, Edition, GameResult, Mode, Move } from '@three-rules/engine';
-import { BETA_ID, KINDS, MODES } from '@three-rules/engine';
+import { isMatchEdition, OFFICIAL_ID, KINDS, MODES } from '@three-rules/engine';
 import { type AiStudy, MAX_TICKS, unpackStudy } from './ai-study';
 
 export * from './name';
@@ -10,7 +10,7 @@ export * from './tier';
 export * from './ai-study';
 
 /** 通信形式かルールを変えたら増やす。古い画面を開いている人には、読み込み直してもらう */
-export const PROTOCOL_VERSION = 11;
+export const PROTOCOL_VERSION = 12;
 
 /** 持ち時間（ミリ秒） */
 export interface TimeControl {
@@ -114,7 +114,7 @@ export interface Peer {
   away: number | null;
   /** 終局後、相手がもう一度指したがっているか */
   again: boolean;
-  /** βだけ。先後を交替し、同じ種目から始める再戦。 */
+  /** レート対象外の対局で先後を交替し、同じ種目から始める再戦。 */
   reverse?: boolean;
   /** 両者が希望したときだけ、開始と先後を対局前に割り付ける。 */
   assign?: boolean;
@@ -257,7 +257,7 @@ export type ClientMessage =
 export type ServerMessage =
   /** waiting は持ち時間ごとの、相手を待っている人の数 */
   /** google はログインに使う Google のクライアントID。ログインを用意していなければ null */
-  | { t: 'welcome'; me: Account; game: { color: Color; snap: Snapshot } | null; waiting: number[]; betaWaiting?: number[]; google: string | null }
+  | { t: 'welcome'; me: Account; game: { color: Color; snap: Snapshot } | null; waiting: number[]; google: string | null }
   /** 自分のアカウントが変わった */
   | { t: 'account'; me: Account }
   /** アカウント名の申し込みの結果。だめなら理由 */
@@ -351,8 +351,8 @@ export function parseClientMessage(text: string): ClientMessage | null {
     return null;
   }
   if (!isObj(v)) return null;
-  if (v.edition !== undefined && v.edition !== BETA_ID) return null;
-  const version = v.edition === BETA_ID ? { edition: BETA_ID } as const : {};
+  if (v.edition !== undefined && !isMatchEdition(v.edition)) return null;
+  const version = { edition: OFFICIAL_ID } as const;
   switch (v.t) {
     case 'hello': {
       if (!isCount(v.v, 1e6) || !isKey(v.key)) return null;
@@ -382,7 +382,7 @@ export function parseClientMessage(text: string): ClientMessage | null {
     case 'shareAI': {
       if (!isCount(v.id, Number.MAX_SAFE_INTEGER) || !isObj(v.study)) return null;
       const { edition, start, me, model, sims, time, line, ending, tail, interrupted } = v.study;
-      if (edition !== BETA_ID || !isMode(start) || (me !== 'W' && me !== 'B') ||
+      if (edition !== OFFICIAL_ID || !isMode(start) || (me !== 'W' && me !== 'B') ||
         (model !== 'A50' && model !== 'B40') || (sims !== 8 && sims !== 64 && sims !== 256) ||
         !isCount(time, TIME_CONTROLS.length) || typeof line !== 'string' || !unpackStudy(line) ||
         (ending !== 'board' && ending !== 'timeout' && ending !== 'resign') ||

@@ -97,7 +97,7 @@ function Rematch({ server, match, at }: Pick<Props, 'server' | 'match'> & { at: 
       <button className={peer.assign ? 'btn gold' : 'btn'} aria-pressed={peer.requested === 'assign'}
         disabled={peer.requested === 'assign'} onClick={() => ask('assign')}>
         {t('開始種目と先後を抽選')}
-        <small>{t('βの比較用・合意したらすぐに対局')}</small>
+        <small>{t('両者の合意ですぐに対局')}</small>
       </button>
       {peer.requested && (
         <button className="text-btn" onClick={() => ask('cancel')}>{t('再戦の申込みを取り消す')}</button>

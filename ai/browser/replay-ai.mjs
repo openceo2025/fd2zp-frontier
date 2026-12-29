@@ -11,7 +11,7 @@ const hook=registerHooks({resolve(s,c,next){
   if (/^\.\.?\/[^.]+$/.test(s)) s+='.ts';
   return next(s,c);
 }});
-const { MODES, TRIALS, BETA1_ID, BETA_ID, newGame, playTurn, parseSquare }=await import('@three-rules/engine');
+const { MODES, TRIALS, BETA1_ID, BETA_ID, OFFICIAL_ID, newGame, playTurn, parseSquare }=await import('@three-rules/engine');
 const { packStudyTurn }=await import('@three-rules/protocol');
 const { replayAiStudy }=await import('../../apps/server/src/ai-study.ts');
 const { token }=await import('../../apps/web/src/study/study-move.ts');
@@ -77,7 +77,7 @@ if(process.argv[2]==='--test'){
     db.exec('CREATE TABLE beta_ai(study TEXT NOT NULL)');
     const first={type:'move',from:parseSquare('e2'),to:parseSquare('e4')};
     const { legalMoves }=await import('@three-rules/engine');
-    for(const edition of [BETA1_ID,BETA_ID]) for(const model of ['A50','B40']){
+    for(const edition of [BETA1_ID,BETA_ID,OFFICIAL_ID]) for(const model of ['A50','B40']){
       const pos=playTurn(newGame('chess',edition),first);
       const p=await player(model,TRIALS[edition],1);
       p.load(TRIALS[edition],MODES.indexOf('chess'),[[token(first),null]]);
@@ -91,13 +91,13 @@ if(process.argv[2]==='--test'){
       }
     }
     const counts=await inspect(db);
-    assert.equal(Object.keys(counts).length,4);
+    assert.equal(Object.keys(counts).length,6);
     for(const v of Object.values(counts)) {
       assert.equal(v.different,1);
       assert.equal(v.matched,1);
       assert.equal(v.checked,2);
     }
-    console.log('OK beta1/beta2 A50/B40 official moves and legal alternatives recognized');
+    console.log('OK frontier-v1 and archived beta1/beta2 A50/B40 official moves and legal alternatives recognized');
   }finally{db.close()}
 }else{
   const db=new DatabaseSync(process.argv[2],{readOnly:true});

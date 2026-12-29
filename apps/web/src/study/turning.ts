@@ -1,5 +1,5 @@
 import {
-  applyMove, declareChange, legalMoves, newGame, playTurn, SINGLE3_ID, EVEN3_ID,
+  applyMove, declareChange, legalMoves, gameForReplay, playTurn, SINGLE3_ID, EVEN3_ID,
   type GameState, type Piece,
 } from '@three-rules/engine';
 import { perform } from './read';
@@ -27,7 +27,7 @@ export function readThrough(answer:Defense,done:Tally) {
   return answer.attacks.some(c=>c.mates.every(d=>done.has(stamp(answer.answer,c.put,d.reply))));
 }
 export function steps(q:Tale,edition=q.index===2434?SINGLE3_ID:EVEN3_ID) {
-  return q.prefix.reduce(perform,newGame('go',edition));
+  return q.prefix.reduce(perform,gameForReplay('go',edition));
 }
 export function completed(q:Tale,run:Play) {
   const b=q.replies[run.b]!;
@@ -89,7 +89,7 @@ export function trail(end:GameState) {
   if (!end.edition || end.result?.reason!=='checkmate'||m?.type!=='move')throw Error('Expected a mate');
   const target=end.board[m.to]!.id;
   const milestones:Milestone[]=[];
-  let s=newGame('go',end.edition);
+  let s=gameForReplay('go',end.edition);
   for(const e of end.log){
     s=playTurn(s,e.move,e.change?.to);
     const at=s.board.findIndex(p=>p?.id===target);

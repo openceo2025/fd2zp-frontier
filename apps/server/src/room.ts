@@ -1,7 +1,7 @@
 // 1対局分の盤面と時計。通信も実時間も持たず、現在時刻は引数で受け取る（テストできるように）。
 
 import type { Color, Edition, GameState, Mode } from '@three-rules/engine';
-import { RuleError, agreeDraw, loseOnTime, newGame, playTurn, resign } from '@three-rules/engine';
+import { OFFICIAL_ID, RuleError, agreeDraw, loseOnTime, newGame, playTurn, resign } from '@three-rules/engine';
 import type { Clocks, Snapshot, TimeControl, Turn } from '@three-rules/protocol';
 import { clockAfterTurn, outOfTime } from '@three-rules/protocol';
 
@@ -35,7 +35,7 @@ export class Room {
 
   /** 途中からの対局は、そこまでの手と時計を渡す */
   constructor(start: Mode, tc: TimeControl, turns: Turn[] = [], clocks: Clocks = { W: tc.base, B: tc.base },
-              edition?: Edition, timing?: BetaTiming) {
+              edition: Edition = OFFICIAL_ID, timing?: BetaTiming) {
     this.start = start;
     this.tc = tc;
     this.turns = turns;

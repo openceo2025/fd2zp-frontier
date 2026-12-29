@@ -1,4 +1,4 @@
-import type { Color, GameState } from '@three-rules/engine';
+import { BETA2_ID, OFFICIAL_ID, type Color, type GameState } from '@three-rules/engine';
 import type { TimeControl } from '@three-rules/protocol';
 
 /** この端末だけで指している途中の対局 */
@@ -29,7 +29,9 @@ export function loadSession(): LocalSession | null {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null') as LocalSession | null;
     // 終わった対局と、前の版の形のものは続けない
-    return s?.near && s.game && !s.game.result ? s : null;
+    if (!s?.near || !s.game || s.game.result) return null;
+    if (s.game.edition === BETA2_ID) s.game.edition = OFFICIAL_ID;
+    return s.game.edition === OFFICIAL_ID ? s : null;
   } catch {
     return null;
   }

@@ -29,7 +29,8 @@ try {
       await p.getByRole('radio',{name:'ふつう'}).click();
       await p.locator('.time').first().click();
       await p.locator('.pick button').filter({hasText:'チェス'}).click();
-      await p.locator('.game .trial-tag').waitFor();
+      await p.locator('.game .board.mode-chess').waitFor();
+      assert.equal(await p.locator('.game .trial-tag').count(),0);
       await click('e2'); await click('e4');
       await p.waitForFunction(()=>JSON.parse(localStorage.getItem('three-rules.local'))?.game.log.length===2);
       assert.equal(await button('棋譜を提供（任意）').count(),0);

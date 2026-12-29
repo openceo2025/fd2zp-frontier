@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  ANSWER15_ID, BETA1_ID, BETA2_ID, CHECK_REPLY_ID, applyMove, checkReply, declareChange, declineChange,
+  ANSWER15_ID, BETA1_ID, BETA2_ID, OFFICIAL_ID, CHECK_REPLY_ID, applyMove, checkReply, declareChange, declineChange,
   fromDiagram, inCheck, isMatchEdition, opensIn, phasePly, playTurn, type Edition,
 } from '../src/index';
 import { mv } from './helpers';
@@ -16,12 +16,13 @@ function checked(edition: Edition, ply: number, rook = '....r...') {
     { mode:'chess', turn:'W', changedBy:['B'], modes:['reversi','chess'], ply, edition });
 }
 
-it('研究版は対戦に使わず、β2でチェックの切り返しルールチェンジを採用する', () => {
+it('公式対戦ではチェックの切り返しを採用し、研究版・試遊版は受付を終了する', () => {
   expect(isMatchEdition(CHECK_REPLY_ID)).toBe(false);
-  expect(isMatchEdition(BETA2_ID)).toBe(true);
+  expect(isMatchEdition(BETA2_ID)).toBe(false);
+  expect(isMatchEdition(OFFICIAL_ID)).toBe(true);
 });
 
-describe.each([CHECK_REPLY_ID,BETA2_ID])('チェックの切り返しルールチェンジ %s', edition => {
+describe.each([CHECK_REPLY_ID,BETA2_ID,OFFICIAL_ID])('チェックの切り返しルールチェンジ %s', edition => {
   it('移行直後の王手は対象外', () => {
     const s = checked(edition,1);
     expect(inCheck(s)).toBe(true);

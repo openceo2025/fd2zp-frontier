@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { FRESH, REST_PERIOD, rate, rest } from '../src/glicko';
 import { seasonOf, seasonSpan } from '@three-rules/protocol';
+import { OFFICIAL_ID } from '@three-rules/engine';
 import { Store } from '../src/store';
 
 test('レーティング（Glicko-2）: 初めは大きく動き、強い相手に勝つほど上がる', () => {
@@ -66,7 +67,7 @@ test('レーティングは登録した人どうしの対局で動き、対局�
   expect(s.members(a, b)).toBe(true);
   const finish = (winner: 'W' | 'B') => {
     const players = { W: s.profile(a), B: s.profile(b) };
-    s.finish({ W: a, B: b }, { modes: ['go'], turns: [], players, result: { winner, reason: 'goScore', mode: 'go' } }, true);
+    s.finish({ W: a, B: b }, { edition: OFFICIAL_ID, modes: ['go'], turns: [], players, result: { winner, reason: 'goScore', mode: 'go' } }, true);
   };
   for (let i = 0; i < 5; i++) finish('W');
   expect(s.profile(a)).toMatchObject({ games: 5 });
@@ -93,7 +94,7 @@ function pair() {
   }) as [number, number];
   const finish = (winner: 'W' | 'B') => {
     const players = { W: s.profile(a), B: s.profile(b) };
-    s.finish({ W: a, B: b }, { modes: ['go'], turns: [], players, result: { winner, reason: 'goScore', mode: 'go' } }, true);
+    s.finish({ W: a, B: b }, { edition: OFFICIAL_ID, modes: ['go'], turns: [], players, result: { winner, reason: 'goScore', mode: 'go' } }, true);
     time += 60_000;
   };
   return { s, a, b, finish, later: (ms: number) => (time += ms) };

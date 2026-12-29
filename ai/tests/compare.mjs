@@ -6,13 +6,13 @@ registerHooks({ resolve(id, context, next) {
   if (id.startsWith('./') && !id.endsWith('.ts')) id += '.ts';
   return next(id,context);
 } });
-const { applyMove, declareChange, declineChange, legalMoves, mustChange, newGame, nextMode, trialSettings, BETA_ID } =
+const { applyMove, declareChange, declineChange, legalMoves, mustChange, gameForReplay, nextMode, trialSettings, BETA_ID, OFFICIAL_ID } =
   await import('../../packages/engine/src/index.ts');
 const flag = process.argv.indexOf('--edition');
-const beta = flag >= 0 ? process.argv[flag+1] : process.argv.includes('--beta') ? BETA_ID : undefined;
-if (flag >= 0 && !beta) throw Error('Missing edition');
+const edition = flag >= 0 ? process.argv[flag+1] : process.argv.includes('--beta') ? BETA_ID : process.argv.includes('--archive-13') ? undefined : OFFICIAL_ID;
+if (flag >= 0 && !edition) throw Error('Missing edition');
 const stream = process.argv[3] === '-';
-if (stream) console.log(JSON.stringify(trialSettings(beta) ?? null));
+if (stream) console.log(JSON.stringify(trialSettings(edition) ?? null));
 
 const K = 'KQRBNP', MODES = ['chess', 'go', 'reversi'];
 const code = (m) =>
@@ -26,7 +26,7 @@ const board = (b) => b.map((c) => (c ? (c.color === 'W' ? c.kind : c.kind.toLowe
 const games = [];
 let forced = 0; // 期限で変えた回数
 for (let g = 0; g < +process.argv[2]; g++) {
-  let s = newGame(MODES[g % 3], beta);
+  let s = gameForReplay(MODES[g % 3], edition);
   const rate = [3, 12, 40, 1000][rnd(4)]; // 変更しやすさを対局ごとに変える
   const steps = [];
   while (s.stage !== 'over' && steps.length < 380) {

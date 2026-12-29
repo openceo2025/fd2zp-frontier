@@ -1,5 +1,5 @@
 import {
-  applyMove, BETA1_ID, declareChange, legalMoves, MODES, newGame,
+  applyMove, BETA1_ID, declareChange, legalMoves, MODES, gameForReplay,
   type GameState, type Move, type Square,
 } from '@three-rules/engine';
 import report from '../../../../ai/reports/frontier-next/verified-capture-pure.json';
@@ -12,7 +12,7 @@ export type CaptureProblem = typeof exercises[number];
 
 export function atProblem(q:CaptureProblem) {
   if(q.edition!==null && q.edition!==BETA1_ID) throw Error('Unknown edition');
-  const s=q.prefix.reduce(perform,newGame(MODES[q.start]!,q.edition ?? undefined));
+  const s=q.prefix.reduce(perform,gameForReplay(MODES[q.start]!,q.edition ?? undefined));
   if(s.mode!=='chess' || s.stage!=='move' || s.turn!==(q.side?'B':'W') || s.log.length+1!==q.ply)
     throw Error('Corrupt exercise');
   return s;

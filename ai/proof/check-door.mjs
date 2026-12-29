@@ -8,7 +8,7 @@ registerHooks({resolve(id,context,next){
   return next(id,context);
 }});
 setPriority(0,constants.priority.PRIORITY_LOW);
-const {newGame,legalMoves,applyMove,declareChange,declineChange,changeOption,BETA1_ID}=
+const {gameForReplay,legalMoves,applyMove,declareChange,declineChange,changeOption,BETA1_ID}=
   await import('../../packages/engine/src/index.ts');
 const {succession}=await import('../../packages/engine/src/crown.ts');
 const {options,positions}=JSON.parse(readFileSync(process.argv[2],'utf8'));
@@ -16,7 +16,7 @@ const entries=Object.entries(options);
 const P=0xc000;
 const decode=m=>m===P ? {type:'pass'} : {type:'place',at:m&63,kind:'KQRBNP'[(m>>6)&7]};
 function root(history) {
-  let s=newGame('go');
+  let s=gameForReplay('go');
   for(const m of history) {
     if(m===P+1)s=declineChange(s);
     else if(m===P+4)s=declareChange(s,'reversi');

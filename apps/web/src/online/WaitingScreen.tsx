@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { ShareLink } from '../components/ShareLink';
 import { MODES, opposite } from '@three-rules/engine';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { HeroBoard } from '../components/HeroBoard';
@@ -47,29 +47,21 @@ function Seeking({ wish }: { wish: Wish }) {
       </div>
       {wish.t === 'seek' && (
         <p>
-          {TIME_CONTROLS[wish.time]!.main} {TIME_CONTROLS[wish.time]!.sub}
+          {t(TIME_CONTROLS[wish.time]!.main)} {t(TIME_CONTROLS[wish.time]!.sub)}
         </p>
       )}
     </>
   );
 }
 
-function Room({ match: { code, me, players, state } }: { match: Match }) {
-  const [copied, setCopied] = useState(false);
-  const url = `${location.origin}${location.pathname}${state.edition ? '?beta=1' : ''}#${code}`;
-  const invite = () => {
-    if (navigator.share) void navigator.share({ title: document.title, url }).catch(() => {});
-    else void navigator.clipboard?.writeText(url).then(() => setCopied(true));
-  };
+function Room({ match: { code, me, players } }: { match: Match }) {
   const rival = players[opposite(me)];
   return (
     <>
       <h1>{rival ? t('{name}がもどるのを待っています', { name: nameOf(rival.name) }) : t('友だちを待っています')}</h1>
       <p>{t('合言葉')}</p>
       <div className="code">{code}</div>
-      <button className="btn gold" onClick={invite}>
-        {copied ? t('リンクをコピーしました') : t('招待リンクを送る')}
-      </button>
+      <ShareLink key={code} invite={code} />
       <p>{t('そろったら、コイントスで先手を決めます')}</p>
     </>
   );

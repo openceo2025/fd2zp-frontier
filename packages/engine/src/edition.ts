@@ -1,4 +1,6 @@
-// 無指定の棋譜は v1.3 以前と同じ遷移。試験版の定数を変えて公開する際は、別の識別子を割り当てる。
+/** 新しい対局のルールは一つ。過去のバージョンは棋譜・再現試験のために残す。 */
+export const OFFICIAL_ID = 'frontier-v1' as const;
+export const RULES_VERSION = '1.0' as const;
 export const BETA1_ID = 'frontier-b1' as const;
 /** 確定ルール v1.4 の試遊用。過去の試験棋譜とは区別する。 */
 export const BETA2_ID = 'frontier-b2' as const;
@@ -21,7 +23,7 @@ export const CHECK_REPLY_ID = 'frontier-study-15-check' as const;
 /** 30万局の独立確認で使用する応答15の比較案。ネット対局には使わない。 */
 export const SIX_ENTRY_ID = 'frontier-study-15-six' as const;
 export const BETA_ID = BETA2_ID;
-export type Edition = typeof BETA1_ID | typeof BETA_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof SINGLE3_ID | typeof GUARD_STUDY_ID | typeof ANSWER15_ID | typeof ANSWER23_ID | typeof CHECK_REPLY_ID | typeof SIX_ENTRY_ID | typeof REPLY_STUDY[number];
+export type Edition = typeof OFFICIAL_ID | typeof BETA1_ID | typeof BETA2_ID | typeof STUDY3_ID | typeof EVEN3_ID | typeof SINGLE3_ID | typeof GUARD_STUDY_ID | typeof ANSWER15_ID | typeof ANSWER23_ID | typeof CHECK_REPLY_ID | typeof SIX_ENTRY_ID | typeof REPLY_STUDY[number];
 
 export interface TrialSettings {
   id: Edition;
@@ -77,6 +79,9 @@ export const BETA2: Readonly<TrialSettings> = Object.freeze({
   reversiPoints: 6,
   komi: 2.5,
 });
+/** v1.4（開発時のβ2）からルールの変更なし。正式版の棋譜は独立した識別子を使う。 */
+export const OFFICIAL: Readonly<TrialSettings> = Object.freeze({ ...BETA2, id: OFFICIAL_ID });
+/** 旧研究データの再現用。 */
 export const BETA = BETA2;
 export const STUDY3: Readonly<TrialSettings> = Object.freeze({
   ...BETA1,
@@ -85,8 +90,9 @@ export const STUDY3: Readonly<TrialSettings> = Object.freeze({
   secondFrom: 3,
 });
 
-/** 公開した試験版は棋譜・中断局と対局用AIのために残す。新規対局の受付は BETA_ID だけ。 */
+/** 研究版・旧版のパラメータは後から変更しない。新規対局の受付は OFFICIAL_ID だけ。 */
 export const TRIALS: Readonly<Record<Edition, Readonly<TrialSettings>>> = Object.freeze({
+  [OFFICIAL_ID]: OFFICIAL,
   [BETA1_ID]: BETA1,
   [BETA2_ID]: BETA2,
   [STUDY3_ID]: STUDY3,
@@ -103,9 +109,14 @@ export const TRIALS: Readonly<Record<Edition, Readonly<TrialSettings>>> = Object
   [REPLY_STUDY[3]]: Object.freeze({ ...BETA1, id: REPLY_STUDY[3], counter: 4 }),
 });
 
-/** 保存済みの対戦を再開できる版だけを許可。研究用の版を増やしても開放しない。 */
-export function isMatchEdition(value: unknown): value is Edition {
-  return value === BETA1_ID || value === BETA_ID;
+/** 正式に対局を受け付ける版。過去の版や研究用の設定は選択できない。 */
+export function isMatchEdition(value: unknown): value is typeof OFFICIAL_ID {
+  return value === OFFICIAL_ID;
+}
+
+/** 収録された棋譜の再現試験用。旧版は新規対戦に使わない。 */
+export function isRecordedEdition(value: unknown): value is typeof OFFICIAL_ID | typeof BETA1_ID | typeof BETA2_ID {
+  return value === OFFICIAL_ID || value === BETA1_ID || value === BETA2_ID;
 }
 
 export function isEdition(value: unknown): value is Edition {

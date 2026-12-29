@@ -1,10 +1,14 @@
 """公式エンジン（packages/engine）にでたらめな対局をさせ、C++ 版で再現して、合法手・盤面・結果が同じか確かめる。
 
-  python tests/compare.py 1500      1500局ぶん
+  python tests/compare.py 1500      正式ルール v1.0 の1500局ぶん
+  python tests/compare.py 1500 --archive-13     旧棋譜の再現
   python tests/compare.py 1500 --beta     試験版を同じ方法で照合
   python tests/compare.py 1500 --edition frontier-b1     旧版も指定できる
 """
-import json, pathlib, subprocess, sys
+import json, os, pathlib, subprocess, sys
+
+if "--archive-13" not in sys.argv and "--beta" not in sys.argv and ("--edition" not in sys.argv or "frontier-v1" in sys.argv):
+    os.environ.setdefault("FRONTIER_REPLY", "1")
 
 AI = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(AI))
@@ -13,12 +17,12 @@ from frontier.edition import game_rules
 
 count = next((int(a) for a in sys.argv[1:] if a.isdigit()),1500)
 name=sys.argv[sys.argv.index("--edition")+1] if "--edition" in sys.argv else None
-args=["--edition", name] if name else ["--beta"] if "--beta" in sys.argv else []
+args=["--edition", name] if name else ["--beta"] if "--beta" in sys.argv else ["--archive-13"] if "--archive-13" in sys.argv else []
 cmd = ["node", "ai/tests/compare.mjs", str(count), "-"] + args
 worker = subprocess.Popen(cmd,cwd=AI.parent,stdout=subprocess.PIPE,encoding="utf-8")
 version = json.loads(worker.stdout.readline())
 rule = game_rules(version)
-assert bool(version)==bool(args) and (not name or version["id"]==name)
+assert bool(version)==("--archive-13" not in args) and (not name or version["id"]==name)
 print(version or "v1.3",flush=True)
 games = (json.loads(line) for line in worker.stdout)
 n = ends = 0

@@ -3,6 +3,7 @@
 
 import type { Color, GameState, Kind, Mode, Reserve } from './types';
 import { countOnBoard, emptyBoard, opposite, sq } from './board';
+import { OFFICIAL_ID } from './edition';
 import { FIRST_COLOR, INITIAL_RESERVE, initModeState } from './game';
 
 export interface DiagramOptions {
@@ -26,6 +27,11 @@ export interface DiagramOptions {
 const KIND_CHARS = 'KQRBNP';
 
 export function fromDiagram(rows: readonly string[], o: DiagramOptions): GameState {
+  return diagramForReplay(rows, { ...o, edition: o.edition ?? OFFICIAL_ID });
+}
+
+/** 過去の図面検査と棋譜再現用。識別子なしの図面は旧規則を維持する。 */
+export function diagramForReplay(rows: readonly string[], o: DiagramOptions): GameState {
   if (rows.length !== 8) throw new Error('8行必要です');
   const board = emptyBoard();
   let nextId = 1;

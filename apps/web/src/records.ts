@@ -1,7 +1,7 @@
 // 終わった対局。オンライン対戦はサーバーに、この端末だけで指したものはこの端末に残る。
 import { useEffect, useRef } from 'react';
 import type { Color, GameState } from '@three-rules/engine';
-import { applyMove, newGame, opposite, switchMode } from '@three-rules/engine';
+import { applyMove, gameForReplay, opposite, switchMode } from '@three-rules/engine';
 import type { GameRecord, Outcome, Profile } from '@three-rules/protocol';
 
 const KEY = 'three-rules.records';
@@ -50,7 +50,7 @@ export function winRate(t: Record<Outcome, number>): string {
 
 /** 初手から順の全局面。今のルールでは指せない手があれば、その手前まで */
 export function replay(r: GameRecord): GameState[] {
-  const states = [newGame(r.modes[0]!, r.edition)];
+  const states = [gameForReplay(r.modes[0]!, r.edition)];
   try {
     for (const t of r.turns) {
       const s = applyMove(states.at(-1)!, t.move);

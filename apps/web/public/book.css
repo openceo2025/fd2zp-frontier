@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1em; }
+body {
+  max-width: 51rem;
+  margin: 0 auto;
+  padding: 0 max(5%, 16px);
+  box-sizing: content-box;
+  background: #fbf9f2;
+  color: #12263b;
+  line-height: 1.85;
+  font-family: 'Yu Gothic', 'Hiragino Sans', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: #23577c; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid #b27626; outline-offset: .2em; }
+header, footer, nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: .9em; gap: .2em .75em; }
+header, footer { padding: 1em 0; border-block-end: 1px solid #c5b287; }
+footer { margin-top: 2em; border-top: 1px solid #c5b287; padding-bottom: 2em; border-bottom: 0; }
+header a:first-child { font-family: Georgia, serif; letter-spacing: .13em; font-weight: 700; text-decoration: none; color: inherit; }
+nav { justify-content: start; padding: 1em 0; }
+nav a { font-weight: 600; border-radius: 6px; color: #213b53; background: #eee9d9; padding: .32em .63em; text-decoration: none; }
+h1, h2, h3, h4 { line-height: 1.45; text-wrap: pretty; text-wrap: balance; }
+h1, h2 { font-family: Georgia, 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+h1 { word-break: keep-all; font-size: clamp(1.4rem, 4vw, 2rem); margin: .35em 0 .5em; }
+h2 { font-size: clamp(1.25rem, 3.2vw, 1.5rem); padding-top: .8em; margin: 1.85em 0 .6em; border-top: 1px solid #c5b287; }
+h3, h4 { color: #714b19; margin: 1.4em 0 .75em; }
+h4 { border-left: 4px solid #b8935a; padding-left: .65em; }
+ul, ol { padding-inline-start: 1.5em; }
+li { margin: .4em 0; }
+strong { color: #813916; }
+table { border-collapse: collapse; width: 100%; font-size: .94em; }
+tr { border-bottom: 1px solid #d7cdb8; }
+th, td { padding: .3em .6em; text-align: start; }
+th { background: #1e374d; color: white; }
+td:last-child { min-width: 5em; }
+:target { background: #f9ebc8; }
+@media (max-width: 420px) {
+  header a:first-child { flex-basis: 100%; }
+  article a { white-space: nowrap; }
+  :lang(en) h1 { letter-spacing: -.025em; }
+  body { font-size: 15px; }
+  table { font-size: .9em; }
+  th, td { padding: .3em; }
+  nav { gap: .4em; }
+}
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+  @top-left { content: 'FD2ZP FRONTIER'; color: #776143; font: bold 8pt Georgia, serif; letter-spacing: .18em; }
+  @top-right { content: 'RULES   /   v1.0'; color: #776143; font: 8pt sans-serif; }
+  @bottom-center { content: counter(page) '   /   ' counter(pages); color: #776143; font: 9pt Georgia, serif; }
+}
+@media print {
+  header, footer, nav { display: none; }
+  body { margin: 0; padding: 0; max-width: none; background: white; color: #172f44; font-size: 10.5pt; line-height: 1.55; print-color-adjust: exact; }
+  h1 { font-size: 18pt; margin: .1em 0 .6em; }
+  h2 { font-size: 14pt; margin: 1.1em 0 .5em; padding-top: .4em; }
+  h3, h4 { margin: .8em 0 .25em; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  p, li { orphans: 2; widows: 2; }
+  li, tr, table { break-inside: avoid; }
+  p, ul, ol { margin: .55em 0; }
+  li { margin: .16em 0; }
+  #section-3, #section-6, #section-7, #section-8, [id="section-8.3"], #section-10 { break-before: page; }
+  :target { background: none; }
+}

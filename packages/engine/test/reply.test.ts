@@ -17,7 +17,7 @@ function enter(edition:Edition) {
 
 describe('研究用の初手の切り返し',()=>{
   it('既存の版を保つ。研究用の版でネット対戦を再開しない',()=>{
-    expect(isMatchEdition(BETA1_ID)).toBe(true);
+    expect(isMatchEdition(BETA1_ID)).toBe(false);
     for (const id of [STUDY3_ID,...REPLY_STUDY,'unknown','toString']) expect(isMatchEdition(id)).toBe(false);
     const old=enter(BETA1_ID);
     expect(immediateReply(old)).toBe(false);

@@ -30,7 +30,7 @@ import {
 } from './chess';
 import { goLegalPoints, goPlace, goResult, zeroLibertyStones } from './go';
 import { reversiFlips, reversiLegalPoints } from './reversi';
-import { GUARD_STUDY_ID, trialSettings, type Edition } from './edition';
+import { GUARD_STUDY_ID, OFFICIAL, OFFICIAL_ID, trialSettings, type Edition } from './edition';
 import { quietSuccessor, succession } from './crown';
 
 export const INITIAL_RESERVE: Readonly<Reserve> = Object.freeze({ K: 1, Q: 1, R: 2, B: 2, N: 2 });
@@ -42,10 +42,12 @@ export const KOMI = 2.5;
 export const FIRST_COLOR: Readonly<Record<Mode, Color>> = Object.freeze({ chess: 'W', go: 'B', reversi: 'B' });
 /** 変えられる向き（第8.3節） */
 export const NEXT_MODE: Readonly<Record<Mode, Mode>> = Object.freeze({ chess: 'go', go: 'reversi', reversi: 'chess' });
-/** 2番目のルールは、この手数までに変える。そのルールになってからの、2人の手（パスも）を合わせて数える（第8.1節） */
-export const CHANGE_BY = 35;
-/** リバーシに変えるとき、変えたあとに両者が置けなければならない場所の数（第8.4節） */
-export const REVERSI_ENTRY = 5;
+/** 正式版の入口。2番目のルールを変える期限はない。 */
+export const REVERSI_ENTRY = OFFICIAL.reversiPoints;
+/** 旧v1.3の棋譜再生専用。 */
+export const LEGACY_CHANGE_BY = 35;
+/** 旧v1.3の棋譜再生専用。 */
+export const LEGACY_REVERSI_ENTRY = 5;
 
 export type RuleErrorCode =
   | 'gameOver'
@@ -72,8 +74,14 @@ const emptyReserve = (): Reserve => ({ K: 0, Q: 0, R: 0, B: 0, N: 0 });
 
 // ---------------------------------------------------------------- 開始
 
-export function newGame(start: Mode, edition?: Edition): GameState {
-  trialSettings(edition); // 未知の版を通常版として進めない。
+/** 新しい対局は必ず正式ルール。指定のある研究データも同じエンジンで再現する。 */
+export function newGame(start: Mode, edition: Edition = OFFICIAL_ID): GameState {
+  return gameForReplay(start, edition);
+}
+
+/** 版の記録がない開発時の棋譜だけ、当時の規則（v1.3）で再生する。 */
+export function gameForReplay(start: Mode, edition: Edition | undefined): GameState {
+  trialSettings(edition); // 未知の版を正式版として進めない。
   const board = emptyBoard();
   let nextId = 1;
   const put = (s: Square, color: Color, kind: Kind) => {
@@ -173,7 +181,7 @@ export function hasChange(s: GameState, color: Color = s.turn): boolean {
 export function changeDeadline(s: GameState): number | null {
   if (s.edition || s.result || s.modes.length !== 2 || nextMode(s) === null) return null;
   const played = s.log.length - 1 - s.log.findLastIndex((e) => e.change) - (s.stage === 'change' ? 1 : 0);
-  return Math.max(1, CHANGE_BY - played);
+  return Math.max(1, LEGACY_CHANGE_BY - played);
 }
 
 export const komiFor = (s: Pick<GameState, 'edition'>) => trialSettings(s.edition)?.komi ?? KOMI;
@@ -266,7 +274,7 @@ function blockedChange(s: GameState, mode: Mode, by: Color): string | null {
   if (opensIn(s) > 0) return 'まだルールを変えられる手数に達していません';
   if (mode === 'reversi') {
     const spots = (c: Color) => reversiLegalPoints(s.board, c).length;
-    const entry = rule?.reversiPoints ?? REVERSI_ENTRY;
+    const entry = rule?.reversiPoints ?? LEGACY_REVERSI_ENTRY;
     if (spots(next) < entry || spots(by) < entry) {
       return `2人とも${entry}か所以上置ける形でないと、リバーシに変えられません`;
     }
@@ -598,7 +606,7 @@ function enter(s: GameState, mode: Mode, by: Color, record: boolean,
 /** ルールを変えずに、相手に手番を渡す */
 export function declineChange(s: GameState): GameState {
   if (s.stage !== 'change') throw new RuleError('wrongStage', 'ルールチェンジの判断待ちではありません');
-  if (mustChange(s)) throw new RuleError('changeRequired', `2番目のルールは、${CHANGE_BY}手目までに変えなければなりません`);
+  if (mustChange(s)) throw new RuleError('changeRequired', `2番目のルールは、${LEGACY_CHANGE_BY}手目までに変えなければなりません`);
   return { ...s, turn: opposite(s.turn), stage: 'move' };
 }
 

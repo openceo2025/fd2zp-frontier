@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Move } from '@three-rules/engine';
-import { MODES, applyMove, fromDiagram, legalMoves, mustChange, newGame, parseSquare, playTurn } from '@three-rules/engine';
+import { MODES, applyMove, diagramForReplay, legalMoves, mustChange, newGame, parseSquare, playTurn } from '@three-rules/engine';
 import { think } from '../src/game/cpu';
 
 const move = (from: string, to: string): Move => ({ type: 'move', from: parseSquare(from), to: parseSquare(to) });
@@ -16,9 +16,9 @@ describe('CPU', () => {
     expect(s.stage).toBe('over');
   });
 
-  it('読み始めに時間を使い切っても、期限で強制される変更を返す', () => {
+  it('旧版の再現。読み始めに時間を使い切っても、期限で強制される変更を返す', () => {
     const e = '........';
-    const s = fromDiagram(['.......k', e, e, '...pP...', '...Pp...', e, e, 'K.......'], {
+    const s = diagramForReplay(['.......k', e, e, '...pP...', '...Pp...', e, e, 'K.......'], {
       mode:'reversi', modes:['go','reversi'], changedBy:['B'], turn:'W', ply:35,
       reserves:{ W:{ K:0 }, B:{ K:0 } },
     });
@@ -30,7 +30,7 @@ describe('CPU', () => {
       expect(t.change).toBe('chess');
       expect(playTurn(s, t.move, t.change).mode).toBe('chess');
       // 同じ期限でも、両王が隣り合っている盤は切り替えない。
-      const blocked = fromDiagram([e, e, e, '...pP...', '...Pp...', e, e, 'Kk......'], {
+      const blocked = diagramForReplay([e, e, e, '...pP...', '...Pp...', e, e, 'Kk......'], {
         mode:'reversi', modes:['go','reversi'], changedBy:['B'], turn:'W', ply:35,
         reserves:{ W:{ K:0 }, B:{ K:0 } },
       });

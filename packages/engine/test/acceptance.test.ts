@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { goResult } from '../src/go';
 import {
   RuleError,
+  gameForReplay,
   allowedKinds,
   applyMove,
   canPass,
@@ -13,7 +14,7 @@ import {
   countOnBoard,
   declareChange,
   declineChange,
-  fromDiagram,
+  fromDiagram, diagramForReplay,
   hasChange,
   legalMoves,
   mustChange,
@@ -26,8 +27,8 @@ import { E, PASS, S, mv, place } from './helpers';
 
 const REVERSI_START = [E, E, E, '...pP...', '...Pp...', E, E, E];
 const CHESS_START = ['rnbqkbnr', 'pppppppp', E, E, E, E, 'PPPPPPPP', 'RNBQKBNR'];
-/** 囲碁の途中。どちらもリバーシで5か所以上に置けて、キングも1個ずつある */
-const GO_MIDDLE = ['.......k', E, E, E, E, 'pppp....', 'PPPP....', '.......K'];
+/** 囲碁の途中。どちらもリバーシで6か所以上に置けて、キングも1個ずつある */
+const GO_MIDDLE = ['.......k', E, 'PPPP....', E, E, 'ppppppp.', 'PPPPPPP.', '.......K'];
 
 it('研究用の整数コミでは同点を持碁にする。半目の上下も確認する', () => {
   const { board } = fromDiagram(['ppp.....', E, E, E, E, E, E, '.......P'], { mode: 'go', turn: 'W' });
@@ -97,15 +98,15 @@ describe('ルールチェンジの権利（T04〜T10）', () => {
     expect(s.log.at(-1)?.change?.to).toBe('reversi');
   });
 
-  it('T06 1人1回ずつ。どちらが先に使ってもよく、2つめのルールはすぐに変えられる', () => {
+  it('T06 1人1回ずつ。どちらが先に使ってもよく、2つめのルールに入った瞬間には返せない', () => {
     for (const turn of ['W', 'B'] as const) {
       const other = turn === 'W' ? 'B' : 'W';
       let s = fromDiagram(GO_MIDDLE, { mode: 'go', turn });
       s = declareChange(applyMove(s, place('h5')), 'reversi');
       expect([hasChange(s, turn), hasChange(s, other)]).toEqual([false, true]);
       s = applyMove(s, place(other === 'W' ? 'b4' : 'b1'));
-      expect(s.stage).toBe('change'); // 相手は、変わった直後の手から使える
-      s = declineChange(s);
+      expect(s.stage).toBe('move'); // 変更した側の着手は、次のルールでの切り返し理由にはならない。
+      expect(s.turn).toBe(turn);
       s = applyMove(s, legalMoves(s)[0]!);
       expect(s.stage).toBe('move'); // 使った側はもう変えられない
     }
@@ -118,8 +119,9 @@ describe('ルールチェンジの権利（T04〜T10）', () => {
     expect(nextMode({ mode: 'reversi', modes: ['go', 'reversi'] })).toBe('chess');
     expect(nextMode({ mode: 'reversi', modes: ['chess', 'go', 'reversi'] })).toBeNull();
     expect(() => declareChange(applyMove(newGame('chess'), mv('e2', 'e4')), 'reversi')).toThrow(/順だけ/);
-    let s = fromDiagram(GO_MIDDLE, { mode: 'go', turn: 'W' });
-    s = applyMove(declareChange(applyMove(s, place('h5')), 'reversi'), place('b1'));
+    const s = applyMove(fromDiagram(GO_MIDDLE, {
+      mode: 'reversi', turn: 'B', modes: ['go','reversi'], changedBy:['W'], ply:15,
+    }), place('b1'));
     expect(() => declareChange(s, 'go')).toThrow(/順だけ/);
     expect(declareChange(s, 'chess').mode).toBe('chess');
   });
@@ -214,7 +216,7 @@ describe('キング配置義務（T11〜T15）', () => {
 
 describe('チェス移行条件（T16〜T17）', () => {
   it('T16 盤上のKが白1黒1なら元の持ち主によらず移行可', () => {
-    let s = fromDiagram(['.......k', E, '...Pp...', E, E, E, E, 'Pk......'], { mode: 'reversi', turn: 'W' });
+    let s = fromDiagram(['.......k', 'ppppppp.', '...Pp...', E, E, E, 'PPPPP...', 'Pk......'], { mode: 'reversi', turn: 'W' });
     expect(chessEntryReady(s.board)).toBe(false); // 黒K2個
     s = applyMove(s, place('c1')); // b1の黒Kを反転
     expect(s.board[S('b1')]).toMatchObject({ color: 'W', kind: 'K' });
@@ -225,12 +227,12 @@ describe('チェス移行条件（T16〜T17）', () => {
     expect(s.result).toBeNull();
   });
 
-  it('T17 K片方なし・同色2個・両方なし → チェス移行不可', () => {
+  it('T17 駒数が不足していれば王の継承でもチェス移行不可', () => {
     const noBlack = fromDiagram([E, E, E, E, E, E, E, '....K...'], { mode: 'reversi', turn: 'W' });
     const twoWhite = fromDiagram(['....k...', E, E, E, E, E, E, '..K.K...'], { mode: 'reversi', turn: 'W' });
     const none = fromDiagram([E, E, E, E, E, E, E, E], { mode: 'reversi', turn: 'W' });
     for (const s of [noBlack, twoWhite, none]) {
-      expect(changeOption(s)).toMatchObject({ available: false, reason: /1個ずつ/ });
+      expect(changeOption(s)).toMatchObject({ available: false, reason: expect.stringContaining('8個以上') });
     }
   });
 
@@ -245,43 +247,43 @@ describe('チェス移行条件（T16〜T17）', () => {
 
 describe('変えたとたんに終わる変更はできない（T35〜T37）', () => {
   const chess = (rows: string[], by: 'W' | 'B' = 'W') =>
-    changeOption(fromDiagram(rows, { mode: 'reversi', turn: by }), by);
+    changeOption(diagramForReplay(rows, { mode: 'reversi', turn: by }), by);
   const reversi = (rows: string[]) =>
     changeOption(fromDiagram(rows, { mode: 'go', turn: 'W' }));
 
-  it('T35 次の手で自分のキングを取られるなら、チェスに変えられない。相手のキングに利いているのはよい', () => {
+  it('旧棋譜 T35 次の手で自分のキングを取られるなら、チェスに変えられない。相手のキングに利いているのはよい', () => {
     const rows = ['....k...', E, E, E, E, E, E, 'r...K...'];
-    expect(chess(rows, 'W')).toMatchObject({ available: false, reason: /キングを取られ/ });
+    expect(chess(rows, 'W')).toMatchObject({ available: false, reason: expect.stringContaining('キングを取られ') });
     expect(chess(rows, 'B')).toMatchObject({ available: true });
   });
 
-  it('T36 相手が詰み・ステイルメイト、または駒不足になるなら、チェスに変えられない', () => {
-    const over = { available: false, reason: /その場で終わ/ };
+  it('旧棋譜 T36 相手が詰み・ステイルメイト、または駒不足になるなら、チェスに変えられない', () => {
+    const over = { available: false, reason: expect.stringContaining('その場で終わ') };
     expect(chess(['.......k', '......Q.', '.....K..', E, E, E, E, E])).toMatchObject(over);
     expect(chess(['.......k', E, '.....KQ.', E, E, E, E, E])).toMatchObject(over);
     expect(chess(['.......k', E, E, E, E, E, E, 'K......N'])).toMatchObject(over);
   });
 
-  it('T37 リバーシには、変えたあと両者が5か所以上に置けるときだけ変えられる', () => {
+  it('T37 リバーシには、変えたあと両者が6か所以上に置けるときだけ変えられる', () => {
     // 上下に並んだ白黒1組につき、白も黒も1か所ずつ置ける
-    expect(reversi([E, 'p..p..p.', 'P..P..P.', E, E, 'p..p....', 'P..P....', E])).toMatchObject({ available: true });
-    expect(reversi([E, 'p..p..p.', 'P..P..P.', E, E, 'p.......', 'P.......', E])).toMatchObject({ available: false, reason: /5か所/ });
+    expect(reversi([E, 'p..p..p.', 'P..P..P.', E, E, 'p..p..p.', 'P..P..P.', E])).toMatchObject({ available: true });
+    expect(reversi([E, 'p..p..p.', 'P..P..P.', E, E, 'p..p....', 'P..P....', E])).toMatchObject({ available: false, reason: expect.stringContaining('6か所') });
     // 盤の端なので、黒は置けない
     expect(reversi([E, E, E, E, E, E, 'pppppppp', 'PPPPPPPP'])).toMatchObject({ available: false });
   });
 });
 
-describe('2番目のルールは35手目までに変える（T38〜T41）', () => {
+describe('旧棋譜の再生に限り、2番目のルールは35手目まで（T38〜T41）', () => {
   /** 囲碁から始め、黒が変えた。2番目のルールで played 手進んだところ */
   const second = (rows: string[], mode: 'reversi' | 'go', played: number, turn: 'W' | 'B' = 'W') => {
     const modes = mode === 'reversi' ? (['go', 'reversi'] as const) : (['chess', 'go'] as const);
-    return fromDiagram(rows, { mode, modes: [...modes], turn, changedBy: [turn === 'W' ? 'B' : 'W'], ply: played + 1 });
+    return diagramForReplay(rows, { mode, modes: [...modes], turn, changedBy: [turn === 'W' ? 'B' : 'W'], ply: played + 1 });
   };
   const OK = ['.......k', E, E, E, E, 'pppp....', 'PPPP....', '.......K'];
 
   it('T38 期限は、2番目のルールになってからの手数で数える', () => {
     expect([0, 32, 34, 36].map((n) => changeDeadline(second(OK, 'go', n)))).toEqual([35, 3, 1, 1]);
-    let s = applyMove(newGame('chess'), mv('e2', 'e4'));
+    let s = applyMove(gameForReplay('chess',undefined), mv('e2', 'e4'));
     expect(changeDeadline(s)).toBeNull();
     s = declareChange(s, 'go');
     expect(changeDeadline(s)).toBe(35);
@@ -447,7 +449,7 @@ describe('チェス特則（T21〜T27）', () => {
   });
 
   it('T26 チェス移行時点で最終段にいるポーンは昇格せず動けない', () => {
-    let s = fromDiagram(['....k..P', E, E, 'Pp......', E, E, E, 'Pp..K...'], { mode: 'reversi', turn: 'W' });
+    let s = fromDiagram(['....k..P', 'ppppppp.', E, 'Pp......', E, E, 'PPPPPP..', 'Pp..K...'], { mode: 'reversi', turn: 'W' });
     s = declareChange(applyMove(s, place('c1')), 'chess');
     expect(s.board[S('h8')]).toMatchObject({ color: 'W', kind: 'P' });
     s = applyMove(s, mv('e8', 'd8'));

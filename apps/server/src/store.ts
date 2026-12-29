@@ -3,7 +3,7 @@
 import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import type { Color, Edition, Mode } from '@three-rules/engine';
-import { MODES, opposite } from '@three-rules/engine';
+import { MODES, OFFICIAL_ID, opposite } from '@three-rules/engine';
 import type {
   Account,
   AdminData,
@@ -340,7 +340,7 @@ export class Store {
   /** 終わった対局を残す。rated ならレーティングも動かす */
   finish(players: Record<Color, number>, game: Omit<GameRecord, 'at' | 'me'>, rated: boolean,
          timing?: BetaTiming & { tc: TimeControl; seek: boolean; abandoned: boolean }): number {
-    if (game.edition && rated) throw new Error('試験対局のレーティングは動かせません');
+    if (rated && game.edition !== OFFICIAL_ID) throw new Error('レーティングを更新できるのは正式ルールの対局だけです');
     const now = this.now();
     this.last = Math.max(now, this.last + 1);
     // 休んでいた分、確からしさを広げてから計算する

@@ -22,7 +22,7 @@ import {
   playTurn,
   previewMove,
   squareName,
-  trialSettings,
+  OFFICIAL_ID, trialSettings,
   tryQuietChange,
 } from '@three-rules/engine';
 import type { Profile, TimeControl } from '@three-rules/protocol';
@@ -324,7 +324,7 @@ export function GameScreen(props: Props) {
         <div>
           <ModeTrail state={state} />
           <strong className="ply-now">
-            {state.edition && <small className="trial-tag" title={trial?.checkReply ? t('チェックの切り返しルールチェンジ') : undefined}>{state.edition.startsWith('frontier-b')
+            {state.edition && state.edition !== OFFICIAL_ID && <small className="trial-tag" title={trial?.checkReply ? t('チェックの切り返しルールチェンジ') : undefined}>{state.edition.startsWith('frontier-b')
               ? 'β'+state.edition.split('-b')[1] : trial?.quietKing ? t('二択') : trial?.checkReply ? t('切り返し')
               : trial?.reversiPoints===6 ? t('6か所') : trial?.earlyFlip && trial.secondFrom===23 ? t('応23') : trial?.earlyFlip ? t('応15') : state.edition.split('-').at(-1)?.toUpperCase()}</small>}
             {state.log.length + (state.result ? 0 : 1)}

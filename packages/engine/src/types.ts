@@ -102,7 +102,7 @@ export interface LogEntry {
 export type Stage = 'move' | 'change' | 'over';
 
 export interface GameState {
-  /** 無指定は従来の公式版。実験版は必ず棋譜にも残す。 */
+  /** 正式版の新しい棋譜は必ず版を記録。無指定は旧開発版の棋譜だけ。 */
   edition?: Edition;
   board: Board;
   nextId: number;

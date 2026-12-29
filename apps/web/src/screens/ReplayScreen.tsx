@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { countOnBoard, opposite } from '@three-rules/engine';
+import { countOnBoard, OFFICIAL_ID, opposite } from '@three-rules/engine';
 import type { Account, GameRecord } from '@three-rules/protocol';
 import { LocalGame } from '../game/LocalGame';
 import { DEFAULT_PROFILES } from '../profile';
@@ -24,7 +24,7 @@ export function ReplayScreen({ record, profile, onBack }: { record: GameRecord; 
   const last = states.length - 1;
   const [n, setN] = useState(last);
   const [studying, setStudying] = useState(false);
-  const validated = useMemo(() => replayTrial(record,record.me,record.turns), [record]);
+  const validated = useMemo(() => record.edition === OFFICIAL_ID ? replayTrial(record,record.me,record.turns) : null, [record]);
   const data=validated?.forks.length ? validated : null;
   const allowOne=!data&&validated&&last>0&&playable(validated.actual[0]!);
   if (studying&&allowOne) return <Suspense fallback={<div className="page">

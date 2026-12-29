@@ -1,5 +1,5 @@
 import {
-  applyMove, declareChange, declineChange, newGame, nextMode,
+  applyMove, declareChange, declineChange, gameForReplay, nextMode,
   type Color, type Edition, type GameState, type Kind, type Mode, type Move, type PromotionKind,
 } from '@three-rules/engine';
 
@@ -50,7 +50,7 @@ function path(start: GameState, line: number[]) {
 }
 
 export function tree(sample: Example, edition?: Edition) {
-  const position = sample.before.reduce(perform,newGame(sample.start as Mode,edition));
+  const position = sample.before.reduce(perform,gameForReplay(sample.start as Mode,edition));
   if (position.mode !== sample.fromMode || position.stage !== 'change' ||
       position.turn !== sample.actor || position.log.length !== sample.ply) throw new Error('Invalid study position');
   const change = path(position,sample.change), keep = path(position,sample.keep);

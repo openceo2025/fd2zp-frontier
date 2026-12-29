@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { rmSync } from 'node:fs';
-import { BETA_ID,MODES,type Mode } from '@three-rules/engine';
+import { OFFICIAL_ID,MODES,type Mode } from '@three-rules/engine';
 import { parseClientMessage } from '@three-rules/protocol';
 import { betaSummary, matchedStarts, reversePairs, type Row } from '../src/beta-summary';
 import { assignedScores, margin } from '../src/assigned';
@@ -13,10 +13,10 @@ const tc={base:300000,inc:5000,byo:0};
 function row(m:Mode,i:number,s:number,abandoned=false):Row {
   const first=m==='chess'?'W':'B',second=first==='W'?'B':'W';
   const result={mode:m,winner:s===.5?null:s?first:second,reason:s===.5?'agreement':'resign'} as const;
-  return {at:i,seats:{W:85,B:74},game:{modes:[m],result,turns:[],edition:BETA_ID},replies:{},
+  return {at:i,seats:{W:85,B:74},game:{modes:[m],result,turns:[],edition:OFFICIAL_ID},replies:{},
     time:{assigned:true,autoStart:false,movesMs:[],elapsedMs:2000,tc,seek:true,abandoned}};
 }
-const book=MODES.map(start=>({edition:BETA_ID,start,n:2}));
+const book=MODES.map(start=>({edition:OFFICIAL_ID,start,n:2}));
 
 test('開始と先後の抽選に両者の申込みが必要。申込みから種目を指定できない',()=>{
   const msg={t:'betaAgain',at:83,style:'assign'};
@@ -62,8 +62,8 @@ test('割付しかない場合と以前の読み取り専用DB。個人・時刻
   const path=join(tmpdir(),`frontier-assigned-${process.pid}-${Date.now()}.db`);
   const db=new Store(path);
   try {
-    db.assignBeta(BETA_ID,'go');db.assignBeta(BETA_ID,'go');
-    expect(betaSummary(path)[BETA_ID]?.assignedScores).toMatchObject({allocated:2,recorded:0,unknown:2});
+    db.assignBeta(OFFICIAL_ID,'go');db.assignBeta(OFFICIAL_ID,'go');
+    expect(betaSummary(path)[OFFICIAL_ID]?.assignedScores).toMatchObject({allocated:2,recorded:0,unknown:2});
     const own=new DatabaseSync(path);
     try {
       const fields=own.prepare('PRAGMA table_info(beta_assignments)').all().map(q=>q.name);

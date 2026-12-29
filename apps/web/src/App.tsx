@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BETA_ID } from '@three-rules/engine';
+import { OFFICIAL_ID } from '@three-rules/engine';
 import type { TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
 import { NameSheet } from './components/NameSheet';
@@ -7,7 +7,7 @@ import { LocalGame } from './game/LocalGame';
 import type { Challenge } from './game/lab';
 import type { LocalSession } from './hot';
 import { OnlineGame, OnlineOpening, WatchGame } from './online/OnlineGame';
-import { type Wish, betaLink, inviteCode, useServer, ONLINE } from './online/useServer';
+import { type Wish, inviteCode, useServer, ONLINE } from './online/useServer';
 import './trial.css';
 import { WaitingScreen } from './online/WaitingScreen';
 import { useProfiles } from './profile';
@@ -15,7 +15,7 @@ import { BattleScreen } from './screens/BattleScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { RecordScreen } from './screens/RecordScreen';
 import { RulesScreen } from './screens/RulesScreen';
-import { StudyScreen, studyExercise, type StudyExercise } from './study/StudyScreen';
+import { PuzzleScreen } from './screens/PuzzleScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { AdminScreen } from './screens/AdminScreen';
 import { LiveScreen } from './screens/LiveScreen';
@@ -23,27 +23,41 @@ import { TutorialScreen } from './screens/TutorialScreen';
 import { t } from './i18n';
 
 type Page = 'home' | 'battle' | 'record' | 'settings' | 'admin' | 'live' | 'tutorial' | 'study';
-type Screen = { name: Page; exercise?: StudyExercise | 'index'; problem?: string|null } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
+type Screen = { name: Page; problem?: string|null } | { name: 'game'; tc: TimeControl; cpu: boolean; seq: number; resume: LocalSession | null; challenge?: Challenge };
 
 export function App({ resume }: { resume: LocalSession | null }) {
   const query = new URLSearchParams(location.search);
-  const exercise = betaLink && !inviteCode &&
-    (studyExercise(query.get('challenge')) ?? (query.get('study')==='1' ? 'index' : undefined));
+  // 旧ブックマークも、同じ局面があるものだけ正式ルールの問題につなぐ。
+  const puzzle = query.get('puzzle') ?? (query.get('challenge') === '27'
+    ? ({ '12': 'escape', '13': 'capture', '14': 'gate', '15': 'bishop', '16': 'crown' } as Record<string, string>)[query.get('problem') ?? '']
+    : undefined);
   const [screen, setScreen] = useState<Screen>(
     resume ? { name: 'game', tc: resume.tc, cpu: resume.cpu, seq: 0, resume, challenge: resume.challenge }
-      : exercise ? { name:'study', exercise, problem:query.get('problem') }
-      : { name: betaLink ? 'battle' : 'home' },
+      : inviteCode && ONLINE ? { name: 'battle' }
+      : puzzle || query.has('challenge') || query.has('study') ? { name: 'study', problem: puzzle }
+      : { name: ['battle', 'beta', 'ai'].some(k => query.has(k)) ? 'battle' : 'home' },
   );
-  const [beta, setBeta] = useState(resume ? Boolean(resume.game.edition) : betaLink);
-  const edition = beta ? BETA_ID : undefined;
-  const localEdition = screen.name === 'game' && screen.resume ? screen.resume.game.edition : edition;
   const [profiles, setProfile] = useProfiles();
   const server = useServer(profiles.me, (me) => setProfile('me', me));
   /** 最後に相手を探したときの条件 */
   const [sought, setSought] = useState<Wish | null>(null);
-  const [rulesOpen, setRulesOpen] = useState(false);
+  const [guide, setRulesOpen] = useState<boolean | 'link'>(
+    !resume && !inviteCode && query.get('rules') === '1' ? 'link' : false,
+  );
+  // 対局の再接続が後から届いた場合、案内ページを自動表示して時計を隠さない。
+  const rulesOpen = guide === 'link' ? query.has('rules') && !server.match && !server.wish : guide;
+  const closeRules = () => {
+    if (query.has('rules')) history.replaceState(null, '', location.pathname);
+    setRulesOpen(false);
+  };
 
-  const open = (name: Page) => () => setScreen({ name });
+  const open = (name: Page) => () => {
+    if (location.protocol !== 'file:') {
+      const version = name === 'battle' ? '?battle=1' : name === 'study' ? '?puzzle=escape' : '';
+      history.replaceState(null, '', location.pathname + version);
+    }
+    setScreen({ name });
+  };
   const openRules = () => setRulesOpen(true);
   const startGame = (tc: TimeControl, cpu: boolean, challenge?: Challenge) =>
     setScreen({ name: 'game', tc, cpu, seq: Date.now(), resume: null, challenge });
@@ -98,7 +112,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
     page = (
       <LocalGame
         studyServer={ONLINE ? server : undefined}
-        edition={localEdition}
+        edition={OFFICIAL_ID}
         key={screen.seq}
         tc={screen.tc}
         cpu={screen.cpu}
@@ -115,21 +129,18 @@ export function App({ resume }: { resume: LocalSession | null }) {
       <BattleScreen
         profiles={profiles}
         onProfile={setProfile}
-        waiting={beta ? server.betaWaiting : server.waiting}
-        beta={beta}
-        onBeta={setBeta}
+        waiting={server.waiting}
         onRules={openRules}
-        invite={betaLink && beta ? inviteCode : ''}
+        invite={inviteCode}
         onLocal={startGame}
-        onOnline={(w) => enter(edition ? { ...w, edition } : w)}
+        onOnline={(w) => enter({ ...w, edition: OFFICIAL_ID })}
         onLive={open('live')}
         onStudy={open('study')}
-        onTrial={()=>setScreen({name:'study',exercise:'trialRoom'})}
         onBack={open('home')}
       />
     );
   } else if (screen.name === 'study') {
-    page = <StudyScreen profiles={profiles} onBack={open('battle')} exercise={screen.exercise} problem={screen.problem} />;
+    page = <PuzzleScreen profiles={profiles} problem={screen.problem} onBattle={open('battle')} onRules={openRules} />;
   } else if (screen.name === 'live') {
     page = <LiveScreen server={server} onBack={open('battle')} />;
   } else if (screen.name === 'admin') {
@@ -163,8 +174,7 @@ export function App({ resume }: { resume: LocalSession | null }) {
   return (
     <>
       <div style={{ display: 'contents' }} inert={rulesOpen} aria-hidden={rulesOpen}>{page}</div>
-      {rulesOpen && <RulesScreen edition={match || watching ? (match ?? watching)!.state.edition
-        : screen.name === 'home' ? undefined : localEdition} onClose={() => setRulesOpen(false)} />}
+      {rulesOpen && <RulesScreen onClose={closeRules} />}
       {/* Googleで登録したら、まずアカウント名を決めてもらう */}
       {server.ready && profiles.me.kind === 'member' && !profiles.me.named && (
         <NameSheet server={server} current={profiles.me.name} />

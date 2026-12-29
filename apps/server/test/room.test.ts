@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { CHANGE_BY, applyMove, legalMoves, parseSquare as S } from '@three-rules/engine';
+import { LEGACY_CHANGE_BY, applyMove, legalMoves, parseSquare as S } from '@three-rules/engine';
 import { MAX_LAG_COMPENSATION, Room } from '../src/room';
 
 const tc = { base: 60_000, inc: 1_000, byo: 0 };
@@ -72,20 +72,21 @@ describe('不正な手', () => {
 });
 
 describe('ルールチェンジ', () => {
-  test('期限の手で変わったことが、宣言がなくても棋譜に残る', () => {
+  test('旧期限の35手目に変更可能でも、使わずに続けられる', () => {
     const r = new Room('chess', tc);
     r.begin(0);
     r.play('W', 0, { ...e4, change: 'go' }, 0, 0);
-    while (r.turns.length <= CHANGE_BY) {
+    while (r.turns.length <= LEGACY_CHANGE_BY) {
       const places = legalMoves(r.state).filter((m) => m.type === 'place' && m.kind === 'P');
-      const due = r.turns.length === CHANGE_BY; // この手が、囲碁の35手目
+      const due = r.turns.length === LEGACY_CHANGE_BY; // この手が、囲碁の35手目
       const move = due
         ? places.find((m) => applyMove(r.state, m).stage === 'change')! // リバーシに変えられる場所
-        : places[(r.turns.length * 7) % places.length]!;
+        : places[(r.turns.length * 74) % places.length]!;
+      if (due) expect(move).toBeDefined();
       expect(r.play(r.state.turn, r.turns.length, { move }, 0, 0).ok).toBe(true);
     }
-    expect(r.state.mode).toBe('reversi');
-    expect(r.turns.map((t) => t.change).filter(Boolean)).toEqual(['go', 'reversi']);
-    expect(new Room('chess', tc, r.turns).state).toEqual(r.state);
+    expect(r.state.mode).toBe('go');
+    expect(r.turns.map((t) => t.change).filter(Boolean)).toEqual(['go']);
+    expect(new Room('chess', tc, r.turns, r.clocks, r.state.edition, r.timing(0)).state).toEqual(r.state);
   });
 });

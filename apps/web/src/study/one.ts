@@ -1,5 +1,5 @@
 import {
-  applyMove, isMatchEdition, legalMoves, nextMode, playTurn, trialSettings,
+  applyMove, isRecordedEdition, legalMoves, nextMode, playTurn, trialSettings,
   type Color, type GameState, type Move,
 } from '@three-rules/engine';
 import { token } from './study-move';
@@ -13,7 +13,7 @@ type Think = (position: GameState, signal: AbortSignal) => Promise<GameState>;
 export const STOP = 400;
 
 export function playable(s: GameState) {
-  return isMatchEdition(s.edition) && !trialSettings(s.edition)?.counter &&
+  return isRecordedEdition(s.edition) && !trialSettings(s.edition)?.counter &&
     s.log.length < STOP && s.stage === 'move' && !s.result;
 }
 

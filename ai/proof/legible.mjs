@@ -10,7 +10,7 @@ registerHooks({ resolve(s,ctx,next){
   if (/^\.\.?\/[^.]+$/.test(s)) s+='.ts';
   return next(s,ctx);
 }});
-const { newGame, declareChange, declineChange, mustChange, playTurn, legalMoves, applyMove, nextMode }=await import('@three-rules/engine');
+const { gameForReplay, declareChange, declineChange, mustChange, playTurn, legalMoves, applyMove, nextMode }=await import('@three-rules/engine');
 const { token }=await import('../../apps/web/src/study/study-move.ts');
 const { deepen, initialReading, doneReading }=await import('@three-rules/engine/reading');
 const { perform }=await import('../../apps/web/src/study/read.ts');
@@ -49,7 +49,7 @@ function read(s,who) {
 
 for await (const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
   const [id,edition,start,phase,ply,color,target,prefix]=JSON.parse(line);
-  const s=prefix.reduce(perform,newGame(modes[start],edition||undefined));
+  const s=prefix.reduce(perform,gameForReplay(modes[start],edition||undefined));
   assert.equal(s.log.length,ply);
   assert.equal(s.modes.length,phase);
   assert.equal(s.turn,color?'B':'W');

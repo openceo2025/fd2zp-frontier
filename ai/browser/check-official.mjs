@@ -1,4 +1,4 @@
-// v1.4 と同じ条件だった準決勝の棋譜を再生する。凍結した研究データには書き込まない。
+// 正式ルール v1.0 と同じ条件だった準決勝の棋譜を再生する。凍結した研究データには書き込まない。
 import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ setPriority(0, constants.priority.PRIORITY_LOW);
 registerHooks({ resolve(spec, context, next) {
   return next(/^\.\.?\/[^.]+$/.test(spec) ? spec + '.ts' : spec, context);
 } });
-const { BETA2, MODES, newGame } = await import('@three-rules/engine');
+const { OFFICIAL, MODES, newGame } = await import('@three-rules/engine');
 const { perform } = await import('../../apps/web/src/study/read.ts');
 const { token } = await import('../../apps/web/src/study/study-move.ts');
 const ai = path => fileURLToPath(new URL('../' + path, import.meta.url));
@@ -36,7 +36,7 @@ for file,_ in p.BY_NAME[stage].blocks():
         for i in np.flatnonzero(x[:,0] == idx):
             out.append([file,int(i),*map(int,x[i,[1,3,4,5,7,8]]),m[off[i]:off[i+1]].tolist()])
 print(json.dumps(out, separators=(',',':')))
-`, BETA2.id], { cwd: ai(''), encoding: 'utf8', windowsHide: true, maxBuffer: 32 * 1024 * 1024,
+`, OFFICIAL.id], { cwd: ai(''), encoding: 'utf8', windowsHide: true, maxBuffer: 32 * 1024 * 1024,
   env: { ...process.env, FRONTIER_REPLY: '1', CUDA_VISIBLE_DEVICES: '-1', OPENBLAS_NUM_THREADS: '1' } }));
 assert.equal(rows.length, 6000);
 const reasons = [null, 'kingCapture', 'checkmate', 'stalemate', 'threefold', 'fiftyMove',
@@ -44,7 +44,7 @@ const reasons = [null, 'kingCapture', 'checkmate', 'stalemate', 'threefold', 'fi
 const stats = { games: [0,0,0], points: [0,0,0], plies: 0, cuts: 0, switches: 0 };
 for (const [file,i,opening,score,reason,ending,phases,plies,line] of rows) {
   try {
-    const start = newGame(MODES[opening], BETA2.id);
+    const start = newGame(MODES[opening], OFFICIAL.id);
     const end = line.reduce(perform, start);
     assert.equal(end.log.length, plies);
     assert.equal(end.mode, MODES[ending]);
@@ -62,7 +62,7 @@ for (const [file,i,opening,score,reason,ending,phases,plies,line] of rows) {
       assert.equal(winner ? (winner === start.turn ? 1 : -1) : 0, score);
     }
     const steps = end.log.map(e => [token(e.move), e.change ? MODES.indexOf(e.change.to) : null]);
-    for (const player of players) player.load(BETA2, opening, steps, reason !== 9);
+    for (const player of players) player.load(OFFICIAL, opening, steps, reason !== 9);
     stats.games[opening]++;
     stats.points[opening] += (score + 1) / 2;
     stats.plies += plies;
@@ -73,4 +73,4 @@ for (const [file,i,opening,score,reason,ending,phases,plies,line] of rows) {
   }
 }
 assert.deepEqual(stats.games, [2000,2000,2000]);
-console.log(BETA2.id, 'semi48 entry6-check', JSON.stringify(stats));
+console.log(OFFICIAL.id, 'semi48 entry6-check', JSON.stringify(stats));

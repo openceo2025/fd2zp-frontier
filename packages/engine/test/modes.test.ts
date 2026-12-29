@@ -145,7 +145,7 @@ describe('リバーシ', () => {
   });
 
   it('自分だけ置けないときは終局せず、パスの直後にルールを変えられる', () => {
-    const s = fromDiagram(['k......K', E, E, E, E, E, E, 'pPPP....'], { mode: 'reversi', turn: 'W' });
+    const s = fromDiagram(['kpP....K', ...Array<string>(7).fill('ppP.....')], { mode: 'reversi', turn: 'W' });
     const after = applyMove(s, PASS);
     expect(after.stage).toBe('change');
     expect(declareChange(after, 'chess').mode).toBe('chess');

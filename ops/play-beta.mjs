@@ -34,7 +34,7 @@ export async function preview(port = 5185, options = {}, distribution) {
       await web.listen();
     }
     return {
-      url: 'http://' + host + ':' + web.httpServer.address().port + '/?beta=1',
+      url: 'http://' + host + ':' + web.httpServer.address().port + '/?battle=1',
       close: async () => { server.close(); await web.close(); },
     };
   } catch (e) {
@@ -48,7 +48,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const shouldOpen = process.argv.includes('--open');
   const port = process.argv.slice(2).find((x) => /^\d+$/.test(x));
   const app = await preview(port ? Number(port) : 5185);
-  console.log('フロンティア 試験版  ' + app.url);
+  console.log('フロンティア ルール v1.0  ' + app.url);
   console.log('このPC限定。試験サーバーの対局と感想は終了時に消えます。終了は Ctrl+C。');
   if (shouldOpen && process.platform === 'win32') {
     const { spawn } = await import('node:child_process');

@@ -2,10 +2,77 @@
 // 画面の文のほか、サーバーとルールエンジンから届く文も入れる。訳がない文は、英語の画面でも日本語で出る。
 // 訳のもれは test/i18n.test.ts が見つける。
 
-import { TRIALS, CHANGE_BY, KING_AFTER, REVERSI_ENTRY } from '@three-rules/engine';
+import { TRIALS, LEGACY_CHANGE_BY, KING_AFTER, LEGACY_REVERSI_ENTRY } from '@three-rules/engine';
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
+  "紙の盤で遊ぶ": "Play at the table",
+  "盤、折り合わせて裏返せる駒、手数表、遊び方が一組に。片面印刷して、二人で遊べます。": "Print four sheets on one side. Cut and fold the discs, then play with a friend using the board, move track and quick guide.",
+  "印刷用セット（PDF・A4全4枚）": "Print & Play (PDF, 4 A4 sheets)",
+  "持ち時間を選んで友だちを招待": "Choose a clock to invite a friend",
+  "ルールブック全文": "Full rulebook",
+  "白の b7 を指す前からAIに挑む": "Play the AI before White’s b7 move",
+  "旧棋譜・": "Archived · ",
+  "{n}手後|出題図": "After move {n}",
+  "第1回": "Inaugural",
+  "フロンティア世界大会": "Frontier World Championship",
+  "初代世界王者は、まだいない。": "The first world title is still up for grabs.",
+  "チェスで王を追い詰めた。ところが次の一手で盤は囲碁に変わり、さっきまでの王は一つの石になる。": "You have the king cornered in chess. One move later the board becomes a game of Go, and the king is just another stone.",
+  "チェス、囲碁、リバーシ。どこから来た人にも、自分だけの一手を見つけてほしい。最初の世界大会を、ここから準備します。": "Whether you come from chess, Go or Reversi, we hope you find a move that’s yours alone. This is where our first World Championship begins.",
+  "登録不要・無料": "Free to play · No sign-up",
+  "世界大会までの道のり": "The road to the championship",
+  "まずは一局": "Start with one game",
+  "一問を友だちに送って、選んだ手を比べてみてください。同じ盤面から、違う読みが生まれます。": "Send a puzzle to a friend and compare your choices. See how differently you read the same position.",
+  "小さな大会で試す": "A small trial event",
+  "オンラインの練習大会を目指し、持ち時間や対戦の進め方を検討します。": "We plan to test time controls and match procedures in a small online event.",
+  "初代王者を決める": "Crown the first champion",
+  "2027年12月を目標に、少人数でもオンラインで完結できる世界大会を計画しています。": "We’re aiming for December 2027 and planning a format that can run entirely online, even with a small field.",
+  "開催日、参加条件、形式、協賛、賞金は未定です。参加・協賛の申し込みや支援金の受け付けはまだ行っていません。今後のお知らせはこのページに掲載します。": "Dates, eligibility, format, sponsors and prizes have yet to be decided. Registration, sponsorship and contributions are not open. We’ll post updates here.",
+  "フロンティアのホームへ": "Frontier home",
+  "王の逃げ道": "The king’s escape",
+  "白のクイーンがチェック。黒王は e7 から d6 へ逃げる一手です。次の一手で詰まされないためには？": "The white queen gives check. Black’s only move is Ke7–d6. How can Black avoid mate on the next move?",
+  "チェスを続ける": "Stay in chess",
+  "囲碁に切り替える": "Switch to Go",
+  "チェスなら白のルークが c5 から c6 に上がって詰みます。囲碁への変更を予約してから d6 へ逃げると、次は白が石を置く番。これが「チェックの切り返しルールチェンジ」です。": "In chess, White plays Rc5–c6 for mate. Select Go before moving the king to d6 and White has to play a stone instead. That’s a switch in reply to check.",
+  "六つ目の入口": "The sixth square",
+  "白はポーンを置いて、今すぐリバーシへ変えたい。白と黒の両方に、置ける場所が6か所以上できるのは？": "White wants to place a pawn and switch to Reversi now. Which square gives each player at least six legal moves?",
+  "c4 では白黒ともに5か所。e4 なら白は c6 にも、黒は e3 と f3 にも置けます。黒の b3 はなくなり、両者とも6か所です。盤上の印はリバーシでの候補です。": "After c4 each player has five moves. After e4 White gains c6. Black gains e3 and f3 but loses b3. That makes six for each player. The dots show possible Reversi moves.",
+  "一手で二枚": "Two in one move",
+  "チェックを受けた黒王は f5 から e5 へ移動し、囲碁に切り替えます。盤から消える白い駒は何枚？": "Black answers check with Kf5xe5 and switches to Go. How many white pieces leave the board?",
+  "e5 の1枚だけ": "Only e5",
+  "e5 と d5 の2枚": "Both e5 and d5",
+  "チェスの手で e5 を取り、その瞬間に d5 の上下左右がすべて黒に。囲碁に変わると呼吸点のない d5 も消えます。チェスを続けた場合は白のルークが g5 に上がって詰みます。": "Black takes e5 in chess. Now all four neighbors of d5 are black, so d5 has no liberties and is removed in Go. In chess, White could have played Rg5 for mate.",
+  "王冠の行方": "Who takes the crown?",
+  "白が b7 にクイーンを置いた直後です。ここでチェスに変わると、白のキングはどちらにいますか？": "White has just placed a queen on b7. If White switches to chess now, which piece will be the white king?",
+  "d6 のキング": "King on d6",
+  "e3 のルーク": "Rook on e3",
+  "d6 は黒のビショップ c7 の利き。c7 を黒王に替えても隣り合うので、白王の継承が必要です。白は e3、黒は c7 が王を継ぎ、前の王はポーンになります。移行時のチェックには早い切り返しが使えず、黒王が d8 に逃げると白の Qd7 で詰みます。": "The black bishop on c7 attacks d6. A black king there would be adjacent to d6, so White must pass the crown. White’s new king is on e3 and Black’s on c7. The old kings become pawns. Check at the switch gives no early reply. After Kd8, White mates with Qd7.",
+  "返す枚数より大事なこと": "Beyond the flip count",
+  "白が一手打ってチェスへ。黒の合法手を一つに絞り、次の白の手で詰ませられるのは？": "White will switch to chess. Which placement leaves Black just one move and lets White deliver mate next?",
+  "d3 にビショップ": "Bishop on d3",
+  "h4 にキング": "King on h4",
+  "h4 は5枚を返せますが、黒王には b2 への逃げ道があります。d3 は1枚。それでも a3 の白い駒が王を継ぎ、b2 を押さえます。黒王が c3 を取ると、白の b4–b5 でクイーンの利きが通って詰みです。": "h4 flips five discs but leaves b2 open to the black king. d3 flips just one. The white disc on a3 becomes king and guards b2. After Black takes c3, b4–b5 opens the queen’s diagonal for mate.",
+  "共有するリンク": "Link to share",
+  "この問題を共有": "Share this puzzle",
+  "世界大会の予告": "World Championship",
+  "前の局面へ": "Previous position",
+  "次の局面へ": "Next position",
+  "{side}の候補 {n}か所": "{side} · {n} moves",
+  "もう一方を選ぶと、違う手順を見られます。": "Try the other option to compare lines.",
+  "対戦へ進む": "Play a game",
+  "第1回 フロンティア世界大会": "1st Frontier World Championship",
+  "2027年12月 開催目標": "Target · December 2027",
+  "大会の予告を共有": "Share the announcement",
+  "大会の一問に挑戦": "Try the championship puzzle",
+  "両者の合意ですぐに対局": "Start as soon as both players agree",
+  "最初はいつでも、2番目は原則{n}手目から変更できます。使わずに終わってもかまいません。": "You can switch at any time in the first game and normally from turn {n} in the second. You can also finish without switching.",
+  "駒を取られたときや、4枚以上返されたとき、相手の着手でチェックされたときは、直後の合法手で早く切り返せます。": "You can switch early on your next legal move if your opponent captures a piece, flips at least 4 discs, or gives check with a chess move.",
+  "ルール v{version}": "Rules v{version}",
+  "棋譜と各手の時間を記録します。感想は任意です。": "Moves and time per move are recorded. Post-game feedback is optional.",
+  "合言葉での対局はレート対象外です。": "Games with a room code are unrated.",
+  "条件を満たす会員同士の対局はレートに反映します。": "Eligible games between members count toward ratings.",
+  "切り札の一問": "Switch puzzles",
+  "実戦の局面で腕試し": "Try a real position",
   "4手目　黒のキングを受ける": "4 · Facing Black’s king",
   "19手目　両隅の王": "19 · Kings in the corners",
   "黒の次の一手で、白の逃げ道を一つに絞れます。白の応手を含めて3手で詰ませよう。": "Leave White just one escape. Find mate in three plies, including White’s reply.",
@@ -115,7 +182,6 @@ export const EN: Record<string, string> = {
   "チェックの切り返しルールチェンジ": "Counter a check with a rule change",
   "王の継承": "King succession",
   "チェス移行と王の継承": "Entering chess and king succession",
-  "確定ルール v1.4": "Final rules v1.4",
   "自分のキングが攻撃されていても、別の駒が王を継げます。今のキングを優先し、自陣の奥の段から中央寄りの駒を順に調べます。相手にチェックをかけたまま始めてもかまいません。": "Existing kings of each color have priority. The search starts on your back rank, working from the center out on each rank. If your king is under attack, another piece can inherit the crown. You may start chess with your opponent in check.",
   "6か所": "Six",
   "変更条件の違いを指し比べる": "Compare different rules for switching",
@@ -348,7 +414,6 @@ export const EN: Record<string, string> = {
   "この対局のリバーシ終盤を読み切る": "Analyze this game’s Reversi ending",
   "相手は開始と先後の抽選を希望しています": "Your opponent wants to randomize both the starting game and first player.",
   "開始種目と先後を抽選": "Random start and first player",
-  "βの比較用・合意したらすぐに対局": "Beta · Starts on agreement",
   "d7の王はポーンに戻ります。黒王をe8に置くとd7とf7から王手で既に詰み。黒王はd8へ移り、黒c6xd5で白が詰みます。": "The d7 king reverts to a pawn. A black king on e8 would already be mated by d7 and f7, so the king goes to d8. Black can now mate with c6xd5.",
   "ルークはe8をにらみません。黒王はe8へ。白f7からの王手に黒Nd8xf7しかなく、白e6xf7で詰みます。": "A rook on d7 does not attack e8. The black king goes to e8. White’s f7 pawn forces Nd8xf7, then White mates with e6xf7.",
   "白王がe1なら、白の手はKe1xe2だけ。黒は次の1手で詰ませられます。": "With the white king on e1, White can only play Ke1xe2. Black can mate on the next move.",
@@ -1177,7 +1242,6 @@ export const EN: Record<string, string> = {
   "どれも初めてに近い": "Fairly new to all three",
   "送信を確認できません。閉じても対局結果は残ります。": "Could not confirm receipt. You can close this without losing your result.",
   "感想を送る": "Send feedback",
-  "試験版で遊ぶ": "Play the beta",
   "ルール": "Rules",
   "レート対象外。棋譜と手ごとの経過時間をルール改善に利用します。感想の送信は任意です。": "Unrated. Moves and time per move help us improve the rules. Feedback is optional.",
   "この端末で試せます。棋譜と感想は送信しません。": "Try it on this device. Moves and feedback stay local.",
@@ -1187,7 +1251,6 @@ export const EN: Record<string, string> = {
   "両方のキングが安全で、勝負が続く配置だけを使います。": "Both kings must be safe and the game must be able to continue.",
   "変える人のキングが安全で、勝負が続く配置だけを使います。": "The player switching must have a safe king and the game must be able to continue.",
   "まず変える人、次に相手の順に王を探します。今の王を優先し、自陣の奥から各段で e、d、f、c、g、b、h、a の順に試し、最初の合法な組に決めます。組がなければ変えられません。": "For each candidate of the player switching, try the opposing candidates. Try existing kings first, then scan from each home rank in file order e, d, f, c, g, b, h, a. Use the first legal pair. Without a pair, you cannot switch.",
-  "試験版の遊び方": "How to play the beta",
   "まだルールを変えられる手数に達していません": "The next switch is not available yet",
   ...Object.fromEntries(Object.values(TRIALS).flatMap(({chessMinimum, reversiPoints}) => [
     [`王を継ぐには、白と黒それぞれ${chessMinimum}個以上の駒が必要です`, `Succession requires at least ${chessMinimum} pieces of each color`],
@@ -1196,7 +1259,7 @@ export const EN: Record<string, string> = {
   ])),
   "チェスを始められるキングの組み合わせがありません": "No legal pair of kings for Chess",
   "友だちと同じルールの版を選んでください": "Choose the same rule version as your friend",
-  "試験対局のレーティングは動かせません": "Beta games cannot change ratings",
+  "レーティングを更新できるのは正式ルールの対局だけです": "Only games under the official rules can change ratings",
   // 共通
   '、': ', ',
   閉じる: 'Close',
@@ -1257,7 +1320,7 @@ export const EN: Record<string, string> = {
 
   // 持ち時間
   '10分': '10 min',
-  秒読み30秒: '30 s per move after',
+  秒読み30秒: '30s byoyomi',
   '5分': '5 min',
   '1手ごとに5秒追加': '+5 s per move',
   '3分': '3 min',
@@ -1411,7 +1474,7 @@ export const EN: Record<string, string> = {
   大会: 'Tournament',
   準備中: 'Coming soon',
   合言葉をもらったとき: 'Got a code?',
-  '5文字': '5 characters',
+  '5文字': '5 chars',
   参加する: 'Join',
   '{name}の名前とアバターを変える': "Change {name}'s name and avatar",
   '端末をはさんで向かい合って座ります。先手はコイントスで決めます。':
@@ -1466,43 +1529,43 @@ export const EN: Record<string, string> = {
   // 遊び方
   盤は一つ: 'One board',
   'チェス・囲碁・リバーシを、同じ盤と同じ駒で続けて戦います。':
-    'Play chess, go and reversi one after another, on the same board with the same pieces.',
+    'Play chess, Go and Reversi on a single board with the same pieces.',
   'ルールが変わっても、駒はその場に残ります。': 'When the rule changes, the pieces stay where they are.',
   最初のルール: 'First rule',
   '先手はコイントスで決まり、最初のルールを選びます。':
     'A coin toss decides who moves first, and that player chooses the first rule.',
-  'チェスなら白が先手、囲碁とリバーシなら黒が先手です。': 'White moves first in chess; Black moves first in go and reversi.',
+  'チェスなら白が先手、囲碁とリバーシなら黒が先手です。': 'White starts in chess. Black starts in Go and Reversi.',
   '1人1回ずつ、どちらが先でも使えます。': 'Each player gets one, and either may use theirs first.',
   '最初のルールは、いつでも変えられます。変えずに終わってもかまいません。':
     'The first rule can be changed at any time, or never.',
   '2番目のルールは、{n}手目までに必ず変えます。変えるのは、まだ使っていない人です。':
     'The second rule must be changed by its move {n}, by the player who still has their change.',
-  '指す前にボタンを押すと、着手と同時に変わります。': 'Press the button before your move; the rule changes as you move.',
+  '指す前にボタンで変更を予約します。着手後に条件を満たし、終局していなければ、相手が新しいルールで指します。': 'Select the switch before moving. If the position allows entry and the game has not ended, your opponent moves first under the new rules.',
   '名前の下の矢印は、まだ使える印です。': 'The arrow under a name means that player can still use it.',
   変えられる順番: 'Allowed changes',
   '一度使ったルールには戻れません。': "You can't return to a rule already played.",
   '次のルールは、いまのルールで決まります。': 'The current rule decides which rule comes next.',
   置く駒を選ぶ: 'Choosing what to place',
-  '囲碁とリバーシでは、どの駒を置くかを選べます。': 'In go and reversi, you choose which piece to place.',
+  '囲碁とリバーシでは、どの駒を置くかを選べます。': 'In Go and Reversi, you choose which piece to place.',
   'チェスに変わると、その駒として動きます。裏返っても種類は同じです。':
     'After a change to chess, it moves as that piece. Flipping keeps its type.',
   チェスに変えるには: 'Changing to chess',
   '盤の上に、白と黒のキングが1個ずつ必要です。': 'The board needs one white king and one black king.',
   'すぐに自分のキングを取られる形や、その場で終わる形では変えられません。':
     "You can't change if your king could be taken at once, or if the game would end right away.",
-  リバーシに変えるには: 'Changing to reversi',
+  リバーシに変えるには: 'Switching to Reversi',
   '変える瞬間に、白と黒がそれぞれ{n}か所以上に置けることが条件です。':
     'Allowed if both players have at least {n} legal places at that moment.',
   '確かめるのは、この一度だけです。変わったあとに置ける場所がなくなったら、パスになります。':
     'This is checked only once. If a player later has no legal place, they pass.',
   ポーンとキング: 'Pawns and kings',
-  'ポーンは何個でも置けます。ただし、盤の上の自分のポーンが{n}個になったら、次はキングを置きます。':
-    'You can place any number of pawns, but once you have {n} pawns on the board, your next placement is your king.',
+  'ポーンは何個でも置けます。まだ一度もキングを置いておらず、盤上の自分のポーンが{n}個以上なら、置けるのはキングだけです。':
+    'Pawns are unlimited. If you have never placed your king and you have at least {n} pawns on the board, the king is the only piece you may place.',
   'キングを置いたあとは、またいくらでも置けます。囲碁では、置かずにパスもできます。':
-    'After placing the king, you can place freely again. In go you may also pass instead.',
-  '囲碁はいつでもパスできます。2回続くと終局です。': 'In go you can pass any time. Two passes in a row end the game.',
+    'After placing the king, you can place freely again. In Go you may also pass instead.',
+  '囲碁はいつでもパスできます。2回続くと終局です。': 'In Go you can pass any time. Two passes in a row end the game.',
   'リバーシは、対局が進んで置ける場所がなくなったときに、自動でパスします。このときもルールを変えられます。':
-    'In reversi you pass automatically when you have no legal place. You can still change the rule then.',
+    'In Reversi you pass automatically when you have no legal place. You can still change the rule then.',
   勝ち負け: 'Winning',
   '終局したときのルールで決まります。終局した後にルールは変えられません。':
     'The rule in play at the end decides the winner. No changes after the game ends.',
@@ -1513,9 +1576,9 @@ export const EN: Record<string, string> = {
   '{n}手目に変えられない形なら、そのまま続けます。次の自分の手から、変えられる形になったら必ず変えます。':
     'If the change is not allowed at move {n}, play goes on, and the rule changes on your first move that allows it.',
   '囲碁に変わる瞬間、呼吸点のない石は白黒同時に取り除かれます。':
-    'When the rule changes to go, stones with no liberties are removed for both colors at once.',
+    'When switching to Go, stones with no liberties are removed for both colors at once.',
   '囲碁の終局では、盤の上の石をすべて生きていると数えます。': 'At the end of go, every stone on the board counts as alive.',
-  'リバーシに変わるとき、石が勝手に裏返ったり増えたりはしません。': 'Changing to reversi does not flip or add any discs.',
+  'リバーシに変わるとき、石が勝手に裏返ったり増えたりはしません。': 'Switching to Reversi does not flip or add any discs.',
   'リバーシは、着手のあとどちらも置けなければその場で終局します。':
     'In reversi, if neither player can place after a move, the game ends.',
   '途中から始まるチェスでは、キャスリング・ポーンの2マス前進・アンパッサンは使えません。すでに最終段にいるポーンは昇格しません。':
@@ -1573,7 +1636,7 @@ export const EN: Record<string, string> = {
   'チェスでは、駒を選んでから、光ったマスを押して動かします。':
     'In chess, pick a piece, then tap a highlighted square to move it.',
   '白の駒を1つ動かしてみましょう。': 'Move one of the white pieces.',
-  'その調子です。相手のキングを取るか、詰ませると勝ちです。': "That's it. Capture or checkmate the enemy king to win.",
+  '駒を動かせました。チェスでは相手のキングを詰ませると勝ちです。': "You moved a piece. Checkmate the enemy king to win in chess.",
   '囲碁では、空いているマスに自分の駒（石）を置きます。': 'In go, you place your pieces (stones) on empty squares.',
   'まわりを相手の石で囲まれた石は、取られて盤から消えます。': 'Stones surrounded by the opponent are captured and removed.',
   '黒の番です。白の石を囲んで取ってみましょう。': 'Black to play. Surround the white stone and capture it.',
@@ -1587,8 +1650,8 @@ export const EN: Record<string, string> = {
     'Flipped! At the end, the player with more pieces on the board wins.',
   '対局の途中で、チェス→囲碁→リバーシ→チェスの順に、ルールを1つ進められます。1人1回ずつ使えます。':
     'During the game you can move on to the next rule: chess → go → reversi → chess. Each player gets one change.',
-  '指す前にボタンを押して予約すると、着手と同時にルールが変わります。':
-    'Reserve it with the button before you move, and the rule changes as you move.',
+  '指す前に変更を予約します。その手で終局せず、条件を満たせば、相手が次のルールで指します。':
+    'Select the switch before moving. If the game continues and you meet the conditions, your opponent plays under the next rules.',
   '最初のルールは、いつ変えてもかまいません。2番目のルールは、{n}手目までに必ず変えます。':
     'The first rule can be changed at any time. The second must be changed by its move {n}.',
   '名前の下の矢印は、まだ使える印です。使うと「済」になります。':
@@ -1607,7 +1670,7 @@ export const EN: Record<string, string> = {
   '白と黒のキングが盤に1個ずつないと、チェスに変えられません': 'Chess needs one white king and one black king on the board',
   'チェスに変えると、すぐにキングを取られます': 'Changing to chess would let a king be captured at once',
   'チェスに変えると、その場で終わってしまいます': 'Changing to chess would end the game at once',
-  [`2人とも${REVERSI_ENTRY}か所以上置ける形でないと、リバーシに変えられません`]: `Reversi needs at least ${REVERSI_ENTRY} legal places for both players`,
+  [`2人とも${LEGACY_REVERSI_ENTRY}か所以上置ける形でないと、リバーシに変えられません`]: `Reversi needs at least ${LEGACY_REVERSI_ENTRY} legal places for both players`,
   [`自分のポーンが盤上に${KING_AFTER}個以上あるので、キングを置いてください`]: `You have ${KING_AFTER} or more pawns on the board, so place your king`,
   対局は終了しています: 'The game is over',
   ルールチェンジの判断待ちです: 'Waiting for the rule change decision',
@@ -1626,7 +1689,7 @@ export const EN: Record<string, string> = {
   'ルールチェンジは、使えるときに自分の合法手（パス含む）の直後にだけ宣言できます':
     'A rule change can only be declared right after your own legal move (including a pass), when available',
   '変えられるのは、チェス→囲碁→リバーシ→チェスの順だけです': 'Rules only change in the order chess → go → reversi → chess',
-  [`2番目のルールは、${CHANGE_BY}手目までに変えなければなりません`]: `The second rule must be changed by its move ${CHANGE_BY}`,
+  [`2番目のルールは、${LEGACY_CHANGE_BY}手目までに変えなければなりません`]: `The second rule must be changed by its move ${LEGACY_CHANGE_BY}`,
   ルールチェンジの判断待ちではありません: 'No rule change decision is pending',
 
   // アカウント名の決まり（protocol/name.ts）

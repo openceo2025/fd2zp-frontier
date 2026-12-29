@@ -1,0 +1,62 @@
+@page { size: A4; margin: 0; }
+* { box-sizing:border-box; }
+body { margin:0; color:#172d40; background:white; font:10pt/1.6 "Yu Gothic", "Hiragino Sans", Arial, sans-serif; print-color-adjust:exact; }
+section { width:210mm; height:296.8mm; padding:13mm 15mm; position:relative; break-after:page; }
+section:last-child { break-after:auto; }
+header { height:19mm; display:flex; justify-content:space-between; align-items:center; border-bottom:.45mm solid #1f444f; }
+h1,h2,p { margin:0; }
+small { font: bold 8pt Georgia,serif; color:#76562b; letter-spacing:.12em; }
+h1 { font: bold 17pt/1.3 Georgia,"Yu Mincho",serif; }
+header b { color:#1f5559; font:bold 18pt Georgia,serif; }
+em { color:#695b48; font:normal 10pt Georgia,serif; }
+.caption { font-size:9pt; line-height:1.5; display:flex; align-items:center; height:14mm; }
+:lang(en) .caption { font-size:10pt; }
+.grid { display:grid; grid-template-columns:repeat(8,1fr); width:168mm; height:168mm; position:relative; outline:.4mm solid #192e42; }
+.grid div { outline:.13mm solid #7a8388; display:grid; place-items:center; }
+.grid .dark { background:#bacbd0; }
+.grid .light { background:#fcf7ea; }
+.file, .rank, .across { display:flex; }
+.file, .rank { color:#4d544b; font: bold 9pt/1 Georgia,serif; }
+.file { width:168mm; height:6mm; margin:auto; }
+.rank { flex-direction:column; width:6mm; height:168mm; }
+.rank span, .file span { flex:1; display:grid; place-items:center; }
+h2 { font-size:12pt; line-height:1.4; }
+.turn-header { margin:3mm 0 2.3mm; font-size:9.8pt; }
+.track { display:flex; }
+.track b { flex:1; height:12mm; display:grid; place-items:center; outline:.15mm solid #708187; font: bold 11pt Georgia,serif; }
+.track b:last-child { background:#184952; color:white; }
+.tail { display:flex; align-items:center; justify-content:space-between; margin-top:4mm; }
+.tail p { margin-top:1.5mm; font-size:9.6pt; }
+.tail div { width:146mm; }
+.tail a,.tail svg { width:25mm; height:25mm; display:block; }
+.pieces { display:grid; grid-template-columns:repeat(10,18mm); width:180mm; height:180mm; position:relative; }
+.pieces::after { content:""; position:absolute; left:calc(50% - .18mm); top:-1mm; bottom:-1mm; width:0; border-left:.36mm dashed #b34827; }
+.pieces div { display:grid; place-items:center; width:18mm; height:18mm; outline:.15mm solid #aaa9a3; }
+.pieces div:nth-child(n+81) { background:#e7eeed; }
+.piece { width:16mm; height:16mm; display:block; }
+.white { --ink:#0f1e24; --face:#fff; }
+.black { --ink:white; --face:#19282d; }
+.piece { fill:var(--ink); }
+.face { fill:var(--face); stroke:#172732; stroke-width:2.8; }
+.cut { fill:var(--face); }
+.cut-line { fill:none; stroke:var(--face); stroke-width:2.6; stroke-linecap:round; }
+.chip,.spare { display:grid; place-items:center; border:.45mm solid #163d47; background:white; width:14mm; height:14mm; font:bold 15pt/1 Georgia,serif; border-radius:50%; }
+.chip.counter { width:10.5mm; height:10.5mm; font-size:11pt; }
+.chip.on { background:#105552; color:white; }
+.chip.off { border:1mm double #605443; color:#766846; }
+.spare { border:.35mm dotted #61747d; }
+.guide { display:flex; justify-content:space-between; align-items:center; font-size:9pt; color:#8e3218; height:8mm; }
+.guide small { font:8pt Georgia; }
+.notes { border-top:.3mm solid #b4a588; margin-top:1.5mm; font-size:9.65pt; }
+.notes p { margin-top:2mm; }
+.notes b,.guide-page strong { color:#124e54; }
+.guide-page h2 { margin-top:4mm; margin-bottom:2.5mm; color:#132c42; font-family: Georgia,"Yu Mincho",serif; }
+.guide-page h2 b { display:inline-grid; place-items:center; font: bold 12pt/1 Georgia,serif; background:#184952; color:white; border-radius:50%; width:7mm; height:7mm; margin-right:2.5mm; }
+.setups { display:grid; grid-template-columns:48mm 1fr 48mm; gap:4mm; margin:3.5mm 0; align-items:center; }
+.setups .grid { width:48mm; height:48mm; grid-template-rows:repeat(8,1fr); }
+.setups .piece { width:5.5mm; height:5.5mm; }
+.guide-page p { font-size:10.4pt; margin-bottom:1.8mm; line-height:1.64; }
+.setups p { font-size:9pt; line-height:1.45; }
+:lang(en) .guide-page p { font-size:10.5pt; line-height:1.5; }
+:lang(en) .setups p { font-size:9pt; }
+.url { display:block; color:#20515d; font:bold 10pt/1.4 Georgia,serif; border-top:.3mm solid #b4a588; padding-top:2mm; margin-top:3.5mm; }

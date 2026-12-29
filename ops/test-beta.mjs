@@ -1,12 +1,11 @@
-// 自分で起動したテスト専用サーバーと一時的な2つのブラウザで、試験版だけを通す。
+// 2つのブラウザから参加。棋譜・感想はメモリ内に隔離したテストサーバーだけへ送る。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { join } from 'node:path';
 import { preview } from './play-beta.mjs';
 
 const shots = process.env.FRONTIER_SCREENSHOTS;
-const app = await preview(0, { toss: () => true });
-const engine = await import('@three-rules/engine');
+const app = await preview(0, { toss: () => true }, 'apps/web/dist');
 const browser = await chromium.launch({ headless: true, args: ['--disable-gpu'] });
 const pages = [], errors = [];
 const shot = async (p, name) => {
@@ -38,110 +37,33 @@ async function fits(p) {
 try {
   const a = await page(360,800);
   await a.goto(app.url);
-  assert.equal(await a.getByRole('checkbox').isChecked(), true);
+  await a.locator('.official-choice').waitFor();
+  assert.equal(await a.getByRole('checkbox').count(),0);
   await fits(a);
-  await shot(a,'beta-choose');
-  await click(a,'ルール');
-  await text(a,'試験版の遊び方');
-  const book=await a.locator('.rules').innerText();
-  assert.ok(!book.includes('35手目までに必ず'));
-  assert.ok(book.includes('確定ルール v1.4') && book.includes('それぞれ6か所'));
-  assert.ok(book.includes('チェックの切り返しルールチェンジ') && book.includes('15手目を待たずに'));
-  assert.ok(book.includes('別の駒が王を継げます') && book.includes('8個以上'));
-  await shot(a,'beta2-rules');
-  await click(a,'戻る');
-  await a.locator('.trial-study-link').click();
-  assert.equal(await a.locator('.study-index .study-exercises button').count(),28);
-  await a.locator('.study-guard-link').click();
-  await a.locator('.trial-guard').waitFor();
-  await click(a,'戻る');
-  await a.locator('.study-index').waitFor();
-  assert.equal(await a.evaluate(()=>document.activeElement.classList.contains('study-guard-link')),true);
-  await fits(a);
-  await shot(a,'study-start');
-  await a.locator('.study-due-link').click();
-  await text(a,'3手以内に、囲碁で勝てますか？');
-  await fits(a);
-  await shot(a,'due-start');
-  await click(a,'b8');
-  await text(a,'最善同士で白の34石勝ち。');
-  await click(a,'終局');
-  await fits(a);
-  await shot(a,'due-reversi');
-  await click(a,'別の手を試す');
-  await click(a,'f6');
-  await text(a,'白が置ける点は2か所。');
-  await click(a,'別の手を試す');
-  await click(a,'b2');
-  await text(a,'白はパス。黒の次の一手は？');
-  await click(a,'パス');
-  await text(a,'連続パスで黒の5.5目勝ち');
-  await fits(a);
-  await shot(a,'due-win');
-  await click(a,'戻る');
-  console.log('OK deadline, Reversi line, alternatives, two passes at 360px');
-  await a.locator('.study-mate-link').click();
-  await fits(a);
-  await shot(a,'mate-start');
-  await click(a,'g2');
-  await a.locator('.mate-message').waitFor();
-  await click(a,'f2');
-  await click(a,'白 e1–d1');
-  await click(a,'f2');
-  await click(a,'f1');
-  await click(a,'R');
-  await click(a,'白 e1–f1');
-  await click(a,'h1');
-  await click(a,'g2');
-  await text(a,'正解！　全ての応手を詰ませました');
-  await fits(a);
-  await shot(a,'mate-done');
-  await click(a,'初手に戻る');
-  await click(a,'答えを見る');
-  await text(a,'詰みの手順');
-  await click(a,'戻る');
-  console.log('OK prototype mate, both replies and promotion');
-  await a.locator('.study-branches-link').click();
-  await text(a, 'β1　1 / 6');
-  assert.equal(await a.locator('.study-exercises').count(),0);
-  assert.ok((await a.locator('.study-path').boundingBox()).y+48<=800);
-  await click(a,'温存する');
-  await click(a,'2手');
-  await a.locator('.study-guess button').first().click();
-  await click(a,'3手');
-  await click(a,'まだ不明');
-  await click(a,'5手');
-  await a.locator('.study-guess button').nth(1).click();
-  assert.equal(await a.locator('.study-reading span').count(),3);
-  await shot(a,'study-guesses');
-  await click(a,'今、変える');
-  await click(a,'終局');
-  assert.equal(await a.locator('.study-guess').count(),0);
-  await click(a,'2手');
-  assert.equal(await a.locator('.study-guess').count(),0);
-  await click(a,'終局');
-  await shot(a,'study-finish');
-  await click(a,'この選択の直後からCPUと指す');
-  await a.locator('.game').waitFor();
-  await click(a,'メニュー');
-  await click(a,'研究に戻る');
-  await a.locator('.switch-study').click();
-  await text(a,'v1.3　1 / 6');
-  assert.equal(await a.locator('.study-reading').count(),0);
-  await click(a,'戻る');
-  await a.locator('.study-branches-link').waitFor();
-  await click(a,'戻る');
-  console.log('OK study, compare moves, play from branch');
   await tab(a,'友だち');
   await time(a);
   const code = (await a.locator('.code').innerText()).trim();
+  const manual=a.locator('.public-link');
+  await a.evaluate(()=>{
+    Object.defineProperty(navigator,'share',{configurable:true,value:async()=>{throw new DOMException('Canceled','AbortError');}});
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('Clipboard blocked');}}});
+  });
+  await click(a,'招待リンクを送る');
+  assert.equal(await manual.locator('input').count(),0);
+  await a.evaluate(()=>Object.defineProperty(navigator,'share',{value:undefined}));
+  await click(a,'招待リンクを送る');
+  const invite=await manual.locator('input').inputValue();
+  assert.equal(invite,new URL('./#'+code,app.url).href);
   assert.equal(code.length,5);
   const b = await page(390,844);
-  await b.goto(app.url+'#'+code);
+  await b.goto(invite);
+  await b.locator('.official-choice').waitFor();
+  assert.match(await b.locator('.official-choice').innerText(),/各手の時間/);
+  assert.equal(new URL(b.url()).hash,'');
   assert.equal(await b.locator('.join input').inputValue(),code);
   await click(b, '参加する');
   await a.locator('.pick button').filter({hasText:'チェス'}).click();
-  await a.locator('.game .trial-tag').waitFor();
+  await a.locator('.game .board').waitFor();
   await a.locator('.rc button').click();
   await click(a,'e2');
   await click(a,'e4');
@@ -151,7 +73,7 @@ try {
   await click(a,'感想を残す（任意）');
   const review=a.locator('.trial-review');
   await fits(a);
-  await shot(a,'beta-review');
+  await shot(a,'official-review');
   const send=review.getByRole('button',{name:'感想を送る'});
   assert.equal(await send.isDisabled(),true);
   await review.locator('.trial-score').first().getByRole('button',{name:'5'}).click();
@@ -174,7 +96,7 @@ try {
   await text(a,'チェスから・あなたが後手');
   await text(b,'チェスから・あなたが先手');
   await fits(a);
-  await shot(a,'beta-reverse');
+  await shot(a,'official-reverse');
   await swap(a).click();
   await text(b,'相手は先後を替えて再戦を希望しています');
   await click(b,'通常の再戦（先手は抽選）');
@@ -194,7 +116,7 @@ try {
   const assign=p=>p.locator('.trial-rematch button').filter({hasText:'開始種目と先後を抽選'});
   await assign(a).click();
   await text(b,'相手は開始と先後の抽選を希望しています');
-  await fits(b);await shot(b,'beta-assigned');
+  await fits(b);await shot(b,'official-assigned');
   await click(a,'再戦の申込みを取り消す');
   await text(b,'両者が同じ再戦を選ぶと始まります');
   await assign(b).click();
@@ -202,162 +124,14 @@ try {
   await assign(a).click();
   await a.locator('.trial-rematch').waitFor({state:'detached'});
   for (const p of [a,b]) {
-    await p.locator('.game .trial-tag').waitFor();
+    await p.locator('.game .board').waitFor();
     assert.equal(await p.locator('.pick button').count(),0);
     await fits(p);
   }
   await click(a,'投了'); await click(a,'投了する');
   await b.locator('.game .result').waitFor();
   console.log('OK consent to an assigned opening, cancel, two-party rematch and short exit');
-  const {TIME_CONTROLS}=await import('@three-rules/protocol');
-  const tc=TIME_CONTROLS[1].tc;
-  const squares='d3 c3 e6 f6 c4 e3 f4 g5 c2 d6 e2 b4 a5 c5 b6 f1 h6 g3 g7 c1 h2 g4'.split(' ');
-  async function crown(edition) {
-    const c = await page(360,720);
-    const current=edition===engine.BETA2_ID;
-    let s=engine.newGame('reversi',edition);
-    if(!current) await c.addInitScript(session=>localStorage.setItem('three-rules.local',JSON.stringify(session)),
-      {game:s,near:'B',cpu:false,tc,clocks:{W:tc.base,B:tc.base}});
-    await c.goto(app.url);
-    if(current){
-      await tab(c, '1台で2人');
-      await time(c);
-      await click(c, '始める');
-      await c.locator('.pick button').filter({hasText:'リバーシ'}).click();
-    }
-    const tag=c.locator('.game .trial-tag');
-    await tag.waitFor();
-    assert.equal(await tag.innerText(), current ? 'β2' : 'β1');
-    // 同じ形でβ2は13手目、β1の保存局は22手目に継承できる。
-    let reached=false;
-    for (let i=0;i<squares.length;i++) {
-      const m={type:'place',kind:i<2?'K':'P',at:engine.parseSquare(squares[i])};
-      const after=engine.applyMove(s,m);
-      if(m.kind==='K') await c.locator('.tray button').first().click();
-      if(after.stage==='change') await c.locator('.rc button').click();
-      await click(c,engine.squareName(m.at));
-      if(after.stage==='change') {
-        const dlg=c.getByRole('dialog',{name:'チェスに変える'});
-        await dlg.waitFor();
-        assert.match(await dlg.innerText(), /→ K/);
-        assert.equal(i+1,current?13:22);
-        await shot(c,current?'beta2-crown':'beta1-crown');
-        await click(c,'戻る');
-        await click(c,engine.squareName(m.at));
-        await click(c,'確定する');
-        await c.locator('.game .rc-off, .game .rc').first().waitFor();
-        await fits(c);
-        await shot(c,current?'beta2-game':'beta1-game');
-        reached=true;
-        console.log('OK local crown at move',i+1);
-        break;
-      }
-      s=after;
-    }
-    assert.ok(reached);
-    return c;
-  }
-  const current=await crown(engine.BETA2_ID);
-  await current.locator('.game .rc').waitFor();
-  assert.match(await current.locator('.game .rc-head').innerText(),/15手で解禁/);
-  const c=await crown(engine.BETA1_ID);
-  // 白が権利を使った。白番では黒にだけ権利がある。第2種目の3手目を指し直す。
-  await click(c,'g3');await click(c,'g2');
-  await text(c,'変更権は黒だけ');
-  await click(c,'f1');await click(c,'f2');
-  await click(c,'e3');await click(c,'f2');
-  await click(c,'投了');await click(c,'投了する');
-  await click(c,'切り札を振り返る');
-  const saved=await c.evaluate(()=>localStorage.getItem('three-rules.records'));
-  await click(c,'この棋譜で早い切り返しを試す');
-  const e3=c.locator('.trial-even');
-  await e3.getByText(/チェスの3手目/).waitFor();
-  assert.equal(await e3.locator('nav option, .study-nav option').count(),1);
-  assert.match(await e3.getByRole('radio',{name:/E3/}).innerText(),/18通り/);
-  await e3.getByRole('radio',{name:/β1/}).click();
-  assert.match(await e3.getByRole('radio',{name:/β1/}).innerText(),/0通り/);
-  await fits(c);
-  await click(c,'戻る');
-  await c.getByRole('button',{name:'この棋譜で早い切り返しを試す'}).waitFor();
-  assert.equal(await c.evaluate(()=>localStorage.getItem('three-rules.records')),saved);
-  console.log('OK compare the third ply from a played game without changing the record');
-  await click(c,'着手前から3手勝ちを探す');
-  const spot=c.locator('.trial-spot');
-  await spot.getByLabel('3手勝ちを探す局面').waitFor();
-  await click(c,'検算結果と本譜を見る');
-  assert.match(await spot.locator('.spot-outcome').innerText(),/調べた手.*変更可能.*本譜/s);
-  await spot.getByLabel('3手勝ちを探す局面').selectOption('0');
-  await click(c,'検算結果と本譜を見る');
-  assert.match(await spot.locator('.spot-outcome').innerText(),/24\/24.*変更可能 0.*3手勝ち 0/s);
-  await click(c,'戻る');
-  await c.getByRole('button',{name:'着手前から3手勝ちを探す'}).waitFor();
-  assert.equal(await c.evaluate(()=>localStorage.getItem('three-rules.records')),saved);
-  console.log('OK search switches from a played position including turns without a switch');
-  // 一時ブラウザで、実局を40手目まで再生して対局に復帰する。終盤解析は終局後だけ。
-  const {readFileSync}=await import('node:fs');
-  const {playCode}=await import('../apps/web/src/study/study-move.ts');
-  const discFile=JSON.parse(readFileSync(new URL('../apps/web/src/study/discs.json',import.meta.url),'utf8'));
-  const start=discFile[9].position.reduce(playCode,engine.newGame('chess',engine.BETA1_ID));
-  const ending=await page(360,740);
-  await ending.addInitScript(session=>localStorage.setItem('three-rules.local',JSON.stringify(session)),
-    {game:start,near:'W',cpu:false,tc,clocks:{W:tc.base,B:tc.base}});
-  await ending.goto(app.url);
-  const discRead='この対局のリバーシ終盤を読み切る';
-  await ending.locator('.game .ply-now').filter({hasText:'41手目'}).waitFor();
-  assert.equal(await ending.getByText(discRead).count(),0);
-  for(const sq of ['g6','f2','d6','d7','c6','b2','a3']){
-    await ending.locator('.game .tray .kind').nth(5).click();
-    await click(ending,sq);
-  }
-  await click(ending,'切り札を振り返る');
-  const old=await ending.evaluate(()=>localStorage.getItem('three-rules.records'));
-  await click(ending,discRead);
-  const endLab=ending.locator('.disc-lab');
-  const menu=endLab.getByLabel('終盤の局面');
-  await menu.waitFor();
-  const option=(await menu.locator('option').allTextContents()).findIndex(x=>x.includes('本譜の41手目'));
-  assert.ok(option>=0);
-  await menu.selectOption({index:option});
-  await click(ending,'該当なしで答える');
-  assert.match(await endLab.innerText(),/本譜の手\s+g6/);
-  assert.equal(await endLab.locator('.disc-answers').count(),0);
-  await fits(ending);
-  await click(ending,'戻る');
-  await text(ending,discRead);
-  assert.equal(await ending.evaluate(()=>localStorage.getItem('three-rules.records')),old);
-  console.log('OK resumed at ply 40, played to the end, opened the exact Reversi reading without editing the game');
-  const local=await page(375,750);
-  await local.addInitScript(() => { Math.random = () => .25; });
-  await local.goto(app.url);
-  await tab(local,'CPU');
-  const trained=local.getByRole('checkbox',{name:/自己対局AIに挑む/});
-  if (await trained.count() && await local.locator('meta[name="frontier-lab"]').count()) {
-    await trained.check();
-    await local.getByText(/最後まで同じAI/).waitFor({timeout:50000});
-    await local.getByRole('radio',{name:'ふつう'}).click();
-    await shot(local,'beta-ai');
-    await fits(local);
-    await time(local);
-    await local.locator('.pick button').filter({hasText:'チェス'}).click();
-    await local.locator('.game .trial-tag').waitFor();
-    await click(local,'e2');
-    const api=local.waitForResponse((res)=>res.url().endsWith('/practice/move'),{timeout:30000});
-    await click(local,'e4');
-    const response=await api;
-    assert.equal(response.status(),200);
-    assert.equal(response.request().postDataJSON().sims,64);
-    assert.ok(Number.isInteger((await response.json()).move));
-    await local.waitForFunction(() => JSON.parse(localStorage.getItem('three-rules.local'))?.game.log.length===2);
-    await shot(local,'beta-ai-turn');
-    console.log('OK trained opponent, 64 searches');
-  }
-  const en=await page(1280,850,'en-US');
-  await en.goto(app.url);
-  await text(en,'Play the beta');
-  await fits(en);
-  await shot(en,'beta-en');
-  assert.deepEqual(errors,[]);
-  console.log('OK English and narrow layout');
+  assert.deepEqual(errors, []);
 } catch(e) {
   for(const [i,p] of pages.entries()) {
     console.log(i,(await p.locator('body').innerText()).slice(-340));

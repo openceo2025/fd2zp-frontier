@@ -58,7 +58,7 @@ Set-Location ai
 
 ### Webの挑戦用AI
 
-確定ルール v1.4 は `frontier-b2`。`node browser/check-beta2.mjs` で保存済みの準決勝 `entry6-check` 6,000局を照合する。配布用の `check-a50.wasm` と `check-b40.wasm` を使用する。`node browser/games.mjs` の既定はβ2。β1の再現には `--beta1` を付ける。C++ のルール比較では `FRONTIER_REPLY=1` を設定して `.venv/Scripts/python.exe -B tests/compare.py 1200 --edition frontier-b2` を使う。いずれも元の30万局の集計値には含めない。
+正式ルール v1.0 は `frontier-v1`。`node browser/check-official.mjs` で保存済みの準決勝 `entry6-check` 6,000局を照合する。配布用の `check-a50.wasm` と `check-b40.wasm` を使用する。`node browser/games.mjs` の既定はβ2。β1の再現には `--beta1` を付ける。C++ のルール比較では `FRONTIER_REPLY=1` を設定して `.venv/Scripts/python.exe -B tests/compare.py 1200 --edition frontier-b2` を使う。いずれも元の30万局の集計値には含めない。
 
 研究用のチェックポイントのうち、B40とA50から推論用の係数だけを取り出し、端末で動く [対局エンジン](browser/player.cpp) と一緒に配信する。学習、評価用教師、GPU、別プロセス、運営用の鍵、棋譜データは含めない。Webサイトで任意に読み込むのは `apps/web/src/game/portable/` の各2ファイル（Wasmと係数）。
 

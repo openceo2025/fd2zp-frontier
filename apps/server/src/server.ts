@@ -3,7 +3,7 @@
 import { randomBytes, randomInt } from 'node:crypto';
 import { type IncomingMessage, type Server, type ServerResponse, createServer } from 'node:http';
 import type { Color, Edition, Mode } from '@three-rules/engine';
-import { BETA_ID, isMatchEdition, MODES, opposite } from '@three-rules/engine';
+import { OFFICIAL_ID, RULES_VERSION, BETA2_ID, MODES, opposite } from '@three-rules/engine';
 import type {
   AdminOp,
   ClientMessage,
@@ -169,7 +169,6 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   const errorsFrom = new Map<string, number>();
   /** 持ち時間ごとの、相手を待っている人の数 */
   let waiting = TIME_CONTROLS.map(() => 0);
-  let betaWaiting = TIME_CONTROLS.map(() => 0);
   const now = () => performance.now();
   const google = opts.googleClientId ? googleVerifier(opts.googleClientId, opts.googleKeys) : null;
   /** 先に来ていた人の席 */
@@ -302,7 +301,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     seeks.delete(first);
     seeks.delete(second);
     // 同じ所からの対局と、同じ2人の続けての対局では、レーティングを動かさない（自分どうしで上げられないように）
-    const rated = !edition &&
+    const rated = edition === OFFICIAL_ID &&
       store.members(first.player, second.player) &&
       first.ip !== second.ip &&
       store.pairRated(first.player, second.player) < PAIR_RATED_PER_DAY;
@@ -421,7 +420,6 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
       me: store.account(player),
       game: t && color ? { color, snap: snapshot(t, color) } : null,
       waiting,
-      betaWaiting,
       google: opts.googleClientId ?? null,
     });
     if (!t || !color) return;
@@ -633,8 +631,8 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
       }
       case 'betaAgain':
       case 'again': {
-        if (!t.room.over || !rival?.player) return;
-        if (m.t === 'betaAgain' && (!t.room.state.edition || t.rated || m.at !== t.studyAt)) return;
+        if (!t.room.over || !rival?.player || t.rated) return;
+        if (m.t === 'betaAgain' && (!t.studyAt || m.at !== t.studyAt)) return;
         const style = m.t === 'again' ? 'choose' : m.style;
         me.again = style === 'reverse' || style === 'assign' ? style : style === 'choose';
         if (!me.again || me.again !== rival.again) {
@@ -740,7 +738,7 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     const usage = req.headers['x-real-ip'] === undefined ? { cpu: process.cpuUsage(), rss: process.memoryUsage().rss } : {};
     res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
     res.end(JSON.stringify({ ok: true, connections: conns.size, playing, seeking: seeks.size,
-      protocol: PROTOCOL_VERSION, trial: BETA_ID, ...usage }));
+      protocol: PROTOCOL_VERSION, edition: OFFICIAL_ID, rules: RULES_VERSION, ...usage }));
   });
   // 1手は数百バイトなので圧縮しない（圧縮は遅延とメモリを増やすだけ）
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4096, perMessageDeflate: false });
@@ -800,13 +798,10 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
     beats++;
     // 待つほど、組める相手を広げる
     matchmake();
-    const counts = (edition?: Edition) => TIME_CONTROLS.map((_, i) =>
-      [...seeks.values()].filter((s) => s.time === i && s.edition === edition).length);
-    const count = counts(), beta = counts(BETA_ID);
-    if (String(count) !== String(waiting) || String(beta) !== String(betaWaiting)) {
+    const count = TIME_CONTROLS.map((_, i) => [...seeks.values()].filter((s) => s.time === i).length);
+    if (String(count) !== String(waiting)) {
       waiting = count;
-      betaWaiting = beta;
-      for (const c of online.values()) if (!seated.has(c.player)) send(c, { t: 'waiting', waiting, betaWaiting });
+      for (const c of online.values()) if (!seated.has(c.player)) send(c, { t: 'waiting', waiting });
     }
     for (const c of conns) {
       c.budget = MESSAGES_PER_PING;
@@ -827,13 +822,12 @@ export function createGameServer(opts: Options = {}): { http: Server; close: () 
   const forget = setInterval(() => errorsFrom.clear(), 3_600_000);
 
   for (const s of store.takeTables() as SavedTable[]) {
-    // v10では試験再戦の種類だけが増えた。v9で開始済みの棋譜・時計はそのまま使える。
-    // v10 の通常対局とβ1はそれぞれ元の規則で復元する。
-    if (s.v !== PROTOCOL_VERSION && s.v !== 10 && s.v !== 9 && !(s.v === 7 && !s.edition)) continue;
-    if (s.edition !== undefined && (!isMatchEdition(s.edition) || s.rated)) continue;
+    // 旧版のうちβ2だけは正式版と全手が同じ。レート対象外のまま引き継ぐ。
+    const equivalent = s.v === 11 && s.edition === BETA2_ID && !s.rated;
+    if (!equivalent && (s.v !== PROTOCOL_VERSION || s.edition !== OFFICIAL_ID)) continue;
     let room;
     try {
-      room = new Room(s.start, s.tc, s.turns, s.clocks, s.edition, s.timing);
+      room = new Room(s.start, s.tc, s.turns, s.clocks, OFFICIAL_ID, s.timing);
     } catch (e) {
       // 壊れていて、続けられない対局
       console.error(e);

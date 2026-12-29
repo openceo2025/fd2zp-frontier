@@ -12,11 +12,11 @@ registerHooks({resolve(id,ctx,next) {
 setPriority(0,constants.priority.PRIORITY_LOW);
 const {threats}=await import('../../apps/web/src/study/guard.ts');
 const {perform}=await import('../../apps/web/src/study/read.ts');
-const {newGame,legalMoves,declineChange,applyMove,mustChange,MODES}=await import('../../packages/engine/src/index.ts');
+const {gameForReplay,legalMoves,declineChange,applyMove,mustChange,MODES}=await import('../../packages/engine/src/index.ts');
 const total={};
 for await(const input of createInterface({input:process.stdin,crlfDelay:Infinity})){
   const {key,edition,source,start,history,expected,checkPrevious}=JSON.parse(input);
-  let state=newGame(MODES[start],edition||undefined),prior=null;
+  let state=gameForReplay(MODES[start],edition||undefined),prior=null;
   for(const item of history){
     if(state.stage==='move')prior=state;
     state=perform(state,item);

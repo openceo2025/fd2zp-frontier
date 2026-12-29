@@ -3,7 +3,7 @@
 
 import { type ReactNode, useMemo, useState } from 'react';
 import type { GameState, Move, Square } from '@three-rules/engine';
-import { CHANGE_BY, MODES, chessMoves, newGame, parseSquare as S, placementTargets, playTurn } from '@three-rules/engine';
+import { OFFICIAL, MODES, chessMoves, newGame, parseSquare as S, placementTargets, playTurn } from '@three-rules/engine';
 import { ChangeIcon } from '../components/ChangeIcon';
 import { ModeIcon } from '../components/ModeIcon';
 import { PageHead } from '../components/PageHead';
@@ -49,7 +49,7 @@ const LESSONS: Lesson[] = [
     text: ['チェスでは、駒を選んでから、光ったマスを押して動かします。', '白の駒を1つ動かしてみましょう。'],
     setup: () => newGame('chess'),
     goal: (s) => s.log.length > 0,
-    done: 'その調子です。相手のキングを取るか、詰ませると勝ちです。',
+    done: '駒を動かせました。チェスでは相手のキングを詰ませると勝ちです。',
   },
   {
     title: '囲碁',
@@ -82,10 +82,10 @@ const LESSONS: Lesson[] = [
     title: 'ルールチェンジ',
     text: [
       '対局の途中で、チェス→囲碁→リバーシ→チェスの順に、ルールを1つ進められます。1人1回ずつ使えます。',
-      '指す前にボタンを押して予約すると、着手と同時にルールが変わります。',
-      '最初のルールは、いつ変えてもかまいません。2番目のルールは、{n}手目までに必ず変えます。',
+      '指す前に変更を予約します。その手で終局せず、条件を満たせば、相手が次のルールで指します。',
+      '最初はいつでも、2番目は原則{n}手目から変更できます。使わずに終わってもかまいません。',
       '名前の下の矢印は、まだ使える印です。使うと「済」になります。',
-      'いつ変えるかが、勝負の分かれ目です。',
+      '駒を取られたときや、4枚以上返されたとき、相手の着手でチェックされたときは、直後の合法手で早く切り返せます。',
     ],
     art: <ChangeIcon className="symbol" />,
   },
@@ -118,7 +118,7 @@ export function TutorialScreen({ onDone, onPlay }: Props) {
         <h2 className="rule-line">{t(lesson.title)}</h2>
         {lesson.art}
         {lesson.text.map((line) => (
-          <p key={line}>{t(line, { n: CHANGE_BY })}</p>
+          <p key={line}>{t(line, { n: OFFICIAL.secondFrom })}</p>
         ))}
       </section>
       {lesson.setup && <Practice key={i} lesson={lesson} />}

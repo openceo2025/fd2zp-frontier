@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { BETA, BETA_ID } from '@three-rules/engine';
+import { OFFICIAL, RULES_VERSION } from '@three-rules/engine';
 import { localAI, warm, type Challenge } from '../game/lab';
 import { isLocalModel, portableRules, WEB_LARGE, WEB_OPPONENT, type LocalModel } from '../game/portable';
+import { CupBanner } from '../components/CupBanner';
 import { ModelPicker } from '../components/ModelPicker';
 import type { Account, TimeControl } from '@three-rules/protocol';
 import { TIME_CONTROLS } from '@three-rules/protocol';
@@ -14,9 +15,7 @@ import { nameOf, t } from '../i18n';
 import { CPU_LEVELS, type CpuLevel, loadCpuLevel, saveCpuLevel } from '../game/cpu';
 
 interface Props {
-  beta: boolean;
   invite: string;
-  onBeta: (active: boolean) => void;
   onRules: () => void;
   profiles: Profiles;
   onProfile: (seat: Seat, p: Account) => void;
@@ -28,7 +27,6 @@ interface Props {
   /** いま行われている対局を観戦する */
   onLive: () => void;
   onStudy: () => void;
-  onTrial: () => void;
   onBack: () => void;
 }
 
@@ -46,8 +44,8 @@ const SEATS: [Seat, string][] = [
 
 const LEVEL_LABEL: Record<CpuLevel, string> = { easy: t('やさしい'), normal: t('ふつう'), hard: t('つよい') };
 
-export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onStudy, onTrial, onBack, beta, invite, onBeta, onRules }: Props) {
-  const aiLink = beta && new URLSearchParams(location.search).get('ai');
+export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, onLive, onStudy, onBack, invite, onRules }: Props) {
+  const aiLink = new URLSearchParams(location.search).get('ai');
   const directAI = aiLink === '1' || aiLink === '2';
   const [model, setModel] = useState<LocalModel>(aiLink === '2' ? WEB_LARGE : WEB_OPPONENT);
   const [tab, setTab] = useState<(typeof ALL_TABS)[number][0]>(ONLINE && invite ? 'create' : directAI ? 'cpu' : TABS[0]![0]);
@@ -58,14 +56,14 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
   const [editing, setEditing] = useState<Seat | null>(null);
   const [learned, setLearned] = useState(false);
   const [loading, setLoading] = useState<'loading' | 'ready' | 'error'>('loading');
-  const available = tab === 'cpu' && beta ? localAI(level, model) : undefined;
+  const available = tab === 'cpu' ? localAI(level, model) : undefined;
   const challenge = learned && available ? available : undefined;
   const id = challenge?.id;
   useEffect(() => {
     if (!id) return;
     const abort = new AbortController();
     setLoading('loading');
-    warm({ id, sims: 64 },abort.signal,portableRules(BETA,0)).then(() => {
+    warm({ id, sims: 64 },abort.signal,portableRules(OFFICIAL,0)).then(() => {
       if (!abort.signal.aborted) setLoading('ready');
     },() => { if (!abort.signal.aborted) setLoading('error'); });
     return () => abort.abort();
@@ -81,6 +79,7 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
     return (
       <div className="page battle">
         <PageHead title={t('対戦')} onBack={onBack} />
+        <CupBanner battle />
         <div className="btn-row tabs" role="tablist">
           {TABS.map(([id, label]) => (
             <button
@@ -113,24 +112,21 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
           </div>
         )}
         <div className="times">
-          <section className={'trial-choice' + (beta ? ' selected' : '')}>
+          <section className="trial-choice official-choice">
             <div>
-              <label>
-                <input type="checkbox" checked={beta} onChange={(e) => onBeta(e.target.checked)} />
-                <span>{t('試験版で遊ぶ')}</span>
-                <small className="trial-tag">β{BETA_ID.split('-b')[1]}</small>
-              </label>
-              <button className="text-btn" onClick={onRules}>{t('ルール')}</button>
+              <strong>{t('ルール v{version}', { version: RULES_VERSION })}</strong>
+              <button className="text-btn" onClick={onRules}>{t('遊び方')}</button>
             </div>
-            {beta && <p className="beta-version">{t('確定ルール v1.4')} · {t('王の継承')}</p>}
-            {beta && (
-              <p>{tab === 'seek' || tab === 'create'
-                ? t('レート対象外。棋譜と手ごとの経過時間をルール改善に利用します。感想の送信は任意です。')
-                : available?.id === WEB_OPPONENT ? t('自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は自動送信しません。')
-                : available?.id === WEB_LARGE ? t('大型AIは初回に約6.1MBを読み込み、この端末で考えます。棋譜は自動送信しません。')
-                : challenge ? t('このPC内のAIに手順だけを渡します。棋譜は外部へ送りません。')
-                  : t('この端末で試せます。棋譜と感想は送信しません。')}</p>
-            )}
+            <p>{tab === 'seek' || tab === 'create'
+              ? t('棋譜と各手の時間を記録します。感想は任意です。')
+              : available?.id === WEB_OPPONENT ? t('自己対局AIは初回に約2.8MBを読み込み、この端末で考えます。棋譜は自動送信しません。')
+              : available?.id === WEB_LARGE ? t('大型AIは初回に約6.1MBを読み込み、この端末で考えます。棋譜は自動送信しません。')
+              : challenge ? t('このPC内のAIに手順だけを渡します。棋譜は外部へ送りません。')
+              : t('この端末で試せます。棋譜と感想は送信しません。')}</p>
+            {tab === 'create' && <p>{t('合言葉での対局はレート対象外です。')}</p>}
+            {tab === 'seek' && <p>{profiles.me.kind === 'member'
+              ? t('条件を満たす会員同士の対局はレートに反映します。')
+              : t('ゲストの対局では、レーティングは動きません。設定からGoogleでログインできます。')}</p>}
             {available && <>
               {isLocalModel(available.id) && <ModelPicker model={model} onChange={value => {
                 if (value !== model) {
@@ -147,17 +143,42 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
                 : loading === 'loading' ? t('この端末でAIを起動中…') : t('AIを起動できません。チェックを外すと通常のCPUで遊べます。')}</p>}
             </>}
           </section>
-          {beta && tab !== 'create' && (
-            <button className="trial-study-link" onClick={onStudy}>
-              <strong>{t('切り札の研究')}</strong>
-              <span>{t('AIの実戦から出題')}</span>
-              <b aria-hidden>›</b>
-            </button>
+          {tab === 'create' && (
+            <form
+              className="panel join"
+              onSubmit={(e) => {
+                e.preventDefault();
+                onOnline({ t: 'join', code });
+              }}
+            >
+              <h2 className="rule-line">{t('合言葉をもらったとき')}</h2>
+              <div className="btn-row">
+                <input
+                  value={code}
+                  onChange={(e) =>
+                    setCode(
+                      e.target.value
+                        .toUpperCase()
+                        .replace(/[^A-Z0-9]/g, '')
+                        .slice(0, 5),
+                    )
+                  }
+                  placeholder={t('5文字')}
+                  aria-label={t('合言葉')}
+                  autoCapitalize="characters"
+                  autoComplete="off"
+                />
+                <button className="btn gold" disabled={code.length !== 5}>
+                  {t('参加する')}
+                </button>
+              </div>
+            </form>
           )}
-          {beta && tab === 'cpu' && (
-            <button className="trial-study-link" onClick={onTrial}>
-              <strong>{t('試案で一局')}</strong>
-              <span>{t('変更条件の違いを指し比べる')}</span>
+          {tab === 'create' && <h2 className="rule-line">{t('持ち時間を選んで友だちを招待')}</h2>}
+          {tab !== 'create' && (
+            <button className="trial-study-link" onClick={onStudy}>
+              <strong>{t('切り札の一問')}</strong>
+              <span>{t('実戦の局面で腕試し')}</span>
               <b aria-hidden>›</b>
             </button>
           )}
@@ -170,53 +191,14 @@ export function BattleScreen({ profiles, onProfile, waiting, onLocal, onOnline, 
               </span>
             </button>
           ))}
-          {tab === 'seek' && !beta && profiles.me.kind !== 'member' && (
-            <p className="hint">{t('ゲストの対局では、レーティングは動きません。設定からGoogleでログインできます。')}</p>
-          )}
           {tab === 'seek' && (
             <button className="time live" onClick={onLive}>
               <strong>{t('観戦')}</strong>
               <span>{t('いま行われている対局を見る')}</span>
             </button>
           )}
-          {tab !== 'create' && (
-            <button className="time cup" disabled>
-              <strong>{t('大会')}</strong>
-              <span>{t('準備中')}</span>
-            </button>
-          )}
         </div>
-        {tab === 'create' && (
-          <form
-            className="panel join"
-            onSubmit={(e) => {
-              e.preventDefault();
-              onOnline({ t: 'join', code });
-            }}
-          >
-            <h2 className="rule-line">{t('合言葉をもらったとき')}</h2>
-            <div className="btn-row">
-              <input
-                value={code}
-                onChange={(e) =>
-                  setCode(
-                    e.target.value
-                      .toUpperCase()
-                      .replace(/[^A-Z0-9]/g, '')
-                      .slice(0, 5),
-                  )
-                }
-                placeholder={t('5文字')}
-                aria-label={t('合言葉')}
-                autoCapitalize="characters"
-                autoComplete="off"
-              />
-              <button className="btn gold" disabled={code.length !== 5}>
-                {t('参加する')}
-              </button>
-            </div>
-          </form>
-        )}
+
       </div>
     );
   }

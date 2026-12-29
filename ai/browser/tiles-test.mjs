@@ -5,7 +5,7 @@ import {strict as assert} from 'node:assert';
 import {setPriority,constants} from 'node:os';
 setPriority(0,constants.priority.PRIORITY_BELOW_NORMAL);
 registerHooks({resolve(s,c,next){if(/^\.\.?\/[^.]+$/.test(s))s+='.ts';return next(s,c);}});
-const {newGame,playTurn,BETA1_ID,ANSWER15_ID,GUARD_STUDY_ID}=await import('@three-rules/engine');
+const {gameForReplay,playTurn,BETA1_ID,ANSWER15_ID,GUARD_STUDY_ID}=await import('@three-rules/engine');
 const {reversiLegalPoints}=await import('../../packages/engine/src/reversi.ts');
 const examples=JSON.parse(readFileSync(new URL('../reports/frontier-next/tiles-sample.json',import.meta.url),'utf8'));
 const order=(arr,seed)=>{
@@ -38,7 +38,7 @@ for(let n=16;n<=59;n++){
     const kinds=points.map((p,c)=>['K',...order([
       ...['QRRBBNN','','BRN'][rep],...'P'.repeat(p.length-1-([7,0,3][rep]))],561*n+rep+c)]);
     for(const id of [undefined,BETA1_ID,ANSWER15_ID,GUARD_STUDY_ID]){
-      let s=newGame('go',id);
+      let s=gameForReplay('go',id);
       for(let ply=0;ply<n;ply++){
         const side=ply%2,j=Math.floor(ply/2);
         s=playTurn(s,{type:'place',kind:kinds[side][j],at:coords[side][j]},ply===n-1?'reversi':undefined);

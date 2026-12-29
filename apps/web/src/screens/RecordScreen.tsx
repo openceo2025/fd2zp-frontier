@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MODES, opposite } from '@three-rules/engine';
+import { MODES, OFFICIAL_ID, opposite } from '@three-rules/engine';
 import type { Account, GameRecord, Outcome, Tally } from '@three-rules/protocol';
 import { PLACEMENT_GAMES, TIERS, seasonOf, seasonSpan, tierOf } from '@three-rules/protocol';
 import { avatarSrc } from '../avatars';
@@ -173,7 +173,7 @@ function GameRow({ record: r, onOpen }: { record: GameRecord; onOpen: () => void
         <span className="game-who">
           <strong>{nameOf(rival.name)}</strong>
           <small>
-            {r.edition && 'β '}{REASON_LABEL[r.result.reason]}・{t('{n}手', { n: r.turns.length })}
+            {r.edition !== OFFICIAL_ID && t('旧棋譜・')}{REASON_LABEL[r.result.reason]}・{t('{n}手', { n: r.turns.length })}
           </small>
         </span>
         <span className="game-when">

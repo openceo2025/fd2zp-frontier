@@ -6,9 +6,6 @@ import { TRIALS, LEGACY_CHANGE_BY, KING_AFTER, LEGACY_REVERSI_ENTRY } from '@thr
 import { NAME_MAX, NAME_MIN } from '@three-rules/protocol';
 
 export const EN: Record<string, string> = {
-  "紙の盤で遊ぶ": "Play at the table",
-  "盤、折り合わせて裏返せる駒、手数表、遊び方が一組に。片面印刷して、二人で遊べます。": "Print four sheets on one side. Cut and fold the discs, then play with a friend using the board, move track and quick guide.",
-  "印刷用セット（PDF・A4全4枚）": "Print & Play (PDF, 4 A4 sheets)",
   "持ち時間を選んで友だちを招待": "Choose a clock to invite a friend",
   "ルールブック全文": "Full rulebook",
   "白の b7 を指す前からAIに挑む": "Play the AI before White’s b7 move",
@@ -18,16 +15,9 @@ export const EN: Record<string, string> = {
   "フロンティア世界大会": "Frontier World Championship",
   "初代世界王者は、まだいない。": "The first world title is still up for grabs.",
   "チェスで王を追い詰めた。ところが次の一手で盤は囲碁に変わり、さっきまでの王は一つの石になる。": "You have the king cornered in chess. One move later the board becomes a game of Go, and the king is just another stone.",
-  "チェス、囲碁、リバーシ。どこから来た人にも、自分だけの一手を見つけてほしい。最初の世界大会を、ここから準備します。": "Whether you come from chess, Go or Reversi, we hope you find a move that’s yours alone. This is where our first World Championship begins.",
+  "チェス、囲碁、リバーシ。": "Chess, Go, Reversi.",
+  "磨き上げたその一手で、世界の頂点へ。": "Your move. Claim the world title.",
   "登録不要・無料": "Free to play · No sign-up",
-  "世界大会までの道のり": "The road to the championship",
-  "まずは一局": "Start with one game",
-  "一問を友だちに送って、選んだ手を比べてみてください。同じ盤面から、違う読みが生まれます。": "Send a puzzle to a friend and compare your choices. See how differently you read the same position.",
-  "小さな大会で試す": "A small trial event",
-  "オンラインの練習大会を目指し、持ち時間や対戦の進め方を検討します。": "We plan to test time controls and match procedures in a small online event.",
-  "初代王者を決める": "Crown the first champion",
-  "2027年12月を目標に、少人数でもオンラインで完結できる世界大会を計画しています。": "We’re aiming for December 2027 and planning a format that can run entirely online, even with a small field.",
-  "開催日、参加条件、形式、協賛、賞金は未定です。参加・協賛の申し込みや支援金の受け付けはまだ行っていません。今後のお知らせはこのページに掲載します。": "Dates, eligibility, format, sponsors and prizes have yet to be decided. Registration, sponsorship and contributions are not open. We’ll post updates here.",
   "フロンティアのホームへ": "Frontier home",
   "王の逃げ道": "The king’s escape",
   "白のクイーンがチェック。黒王は e7 から d6 へ逃げる一手です。次の一手で詰まされないためには？": "The white queen gives check. Black’s only move is Ke7–d6. How can Black avoid mate on the next move?",

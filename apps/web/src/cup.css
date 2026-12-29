@@ -60,22 +60,13 @@
 .cup-poster .hero-board { width: min(93%, 407px); margin-top: 19px; margin-bottom: -7%; }
 .cup-intro { text-align: center; padding: clamp(18px, 5vw, 30px) 3% 25px; }
 .cup-intro h2 { font-size: clamp(17px, 4.85vw, 28px); letter-spacing: .035em; text-wrap: balance; margin-bottom: 12px; }
-.cup-intro p, .cup-plan p { font-size: clamp(14px, 3.75vw, 16px); color: #dddfe1; line-height: 1.85; text-align: start; }
-.cup-intro p+p { margin-top: 6px; }
+.cup-intro p { font-size: clamp(14px, 3.75vw, 16px); color: #dddfe1; line-height: 1.85; text-align: start; }
+.cup-intro .cup-call { margin-top: 14px; color: var(--date); text-align: center; font-weight: 700; text-wrap: balance; }
 .cup-actions { display: flex; justify-content: center; align-items: stretch; gap: 7px; margin: 18px 0 9px; }
 .cup-actions a { display: grid; place-items: center; text-decoration: none; color: var(--ivory); flex: 1; min-height: 51px; line-height: 1.45; padding: 10px; }
 .cup-actions a.gold { color: var(--ink); flex: 1.28; }
 .cup-intro small { color: #cfc8b7; }
-.cup-plan { border-block: 1px solid #b694547a; padding: 23px 3% 18px; background: #081422cf; }
-.cup-plan h2 { font-size: clamp(18px,5vw,23px); text-align: center; letter-spacing: .06em; margin-bottom: 18px; }
-.cup-plan ol { list-style: none; display: grid; gap: 18px; }
-.cup-plan li { display: grid; gap: 13px; grid-template-columns: auto 1fr; align-items: baseline; }
-.cup-plan li>b { font: 400 21px/1.2 Georgia,serif; color: var(--date); }
-.cup-plan h3 { margin: 0 0 3px; color: var(--date); font-size: 17px; }
-.cup-kit { border-top: 1px solid #b6945452; margin-top: 20px; padding-top: 18px; }
-.cup-kit a { display: inline-block; padding: 8px 0 2px; text-underline-offset: .2em; color: var(--date); font-size: 14px; }
-.cup-plan .cup-note { border-top: 1px solid #b6945452; margin-top: 18px; padding-top: 14px; font-size: 13px; color: #bdc8d4; }
-.championship footer { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px 20px; align-items: center; padding: 18px 0; }
+.championship footer { border-top: 1px solid #b694547a; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px 20px; align-items: center; padding: 18px 0; }
 .championship footer a { font-size: 14px; }
 :lang(en) .cup-poster h1 { font-size: clamp(25px, 7.1vw, 45px); line-height: 1.1; }
 :lang(en) .cup-target { letter-spacing: .025em; }

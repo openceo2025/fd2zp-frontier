@@ -31,8 +31,13 @@ async function shot(p,name) {
 async function clean(p) {
   const body = await p.locator('body').innerText();
   assert.doesNotMatch(body,/試験版|v1\.[34]|β[12]?|Play the beta|35手目まで|研究案|試案で/);
-  if (p.url().includes('/cup.html') && await p.locator('html').getAttribute('lang')==='en') {
-    assert.doesNotMatch(body.replaceAll('日本語',''),/[ぁ-んァ-ヶ一-龥]/);
+  if (p.url().includes('/cup.html')) {
+    const en=await p.locator('html').getAttribute('lang')==='en';
+    if (en) assert.doesNotMatch(body.replaceAll('日本語',''),/[ぁ-んァ-ヶ一-龥]/);
+    assert.doesNotMatch(body,/世界大会までの道のり|小さな大会|少人数|road to the championship|small trial event|small field/i);
+    assert.equal(await p.locator('.championship > section').count(),1);
+    assert.equal(await p.locator('.cup-intro + footer').count(),1);
+    assert.match(await p.locator('.cup-call').innerText(),en?/Claim the world title/:/世界の頂点へ/);
   }
   const overflow = await p.locator('.page:visible, .puzzle-choices, .cup-banner, .puzzle-sheet, .cup-actions, .official-choice, .game .area-actions, .puzzle-track, .cup-poster, .tabs, .cup-intro, .puzzle-pager')
     .evaluateAll(nodes=>nodes.filter(n=>n.scrollWidth > n.clientWidth+2).map(n=>[n.className,n.clientWidth,n.scrollWidth]));
@@ -73,7 +78,6 @@ async function rulebook(en) {
     const link=p.locator('.cup-intro small a');
     assert.equal(await link.evaluate(a=>a.href),origin+path);
     const url=origin+'/frontier-tabletop-'+(en?'en':'ja')+'.pdf';
-    assert.equal(await p.locator('.cup-kit a').evaluate(a=>a.href),url);
     const pdf=await p.request.get(url);
     assert.equal(pdf.headers()['content-type'],'application/pdf');
     assert.ok((await pdf.body()).equals(readFileSync('apps/web/public'+new URL(url).pathname)));
@@ -132,7 +136,7 @@ async function lobby(page) {
   await page.locator('.battle .page-head button').click();
   await page.locator('.home .cup-banner').click();
   await page.locator('.championship').waitFor();
-  assert.match(await page.locator('.cup-note').innerText(),/賞金は未定/);
+  assert.match(await page.locator('.cup-call').innerText(),/世界の頂点へ/);
   await shot(page,'world');
   await page.locator('.cup-actions a').first().click();
   await plain(page,'王の逃げ道').waitFor();
@@ -182,7 +186,7 @@ async function presentation(width,height,locale) {
   p.on('websocket',()=>sockets++);
   try {
     await p.goto(origin+'/cup.html?source=review#battle');
-    await p.locator('.cup-plan').waitFor();
+    await p.locator('.cup-call').waitFor();
     await clean(p);
     await shot(p,'cup-'+width);
     assert.equal(await p.locator('html').getAttribute('lang'),en?'en':'ja');
@@ -190,10 +194,10 @@ async function presentation(width,height,locale) {
     await p.locator('.public-link button').click();
     assert.equal(await p.evaluate(()=>window.captured),origin+'/cup.html');
     await p.locator('.cup-top button').click();
-    await p.locator('html[lang="'+(en?'ja':'en')+'"] .cup-plan').waitFor();
+    await p.locator('html[lang="'+(en?'ja':'en')+'"] .cup-call').waitFor();
     await clean(p);
     await p.locator('.cup-top button').click();
-    await p.locator('html[lang="'+(en?'en':'ja')+'"] .cup-plan').waitFor();
+    await p.locator('html[lang="'+(en?'en':'ja')+'"] .cup-call').waitFor();
     assert.equal(sockets,0);
     await p.locator('.cup-actions a').last().click();
     await p.locator('.official-choice').waitFor();
